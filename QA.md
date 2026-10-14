@@ -82,3 +82,7 @@ Evidence in output/playwright: persistence-session-a.png, persistence-session-b.
 - Final dropped-primary test found a capacity error when recovering a weapon into an empty slot. Fixed by equipping the world pickup directly; regression test covers unchanged backpack weight and occupied-slot rejection.
 - Fixed empty-slot recovery passed real UI retest: dropped rifle left primary empty, one E tap started one pickup animation, after 350ms primary was rifle again and animation count zero; backpack remained 8/12.
 - Production build passed. Private deployment succeeded as saved Site v6; exact Site source db6812031290e8e969d51a543a5e655a515738f3 verified. Audience remains policy revision 1 with zero external viewers. Existing saved versions retained.
+
+## 0.9.0 outbreak checks
+
+Node 24 logic suite: 13 passing checks, including 15-second boundaries, serum rescue before the deadline and immediate player conversion. Syntax checks and Vinext production build passed. Browser gameplay and touch emulation were unavailable to this executor because computer-use access to Brave was denied; no physical-device claim is made. The profile/leaderboard schema and scoring season were not changed.

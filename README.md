@@ -1,6 +1,6 @@
 # Last Light
 
-A local-first, single-player first-person zombie survival RPG. Chapter 1, **The Last Crossing**, follows Mara's evacuation signal through five journey rounds in Blackwater. Release 0.8.0 is published on the existing owner-private ChatGPT Site.
+A local-first, single-player first-person zombie survival RPG. Chapter 1, **The Last Crossing**, follows Mara's evacuation signal through five journey rounds in Blackwater. Release 0.9.0 is published on the existing owner-private ChatGPT Site.
 
 ## Play locally
 
@@ -12,7 +12,7 @@ python3 tools/serve.py
 
 Open `http://127.0.0.1:8766`. All runtime models, textures and Three.js files are included; no CDN or account is required. Use a desktop browser with WebGL. The server listens only on your machine and handles concurrent texture requests.
 
-WASD move, Shift sprint, mouse look, left click fire, right click aim, R reload, tap E once to interact, Q medical kit, Tab backpack and survivor upgrades, Escape pause. Arrow keys turn when pointer capture is unavailable. 1 selects the carbine, 2 the revolver, 3 the crowbar, and 4 the drum shotgun. B toggles carbine auto/single fire; M opens the task map. Mouse wheel cycles equipped weapons only. Touch controls are retained but the revised episode needs separate mobile device validation.
+WASD move, Space jump, C administer antiviral serum to yourself or a bitten nearby survivor, Shift sprint, mouse look, left click fire, right click aim, R reload, tap E once to interact, Q medical kit, Tab backpack and survivor upgrades, Escape pause. Arrow keys turn when pointer capture is unavailable. 1 selects the carbine, 2 the revolver, 3 the crowbar, and 4 the drum shotgun. B toggles carbine auto/single fire; M opens the task map. Mouse wheel cycles equipped weapons only. Touch includes jump and cure buttons. Touch controls are retained but the revised episode needs separate mobile device validation.
 
 ## Chapter 1
 
@@ -22,7 +22,7 @@ WASD move, Shift sprint, mouse look, left click fire, right click aim, R reload,
 4. Install the parts at Signal Nine and keep the radio within 18 metres for 35 seconds.
 5. Reach Mara at the north river gate and confirm evacuation.
 
-The episode is a destination journey, not five arena waves. Pressure rises each round: ambient spawn intervals of 28/23/19/14/5 seconds, runner chances of 0/15/25/35/45%, and health/speed multipliers of 1.00/1.08/1.16/1.24/1.32 and 1.00/1.06/1.12/1.18/1.24. The radio defence spawns at six-second intervals. Simultaneous infected are bounded to 12 on desktop and 8 on touch devices. These are initial balancing values, not a claim of final difficulty tuning.
+The episode is a destination journey, not five arena waves. Pressure rises each round: ambient spawn intervals of 28/23/19/14/5 seconds, runner chances of 0/15/25/35/45%, and health/speed multipliers of 1.00/1.08/1.16/1.24/1.32 and 1.00/1.06/1.12/1.18/1.24. The radio defence spawns at six-second intervals. Simultaneous infected are bounded to 25 on desktop and 15 on touch devices. These are initial balancing values, not a claim of final difficulty tuning.
 
 ## Backpack and equipment
 

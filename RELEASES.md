@@ -2,6 +2,10 @@
 
 Every published gameplay change receives a new package/release.json version, a Git release tag, changelog entry, and a saved ChatGPT Site version. Existing Site versions are retained for rollback. Site project and owner-private audience are preserved.
 
+## 0.9.0 — Mercer Lab outbreak
+
+A larger south lab approach opens the chapter at the breach. Walking civilians and animals can be bitten and turn after exactly 15 seconds; serum cures a patient or the player before conversion. Player conversion ends the run. Space/touch jump, C/touch cure, expanded infected population and distinct infected coloration add pressure to the existing five repair tasks. Profiles and the scoring season are unchanged. Rollback target: saved private Site version 6.
+
 ## 0.8.0 — Repair Blackwater
 
 Published as owner-private Site version 6. GitHub release tag v0.8.0; deployment/source mapping in DEPLOYMENTS.json. Site versions 1–6 remain saved.

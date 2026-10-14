@@ -34,18 +34,18 @@
     },
     {
       "path": "QA.md",
-      "bytes": 15317,
-      "sha256": "3f8b05d9dccf44484b8639ec358fa8ec62aea626a6b22b7087e9f3c7ebef51c6"
+      "bytes": 15754,
+      "sha256": "5486de6e5a22b550147a26b1081647aa3a675ce8262874ed12d8438c49b8c4bf"
     },
     {
       "path": "README.md",
-      "bytes": 5398,
-      "sha256": "e8d5eba6a9b62263e53b1d963e6a5d676a1b9d04099a321549dc1d78cf6567f2"
+      "bytes": 5519,
+      "sha256": "328b83dce02dbcb49f7929e389e81f840c0a6d1e290e230258530e4a377de674"
     },
     {
       "path": "RELEASES.md",
-      "bytes": 3971,
-      "sha256": "1f108b5e0c79e51122cdc5a8243966c08318173f62f3d6cda35067ab73d8e789"
+      "bytes": 4469,
+      "sha256": "f2e4be2562102743f1f076eb52b1723838bb80a378a3e8598db42990760e7f19"
     },
     {
       "path": "app/api/player/route.ts",
@@ -1124,18 +1124,18 @@
     },
     {
       "path": "environment.js",
-      "bytes": 24807,
-      "sha256": "ef3a9c6c681c03baeecc62ec5a6ec5d8588aef190f662074db5e65fcb548263a"
+      "bytes": 25106,
+      "sha256": "e4b0583cf388af8ff834689a55361f73c74d3e1f8039a2ca5688a1cf9e1e98f5"
     },
     {
       "path": "game.js",
-      "bytes": 72210,
-      "sha256": "e4097081e54c08f55742a55f3b8ce17389c2668e1b6fec3ac0272bc2cdcc4489"
+      "bytes": 76877,
+      "sha256": "3da58ed262a71affb84134242b3422ddbdbeea8debeb126ebb3f280f4c11f2c5"
     },
     {
       "path": "index.html",
-      "bytes": 4402,
-      "sha256": "775bb593d860b2aba838fa640176f94d21c0bd4fcfc9625e6e0330596b4bfc58"
+      "bytes": 4567,
+      "sha256": "fa4ae4bc22476182c424845c431120e387d1d77836ed6068f52010c1c05a8c4b"
     },
     {
       "path": "inventory.js",
@@ -1178,14 +1178,19 @@
       "sha256": "ac7fbc98b32e8b8d6456ce5fe01364bdcaf0f63d2abfd9777419ac8a3d049e58"
     },
     {
+      "path": "outbreak.js",
+      "bytes": 1125,
+      "sha256": "87b4abbf9670263361eacffd3f206685484a8517ec1e2e931673b9024229700e"
+    },
+    {
       "path": "package-lock.json",
       "bytes": 191140,
-      "sha256": "9238f2f52f45d431b4d51d6f9cc514fa6fdb3229e180f80cf36657c8e364cc25"
+      "sha256": "9a47492122a4c89b8893e866362c9b6b4b530b35a7b5b941560b6644064b947f"
     },
     {
       "path": "package.json",
-      "bytes": 1536,
-      "sha256": "dee69704df6aa29d89faa36235ca0e2844288aaf3892806ed3403c7eb0d7030e"
+      "bytes": 1564,
+      "sha256": "9656377a8fdf663bf763aeb1d736db8f586a6a59891ce11bb6ad7a546cc531d2"
     },
     {
       "path": "postcss.config.mjs",
@@ -1215,7 +1220,7 @@
     {
       "path": "release.json",
       "bytes": 200,
-      "sha256": "66dba74e6bbbdccf32b157a86eaee0524f19f34831480e78c598bfe9ecdd0671"
+      "sha256": "86fed2aa6af2cfc118091aec105e87f98d642de055f912ae8340efe9e5c791cc"
     },
     {
       "path": "scoring.js",
@@ -1289,13 +1294,18 @@
     },
     {
       "path": "style.css",
-      "bytes": 11638,
-      "sha256": "f07452145dc6a7a03e3cd607b515048025fdc2dccb0bd12e1e77d5a687e1c573"
+      "bytes": 11887,
+      "sha256": "06efdc2cd51c9032699709551916d450873e217f297107a08343ba7fd899a754"
     },
     {
       "path": "survival-features.js",
       "bytes": 4375,
       "sha256": "6d971425c73d9839f0da172659166e6634a4ecbffb64e4da862972292b9510b9"
+    },
+    {
+      "path": "tests/outbreak.test.js",
+      "bytes": 1064,
+      "sha256": "11dfa7672e44b588dfe9d09519f03d74909208e84897b9375def5360b9b6d0aa"
     },
     {
       "path": "tests/scoring.test.js",
@@ -1319,8 +1329,8 @@
     },
     {
       "path": "tools/prepare-game.mjs",
-      "bytes": 493,
-      "sha256": "605b1cabb7803073b0142719a0184606a0aa046319ab57b3c48d107613e2b498"
+      "bytes": 507,
+      "sha256": "fbf8c3f0ac46bc5457c1dc954b5cc425510c678a73cd67df50e0edc6f7a0e37a"
     },
     {
       "path": "tools/serve.py",

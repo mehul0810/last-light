@@ -104,7 +104,8 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   function floor(x, z, w, d, mat, y = .018) {
     const geo=new THREE.PlaneGeometry(w,d); if(mat===concrete){const uv=geo.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*w/2,uv.getY(i)*d/2);} const mesh = new THREE.Mesh(geo, mat); mesh.rotation.x = -Math.PI / 2; mesh.position.set(x, y, z); mesh.receiveShadow = true; root.add(mesh); return mesh;
   }
-  floor(0, 0, 84, 84, asphalt, -.025);
+  floor(0, -8, 84, 100, asphalt, -.025);
+  floor(0,-42,12,27,concrete,-.018);
   // Flush, traversable paving with a low visual curb; no fictitious collision across entrances.
   for (const [x, z, w, d] of [[-6.5,-12,3,42],[6.5,-12,3,42],[-19,8,22,2],[19,8,22,2],[0,17,64,2],[19,25,26,14],[-31.5,-1,5,62]]) {
     block(x, .015, z, w, .09, d, concrete);
@@ -286,10 +287,15 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
     for(let i=0;i<6;i++)block(x,.014,z-.26+i*.105,.28,.012,.022,roofMat);
   }
   // Deliberate playable limits are visible fences, masonry backs or low industrial retaining walls.
-  for(const [x,z,w,d]of[[-34,0,.6,66],[34,0,.6,66],[0,32,68,.6]]) block(x,.65,z,w,1.3,d,concrete,true,0,'district retaining wall');
-  block(0,.65,-33.8,68,1.3,.4,concrete,true,0,'south checkpoint retaining wall');
+  for(const [x,z,w,d]of[[-34,-8,.6,82],[34,-8,.6,82],[0,32,68,.6]]) block(x,.65,z,w,1.3,d,concrete,true,0,'district retaining wall');
+  block(0,.65,-51,68,1.3,.4,concrete,true,0,'south lab retaining wall');
   // Behind the south checkpoint, stacks visually close the road without blocking the forward starting view.
-  for(const x of[-1.55,0,1.55])barrier(x,-33,0,1.15);
+  for(const x of[-1.55,0,1.55])barrier(x,-50,0,1.15);
+  block(0,.15,-46,10,.3,7,concrete,false);
+  block(-4,1.3,-46,.22,2.6,7,steel,true,0,'lab west wall');
+  block(4,1.3,-46,.22,2.6,7,steel,true,0,'lab east wall');
+  block(0,2.6,-46,8,.3,7,steel,false);
+  sign('MERCER LAB','BIOHAZARD / SERUM',0,2.1,-42,0);
 
   // Original outbreak wayfinding and warm emergency fires. Existing licensed facade
   // meshes and PBR surfaces remain the architectural foundation.
@@ -328,10 +334,10 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
     instanceCount+=b.matrices.length;triangleCount+=(b.geometry.index?b.geometry.index.count:b.geometry.attributes.position.count)/3*b.matrices.length;
   }
   scene.add(root);
-  const bounds={minX:-33.5,maxX:33.5,minZ:-33.5,maxZ:31.5};
+  const bounds={minX:-33.5,maxX:33.5,minZ:-50.5,maxZ:31.5};
   const landmarks={clinic:{x:-11,z:-1},market:{x:11,z:1},radio:{x:20,z:24},extraction:{x:14,z:28},shotgun:{x:11,z:-26},rifle:{x:-11,z:24}};
-  const spawnPoints=[{x:-31,z:-5},{x:31,z:-17},{x:1,z:28},{x:-30,z:12},{x:29,z:15},{x:31,z:9},{x:0,z:19},{x:-5,z:-10}];
-  return {root,doors,colliders,spawnPoints,playerStart:{x:0,z:-27,yaw:Math.PI},landmarks,bounds,lights,update,
+  const spawnPoints=[{x:0,z:-40},{x:-31,z:-5},{x:31,z:-17},{x:1,z:28},{x:-30,z:12},{x:29,z:15},{x:31,z:9},{x:0,z:19},{x:-5,z:-10}];
+  return {root,doors,colliders,spawnPoints,playerStart:{x:0,z:-47,yaw:Math.PI},landmarks,bounds,lights,update,
     diagnostics:{instanceCount,triangleCount,drawBatches:batches.size,placements,authoredBlocks},
     dispose(){scene.remove(root);}
   };
