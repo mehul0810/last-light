@@ -49,3 +49,5 @@ Screenshots are supplied separately from source in the task's `output/playwright
 ## Release 0.7.1
 
 Updated framework and security dependencies, removed unused template packages, and retested all eight tests, syntax checks, production build and local authenticated profile/scoring API integration. No database schema or scoring-season change. Remaining transitive dependency alerts are recorded in DEPENDENCY-REVIEW.md.
+
+Release 0.7.1 was deployed as private Site v4. Live menu and release.json both report 0.7.1, the actual district assets load, and the deployed profile API returns 401 without visitor identity. Owner-only policy remains revision 1; Site versions 1–4 are retained. Multi-device authenticated hosted sync and mobile remain unverified. Screenshots: published-0.7.1-menu.png, online-profile.png, online-run-saved.png, online-leaderboard.png in the separate output/playwright evidence directory.

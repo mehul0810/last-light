@@ -1,26 +1,65 @@
 {
-  "release": "0.7.0",
-  "siteVersion": 3,
-  "projectId": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
-  "versionId": "appgprj_6ac92b328c6c819197ecc4107bfd97cd~appgver_3c14ffd7d8f08191a304454ca0cb3be7",
-  "deploymentId": "appgdep_6acf3820797c8191a20b50863ffd5edd",
-  "status": "succeeded",
-  "url": "https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site",
-  "publishedAt": "2026-10-14T08:07:13.037449+00:00",
-  "githubCommit": "73287e8a9010169809a90a0cc31897c2fd59c924",
-  "githubTag": "v0.7.0",
-  "siteSourceCommit": "ed95b1538a1fc982b71fc297598d69a4b67d56ce",
-  "packagedArchiveSha256": "597806b31c62b062597c0989908892b62dd2a85b556e546de6caa4db528f89a0",
-  "savedArchiveContentHash": "sha256:5c8cb408abea4692ff541ab49e42132597cb5692fa152bbdbcd0951a66185942",
-  "accessPolicyRevision": 1,
-  "audience": "owner-private",
-  "rollbackSiteVersion": 2,
-  "verification": {
-    "automatedTests": 8,
-    "localProfileAndScoreIntegration": "passed",
-    "realGameOverScoreSubmission": "passed (local preview)",
-    "publishedAssetsAndControls": "passed via supported read-only service access",
-    "hostedUserSessionAcrossDevices": "not exercised",
-    "mobile": "unverified"
-  }
+  "current": "0.7.1",
+  "releases": [
+    {
+      "release": "0.7.0",
+      "siteVersion": 3,
+      "projectId": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
+      "versionId": "appgprj_6ac92b328c6c819197ecc4107bfd97cd~appgver_3c14ffd7d8f08191a304454ca0cb3be7",
+      "deploymentId": "appgdep_6acf3820797c8191a20b50863ffd5edd",
+      "status": "succeeded",
+      "url": "https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site",
+      "publishedAt": "2026-10-14T08:07:13.037449+00:00",
+      "githubCommit": "73287e8a9010169809a90a0cc31897c2fd59c924",
+      "githubTag": "v0.7.0",
+      "siteSourceCommit": "ed95b1538a1fc982b71fc297598d69a4b67d56ce",
+      "packagedArchiveSha256": "597806b31c62b062597c0989908892b62dd2a85b556e546de6caa4db528f89a0",
+      "savedArchiveContentHash": "sha256:5c8cb408abea4692ff541ab49e42132597cb5692fa152bbdbcd0951a66185942",
+      "accessPolicyRevision": 1,
+      "audience": "owner-private",
+      "rollbackSiteVersion": 2,
+      "verification": {
+        "automatedTests": 8,
+        "localProfileAndScoreIntegration": "passed",
+        "realGameOverScoreSubmission": "passed (local preview)",
+        "publishedAssetsAndControls": "passed via supported read-only service access",
+        "hostedUserSessionAcrossDevices": "not exercised",
+        "mobile": "unverified"
+      }
+    },
+    {
+      "release": "0.7.1",
+      "siteVersion": 4,
+      "projectId": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
+      "versionId": "appgprj_6ac92b328c6c819197ecc4107bfd97cd~appgver_9f3e03cb8cc88191b66df4c521dab573",
+      "deploymentId": "appgdep_6acf3b6659cc8191acdd1443833c4e64",
+      "status": "succeeded",
+      "url": "https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site",
+      "publishedAt": "2026-10-14T08:21:04.303568+00:00",
+      "githubCommit": "6e3b0a55df6275d096b3554c4a5349e103d59418",
+      "githubTag": "v0.7.1",
+      "siteSourceCommit": "666070a7c3f479233fbda8047c1512dd9e4240dc",
+      "packagedArchiveSha256": "862e11f825a8c50ff29478c4ad5485b3477ec929e7b18d37468ab058a7ac0e43",
+      "savedArchiveContentHash": "sha256:79ca112ab1efc2dfa2bff2378d9e385a8e959ee0e2287d03df0824dd4fc0507a",
+      "accessPolicyRevision": 1,
+      "audience": "owner-private",
+      "rollbackSiteVersion": 2,
+      "verification": {
+        "automatedTests": 8,
+        "patchedProfileAndScoringAPIs": "passed (authenticated local preview)",
+        "publishedMenuAndMetadata": "0.7.1 confirmed",
+        "publishedAssetsAndControls": "0.7.0 controls passed; 0.7.1 assets/menu loading passed",
+        "publishedProfileAPIAuth": "401 without visitor identity",
+        "hostedUserSessionAcrossDevices": "not exercised",
+        "mobile": "unverified"
+      },
+      "dependencyAudit": {
+        "critical": 0,
+        "high": 6,
+        "moderate": 7,
+        "low": 0,
+        "review": "DEPENDENCY-REVIEW.md"
+      }
+    }
+  ]
 }

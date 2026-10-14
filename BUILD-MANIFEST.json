@@ -24,8 +24,8 @@
     },
     {
       "path": "DEPLOYMENTS.json",
-      "bytes": 1180,
-      "sha256": "5bacef1ae27dedae811a7214fb4888872e89e3f9c0862e0445aa297f98d1752e"
+      "bytes": 2869,
+      "sha256": "e1375dc18d7e5b41c82215c2f95a27c894f6f7b1298fe8976510d3eda00bca23"
     },
     {
       "path": "PROVENANCE.md",
@@ -34,8 +34,8 @@
     },
     {
       "path": "QA.md",
-      "bytes": 8580,
-      "sha256": "6850c79362eb3bcc5d165296975a5217292f1753d8dc16f61fc97c67ce6536d7"
+      "bytes": 9073,
+      "sha256": "1b37616f81a3560f9b4a83986a8f7bb9635364ec8876058e239bcca51dc7f4fb"
     },
     {
       "path": "README.md",
