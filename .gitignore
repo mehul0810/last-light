@@ -7,3 +7,10 @@ output/
 __pycache__/
 *.zip
 *.log
+
+dist/
+public/play/
+.sites-runtime/
+.wrangler/
+.vinext/
+.next/

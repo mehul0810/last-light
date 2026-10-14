@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {validateResult,validDisplayName} from '../scoring.js';
+test('score awarded for rounds, kills, escape and surviving health',()=>{assert.equal(validateResult({kills:3,rounds:5,won:true,health:19,seconds:120},130).score,4895);assert.equal(validateResult({kills:2,rounds:1,won:false,health:0,seconds:20},25).score,700);});
+test('reject forged bounds and results outside the owned session time',()=>{for(const patch of [{seconds:999},{kills:900},{rounds:5},{health:40},{won:true},{seconds:-1}])assert.throws(()=>validateResult({kills:1,rounds:0,won:false,health:0,seconds:20,...patch},30));});
+test('profile names cannot inject markup and have bounded length',()=>{assert.ok(validDisplayName('Mara 09'));assert.ok(validDisplayName('મેહુલ'));for(const s of ['<img src=x>','ab','x'.repeat(25),'\nMara\n<script>'])assert.equal(validDisplayName(s),false);});

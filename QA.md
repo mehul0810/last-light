@@ -34,3 +34,10 @@ The revision preserves real textured facades, asphalt, rigged hands and the lice
 The retained zombie is an older mobile character with one base appearance. Reload gestures remain abbreviated; there is no articulated magazine/shell handling mechanism. Shotgun geometry remains visibly low-poly despite its improved material pass. Sky and fires are authored gradients/sprites, with no volumetric smoke or full weather system. Mara is represented through story messages and the evacuation objective, not a voiced companion or cinematic NPC. No persistent saves or Chapter 2 content are included. These are review-build limits, not hidden production-quality claims.
 
 Screenshots are supplied separately from source in the task's `output/playwright` folder: baseline and revised street, backpack/equipment, full-pack rejection/recovery, rifle/shotgun/melee views, occlusion test, death and Chapter 1 completion. Browser console and action evidence remain in the local QA transcript. CI is not configured; this review uses local automated source/content checks and real browser play QA.
+
+## Release 0.7.0 online verification
+
+- Eight automated gameplay/scoring tests pass, including invalid score bounds, elapsed-time checks and markup-safe Unicode names.
+- Local Vinext/D1 API integration: unauthenticated/spoofed-header requests rejected; profile create/rename/delete; origin rejection; missing/not-owned run rejection; server scoring; repeated result returns the original score; leaderboard updates and profile deletion removes scores. Disposable local fixtures only. Local auth simulator has one fixed account; two real hosted accounts/devices have not been exercised.
+- Isolated Chrome UI: profile created through real form, leaderboard/scoring instructions displayed, game started with online registration. No production test score seeded.
+- This supplements the full five-round desktop game and combat QA above. Mobile remains unverified. Client-reported play results are a casual leaderboard, not strong anti-cheat.

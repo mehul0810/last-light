@@ -51,3 +51,9 @@ python3 tools/manifest.py --check
 No bundler is needed: this is a directly served ES module application. `window.lastLightDiagnostics()` exposes read-only runtime state, frame intervals, texture tier and render counters for QA. It provides no teleport, invulnerability or progression controls. Frame measurements are browser-frame timing, not GPU profiler results.
 
 See [ASSET_CREDITS.md](ASSET_CREDITS.md), [PROVENANCE.md](PROVENANCE.md), and [QA.md](QA.md). The reference informed atmosphere and feedback; no reference-game textures, models, logos or audio are distributed.
+
+## Online profiles and versioned hosting
+
+Release 0.7.0 adds a supported Vinext/D1 server around the unchanged static game assets. `npm run prepare:game` copies the gameplay source and assets to ignored `public/play/`; the homepage redirects there. Use `npm run dev` for server-backed preview and the starter's `/signin-with-chatgpt?return_to=/play/index.html` loopback sign-in. Generate schema changes with `npm run db:generate`; apply only pending migrations to local D1 following the Sites starter workflow. `npm start` previews a built Worker; `python3 tools/serve.py` remains a gameplay-only preview without online APIs.
+
+Profiles use dispatch-provided ChatGPT identity, never browser-supplied account IDs. See RELEASES.md for scoring, privacy, versioning and rollback. Hosted source and GitHub source have separate commit identities; deployment receipts record their mapping.
