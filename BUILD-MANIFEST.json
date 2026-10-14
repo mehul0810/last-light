@@ -34,8 +34,8 @@
     },
     {
       "path": "QA.md",
-      "bytes": 9073,
-      "sha256": "1b37616f81a3560f9b4a83986a8f7bb9635364ec8876058e239bcca51dc7f4fb"
+      "bytes": 11600,
+      "sha256": "b9b7b56f83285c47f2273dc2dfb0c4972cb177d245563aef61bfb1e07f8975bf"
     },
     {
       "path": "README.md",
@@ -44,8 +44,8 @@
     },
     {
       "path": "RELEASES.md",
-      "bytes": 2177,
-      "sha256": "d85c6e1d2b9c9538e6fb2af17628a94eb185a07c72f77d0eb96290d6ae9422a1"
+      "bytes": 2631,
+      "sha256": "dc7bc8b1c5ca384a09e23ba5f3807a09cec36d945fa1daabea90e121a0b24ffd"
     },
     {
       "path": "app/api/player/route.ts",
@@ -55,7 +55,7 @@
     {
       "path": "app/api/runs/route.ts",
       "bytes": 2536,
-      "sha256": "3a16d323e328c9a82a09d01a043810c3001d6d526b4593df7619410a4011cd04"
+      "sha256": "12a832be334bf4bbefafe7242313748929308729f5cc0db20c4228ec2bc70ea3"
     },
     {
       "path": "app/chatgpt-auth.ts",
@@ -1135,7 +1135,7 @@
     {
       "path": "index.html",
       "bytes": 3846,
-      "sha256": "d24c581d317056ffe3381e6ef3e3324c01559322b93522164313e31e0de04cf1"
+      "sha256": "50b02f930ec979e4475049f66974738a253a52ccf581670836da890bb768d7e2"
     },
     {
       "path": "inventory.js",
@@ -1174,18 +1174,18 @@
     },
     {
       "path": "online.js",
-      "bytes": 5293,
-      "sha256": "ccdc10a91cad74c19b789358f7a5a3a045b5e06fb34ba3e8cc7bbc85193ceef7"
+      "bytes": 5369,
+      "sha256": "03444b55ff8cd11443845c95d320a2f68e02e717ed160a1f9606dc310ff2966b"
     },
     {
       "path": "package-lock.json",
       "bytes": 191140,
-      "sha256": "6678f51390097f9e92ec3d4fdbe14d59c46ca42d8062b0918ad5ebf550d15af5"
+      "sha256": "e4bcc43d6040e44741fbca57766da989fe66469192198a7fba044909d6fe1624"
     },
     {
       "path": "package.json",
       "bytes": 1499,
-      "sha256": "0e2650c73383fe89c05e75335f4ef9d64a441572c58bcf7ec6112cee049ad62b"
+      "sha256": "738e37edc043726320faf9f5be3acac7db41d4fac10149ff900aaa6c98879e89"
     },
     {
       "path": "postcss.config.mjs",
@@ -1215,7 +1215,7 @@
     {
       "path": "release.json",
       "bytes": 200,
-      "sha256": "f7ab9450fc2958814b39539285d1123df4fe2b10b31f9117fee9b4d902f8e850"
+      "sha256": "b703fd145b6b37e1a55d208ba4ed9b1c1a42cba688f5cabb82f4886c5f43d4f4"
     },
     {
       "path": "scoring.js",
@@ -1289,8 +1289,8 @@
     },
     {
       "path": "style.css",
-      "bytes": 9374,
-      "sha256": "69c59b4df62541bae5f87ea226fdcd9f36aae0b22b4dcb7a6fd2d133b04936c7"
+      "bytes": 9401,
+      "sha256": "5bf320cb87a3a16a5a46e312a3d67dda6dbbb3fd587c10761797381010efc9b0"
     },
     {
       "path": "tests/scoring.test.js",

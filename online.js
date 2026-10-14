@@ -1,4 +1,4 @@
-const VERSION='0.7.1';
+const VERSION='0.7.2';
 let runPromise=null;
 async function api(path,method='GET',body){
  const response=await fetch(path,{method,credentials:'same-origin',headers:body?{'Content-Type':'application/json'}:{},...(body?{body:JSON.stringify(body)}:{})});
@@ -24,9 +24,9 @@ export function setupOnline({open,close}){
   const status=p('');status.setAttribute('role','status');
   form.onsubmit=async(event)=>{event.preventDefault();save.disabled=true;status.textContent='Saving…';try{await api('/api/player','PUT',{displayName:input.value});await show();}catch(error){status.textContent=error.message;save.disabled=false;}};
   if(data.profile){p(`${data.stats.runs} scored runs · ${data.stats.victories} escapes · Best ${data.stats.bestScore??0} points`);const remove=document.createElement('button');remove.className='delete-profile';remove.textContent='DELETE PROFILE & SCORES';remove.onclick=()=>{remove.disabled=true;const confirm=document.createElement('button');confirm.textContent='CONFIRM PERMANENT DELETE';root.insertBefore(confirm,remove.nextSibling);confirm.onclick=async()=>{confirm.disabled=true;try{await api('/api/player','DELETE');runPromise=null;await show();}catch(error){status.textContent=error.message;confirm.disabled=false;}};};root.append(remove);}
-  const heading=document.createElement('h3');heading.textContent='CHAPTER 1 / TOP 50';root.append(heading);
+  const heading=document.createElement('h3');heading.textContent='CHAPTER 1 / UNVERIFIED SCORES';root.append(heading);
   p('100 points per kill + 500 per completed round + 2,000 for evacuation + 5 per remaining health point on escape. Best run per player; earlier achievement wins ties.');
-  p('Only people with access to this private Site can participate. Casual leaderboard: gameplay statistics are client reported and checked by the server.');
+  p('Only people with access to this private Site can participate. Prototype leaderboard: scores use client-reported gameplay. The server checks ownership and basic bounds; it cannot verify kills or mission completion.');
   if(!data.leaderboard.length)p('No scores yet. Create a profile, then finish a run.');
   else {const table=document.createElement('table');table.className='leaderboard';const caption=document.createElement('caption');caption.textContent='Chapter 1 survivor leaderboard';table.append(caption);const tr=document.createElement('tr');for(const text of ['Rank','Survivor','Points','Runs']){const th=document.createElement('th');th.scope='col';th.textContent=text;tr.append(th);}const head=document.createElement('thead');head.append(tr);table.append(head);const body=document.createElement('tbody');data.leaderboard.forEach((entry,i)=>{const row=document.createElement('tr');for(const value of [i+1,entry.displayName,entry.score,entry.runs]){const td=document.createElement('td');td.textContent=String(value);row.append(td);}body.append(row);});table.append(body);root.append(table);}
  };

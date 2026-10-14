@@ -2,6 +2,13 @@
 
 Every published gameplay change receives a new package/release.json version, a Git release tag, changelog entry, and a saved ChatGPT Site version. Existing Site versions are retained for rollback. Site project and owner-private audience are preserved.
 
+## 0.7.2 — Prepared, publication pending
+
+- Constrains profile/pause/backpack dialogs to their available viewport width.
+- Labels leaderboard scores unverified and explains client-reported gameplay limits.
+- Adds independent-session/local server-restart persistence and emulated-mobile evidence.
+- Awaiting permission to renew a short-lived Site source write credential under the follow-up no-new-credentials constraint. Live Site remains 0.7.1 / v4.
+
 ## 0.7.1 — Server dependency patch
 
 - Updates vulnerable framework/tooling dependencies and removes unused template packages.
