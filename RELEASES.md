@@ -2,6 +2,10 @@
 
 Every published gameplay change receives a new package/release.json version, a Git release tag, changelog entry, and a saved ChatGPT Site version. Existing Site versions are retained for rollback. Site project and owner-private audience are preserved.
 
+## 0.9.1 — Crowd propagation fix
+
+Infected now deliberately pursue nearby unbitten civilians and animals, bite them, and switch targets while their 15-second conversion timers run. This makes the lab outbreak spread into the walking crowd. Scoring season and owner-only access remain unchanged. Rollback: saved private Site version 7.
+
 ## 0.9.0 — Mercer Lab outbreak
 
 Published as owner-private Site version 7. GitHub release tag v0.9.0; deployment/source mapping in DEPLOYMENTS.json. Saved Site version 6 remains the rollback target.

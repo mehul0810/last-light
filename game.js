@@ -6,7 +6,7 @@ import {clone as cloneSkeleton} from './vendor/SkeletonUtils.js';
 import {Backpack,ITEMS} from './inventory.js';
 import {ChapterOne,ROUNDS} from './chapter.js';
 import {buildDistrict} from './environment.js';
-import {Outbreak} from './outbreak.js';
+import {Outbreak,nearestVictim} from './outbreak.js';
 import {preferredTextureTier,saveTextureTier,configureTextures} from './texture-policy.js';
 
 const $=id=>document.getElementById(id);
@@ -194,13 +194,13 @@ function fitHeadVolume(e){if(!e.head)return;const box=new THREE.Box3(),p=new THR
 function spawnHidden(type='drifter',awake=true){const possible=district.spawnPoints.filter(p=>{const d=Math.hypot(p.x-player.position.x,p.z-player.position.z);if(d<15||d>50||enemies.some(e=>!e.dead&&Math.hypot(e.root.position.x-p.x,e.root.position.z-p.z)<2.5))return false;const point=new THREE.Vector3(p.x,1.2,p.z),toward=point.clone().sub(camera.position).normalize(),visible=camera.getWorldDirection(new THREE.Vector3()).dot(toward)>.25&&clearLine(camera.position,point);return !visible&&freeAt(p.x,p.z,.35);});if(!possible.length)return false;spawnEnemy(possible[Math.floor(Math.random()*possible.length)],type,awake);return true;}
 function updateEnemy(e,dt){e.mixer.update(dt);e.root.updateMatrixWorld(true);if(e.dead){e.deathTime-=dt;if(e.deathTime<=0){const distance=e.root.position.distanceTo(player.position);if(distance>9||enemies.filter(x=>x.dead).length>5){scene.remove(e.root);disposeMixer(e.mixer);e.visual.traverse(o=>{if(o.skeleton)disposeOnce(o.skeleton);for(const m of Array.isArray(o.material)?o.material:[o.material])if(m?.userData.lastlightOwned)disposeMaterial(m,{textures:false});});e.remove=true;}}return;}
  const p=e.root.position,delta=player.position.clone().sub(p),distance=delta.length();e.vocal-=dt;if(e.vocal<0&&distance<12){audio.play('zombie',p);e.vocal=rand(4,9);}
- if(e.state==='attack'){e.timer-=dt;if(!e.attackHit&&e.timer<.75){e.attackHit=true;if(distance<1.7&&clearLine(p.clone().add(new THREE.Vector3(0,1.1,0)),camera.position)){health=Math.max(0,health-(e.type==='runner'?13:17));hurtTime=.5;audio.play('hit');if(outbreak.biteAvatar())notify('BITTEN! Use a cure (C) within 15 seconds.',5);if(health<=0){finish(false);return;}}}
+ if(e.state==='attack'){e.timer-=dt;if(!e.attackHit&&e.timer<.75){e.attackHit=true;if(e.attackVictim?.alive&&p.distanceTo(new THREE.Vector3(e.attackVictim.x,0,e.attackVictim.z))<1.7){if(outbreak.bite(e.attackVictim))notify(e.attackVictim.kind==='animal'?'An animal was bitten — 15 seconds to turn.':'A civilian was bitten — 15 seconds to turn.',3);}else if(distance<1.7&&clearLine(p.clone().add(new THREE.Vector3(0,1.1,0)),camera.position)){health=Math.max(0,health-(e.type==='runner'?13:17));hurtTime=.5;audio.play('hit');if(outbreak.biteAvatar())notify('BITTEN! Use a cure (C) within 15 seconds.',5);if(health<=0){finish(false);return;}}}
    if(e.timer<=0){e.state='recover';e.timer=.35;playAnimation(e,'idle');}return;}
  if(e.state==='recover'||e.state==='stagger'){e.timer-=dt;if(e.timer<=0)e.state='pursue';return;}
  const eye=p.clone().add(new THREE.Vector3(0,1.5,0));const direction=new THREE.Vector3(Math.sin(e.root.rotation.y),0,Math.cos(e.root.rotation.y));const sees=distance<14&&(distance<3||direction.dot(delta.clone().normalize())>.15)&&clearLine(eye,camera.position);
- if(sees){e.target.copy(player.position);e.memory=7;e.state='pursue';}else{e.memory-=dt;for(const noise of noiseEvents){if(noise.sequence>e.heard&&noise.position.distanceTo(p)<noise.radius){e.target.copy(noise.position);e.memory=6;e.state='investigate';e.heard=noise.sequence;}}
+ const victim=nearestVictim(outbreak.people,p,distance);if(victim){e.target.set(victim.x,0,victim.z);e.memory=7;e.state='pursue';}else if(sees){e.target.copy(player.position);e.memory=7;e.state='pursue';}else{e.memory-=dt;for(const noise of noiseEvents){if(noise.sequence>e.heard&&noise.position.distanceTo(p)<noise.radius){e.target.copy(noise.position);e.memory=6;e.state='investigate';e.heard=noise.sequence;}}
    if(e.memory<=0&&e.state!=='idle'){e.state='idle';playAnimation(e,'idle');}}
- if(e.state==='idle')return;if(distance<1.4&&sees){e.state='attack';e.timer=1.45;e.attackHit=false;playAnimation(e,Math.random()<.5?'attack1_l':'attack1_r',false,.12);return;}
+ if(e.state==='idle')return;if((victim&&p.distanceTo(e.target)<1.4)||(distance<1.4&&sees)){e.attackVictim=victim;e.state='attack';e.timer=1.45;e.attackHit=false;playAnimation(e,Math.random()<.5?'attack1_l':'attack1_r',false,.12);return;}
  let target=e.target;e.pathTimer-=dt;const pathBlocked=!clearLine(p.clone().add(new THREE.Vector3(0,.9,0)),target.clone().add(new THREE.Vector3(0,.9,0)));
  if(pathBlocked){if(e.pathTimer<=0){e.path=nav.path(p,target);e.pathTimer=rand(.8,1.5);}while(e.path.length&&p.distanceTo(e.path[0])<.5)e.path.shift();if(e.path.length)target=e.path[0];else return;}
  const move=target.clone().sub(p);move.y=0;const len=move.length();if(len<.3){if(e.state==='investigate'){e.state='idle';playAnimation(e,'idle');}return;}move.divideScalar(len);

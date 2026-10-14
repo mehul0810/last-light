@@ -1,6 +1,6 @@
 # Last Light
 
-A local-first, single-player first-person zombie survival RPG. Chapter 1, **The Last Crossing**, follows Mara's evacuation signal through five journey rounds in Blackwater. Release 0.9.0 is published on the existing owner-private ChatGPT Site.
+A local-first, single-player first-person zombie survival RPG. Chapter 1, **The Last Crossing**, follows Mara's evacuation signal through five journey rounds in Blackwater. Release 0.9.1 is published on the existing owner-private ChatGPT Site.
 
 ## Play locally
 

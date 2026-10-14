@@ -86,3 +86,7 @@ Evidence in output/playwright: persistence-session-a.png, persistence-session-b.
 ## 0.9.0 outbreak checks
 
 Node 24 logic suite: 13 passing checks, including 15-second boundaries, serum rescue before the deadline and immediate player conversion. Syntax checks and Vinext production build passed. Browser gameplay and touch emulation were unavailable to this executor because computer-use access to Brave was denied; no physical-device claim is made. The profile/leaderboard schema and scoring season were not changed.
+
+## 0.9.1 propagation check
+
+The target-selection test confirms an infected attacker chooses an unbitten lab neighbor, then an animal after that neighbor is bitten, and both conversions obey 15-second timing. Arc loaded local assets and started the chapter with 14 crowd actors and eight infected; it kept the tab hidden while DevTools was open, so visual playthrough and touch emulation remain unverified.

@@ -8,3 +8,7 @@ export class Outbreak {
   cureAvatar(){if(this.avatarInfection<=0)return false;this.avatarInfection=0;return true;}
   tick(dt){const converted=[];for(const person of this.people){if(!person.alive||person.infection<=0)continue;person.infection=Math.max(0,person.infection-dt);if(person.infection===0){person.alive=false;converted.push(person);this.conversions++;}}let avatarConverted=false;if(this.avatarInfection>0){this.avatarInfection=Math.max(0,this.avatarInfection-dt);avatarConverted=this.avatarInfection===0;}return {converted,avatarConverted};}
 }
+
+export function nearestVictim(people,origin,playerDistance,maxDistance=9){
+ let selected=null,best=maxDistance;for(const person of people){if(!person.alive||person.infection>0)continue;const d=Math.hypot(person.x-origin.x,person.z-origin.z);if(d<best){best=d;selected=person;}}return selected&&best<playerDistance+2?selected:null;
+}

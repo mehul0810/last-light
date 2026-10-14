@@ -34,18 +34,18 @@
     },
     {
       "path": "QA.md",
-      "bytes": 15754,
-      "sha256": "5486de6e5a22b550147a26b1081647aa3a675ce8262874ed12d8438c49b8c4bf"
+      "bytes": 16161,
+      "sha256": "1131b9217a0d105a38fd161faa4833da0ae5495acd3341b059dbb4d838ddbaec"
     },
     {
       "path": "README.md",
       "bytes": 5519,
-      "sha256": "328b83dce02dbcb49f7929e389e81f840c0a6d1e290e230258530e4a377de674"
+      "sha256": "8f673dcd91280c11e3562e17e4a2c9eed7f6af9d8be76c7ed5007df54c4a6203"
     },
     {
       "path": "RELEASES.md",
-      "bytes": 4637,
-      "sha256": "1e2d4317322d75e5b0386427ecaa247a6ae034dcbe60dd48d81d483fcc689989"
+      "bytes": 4975,
+      "sha256": "1ed5092f931082f2683f928f361703745758f69003497a4772cff4b57599a8fa"
     },
     {
       "path": "app/api/player/route.ts",
@@ -1129,13 +1129,13 @@
     },
     {
       "path": "game.js",
-      "bytes": 76877,
-      "sha256": "3da58ed262a71affb84134242b3422ddbdbeea8debeb126ebb3f280f4c11f2c5"
+      "bytes": 77362,
+      "sha256": "b8b1233ef7675afce64f96a3f520b52529015b72e05f47432ad65f40d35f616f"
     },
     {
       "path": "index.html",
       "bytes": 4567,
-      "sha256": "fa4ae4bc22476182c424845c431120e387d1d77836ed6068f52010c1c05a8c4b"
+      "sha256": "403c45de87b2b9cd1d655c8a9130f510609cf6d4d4693b4c89515922ca8b88b4"
     },
     {
       "path": "inventory.js",
@@ -1179,18 +1179,18 @@
     },
     {
       "path": "outbreak.js",
-      "bytes": 1125,
-      "sha256": "87b4abbf9670263361eacffd3f206685484a8517ec1e2e931673b9024229700e"
+      "bytes": 1459,
+      "sha256": "1b7a27b04fe2ad00d63f61ceb147d3a2086b8d90769422dab47b1fd593fcd26b"
     },
     {
       "path": "package-lock.json",
       "bytes": 191140,
-      "sha256": "9a47492122a4c89b8893e866362c9b6b4b530b35a7b5b941560b6644064b947f"
+      "sha256": "a93e8eacf54000fff8a82e872884b03145b4b2d46a9b870151980a57af828154"
     },
     {
       "path": "package.json",
       "bytes": 1564,
-      "sha256": "9656377a8fdf663bf763aeb1d736db8f586a6a59891ce11bb6ad7a546cc531d2"
+      "sha256": "75517ce514c3642ce2596f61ef6f759295cf8802cedca661a7b4d3a33ac23a11"
     },
     {
       "path": "postcss.config.mjs",
@@ -1220,7 +1220,7 @@
     {
       "path": "release.json",
       "bytes": 200,
-      "sha256": "ef950d049079b189f7e63185828322731ea3b9325f336cbeaf6389a21a6b98d8"
+      "sha256": "6c71051be6d88d725b4a2536c748dc1a95ad864809c4e95b95e8d930d35fd639"
     },
     {
       "path": "scoring.js",
@@ -1304,8 +1304,8 @@
     },
     {
       "path": "tests/outbreak.test.js",
-      "bytes": 1064,
-      "sha256": "11dfa7672e44b588dfe9d09519f03d74909208e84897b9375def5360b9b6d0aa"
+      "bytes": 1598,
+      "sha256": "3233dc61768ab843b32ca6fb10ecbff3e40ef6fb19475fea8a6db270912e1701"
     },
     {
       "path": "tests/scoring.test.js",
