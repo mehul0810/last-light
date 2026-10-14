@@ -1220,7 +1220,7 @@
     {
       "path": "release.json",
       "bytes": 200,
-      "sha256": "6c71051be6d88d725b4a2536c748dc1a95ad864809c4e95b95e8d930d35fd639"
+      "sha256": "8742a28939c85e5bdd20e13f7074ee25db943dda5bab3c674c2eb5084df2e518"
     },
     {
       "path": "scoring.js",
