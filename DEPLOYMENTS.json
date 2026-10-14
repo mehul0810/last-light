@@ -1,5 +1,5 @@
 {
-  "current": "0.7.2",
+  "current": "0.8.0",
   "releases": [
     {
       "release": "0.7.0",
@@ -91,6 +91,39 @@
         "physicalCrossDevice": "not verified",
         "fullPhysicalMobileGameplay": "not verified",
         "scoring": "prototype; client-reported metrics remain forgeable"
+      }
+    },
+    {
+      "release": "0.8.0",
+      "siteVersion": 6,
+      "projectId": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
+      "versionId": "appgprj_6ac92b328c6c819197ecc4107bfd97cd~appgver_b3171f73cbac819187ffe43ee3ebcbde",
+      "deploymentId": "appgdep_6acf535445b8819197d2595e41f9b4e6",
+      "status": "succeeded",
+      "url": "https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site",
+      "publishedAt": "2026-10-14T10:03:30.313761+00:00",
+      "githubCommit": "d172881ce479d87c54dee37c553bc4cf7e530889",
+      "githubTag": "v0.8.0",
+      "siteSourceCommit": "db6812031290e8e969d51a543a5e655a515738f3",
+      "packagedArchiveSha256": "048750e26a477e762bc1d9a5ab209652d7bb0b6710e8805bcc03340ad0261100",
+      "savedArchiveContentHash": "sha256:c5b71abbdab46deb807dbcf445f906497e5c0f0f0a186478c6ea20935ae8b0e0",
+      "accessPolicyRevision": 1,
+      "audience": "owner-private",
+      "rollbackSiteVersion": 5,
+      "verification": {
+        "tests": 10,
+        "build": "passed",
+        "chapterCompletion": "passed through actual keyboard/mouse; five kills; 160 health after normal upgrades",
+        "starterWeapons": "rifle 30, shotgun 30, revolver 6 and crowbar available",
+        "reloads": "30\u219229\u219230 / 6\u21925\u21926 / 30\u219229\u219230",
+        "oneTapPickups": "world item animation and empty-slot automatic equipment passed",
+        "hearing": "five idle infected investigated one gunshot, including occluded targets",
+        "localProfilesAndScoring": "create/save/idempotence/leaderboard/delete passed; fixture removed",
+        "mobile": "390\u00d7844 touch emulation; title/map/fire/pause passed",
+        "nativeDeployment": "succeeded; exact source and Site v6 verified",
+        "hostedOwnerSession": "not exercised",
+        "physicalMobileGameplay": "not verified",
+        "scoring": "prototype; client-reported metrics"
       }
     }
   ]

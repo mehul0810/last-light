@@ -24,8 +24,8 @@
     },
     {
       "path": "DEPLOYMENTS.json",
-      "bytes": 4455,
-      "sha256": "893aa7c0241b57cf27524f2c26e5421dfbe62a6b4efa5177b5cbf95ac66b267f"
+      "bytes": 6341,
+      "sha256": "85536d11a9aa2bd86ec32f33c335b890bc4d1a8d1a66babbaf3a0b1c6d7b9e07"
     },
     {
       "path": "PROVENANCE.md",
@@ -34,8 +34,8 @@
     },
     {
       "path": "QA.md",
-      "bytes": 14866,
-      "sha256": "285ea3cb8a0e7c0e7be5f3e34cd10ad0af071381b2bdaa5dd7e51df069569a55"
+      "bytes": 15317,
+      "sha256": "3f8b05d9dccf44484b8639ec358fa8ec62aea626a6b22b7087e9f3c7ebef51c6"
     },
     {
       "path": "README.md",
@@ -44,8 +44,8 @@
     },
     {
       "path": "RELEASES.md",
-      "bytes": 3819,
-      "sha256": "cd4877dfb70f254f814d1556422569d78b28e570c08322ee368f2d3e069d8bc4"
+      "bytes": 3971,
+      "sha256": "1f108b5e0c79e51122cdc5a8243966c08318173f62f3d6cda35067ab73d8e789"
     },
     {
       "path": "app/api/player/route.ts",

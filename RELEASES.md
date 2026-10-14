@@ -4,6 +4,8 @@ Every published gameplay change receives a new package/release.json version, a G
 
 ## 0.8.0 — Repair Blackwater
 
+Published as owner-private Site version 6. GitHub release tag v0.8.0; deployment/source mapping in DEPLOYMENTS.json. Site versions 1–6 remain saved.
+
 - Cinematic city opening with a left-aligned title, clear first-person zombie-survival premise, mission briefing/map and starting arsenal, inspired by the supplied menu video.
 - Every weapon type available at spawn: Signal-30 carbine and Breacher-30 drum shotgun each load 30 rounds; Warden-6 revolver loads six; salvage crowbar remains the quiet melee option. B toggles carbine auto/single fire.
 - Grounded supplies and single-tap E pickups animate to the hand. Spare owned guns provide ammunition; dropped weapons can be recovered.
