@@ -1,5 +1,5 @@
 {
-  "current": "0.9.0",
+  "current": "0.9.1",
   "releases": [
     {
       "release": "0.7.0",
@@ -149,6 +149,35 @@
         "build": "passed",
         "nativeDeployment": "succeeded; Site version 7 and owner-only access read back",
         "fullGameplay": "not verified; Arc computer-use focus changed",
+        "touchEmulation": "not verified",
+        "physicalDevice": "not verified",
+        "scoring": "prototype; client-reported metrics"
+      }
+    },
+    {
+      "release": "0.9.1",
+      "siteVersion": 8,
+      "projectId": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
+      "versionId": "appgprj_6ac92b328c6c819197ecc4107bfd97cd~appgver_1c3c53138ec881919e0866175299edb4",
+      "deploymentId": "appgdep_6acf9ef0e89c81919a1410f90a193139",
+      "status": "succeeded",
+      "url": "https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site",
+      "publishedAt": "2026-10-14T15:25:53.240230+00:00",
+      "githubCommit": "c245cf9",
+      "githubTag": "v0.9.1",
+      "siteSourceCommit": "cd9606c6db67ec399f1f84feccc05f574855d54f",
+      "packagedArchiveSha256": "2cc144c8ef5715685f847cf7c6386aa4356e326fe1185f690ba33811693bee39",
+      "savedArchiveContentHash": "sha256:31d06fef63b43f10ffd859f726f2fde39293ca631114cf4dd8e068f9b7193139",
+      "accessPolicyRevision": 1,
+      "audience": "owner-private",
+      "rollbackSiteVersion": 7,
+      "verification": {
+        "tests": 14,
+        "syntax": "passed",
+        "build": "passed",
+        "localArcStartup": "assets loaded; opening dialog and 14 crowd actors/8 infected observed",
+        "nativeDeployment": "succeeded; Site version 8 and owner-only access read back",
+        "fullGameplay": "not verified; Arc tab stayed hidden/black in computer-use session",
         "touchEmulation": "not verified",
         "physicalDevice": "not verified",
         "scoring": "prototype; client-reported metrics"

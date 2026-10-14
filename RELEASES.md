@@ -4,6 +4,8 @@ Every published gameplay change receives a new package/release.json version, a G
 
 ## 0.9.1 — Crowd propagation fix
 
+Published as owner-private Site version 8. GitHub release tag v0.9.1; deployment/source mapping in DEPLOYMENTS.json. Saved Site version 7 remains the rollback target.
+
 Infected now deliberately pursue nearby unbitten civilians and animals, bite them, and switch targets while their 15-second conversion timers run. This makes the lab outbreak spread into the walking crowd. Scoring season and owner-only access remain unchanged. Rollback: saved private Site version 7.
 
 ## 0.9.0 — Mercer Lab outbreak
