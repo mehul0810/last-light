@@ -2,6 +2,12 @@
 
 Every published gameplay change receives a new package/release.json version, a Git release tag, changelog entry, and a saved ChatGPT Site version. Existing Site versions are retained for rollback. Site project and owner-private audience are preserved.
 
+## 0.7.1 — Server dependency patch
+
+- Updates vulnerable framework/tooling dependencies and removes unused template packages.
+- Keeps profiles, scores and the Chapter 1 scoring season intact.
+- Eight tests, build and profile/scoring API integration retested. See DEPENDENCY-REVIEW.md for remaining transitive findings.
+
 ## 0.7.0 — Chapter 1 + survivor network
 
 - Five-round first-person journey, backpack and three equipment slots from gameplay commit a7f49ec0d6975ddace726834ec5ade8a11db10de.

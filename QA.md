@@ -45,3 +45,7 @@ Screenshots are supplied separately from source in the task's `output/playwright
 - A real local game-over automatically saved a run and displayed it in the leaderboard. Closing the profile dialog restored the game-over/restart controls.
 - Published Site v3 / release 0.7.0: actual hosted HTML, 59 texture signatures and 3D assets loaded through supported service access in the isolated browser. Movement changed z −27 → −22.125, one shot reduced pistol ammo 2 → 1, Escape paused. Service-access relay deliberately supports read-only requests and supplies no visitor identity; its two POST errors (Cloudflare challenge and ranked registration) are relay limitations, not a hosted authenticated-session test. Live multi-device sign-in/score sync and mobile remain unverified.
 - Access policy remains revision 1, owner only, no external visitors. Saved Site versions 1 and 2 remain available for rollback. DEPLOYMENTS.json maps release tag, GitHub source commit, Site source commit and saved version/deployment IDs.
+
+## Release 0.7.1
+
+Updated framework and security dependencies, removed unused template packages, and retested all eight tests, syntax checks, production build and local authenticated profile/scoring API integration. No database schema or scoring-season change. Remaining transitive dependency alerts are recorded in DEPENDENCY-REVIEW.md.

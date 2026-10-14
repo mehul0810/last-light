@@ -18,6 +18,11 @@
       "sha256": "3362e4254502adf8e486f40f9f7b043947425b98a1fe4332eb8ebdd51cd0faad"
     },
     {
+      "path": "DEPENDENCY-REVIEW.md",
+      "bytes": 1694,
+      "sha256": "c3d6e076127420773b901f58c368561dc73644811ee355c1721d1da200a79939"
+    },
+    {
       "path": "DEPLOYMENTS.json",
       "bytes": 1180,
       "sha256": "5bacef1ae27dedae811a7214fb4888872e89e3f9c0862e0445aa297f98d1752e"
@@ -29,8 +34,8 @@
     },
     {
       "path": "QA.md",
-      "bytes": 8241,
-      "sha256": "763e3973d4fb4507f1dcd804be33ea37c1baedb2255d557ba94c45ff986ab7a4"
+      "bytes": 8580,
+      "sha256": "6850c79362eb3bcc5d165296975a5217292f1753d8dc16f61fc97c67ce6536d7"
     },
     {
       "path": "README.md",
@@ -39,8 +44,8 @@
     },
     {
       "path": "RELEASES.md",
-      "bytes": 1855,
-      "sha256": "bda103d75e7e420154b2bb2ed5c49bf3996ee354aeca4446e9e01e199196264c"
+      "bytes": 2177,
+      "sha256": "d85c6e1d2b9c9538e6fb2af17628a94eb185a07c72f77d0eb96290d6ae9422a1"
     },
     {
       "path": "app/api/player/route.ts",
@@ -50,7 +55,7 @@
     {
       "path": "app/api/runs/route.ts",
       "bytes": 2536,
-      "sha256": "4cca4de9093d8d74f45b0c777b90df3d80562f4886e5b819c0c41565a9619eaf"
+      "sha256": "3a16d323e328c9a82a09d01a043810c3001d6d526b4593df7619410a4011cd04"
     },
     {
       "path": "app/chatgpt-auth.ts",
@@ -1130,7 +1135,7 @@
     {
       "path": "index.html",
       "bytes": 3846,
-      "sha256": "eda2894c9422a464eafe90aebce42d77a6635fbe122b252441ffa0e3ddbe13a6"
+      "sha256": "d24c581d317056ffe3381e6ef3e3324c01559322b93522164313e31e0de04cf1"
     },
     {
       "path": "inventory.js",
@@ -1163,11 +1168,6 @@
       "sha256": "1c93d747e384c8e17e3e3dd5361b24412babf5eba2a11d2ae7a75f4e0924112c"
     },
     {
-      "path": "lib/utils.ts",
-      "bytes": 177,
-      "sha256": "53f3d3d070f0a9082934da25b875f9499855c2b0693868dd28be8c23d8730f68"
-    },
-    {
       "path": "next-env.d.ts",
       "bytes": 284,
       "sha256": "217ce9348b523c3e6954fb50bb93364b58781d86742c995f3a5b03ba88b9ba72"
@@ -1175,22 +1175,22 @@
     {
       "path": "online.js",
       "bytes": 5293,
-      "sha256": "acf0c8faedfd4eeec1e211393cde3a4bfae4fd4300b5d23e61025a917b04f90f"
+      "sha256": "ccdc10a91cad74c19b789358f7a5a3a045b5e06fb34ba3e8cc7bbc85193ceef7"
     },
     {
       "path": "package-lock.json",
-      "bytes": 504152,
-      "sha256": "eedaeab6870c0f70f9db869fcaa24abae9b0f945cbc9acb8a43b6e7ed6bcbfca"
+      "bytes": 191140,
+      "sha256": "6678f51390097f9e92ec3d4fdbe14d59c46ca42d8062b0918ad5ebf550d15af5"
     },
     {
       "path": "package.json",
-      "bytes": 2329,
-      "sha256": "fe83553046701e3cfa2e3e398514f913d9920d564e98d0a5a362f25299e6bcd9"
+      "bytes": 1499,
+      "sha256": "0e2650c73383fe89c05e75335f4ef9d64a441572c58bcf7ec6112cee049ad62b"
     },
     {
       "path": "postcss.config.mjs",
-      "bytes": 94,
-      "sha256": "dfac7ac2d86d326a0e5adb024e7943c181393ed17a5fcb8f0315b24c7da6ddde"
+      "bytes": 29,
+      "sha256": "d093447f49a6ef379ee7f2f8f8d7158968cc776b7e435f3dfadbf2957aeb6beb"
     },
     {
       "path": "public/favicon.svg",
@@ -1214,8 +1214,8 @@
     },
     {
       "path": "release.json",
-      "bytes": 179,
-      "sha256": "b726797e0515f734c302cc62ec5476ce2fe38e44f582be922724c88c8430280c"
+      "bytes": 200,
+      "sha256": "f7ab9450fc2958814b39539285d1123df4fe2b10b31f9117fee9b4d902f8e850"
     },
     {
       "path": "scoring.js",
