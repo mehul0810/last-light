@@ -1,4 +1,4 @@
-const VERSION='0.7.2';
+const VERSION='0.8.0';
 let runPromise=null;
 async function api(path,method='GET',body){
  const response=await fetch(path,{method,credentials:'same-origin',headers:body?{'Content-Type':'application/json'}:{},...(body?{body:JSON.stringify(body)}:{})});

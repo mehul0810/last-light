@@ -63,3 +63,20 @@ Release 0.7.1 was deployed as private Site v4. Live menu and release.json both r
 - 0.7.2 publication completed as private Site v5 after clarification permitted standard temporary project-scoped source authorization. Native deployment succeeded and the saved source commit/version were verified; access policy remains revision 1, owner only, zero external visitors. Versions 1–5 remain saved. No persistent account/API/OAuth access or security-setting expansion occurred. Hosted signed-in persistence remains owner-session dependent.
 
 Evidence in output/playwright: persistence-session-a.png, persistence-session-b.png, persistence-after-server-restart.png, mobile-390-menu.png, mobile-390-profile.png, mobile-390-hud.png, mobile-390-profile-fixed.png, mobile-390-pause-fixed.png, hosted-sign-in-required.png.
+
+## Release 0.8.0 — task and interaction revision
+
+- Reference: the supplied 15.76-second, 3192×1896 menu video was inspected locally. Its left-aligned title/stacked actions and immersive environment inform the new opening; no reference pixels/assets are distributed.
+- Isolated Chrome at 1280×720, Standard quality/textures, actual keys/mouse and read-only diagnostics. Default rifle 30/90, revolver 6/60, shotgun 30/60, crowbar and stored shotgun observed without world weapon pickup.
+- Tap-E ammo pickup changed backpack load 8→10 and removed the world item after its pickup animation. No held interaction input.
+- Closed clinic door blocked traversal; tapping E opened it and allowed entrance. Clinic, market and watch repairs each advanced exactly one stage with a single E tap; completed clinic marker became green on the map.
+- A rifle shot produced a 35m hearing event; five previously idle infected changed to investigate and moved, including occluded enemies. Sound was muted, confirming hearing is independent of audio playback.
+- Two real radio-defence runs reached stage 5; one died before extraction with seven kills, and another with eight. Route scripts initially met the visible courtyard fence/road barrier, then passed through their openings. Failed runs were not used as victory evidence.
+- Ten gameplay/scoring/inventory tests and syntax checks pass. Starter kit test verifies all four types with primary already equipped.
+- Online regression through supported local mock sign-in: profile creation, run registration, score save, idempotent finish, leaderboard count and profile/score deletion passed. Disposable fixture removed. No production records changed. A hot-reload-only Vinext async-context stack overflow appeared after repeated preparation copies; clean preview restart restored 401 without identity and working authenticated APIs. Production packaging uses a fresh build.
+- Hosted authenticated cross-device persistence and full physical mobile gameplay remain unverified. Scoring remains explicitly client-reported/prototype.
+
+- Final successful real-input run: all five tasks completed, victory=true/complete=true, five kills, 160 surviving health after normal Hardened upgrades, 1m35s simulation time, rolling 60.00 FPS in this isolated Mac browser. No teleport, progression, inventory or enemy-state injection. Screenshot v08-chapter-complete.png.
+- Final source weapon checks: rifle single fire 30→29→30, revolver 6→5→6 and shotgun 30→29→30, with one reserve round consumed by each reload. New beveled revolver and visible shotgun drum captured.
+- Emulated touch 390×844: title and briefing map render within viewport, map panel x=20/width=350, close works after scroll, touch rifle fire 30→29 and pause work. This is viewport/input emulation, not physical-device performance qualification.
+- Final dropped-primary test found a capacity error when recovering a weapon into an empty slot. Fixed by equipping the world pickup directly; regression test covers unchanged backpack weight and occupied-slot rejection.

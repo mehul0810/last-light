@@ -2,6 +2,16 @@
 
 Every published gameplay change receives a new package/release.json version, a Git release tag, changelog entry, and a saved ChatGPT Site version. Existing Site versions are retained for rollback. Site project and owner-private audience are preserved.
 
+## 0.8.0 — Repair Blackwater
+
+- Cinematic city opening with a left-aligned title, clear first-person zombie-survival premise, mission briefing/map and starting arsenal, inspired by the supplied menu video.
+- Every weapon type available at spawn: Signal-30 carbine and Breacher-30 drum shotgun each load 30 rounds; Warden-6 revolver loads six; salvage crowbar remains the quiet melee option. B toggles carbine auto/single fire.
+- Grounded supplies and single-tap E pickups animate to the hand. Spare owned guns provide ammunition; dropped weapons can be recovered.
+- Four enterable buildings have hinged doors, closed-door collision and noisy opening/closing. Decorative building shells remain closed.
+- Unique hearing events reliably attract nearby infected to gunfire, movement, doors and the transmitter; HUD shows noise state.
+- Visible live task map plus M briefing map mark all five tasks and completed repairs; clinic fuse box, market generator and watch receiver precede radio defence and river-gate extraction.
+- No profile schema or scoring-season change. Online profiles and prototype shared scores remain available.
+
 ## 0.7.2 — Mobile dialog fix and prototype score disclosure
 
 - Constrains profile/pause/backpack dialogs to their available viewport width.

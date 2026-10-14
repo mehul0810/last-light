@@ -1,4 +1,4 @@
 import {mkdir,copyFile,cp,rm} from 'node:fs/promises';
 await rm('public/play',{recursive:true,force:true}); await mkdir('public/play',{recursive:true});
-for(const name of ['index.html','style.css','game.js','online.js','scoring.js','environment.js','texture-policy.js','inventory.js','chapter.js','release.json','ASSET_CREDITS.md']) await copyFile(name,`public/play/${name}`);
+for(const name of ['index.html','style.css','game.js','online.js','scoring.js','survival-features.js','environment.js','texture-policy.js','inventory.js','chapter.js','release.json','ASSET_CREDITS.md']) await copyFile(name,`public/play/${name}`);
 for(const name of ['assets','vendor'])await cp(name,`public/play/${name}`,{recursive:true});

@@ -4,7 +4,7 @@
  */
 export async function buildDistrict({ THREE, scene, loader, onProgress = () => {} }) {
   const root = new THREE.Group(); root.name = 'Signal Nine / Mercer district';
-  const colliders = [], lights = [], batches = new Map(), placements = [], authoredBlocks = [];
+  const doors = [], colliders = [], lights = [], batches = new Map(), placements = [], authoredBlocks = [];
   const base = 'assets/environment/';
   const assets = {};
   const paths = {
@@ -160,6 +160,11 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
       const face=east?x1:x0;
       collider(face-.22,face+.22,room.start,room.start+1.45,0,3,name+' doorway jamb');
       collider(face-.22,face+.22,room.start+4.55,room.start+6,0,3,name+' doorway jamb');
+      const hinge=new THREE.Group();hinge.position.set(face,0,room.start+1.5);root.add(hinge);
+      const leaf=new THREE.Mesh(new THREE.BoxGeometry(.16,2.65,2.95),new THREE.MeshStandardMaterial({color:0x5e6259,metalness:.5,roughness:.76}));leaf.position.set(0,1.325,1.475);leaf.castShadow=true;leaf.receiveShadow=true;hinge.add(leaf);
+      for(const sign of [-1,1]){const handle=new THREE.Mesh(new THREE.BoxGeometry(.09,.08,.22),new THREE.MeshStandardMaterial({color:0xb4ac8d,metalness:.7,roughness:.35}));handle.position.set(sign*.12,1.15,2.65);hinge.add(handle);}
+      const blocker={minX:face-.16,maxX:face+.16,minZ:room.start+1.5,maxZ:room.start+4.45,minY:0,maxY:2.65,name:name+' door',door:true,disabled:false};colliders.push(blocker);
+      doors.push({name,hinge,leaf,blocker,open:false,angle:0,target:0,direction:east?-1:1,position:{x:face,z:room.start+3}});
       // The interior is a 6x6 m room, open to the street. Wall panels face into the room.
       for(let i=0;i<2;i++) {
         module('factory','wall_standard_standard_01',inner,0,east?room.start+i*3:room.start+(i+1)*3,east?H:-H,color);
@@ -311,7 +316,7 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   const rubbleGeometry=new THREE.DodecahedronGeometry(1,0);
   for(let i=0;i<52;i++){const side=i%2?-1:1,x=side*(5.15+(i%5)*.12),z=-22+(i*7%43),size=.08+(i%4)*.025;addInstance(rubbleGeometry,concrete,transform(x,.035,z,i*.79,size,size*.5,size*1.3));}
   let ambienceTime=0;
-  function update(dt){ambienceTime+=dt;for(const f of animatedFires){const flicker=.83+Math.sin(ambienceTime*11+f.phase)*.09+Math.sin(ambienceTime*17+f.phase)*.06;f.light.intensity=16*flicker;f.sprite.scale.y=1.1*flicker;}}
+  function update(dt){for(const d of doors){d.angle+=(d.target-d.angle)*Math.min(1,dt*8);d.hinge.rotation.y=d.angle;}ambienceTime+=dt;for(const f of animatedFires){const flicker=.83+Math.sin(ambienceTime*11+f.phase)*.09+Math.sin(ambienceTime*17+f.phase)*.06;f.light.intensity=16*flicker;f.sprite.scale.y=1.1*flicker;}}
   onProgress('Finishing district geometry');
   let instanceCount=0,triangleCount=0;
   for(const b of batches.values()) {
@@ -326,7 +331,7 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   const bounds={minX:-33.5,maxX:33.5,minZ:-33.5,maxZ:31.5};
   const landmarks={clinic:{x:-11,z:-1},market:{x:11,z:1},radio:{x:20,z:24},extraction:{x:14,z:28},shotgun:{x:11,z:-26},rifle:{x:-11,z:24}};
   const spawnPoints=[{x:-31,z:-5},{x:31,z:-17},{x:1,z:28},{x:-30,z:12},{x:29,z:15},{x:31,z:9},{x:0,z:19},{x:-5,z:-10}];
-  return {root,colliders,spawnPoints,playerStart:{x:0,z:-27,yaw:Math.PI},landmarks,bounds,lights,update,
+  return {root,doors,colliders,spawnPoints,playerStart:{x:0,z:-27,yaw:Math.PI},landmarks,bounds,lights,update,
     diagnostics:{instanceCount,triangleCount,drawBatches:batches.size,placements,authoredBlocks},
     dispose(){scene.remove(root);}
   };

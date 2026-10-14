@@ -1,7 +1,7 @@
 export const ROUNDS=Object.freeze([
- {title:'The clinic',objective:'Recover the clinic fuse. Mara is waiting at the river gate.',target:'clinic',pressure:28,runnerChance:0,health:1,speed:1},
- {title:'Dead market',objective:'Find the market battery. Watch for faster infected.',target:'market',pressure:23,runnerChance:.15,health:1.08,speed:1.06},
- {title:'The watch post',objective:'Recover the evacuation frequency from the north watch post.',target:'rifle',pressure:19,runnerChance:.25,health:1.16,speed:1.12},
+ {title:'The clinic',objective:'Repair the clinic fuse box. Tap E at the marked panel.',target:'clinic',pressure:28,runnerChance:0,health:1,speed:1},
+ {title:'Dead market',objective:'Reconnect the market generator battery.',target:'market',pressure:23,runnerChance:.15,health:1.08,speed:1.06},
+ {title:'The watch post',objective:'Tune the watch-post receiver to the evacuation frequency.',target:'rifle',pressure:19,runnerChance:.25,health:1.16,speed:1.12},
  {title:'Signal Nine',objective:'Install the parts at the radio yard. Defend the signal for 35 seconds.',target:'radio',pressure:14,runnerChance:.35,health:1.24,speed:1.18},
  {title:'The last crossing',objective:'Mara heard you. Reach the north evacuation gate.',target:'extraction',pressure:5,runnerChance:.45,health:1.32,speed:1.24}
 ]);
