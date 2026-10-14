@@ -4,6 +4,8 @@ Every published gameplay change receives a new package/release.json version, a G
 
 ## 0.9.0 — Mercer Lab outbreak
 
+Published as owner-private Site version 7. GitHub release tag v0.9.0; deployment/source mapping in DEPLOYMENTS.json. Saved Site version 6 remains the rollback target.
+
 A larger south lab approach opens the chapter at the breach. Walking civilians and animals can be bitten and turn after exactly 15 seconds; serum cures a patient or the player before conversion. Player conversion ends the run. Space/touch jump, C/touch cure, expanded infected population and distinct infected coloration add pressure to the existing five repair tasks. Profiles and the scoring season are unchanged. Rollback target: saved private Site version 6.
 
 ## 0.8.0 — Repair Blackwater
