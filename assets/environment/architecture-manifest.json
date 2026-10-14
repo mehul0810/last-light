@@ -1,0 +1,173 @@
+[
+  {
+    "name": "modular_factory_facade",
+    "artist": "James Ray Cock",
+    "source": "https://polyhaven.com/a/modular_factory_facade",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "acquired": "2026-10-09",
+    "processing": "Selected named modules; discarded source contact-sheet transforms and unused meshes/materials/textures; retained original 1K PBR textures. No runtime source requests. JPEG delivery copies re-encoded at quality 86, 4:4:4; original 1024x1024 resolution retained. Blender 4.3.2 planar dissolve at 0.25 degrees, preserving material/UV/normal boundaries, followed by GLB export. Geometry silhouettes retained; packed image channels retained.",
+    "module_names": [
+      "wall_standard_standard_01",
+      "wall_window_centered_large_01",
+      "window_centered_large_01",
+      "wall_window_centered_large_02",
+      "window_centered_large_02",
+      "wall_window_centered_medium_01",
+      "window_centered_medium_01",
+      "wall_door_centered_small_01",
+      "door_centered_small_01",
+      "wall_door_garage_centered_01",
+      "door_garage_centered_01",
+      "crown_standard_standard_01",
+      "cornice01_standard_standard_01",
+      "dado_standard_standard_01",
+      "dado_garage_centered_01",
+      "wall_pier_standard_01",
+      "wall_pier_corner_01",
+      "crown_pier_pedestal_01"
+    ],
+    "selected_triangles": 13469,
+    "buffer_sha256": "b83c7c9c71adb4d1c1ae9764af79904970ca0ba2ecc6d83b79fdfc5b209badcb",
+    "delivered_file": "modular_factory_facade/modules.glb",
+    "delivered_sha256": "b54a2c64940e82381067143a18f4e9bcf617ef70c295826ac358f21a29dadae2",
+    "delivered_triangles": 5815
+  },
+  {
+    "name": "modular_urban_apartments_facade",
+    "artist": "James Ray Cock",
+    "source": "https://polyhaven.com/a/modular_urban_apartments_facade",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "acquired": "2026-10-09",
+    "processing": "Selected named modules; discarded source contact-sheet transforms and unused meshes/materials/textures; retained original 1K PBR textures. No runtime source requests. JPEG delivery copies re-encoded at quality 86, 4:4:4; original 1024x1024 resolution retained. Blender 4.3.2 planar dissolve at 0.25 degrees, preserving material/UV/normal boundaries, followed by GLB export. Geometry silhouettes retained; packed image channels retained.",
+    "module_names": [
+      "wall_standard_standard_01",
+      "wall_window_centered_large_02",
+      "window_centered_large_02",
+      "wall_window_centered_double_03",
+      "window_centered_double_03",
+      "wall_door_centered_small_01",
+      "door_centered_small_01",
+      "crown_standard_standard_01",
+      "cornice_standard_standard_01",
+      "dado_standard_standard_01",
+      "dado_door_centered_small_01",
+      "wall_pier_standard_01",
+      "crown_pier_pedestal_01"
+    ],
+    "selected_triangles": 21382,
+    "buffer_sha256": "138e9f9bdb4ff61bb58229a8b2e78a84b35d14ad3b70d9f54bddf5f75408acea",
+    "delivered_file": "modular_urban_apartments_facade/modules.glb",
+    "delivered_sha256": "bde83cc4d961259ee78b8eb5931027627a3de1f443de49e855e4bfb278e0ab92",
+    "delivered_triangles": 4835
+  },
+  {
+    "name": "modular_fire_escape",
+    "artist": "James Ray Cock",
+    "source": "https://polyhaven.com/a/modular_fire_escape",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "acquired": "2026-10-09",
+    "processing": "Selected named modules; discarded source contact-sheet transforms and unused meshes/materials/textures; retained original 1K PBR textures. No runtime source requests. JPEG delivery copies re-encoded at quality 86, 4:4:4; original 1024x1024 resolution retained. Blender 4.3.2 planar dissolve at 0.25 degrees, preserving material/UV/normal boundaries, followed by GLB export. Geometry silhouettes retained; packed image channels retained. Secondary metalwork texture delivery maps reduced to 512x512 with Lanczos and JPEG 88 4:4:4 to limit GPU allocation.",
+    "module_names": [
+      "modular_fire_escape_railing_middle",
+      "modular_fire_escape_platform_middle",
+      "modular_fire_escape_stairs",
+      "modular_fire_escape_ladder_bottom"
+    ],
+    "selected_triangles": 8618,
+    "buffer_sha256": "900d5731ca8eac19755f05962de6c573bce5a52db415b57488ad17a67c6d46d9",
+    "delivered_file": "modular_fire_escape/modules.glb",
+    "delivered_sha256": "d4d8eb7485db0a211cd0c97c52b9c6327250c35af3d015ca5bb7115de9de4576",
+    "delivered_triangles": 7660
+  },
+  {
+    "name": "modular_chainlink_fence",
+    "artist": "James Ray Cock",
+    "source": "https://polyhaven.com/a/modular_chainlink_fence",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "acquired": "2026-10-09",
+    "processing": "Selected named modules; discarded source contact-sheet transforms and unused meshes/materials/textures; retained original 1K PBR textures. No runtime source requests. JPEG delivery copies re-encoded at quality 86, 4:4:4; original 1024x1024 resolution retained. Blender 4.3.2 planar dissolve at 0.25 degrees, preserving material/UV/normal boundaries, followed by GLB export. Geometry silhouettes retained; packed image channels retained. Secondary metalwork texture delivery maps reduced to 512x512 with Lanczos and JPEG 88 4:4:4 to limit GPU allocation.",
+    "module_names": [
+      "modular_chainlink_fence_double",
+      "modular_chainlink_fence_post"
+    ],
+    "selected_triangles": 4188,
+    "buffer_sha256": "1b042b1a6e9ea1954aad39c6af99f6577fc099a08d64d1b1eb498da182ad7fec",
+    "delivered_file": "modular_chainlink_fence/modules.glb",
+    "delivered_sha256": "c74668cfcc2f7d22deb9f4edb5233da9481f97e1d8baa7d143a71436e9a71c61",
+    "delivered_triangles": 3638
+  },
+  {
+    "name": "asphalt_02",
+    "artist": "Rob Tuytel",
+    "source": "https://polyhaven.com/a/asphalt_02",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "acquired": "2026-10-09",
+    "natural_tile_metres": 3,
+    "processing": "Original 1024x1024 texture resolution; JPEG delivery compression quality 86, 4:4:4. Diffuse in sRGB, normal and packed ARM remain linear.",
+    "files": [
+      {
+        "path": "asphalt_02/asphalt_02_arm_1k.jpg",
+        "sha256": "9a661a14e732f5cfacbffb27632569659797f1560360881ae2bb50ece37a0a0a",
+        "bytes": 390755
+      },
+      {
+        "path": "asphalt_02/asphalt_02_Diffuse_1k.jpg",
+        "sha256": "1409acce88c0e6769a5cba15a037d98d59d20982ee56d1dee0de093ad3480158",
+        "bytes": 450997
+      },
+      {
+        "path": "asphalt_02/asphalt_02_nor_gl_1k.jpg",
+        "sha256": "e0d3c6171be8d970447606c7ce68f4f26686dda2dd25e7c7b8d0c8f65bcde63b",
+        "bytes": 604083
+      }
+    ]
+  },
+  {
+    "name": "concrete_floor_02",
+    "artist": "Rob Tuytel",
+    "source": "https://polyhaven.com/a/concrete_floor_02",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "acquired": "2026-10-09",
+    "natural_tile_metres": 2,
+    "processing": "Original 1024x1024 texture resolution; JPEG delivery compression quality 86, 4:4:4. Diffuse in sRGB, normal and packed ARM remain linear.",
+    "files": [
+      {
+        "path": "concrete_floor_02/concrete_floor_02_nor_gl_1k.jpg",
+        "sha256": "28cb61310470ae6f9ac5037f2746d39168002c114b10762a00b9279c5cc5c8ac",
+        "bytes": 211508
+      },
+      {
+        "path": "concrete_floor_02/concrete_floor_02_arm_1k.jpg",
+        "sha256": "13efbb9a6bba26f928138e89049eca8762693a3b6c4cb7f911acef6069047543",
+        "bytes": 178237
+      },
+      {
+        "path": "concrete_floor_02/concrete_floor_02_Diffuse_1k.jpg",
+        "sha256": "2df2c5e7315866ce5af05ca79a446cd29ce258d0542069278e8b763018e065d5",
+        "bytes": 475575
+      }
+    ]
+  },
+  {
+    "name": "concrete_road_barrier",
+    "artist": "Amal Kumar",
+    "source": "https://polyhaven.com/a/concrete_road_barrier",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "acquired": "2026-10-09",
+    "processing": "Blender 4.3.2 collapse-decimated to 8% (4,874 triangles) for a secondary street prop. Original texture UVs and material retained.",
+    "files": [
+      {
+        "path": "concrete_road_barrier/barrier.glb",
+        "sha256": "9658cd5e91ff85e8346f08dfd30433a93410e3f4d7baca22a362f89a5cbfa99c",
+        "bytes": 2496296
+      }
+    ]
+  }
+]

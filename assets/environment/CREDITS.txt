@@ -1,0 +1,27 @@
+SIGNAL NINE / ENVIRONMENT ASSETS
+
+Poly Haven assets, licensed CC0 1.0.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+modular_factory_facade — James Ray Cock
+https://polyhaven.com/a/modular_factory_facade
+
+modular_urban_apartments_facade — James Ray Cock
+https://polyhaven.com/a/modular_urban_apartments_facade
+
+modular_fire_escape — James Ray Cock
+https://polyhaven.com/a/modular_fire_escape
+
+modular_chainlink_fence — James Ray Cock
+https://polyhaven.com/a/modular_chainlink_fence
+
+asphalt_02 — Rob Tuytel
+https://polyhaven.com/a/asphalt_02
+
+concrete_floor_02 — Rob Tuytel
+https://polyhaven.com/a/concrete_floor_02
+
+concrete_road_barrier — Amal Kumar
+https://polyhaven.com/a/concrete_road_barrier
+
+Architecture assembled from individually selected modular walls, windows, doors, mouldings and fire-escape parts. Source-kit contact-sheet transforms are not used. Ground materials use actual PBR diffuse, normal and ARM maps. Full processing and delivered-file hashes: architecture-manifest.json.

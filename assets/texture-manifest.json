@@ -1,0 +1,2579 @@
+{
+  "version": 1,
+  "reconstruction": "R5 reconstructed pipeline from persisted R1; not a byte-identical restoration of lost R4",
+  "source": {
+    "baseline": "persisted R1",
+    "hands": true
+  },
+  "defaultDesktopTier": "standard",
+  "entries": [
+    {
+      "key": "0581e99d5d74ce5d7638599bf9fac846152a1c6cea2ce5ff3d5bf0c398fafaff",
+      "roles": [
+        "normal"
+      ],
+      "paths": {
+        "high": "assets/textures/high/0581e99d5d74ce5d7638599bf9fac846152a1c6cea2ce5ff3d5bf0c398fafaff.jpg",
+        "standard": "assets/textures/standard/0581e99d5d74ce5d7638599bf9fac846152a1c6cea2ce5ff3d5bf0c398fafaff.jpg",
+        "low": "assets/textures/low/0581e99d5d74ce5d7638599bf9fac846152a1c6cea2ce5ff3d5bf0c398fafaff.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 157026,
+        "standard": 157026,
+        "low": 89314
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 5592404,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "linear normal-vector Lanczos; renormalized"
+      },
+      "references": [
+        "assets/environment/modular_factory_facade/modules.glb#image=7"
+      ]
+    },
+    {
+      "key": "09689be72e5dedb35ba6be5eaca4cc7865f5fb0899d9a91f856f040adec3a31e",
+      "roles": [
+        "normal"
+      ],
+      "paths": {
+        "high": "assets/textures/high/09689be72e5dedb35ba6be5eaca4cc7865f5fb0899d9a91f856f040adec3a31e.jpg",
+        "standard": "assets/textures/standard/09689be72e5dedb35ba6be5eaca4cc7865f5fb0899d9a91f856f040adec3a31e.jpg",
+        "low": "assets/textures/low/09689be72e5dedb35ba6be5eaca4cc7865f5fb0899d9a91f856f040adec3a31e.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 523819,
+        "standard": 523819,
+        "low": 104700
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 5592404,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "linear normal-vector Lanczos; renormalized"
+      },
+      "references": [
+        "assets/weapons/crowbar_01/crowbar_01_1k.gltf#image=0"
+      ]
+    },
+    {
+      "key": "0b4d5e2c4fc862f2a7f95bbb32c8c3bb529f3368d776643312b85def70d1c60d",
+      "roles": [
+        "orm"
+      ],
+      "paths": {
+        "high": "assets/textures/high/0b4d5e2c4fc862f2a7f95bbb32c8c3bb529f3368d776643312b85def70d1c60d.jpg",
+        "standard": "assets/textures/standard/0b4d5e2c4fc862f2a7f95bbb32c8c3bb529f3368d776643312b85def70d1c60d.jpg",
+        "low": "assets/textures/low/0b4d5e2c4fc862f2a7f95bbb32c8c3bb529f3368d776643312b85def70d1c60d.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          512,
+          512
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 327164,
+        "standard": 187356,
+        "low": 187356
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 1398100,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "independent linear data-channel Lanczos",
+        "low": "independent linear data-channel Lanczos"
+      },
+      "references": [
+        "assets/environment/modular_urban_apartments_facade/modules.glb#image=5"
+      ]
+    },
+    {
+      "key": "0ba03f7ba72442c22d2be1dd25ffd89451f4181b202077c7491dac21c819a52f",
+      "roles": [
+        "normal"
+      ],
+      "paths": {
+        "high": "assets/textures/high/0ba03f7ba72442c22d2be1dd25ffd89451f4181b202077c7491dac21c819a52f.jpg",
+        "standard": "assets/textures/standard/0ba03f7ba72442c22d2be1dd25ffd89451f4181b202077c7491dac21c819a52f.jpg",
+        "low": "assets/textures/low/0ba03f7ba72442c22d2be1dd25ffd89451f4181b202077c7491dac21c819a52f.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 428414,
+        "standard": 428414,
+        "low": 264352
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 5592404,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "linear normal-vector Lanczos; renormalized"
+      },
+      "references": [
+        "assets/environment/modular_factory_facade/modules.glb#image=0"
+      ]
+    },
+    {
+      "key": "13efbb9a6bba26f928138e89049eca8762693a3b6c4cb7f911acef6069047543",
+      "roles": [
+        "orm"
+      ],
+      "paths": {
+        "high": "assets/textures/high/13efbb9a6bba26f928138e89049eca8762693a3b6c4cb7f911acef6069047543.jpg",
+        "standard": "assets/textures/standard/13efbb9a6bba26f928138e89049eca8762693a3b6c4cb7f911acef6069047543.jpg",
+        "low": "assets/textures/low/13efbb9a6bba26f928138e89049eca8762693a3b6c4cb7f911acef6069047543.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          512,
+          512
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 178237,
+        "standard": 96263,
+        "low": 96263
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 1398100,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "independent linear data-channel Lanczos",
+        "low": "independent linear data-channel Lanczos"
+      },
+      "references": [
+        "assets/environment/concrete_floor_02/concrete_floor_02_arm_1k.jpg"
+      ]
+    },
+    {
+      "key": "1409acce88c0e6769a5cba15a037d98d59d20982ee56d1dee0de093ad3480158",
+      "roles": [
+        "baseColor"
+      ],
+      "paths": {
+        "high": "assets/textures/high/1409acce88c0e6769a5cba15a037d98d59d20982ee56d1dee0de093ad3480158.jpg",
+        "standard": "assets/textures/standard/1409acce88c0e6769a5cba15a037d98d59d20982ee56d1dee0de093ad3480158.jpg",
+        "low": "assets/textures/low/1409acce88c0e6769a5cba15a037d98d59d20982ee56d1dee0de093ad3480158.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 450997,
+        "standard": 450997,
+        "low": 165071
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 5592404,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "linear-light premultiplied-alpha Lanczos"
+      },
+      "references": [
+        "assets/environment/asphalt_02/asphalt_02_Diffuse_1k.jpg"
+      ]
+    },
+    {
+      "key": "19d2f77ce61e96a5a73b0b4b33be3aeea128a9e7187ee9898b842537eb62bbca",
+      "roles": [
+        "baseColor"
+      ],
+      "paths": {
+        "high": "assets/textures/high/19d2f77ce61e96a5a73b0b4b33be3aeea128a9e7187ee9898b842537eb62bbca.jpg",
+        "standard": "assets/textures/standard/19d2f77ce61e96a5a73b0b4b33be3aeea128a9e7187ee9898b842537eb62bbca.jpg",
+        "low": "assets/textures/low/19d2f77ce61e96a5a73b0b4b33be3aeea128a9e7187ee9898b842537eb62bbca.jpg"
+      },
+      "dimensions": {
+        "high": [
+          512,
+          512
+        ],
+        "standard": [
+          512,
+          512
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 120746,
+        "standard": 120746,
+        "low": 120746
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 1398100,
+        "standard": 1398100,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "original bytes; already at target size"
+      },
+      "references": [
+        "assets/environment/modular_chainlink_fence/modules.glb#image=1"
+      ]
+    },
+    {
+      "key": "1b90df0c189b0cc558b8accb184bcacf8fabe7282967fcb4d261f0616bf3ce7f",
+      "roles": [
+        "baseColor"
+      ],
+      "paths": {
+        "high": "assets/textures/high/1b90df0c189b0cc558b8accb184bcacf8fabe7282967fcb4d261f0616bf3ce7f.jpg",
+        "standard": "assets/textures/standard/1b90df0c189b0cc558b8accb184bcacf8fabe7282967fcb4d261f0616bf3ce7f.jpg",
+        "low": "assets/textures/low/1b90df0c189b0cc558b8accb184bcacf8fabe7282967fcb4d261f0616bf3ce7f.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 173103,
+        "standard": 173103,
+        "low": 89377
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 5592404,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "linear-light premultiplied-alpha Lanczos"
+      },
+      "references": [
+        "assets/environment/modular_factory_facade/modules.glb#image=14"
+      ]
+    },
+    {
+      "key": "28cb61310470ae6f9ac5037f2746d39168002c114b10762a00b9279c5cc5c8ac",
+      "roles": [
+        "normal"
+      ],
+      "paths": {
+        "high": "assets/textures/high/28cb61310470ae6f9ac5037f2746d39168002c114b10762a00b9279c5cc5c8ac.jpg",
+        "standard": "assets/textures/standard/28cb61310470ae6f9ac5037f2746d39168002c114b10762a00b9279c5cc5c8ac.jpg",
+        "low": "assets/textures/low/28cb61310470ae6f9ac5037f2746d39168002c114b10762a00b9279c5cc5c8ac.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 211508,
+        "standard": 211508,
+        "low": 95764
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 5592404,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "linear normal-vector Lanczos; renormalized"
+      },
+      "references": [
+        "assets/environment/concrete_floor_02/concrete_floor_02_nor_gl_1k.jpg"
+      ]
+    },
+    {
+      "key": "294104c542c2aa7c842cb4f7ec9147d576cd692f6f837904dd83456d5a5f7179",
+      "roles": [
+        "normal"
+      ],
+      "paths": {
+        "high": "assets/textures/high/294104c542c2aa7c842cb4f7ec9147d576cd692f6f837904dd83456d5a5f7179.png",
+        "standard": "assets/textures/standard/294104c542c2aa7c842cb4f7ec9147d576cd692f6f837904dd83456d5a5f7179.png",
+        "low": "assets/textures/low/294104c542c2aa7c842cb4f7ec9147d576cd692f6f837904dd83456d5a5f7179.png"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 2217467,
+        "standard": 2217467,
+        "low": 169148
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 5592404,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "linear normal-vector Lanczos; renormalized"
+      },
+      "references": [
+        "assets/weapons/derringer.glb#image=0"
+      ]
+    },
+    {
+      "key": "2bc68e13eff47cac622a373ccb90448609c8ca228155249e1c14693306fbc088",
+      "roles": [
+        "orm"
+      ],
+      "paths": {
+        "high": "assets/textures/high/2bc68e13eff47cac622a373ccb90448609c8ca228155249e1c14693306fbc088.jpg",
+        "standard": "assets/textures/standard/2bc68e13eff47cac622a373ccb90448609c8ca228155249e1c14693306fbc088.jpg",
+        "low": "assets/textures/low/2bc68e13eff47cac622a373ccb90448609c8ca228155249e1c14693306fbc088.jpg"
+      },
+      "dimensions": {
+        "high": [
+          512,
+          512
+        ],
+        "standard": [
+          512,
+          512
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 117381,
+        "standard": 117381,
+        "low": 117381
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 1398100,
+        "standard": 1398100,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original bytes; already at target size",
+        "low": "original bytes; already at target size"
+      },
+      "references": [
+        "assets/environment/modular_chainlink_fence/modules.glb#image=2"
+      ]
+    },
+    {
+      "key": "2df2c5e7315866ce5af05ca79a446cd29ce258d0542069278e8b763018e065d5",
+      "roles": [
+        "baseColor"
+      ],
+      "paths": {
+        "high": "assets/textures/high/2df2c5e7315866ce5af05ca79a446cd29ce258d0542069278e8b763018e065d5.jpg",
+        "standard": "assets/textures/standard/2df2c5e7315866ce5af05ca79a446cd29ce258d0542069278e8b763018e065d5.jpg",
+        "low": "assets/textures/low/2df2c5e7315866ce5af05ca79a446cd29ce258d0542069278e8b763018e065d5.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 475575,
+        "standard": 475575,
+        "low": 179615
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 5592404,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "linear-light premultiplied-alpha Lanczos"
+      },
+      "references": [
+        "assets/environment/concrete_floor_02/concrete_floor_02_Diffuse_1k.jpg"
+      ]
+    },
+    {
+      "key": "34a4bb51089944b5e8353c028494fc5ba548b0b3ab4cc23f79c4d0a9fe763786",
+      "roles": [
+        "orm"
+      ],
+      "paths": {
+        "high": "assets/textures/high/34a4bb51089944b5e8353c028494fc5ba548b0b3ab4cc23f79c4d0a9fe763786.jpg",
+        "standard": "assets/textures/standard/34a4bb51089944b5e8353c028494fc5ba548b0b3ab4cc23f79c4d0a9fe763786.jpg",
+        "low": "assets/textures/low/34a4bb51089944b5e8353c028494fc5ba548b0b3ab4cc23f79c4d0a9fe763786.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          512,
+          512
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 355101,
+        "standard": 190025,
+        "low": 190025
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 1398100,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "independent linear data-channel Lanczos",
+        "low": "independent linear data-channel Lanczos"
+      },
+      "references": [
+        "assets/environment/modular_factory_facade/modules.glb#image=5"
+      ]
+    },
+    {
+      "key": "3e687470e209fa7fc21333cc39e0c45a0d1c8ffaf6ce33bc1d35e115fc9ab4b4",
+      "roles": [
+        "orm"
+      ],
+      "paths": {
+        "high": "assets/textures/high/3e687470e209fa7fc21333cc39e0c45a0d1c8ffaf6ce33bc1d35e115fc9ab4b4.jpg",
+        "standard": "assets/textures/standard/3e687470e209fa7fc21333cc39e0c45a0d1c8ffaf6ce33bc1d35e115fc9ab4b4.jpg",
+        "low": "assets/textures/low/3e687470e209fa7fc21333cc39e0c45a0d1c8ffaf6ce33bc1d35e115fc9ab4b4.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          512,
+          512
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 203056,
+        "standard": 116801,
+        "low": 116801
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 1398100,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "independent linear data-channel Lanczos",
+        "low": "independent linear data-channel Lanczos"
+      },
+      "references": [
+        "assets/environment/modular_urban_apartments_facade/modules.glb#image=9"
+      ]
+    },
+    {
+      "key": "4392ccec66b51a7879a21b0fcde814f96eb4983c0298ddcf13420c2fec34f636",
+      "roles": [
+        "baseColor"
+      ],
+      "paths": {
+        "high": "assets/textures/high/4392ccec66b51a7879a21b0fcde814f96eb4983c0298ddcf13420c2fec34f636.jpg",
+        "standard": "assets/textures/standard/4392ccec66b51a7879a21b0fcde814f96eb4983c0298ddcf13420c2fec34f636.jpg",
+        "low": "assets/textures/low/4392ccec66b51a7879a21b0fcde814f96eb4983c0298ddcf13420c2fec34f636.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 131758,
+        "standard": 131758,
+        "low": 68234
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 5592404,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "linear-light premultiplied-alpha Lanczos"
+      },
+      "references": [
+        "assets/environment/modular_urban_apartments_facade/modules.glb#image=11"
+      ]
+    },
+    {
+      "key": "463f82475eadcbc082063f81157279796d6224cdf53cd6f534965d946f95cfd4",
+      "roles": [
+        "normal"
+      ],
+      "paths": {
+        "high": "assets/textures/high/463f82475eadcbc082063f81157279796d6224cdf53cd6f534965d946f95cfd4.jpg",
+        "standard": "assets/textures/standard/463f82475eadcbc082063f81157279796d6224cdf53cd6f534965d946f95cfd4.jpg",
+        "low": "assets/textures/low/463f82475eadcbc082063f81157279796d6224cdf53cd6f534965d946f95cfd4.jpg"
+      },
+      "dimensions": {
+        "high": [
+          512,
+          512
+        ],
+        "standard": [
+          512,
+          512
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 77759,
+        "standard": 77759,
+        "low": 77759
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 1398100,
+        "standard": 1398100,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "original bytes; already at target size"
+      },
+      "references": [
+        "assets/environment/modular_fire_escape/modules.glb#image=0"
+      ]
+    },
+    {
+      "key": "468b0245a7163be354c4ba10e77662f12ffd5b76171cf0846740cb6b089dd8bb",
+      "roles": [
+        "orm"
+      ],
+      "paths": {
+        "high": "assets/textures/high/468b0245a7163be354c4ba10e77662f12ffd5b76171cf0846740cb6b089dd8bb.jpg",
+        "standard": "assets/textures/standard/468b0245a7163be354c4ba10e77662f12ffd5b76171cf0846740cb6b089dd8bb.jpg",
+        "low": "assets/textures/low/468b0245a7163be354c4ba10e77662f12ffd5b76171cf0846740cb6b089dd8bb.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          512,
+          512
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 204046,
+        "standard": 109613,
+        "low": 109613
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 1398100,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "independent linear data-channel Lanczos",
+        "low": "independent linear data-channel Lanczos"
+      },
+      "references": [
+        "assets/environment/modular_urban_apartments_facade/modules.glb#image=12"
+      ]
+    },
+    {
+      "key": "48f63acf3d14f9c0e9ab9945bdb186c7cb1d652ded91f35cbe24942d323891ff",
+      "roles": [
+        "baseColor"
+      ],
+      "paths": {
+        "high": "assets/textures/high/48f63acf3d14f9c0e9ab9945bdb186c7cb1d652ded91f35cbe24942d323891ff.jpg",
+        "standard": "assets/textures/standard/48f63acf3d14f9c0e9ab9945bdb186c7cb1d652ded91f35cbe24942d323891ff.jpg",
+        "low": "assets/textures/low/48f63acf3d14f9c0e9ab9945bdb186c7cb1d652ded91f35cbe24942d323891ff.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 192371,
+        "standard": 192371,
+        "low": 106933
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 5592404,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "linear-light premultiplied-alpha Lanczos"
+      },
+      "references": [
+        "assets/environment/modular_urban_apartments_facade/modules.glb#image=4",
+        "assets/environment/modular_urban_apartments_facade/modules.glb#image=6"
+      ]
+    },
+    {
+      "key": "4aac1c16898e73f9af450ab7a65e8dc1f363d66de509a9aa4051748745f68ff7",
+      "roles": [
+        "baseColor"
+      ],
+      "paths": {
+        "high": "assets/textures/high/4aac1c16898e73f9af450ab7a65e8dc1f363d66de509a9aa4051748745f68ff7.jpg",
+        "standard": "assets/textures/standard/4aac1c16898e73f9af450ab7a65e8dc1f363d66de509a9aa4051748745f68ff7.jpg",
+        "low": "assets/textures/low/4aac1c16898e73f9af450ab7a65e8dc1f363d66de509a9aa4051748745f68ff7.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 158220,
+        "standard": 158220,
+        "low": 88254
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 5592404,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "linear-light premultiplied-alpha Lanczos"
+      },
+      "references": [
+        "assets/environment/modular_urban_apartments_facade/modules.glb#image=8"
+      ]
+    },
+    {
+      "key": "508bd8940356e395298d1a554351aadb161da1779a6e75e949747a39d8a8d997",
+      "roles": [
+        "baseColor"
+      ],
+      "paths": {
+        "high": "assets/textures/high/508bd8940356e395298d1a554351aadb161da1779a6e75e949747a39d8a8d997.jpg",
+        "standard": "assets/textures/standard/508bd8940356e395298d1a554351aadb161da1779a6e75e949747a39d8a8d997.jpg",
+        "low": "assets/textures/low/508bd8940356e395298d1a554351aadb161da1779a6e75e949747a39d8a8d997.jpg"
+      },
+      "dimensions": {
+        "high": [
+          2048,
+          2048
+        ],
+        "standard": [
+          2048,
+          2048
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 378187,
+        "standard": 378187,
+        "low": 103160
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 22369620,
+        "standard": 22369620,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "linear-light premultiplied-alpha Lanczos"
+      },
+      "references": [
+        "assets/weapons/akm-2k.glb#image=2"
+      ]
+    },
+    {
+      "key": "56bf9f61c727f073fd0c118df9e7e051ff4145f6a7681e26c2cbf727dd82107c",
+      "roles": [
+        "baseColor"
+      ],
+      "paths": {
+        "high": "assets/textures/high/56bf9f61c727f073fd0c118df9e7e051ff4145f6a7681e26c2cbf727dd82107c.jpg",
+        "standard": "assets/textures/standard/56bf9f61c727f073fd0c118df9e7e051ff4145f6a7681e26c2cbf727dd82107c.jpg",
+        "low": "assets/textures/low/56bf9f61c727f073fd0c118df9e7e051ff4145f6a7681e26c2cbf727dd82107c.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 182098,
+        "standard": 182098,
+        "low": 96149
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 5592404,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "linear-light premultiplied-alpha Lanczos"
+      },
+      "references": [
+        "assets/environment/modular_factory_facade/modules.glb#image=11"
+      ]
+    },
+    {
+      "key": "57693c08ac5a6800e762929c8250dce128bd38127fcec656a7c87cf9b014bf37",
+      "roles": [
+        "baseColor"
+      ],
+      "paths": {
+        "high": "assets/textures/high/57693c08ac5a6800e762929c8250dce128bd38127fcec656a7c87cf9b014bf37.jpg",
+        "standard": "assets/textures/standard/57693c08ac5a6800e762929c8250dce128bd38127fcec656a7c87cf9b014bf37.jpg",
+        "low": "assets/textures/low/57693c08ac5a6800e762929c8250dce128bd38127fcec656a7c87cf9b014bf37.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 212332,
+        "standard": 212332,
+        "low": 108829
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 5592404,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "linear-light premultiplied-alpha Lanczos"
+      },
+      "references": [
+        "assets/environment/modular_factory_facade/modules.glb#image=4",
+        "assets/environment/modular_factory_facade/modules.glb#image=6"
+      ]
+    },
+    {
+      "key": "6df8a7264516625941a8241bded94bca9b3b8f851fd862b0f94719b79ccd94be",
+      "roles": [
+        "normal"
+      ],
+      "paths": {
+        "high": "assets/textures/high/6df8a7264516625941a8241bded94bca9b3b8f851fd862b0f94719b79ccd94be.jpg",
+        "standard": "assets/textures/standard/6df8a7264516625941a8241bded94bca9b3b8f851fd862b0f94719b79ccd94be.jpg",
+        "low": "assets/textures/low/6df8a7264516625941a8241bded94bca9b3b8f851fd862b0f94719b79ccd94be.jpg"
+      },
+      "dimensions": {
+        "high": [
+          512,
+          512
+        ],
+        "standard": [
+          512,
+          512
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 84265,
+        "standard": 84265,
+        "low": 84265
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 1398100,
+        "standard": 1398100,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "original bytes; already at target size"
+      },
+      "references": [
+        "assets/environment/modular_chainlink_fence/modules.glb#image=3"
+      ]
+    },
+    {
+      "key": "6e54e4a0676e7d840651fe6b65a4e564d804070db7e10091a882004eaba64a7c",
+      "roles": [
+        "orm"
+      ],
+      "paths": {
+        "high": "assets/textures/high/6e54e4a0676e7d840651fe6b65a4e564d804070db7e10091a882004eaba64a7c.jpg",
+        "standard": "assets/textures/standard/6e54e4a0676e7d840651fe6b65a4e564d804070db7e10091a882004eaba64a7c.jpg",
+        "low": "assets/textures/low/6e54e4a0676e7d840651fe6b65a4e564d804070db7e10091a882004eaba64a7c.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          512,
+          512
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 258869,
+        "standard": 161591,
+        "low": 161591
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 1398100,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "independent linear data-channel Lanczos",
+        "low": "independent linear data-channel Lanczos"
+      },
+      "references": [
+        "assets/environment/modular_factory_facade/modules.glb#image=2"
+      ]
+    },
+    {
+      "key": "73360e4be642960b5ed2f89705c70588ed4835d53dbaeffc76a6795454a2fe8c",
+      "roles": [
+        "baseColor"
+      ],
+      "paths": {
+        "high": "assets/textures/high/73360e4be642960b5ed2f89705c70588ed4835d53dbaeffc76a6795454a2fe8c.jpg",
+        "standard": "assets/textures/standard/73360e4be642960b5ed2f89705c70588ed4835d53dbaeffc76a6795454a2fe8c.jpg",
+        "low": "assets/textures/low/73360e4be642960b5ed2f89705c70588ed4835d53dbaeffc76a6795454a2fe8c.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 456743,
+        "standard": 456743,
+        "low": 210574
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 5592404,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "linear-light premultiplied-alpha Lanczos"
+      },
+      "references": [
+        "assets/environment/modular_factory_facade/modules.glb#image=1"
+      ]
+    },
+    {
+      "key": "7fe01eda745636202e4ea8abfecc501e690e9bf24964c586ba13a2feaf89340d",
+      "roles": [
+        "orm"
+      ],
+      "paths": {
+        "high": "assets/textures/high/7fe01eda745636202e4ea8abfecc501e690e9bf24964c586ba13a2feaf89340d.jpg",
+        "standard": "assets/textures/standard/7fe01eda745636202e4ea8abfecc501e690e9bf24964c586ba13a2feaf89340d.jpg",
+        "low": "assets/textures/low/7fe01eda745636202e4ea8abfecc501e690e9bf24964c586ba13a2feaf89340d.jpg"
+      },
+      "dimensions": {
+        "high": [
+          512,
+          512
+        ],
+        "standard": [
+          512,
+          512
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 121074,
+        "standard": 121074,
+        "low": 121074
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 1398100,
+        "standard": 1398100,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original bytes; already at target size",
+        "low": "original bytes; already at target size"
+      },
+      "references": [
+        "assets/environment/modular_chainlink_fence/modules.glb#image=5"
+      ]
+    },
+    {
+      "key": "88b2d79829ffec7b11ac4d9c8554328f30b665d2c17f634197fde4f1ca8696fe",
+      "roles": [
+        "baseColor"
+      ],
+      "paths": {
+        "high": "assets/textures/high/88b2d79829ffec7b11ac4d9c8554328f30b665d2c17f634197fde4f1ca8696fe.jpg",
+        "standard": "assets/textures/standard/88b2d79829ffec7b11ac4d9c8554328f30b665d2c17f634197fde4f1ca8696fe.jpg",
+        "low": "assets/textures/low/88b2d79829ffec7b11ac4d9c8554328f30b665d2c17f634197fde4f1ca8696fe.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 792641,
+        "standard": 792641,
+        "low": 134456
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 5592404,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "linear-light premultiplied-alpha Lanczos"
+      },
+      "references": [
+        "assets/environment/concrete_road_barrier/barrier.glb#image=1"
+      ]
+    },
+    {
+      "key": "8efa7745af0be106ad1e022979c33d0a1cb0649fd1f12fd4e82c8a220e5ea552",
+      "roles": [
+        "normal"
+      ],
+      "paths": {
+        "high": "assets/textures/high/8efa7745af0be106ad1e022979c33d0a1cb0649fd1f12fd4e82c8a220e5ea552.jpg",
+        "standard": "assets/textures/standard/8efa7745af0be106ad1e022979c33d0a1cb0649fd1f12fd4e82c8a220e5ea552.jpg",
+        "low": "assets/textures/low/8efa7745af0be106ad1e022979c33d0a1cb0649fd1f12fd4e82c8a220e5ea552.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 258874,
+        "standard": 258874,
+        "low": 134581
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 5592404,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "linear normal-vector Lanczos; renormalized"
+      },
+      "references": [
+        "assets/environment/modular_factory_facade/modules.glb#image=13"
+      ]
+    },
+    {
+      "key": "940d6566a26806daf0e729cbe1a641a964d96a0bc073aba769973f757a92adb3",
+      "roles": [
+        "baseColor"
+      ],
+      "paths": {
+        "high": "assets/textures/high/940d6566a26806daf0e729cbe1a641a964d96a0bc073aba769973f757a92adb3.jpg",
+        "standard": "assets/textures/standard/940d6566a26806daf0e729cbe1a641a964d96a0bc073aba769973f757a92adb3.jpg",
+        "low": "assets/textures/low/940d6566a26806daf0e729cbe1a641a964d96a0bc073aba769973f757a92adb3.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 488739,
+        "standard": 488739,
+        "low": 92274
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 5592404,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "linear-light premultiplied-alpha Lanczos"
+      },
+      "references": [
+        "assets/weapons/crowbar_01/crowbar_01_1k.gltf#image=1"
+      ]
+    },
+    {
+      "key": "9627195f3cd135e668f397b8e8028d2c1a79bb49fa180d9ff12b0220ba82e652",
+      "roles": [
+        "occlusion",
+        "orm"
+      ],
+      "paths": {
+        "high": "assets/textures/high/9627195f3cd135e668f397b8e8028d2c1a79bb49fa180d9ff12b0220ba82e652.jpg",
+        "standard": "assets/textures/standard/9627195f3cd135e668f397b8e8028d2c1a79bb49fa180d9ff12b0220ba82e652.jpg",
+        "low": "assets/textures/low/9627195f3cd135e668f397b8e8028d2c1a79bb49fa180d9ff12b0220ba82e652.jpg"
+      },
+      "dimensions": {
+        "high": [
+          2048,
+          2048
+        ],
+        "standard": [
+          512,
+          512
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 491662,
+        "standard": 177780,
+        "low": 177780
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 22369620,
+        "standard": 1398100,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "independent linear data-channel Lanczos",
+        "low": "independent linear data-channel Lanczos"
+      },
+      "references": [
+        "assets/weapons/akm-2k.glb#image=1"
+      ]
+    },
+    {
+      "key": "962763441e06c57242efb77e332dfa5508885980ea8ceacbc6d499033ae93ab2",
+      "roles": [
+        "baseColor"
+      ],
+      "paths": {
+        "high": "assets/textures/high/962763441e06c57242efb77e332dfa5508885980ea8ceacbc6d499033ae93ab2.jpg",
+        "standard": "assets/textures/standard/962763441e06c57242efb77e332dfa5508885980ea8ceacbc6d499033ae93ab2.jpg",
+        "low": "assets/textures/low/962763441e06c57242efb77e332dfa5508885980ea8ceacbc6d499033ae93ab2.jpg"
+      },
+      "dimensions": {
+        "high": [
+          512,
+          512
+        ],
+        "standard": [
+          512,
+          512
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 60062,
+        "standard": 60062,
+        "low": 60062
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 1398100,
+        "standard": 1398100,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "original bytes; already at target size"
+      },
+      "references": [
+        "assets/environment/modular_fire_escape/modules.glb#image=4"
+      ]
+    },
+    {
+      "key": "9798419bf7b24ce72a0416f9ffac9f096b656b164ebab779803c10070832eb2c",
+      "roles": [
+        "normal"
+      ],
+      "paths": {
+        "high": "assets/textures/high/9798419bf7b24ce72a0416f9ffac9f096b656b164ebab779803c10070832eb2c.jpg",
+        "standard": "assets/textures/standard/9798419bf7b24ce72a0416f9ffac9f096b656b164ebab779803c10070832eb2c.jpg",
+        "low": "assets/textures/low/9798419bf7b24ce72a0416f9ffac9f096b656b164ebab779803c10070832eb2c.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 282248,
+        "standard": 282248,
+        "low": 147503
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 5592404,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "linear normal-vector Lanczos; renormalized"
+      },
+      "references": [
+        "assets/environment/modular_urban_apartments_facade/modules.glb#image=7"
+      ]
+    },
+    {
+      "key": "98cda5eda0a33483323581f19b8c9e907d7512ec2f831c4ec63c4c584293c2f2",
+      "roles": [
+        "normal"
+      ],
+      "paths": {
+        "high": "assets/textures/high/98cda5eda0a33483323581f19b8c9e907d7512ec2f831c4ec63c4c584293c2f2.jpg",
+        "standard": "assets/textures/standard/98cda5eda0a33483323581f19b8c9e907d7512ec2f831c4ec63c4c584293c2f2.jpg",
+        "low": "assets/textures/low/98cda5eda0a33483323581f19b8c9e907d7512ec2f831c4ec63c4c584293c2f2.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 254726,
+        "standard": 254726,
+        "low": 124078
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 5592404,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "linear normal-vector Lanczos; renormalized"
+      },
+      "references": [
+        "assets/environment/modular_urban_apartments_facade/modules.glb#image=10"
+      ]
+    },
+    {
+      "key": "9988caf7bb29fd811292d44f274558059dffc54781ea5f61823ce25108521073",
+      "roles": [
+        "baseColor"
+      ],
+      "paths": {
+        "high": "assets/textures/high/9988caf7bb29fd811292d44f274558059dffc54781ea5f61823ce25108521073.png",
+        "standard": "assets/textures/standard/9988caf7bb29fd811292d44f274558059dffc54781ea5f61823ce25108521073.png",
+        "low": "assets/textures/low/9988caf7bb29fd811292d44f274558059dffc54781ea5f61823ce25108521073.png"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 904184,
+        "standard": 904184,
+        "low": 365962
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 5592404,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "linear-light premultiplied-alpha Lanczos"
+      },
+      "references": [
+        "assets/zombies/thin-zombie.glb#image=0"
+      ]
+    },
+    {
+      "key": "9a661a14e732f5cfacbffb27632569659797f1560360881ae2bb50ece37a0a0a",
+      "roles": [
+        "orm"
+      ],
+      "paths": {
+        "high": "assets/textures/high/9a661a14e732f5cfacbffb27632569659797f1560360881ae2bb50ece37a0a0a.jpg",
+        "standard": "assets/textures/standard/9a661a14e732f5cfacbffb27632569659797f1560360881ae2bb50ece37a0a0a.jpg",
+        "low": "assets/textures/low/9a661a14e732f5cfacbffb27632569659797f1560360881ae2bb50ece37a0a0a.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          512,
+          512
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 390755,
+        "standard": 200393,
+        "low": 200393
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 1398100,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "independent linear data-channel Lanczos",
+        "low": "independent linear data-channel Lanczos"
+      },
+      "references": [
+        "assets/environment/asphalt_02/asphalt_02_arm_1k.jpg"
+      ]
+    },
+    {
+      "key": "9cc7093add07b34d45cb4f4e3f9d3e602dc68459da61271c5415428271d54135",
+      "roles": [
+        "orm"
+      ],
+      "paths": {
+        "high": "assets/textures/high/9cc7093add07b34d45cb4f4e3f9d3e602dc68459da61271c5415428271d54135.jpg",
+        "standard": "assets/textures/standard/9cc7093add07b34d45cb4f4e3f9d3e602dc68459da61271c5415428271d54135.jpg",
+        "low": "assets/textures/low/9cc7093add07b34d45cb4f4e3f9d3e602dc68459da61271c5415428271d54135.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          512,
+          512
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 237531,
+        "standard": 136968,
+        "low": 136968
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 1398100,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "independent linear data-channel Lanczos",
+        "low": "independent linear data-channel Lanczos"
+      },
+      "references": [
+        "assets/environment/modular_factory_facade/modules.glb#image=12"
+      ]
+    },
+    {
+      "key": "9cc7bc5c2a1effa7b1a13fd68b5a4d796c8d031d1bbbb3652922d9af2ade2edf",
+      "roles": [
+        "baseColor"
+      ],
+      "paths": {
+        "high": "assets/textures/high/9cc7bc5c2a1effa7b1a13fd68b5a4d796c8d031d1bbbb3652922d9af2ade2edf.jpg",
+        "standard": "assets/textures/standard/9cc7bc5c2a1effa7b1a13fd68b5a4d796c8d031d1bbbb3652922d9af2ade2edf.jpg",
+        "low": "assets/textures/low/9cc7bc5c2a1effa7b1a13fd68b5a4d796c8d031d1bbbb3652922d9af2ade2edf.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 115450,
+        "standard": 115450,
+        "low": 66296
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 5592404,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "linear-light premultiplied-alpha Lanczos"
+      },
+      "references": [
+        "assets/environment/modular_urban_apartments_facade/modules.glb#image=1"
+      ]
+    },
+    {
+      "key": "ad28897facc445afd1d99d773cd1bfd51cfb176000cc3280637c11e02e6bca46",
+      "roles": [
+        "occlusion",
+        "orm"
+      ],
+      "paths": {
+        "high": "assets/textures/high/ad28897facc445afd1d99d773cd1bfd51cfb176000cc3280637c11e02e6bca46.png",
+        "standard": "assets/textures/standard/ad28897facc445afd1d99d773cd1bfd51cfb176000cc3280637c11e02e6bca46.png",
+        "low": "assets/textures/low/ad28897facc445afd1d99d773cd1bfd51cfb176000cc3280637c11e02e6bca46.png"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          512,
+          512
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 666037,
+        "standard": 173389,
+        "low": 173389
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 1398100,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "independent linear data-channel Lanczos",
+        "low": "independent linear data-channel Lanczos"
+      },
+      "references": [
+        "assets/weapons/derringer.glb#image=1"
+      ]
+    },
+    {
+      "key": "b4a6fbbb477f2aaed0f3e489f1cc9d43195b7da976d4c636a7f537f4e77fd9fd",
+      "roles": [
+        "baseColor"
+      ],
+      "paths": {
+        "high": "assets/textures/high/b4a6fbbb477f2aaed0f3e489f1cc9d43195b7da976d4c636a7f537f4e77fd9fd.png",
+        "standard": "assets/textures/standard/b4a6fbbb477f2aaed0f3e489f1cc9d43195b7da976d4c636a7f537f4e77fd9fd.png",
+        "low": "assets/textures/low/b4a6fbbb477f2aaed0f3e489f1cc9d43195b7da976d4c636a7f537f4e77fd9fd.png"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 715800,
+        "standard": 715800,
+        "low": 214292
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 5592404,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "linear-light premultiplied-alpha Lanczos"
+      },
+      "references": [
+        "assets/weapons/derringer.glb#image=2"
+      ]
+    },
+    {
+      "key": "b89718afab1522d83bcb268c70bb7b1c22293e6dea52f35c39ad14b77c645025",
+      "roles": [
+        "orm"
+      ],
+      "paths": {
+        "high": "assets/textures/high/b89718afab1522d83bcb268c70bb7b1c22293e6dea52f35c39ad14b77c645025.jpg",
+        "standard": "assets/textures/standard/b89718afab1522d83bcb268c70bb7b1c22293e6dea52f35c39ad14b77c645025.jpg",
+        "low": "assets/textures/low/b89718afab1522d83bcb268c70bb7b1c22293e6dea52f35c39ad14b77c645025.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          512,
+          512
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 107782,
+        "standard": 64865,
+        "low": 64865
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 1398100,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "independent linear data-channel Lanczos",
+        "low": "independent linear data-channel Lanczos"
+      },
+      "references": [
+        "assets/environment/modular_urban_apartments_facade/modules.glb#image=2"
+      ]
+    },
+    {
+      "key": "b940847648012f2db8c24b16e07ad1e39b3bd33ea493203364deca209606e4b4",
+      "roles": [
+        "orm"
+      ],
+      "paths": {
+        "high": "assets/textures/high/b940847648012f2db8c24b16e07ad1e39b3bd33ea493203364deca209606e4b4.jpg",
+        "standard": "assets/textures/standard/b940847648012f2db8c24b16e07ad1e39b3bd33ea493203364deca209606e4b4.jpg",
+        "low": "assets/textures/low/b940847648012f2db8c24b16e07ad1e39b3bd33ea493203364deca209606e4b4.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          512,
+          512
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 619502,
+        "standard": 103943,
+        "low": 103943
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 1398100,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "independent linear data-channel Lanczos",
+        "low": "independent linear data-channel Lanczos"
+      },
+      "references": [
+        "assets/environment/concrete_road_barrier/barrier.glb#image=2"
+      ]
+    },
+    {
+      "key": "b9b347aa36531840ace3fbc2e875a6d2e129ec9422932660f934e0fa9bc4291d",
+      "roles": [
+        "orm"
+      ],
+      "paths": {
+        "high": "assets/textures/high/b9b347aa36531840ace3fbc2e875a6d2e129ec9422932660f934e0fa9bc4291d.jpg",
+        "standard": "assets/textures/standard/b9b347aa36531840ace3fbc2e875a6d2e129ec9422932660f934e0fa9bc4291d.jpg",
+        "low": "assets/textures/low/b9b347aa36531840ace3fbc2e875a6d2e129ec9422932660f934e0fa9bc4291d.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          512,
+          512
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 268117,
+        "standard": 151856,
+        "low": 151856
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 1398100,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "independent linear data-channel Lanczos",
+        "low": "independent linear data-channel Lanczos"
+      },
+      "references": [
+        "assets/environment/modular_factory_facade/modules.glb#image=9"
+      ]
+    },
+    {
+      "key": "bcf1a4522580225ee7402bdc56bafbcf00139ee4f4ca947d22951135ccc70e02",
+      "roles": [
+        "baseColor"
+      ],
+      "paths": {
+        "high": "assets/textures/high/bcf1a4522580225ee7402bdc56bafbcf00139ee4f4ca947d22951135ccc70e02.jpg",
+        "standard": "assets/textures/standard/bcf1a4522580225ee7402bdc56bafbcf00139ee4f4ca947d22951135ccc70e02.jpg",
+        "low": "assets/textures/low/bcf1a4522580225ee7402bdc56bafbcf00139ee4f4ca947d22951135ccc70e02.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 180841,
+        "standard": 180841,
+        "low": 96680
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 5592404,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "linear-light premultiplied-alpha Lanczos"
+      },
+      "references": [
+        "assets/environment/modular_factory_facade/modules.glb#image=8"
+      ]
+    },
+    {
+      "key": "c1072f51ff5c3d7158f0fbb0aa26e82b816b745b9f03639c4816832af2b37c52",
+      "roles": [
+        "normal"
+      ],
+      "paths": {
+        "high": "assets/textures/high/c1072f51ff5c3d7158f0fbb0aa26e82b816b745b9f03639c4816832af2b37c52.jpg",
+        "standard": "assets/textures/standard/c1072f51ff5c3d7158f0fbb0aa26e82b816b745b9f03639c4816832af2b37c52.jpg",
+        "low": "assets/textures/low/c1072f51ff5c3d7158f0fbb0aa26e82b816b745b9f03639c4816832af2b37c52.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 961760,
+        "standard": 961760,
+        "low": 181517
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 5592404,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "linear normal-vector Lanczos; renormalized"
+      },
+      "references": [
+        "assets/environment/concrete_road_barrier/barrier.glb#image=0"
+      ]
+    },
+    {
+      "key": "c6095b307e1f960999577a2d5fae66b6f2fcdf48cdecadd351ee73fc74199236",
+      "roles": [
+        "normal"
+      ],
+      "paths": {
+        "high": "assets/textures/high/c6095b307e1f960999577a2d5fae66b6f2fcdf48cdecadd351ee73fc74199236.jpg",
+        "standard": "assets/textures/standard/c6095b307e1f960999577a2d5fae66b6f2fcdf48cdecadd351ee73fc74199236.jpg",
+        "low": "assets/textures/low/c6095b307e1f960999577a2d5fae66b6f2fcdf48cdecadd351ee73fc74199236.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 172245,
+        "standard": 172245,
+        "low": 109442
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 5592404,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "linear normal-vector Lanczos; renormalized"
+      },
+      "references": [
+        "assets/environment/modular_urban_apartments_facade/modules.glb#image=3"
+      ]
+    },
+    {
+      "key": "c6ce53807a4498103429d446ef6ccad29fedc9aa3e25506a5ec3cb920b78003f",
+      "roles": [
+        "normal"
+      ],
+      "paths": {
+        "high": "assets/textures/high/c6ce53807a4498103429d446ef6ccad29fedc9aa3e25506a5ec3cb920b78003f.jpg",
+        "standard": "assets/textures/standard/c6ce53807a4498103429d446ef6ccad29fedc9aa3e25506a5ec3cb920b78003f.jpg",
+        "low": "assets/textures/low/c6ce53807a4498103429d446ef6ccad29fedc9aa3e25506a5ec3cb920b78003f.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 251812,
+        "standard": 251812,
+        "low": 128029
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 5592404,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "linear normal-vector Lanczos; renormalized"
+      },
+      "references": [
+        "assets/environment/modular_factory_facade/modules.glb#image=10"
+      ]
+    },
+    {
+      "key": "c97004b1507fede33e7606bcc31b7e4da8c838020b5e042d4cb197fb9527f0b7",
+      "roles": [
+        "normal"
+      ],
+      "paths": {
+        "high": "assets/textures/high/c97004b1507fede33e7606bcc31b7e4da8c838020b5e042d4cb197fb9527f0b7.jpg",
+        "standard": "assets/textures/standard/c97004b1507fede33e7606bcc31b7e4da8c838020b5e042d4cb197fb9527f0b7.jpg",
+        "low": "assets/textures/low/c97004b1507fede33e7606bcc31b7e4da8c838020b5e042d4cb197fb9527f0b7.jpg"
+      },
+      "dimensions": {
+        "high": [
+          512,
+          512
+        ],
+        "standard": [
+          512,
+          512
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 94856,
+        "standard": 94856,
+        "low": 94856
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 1398100,
+        "standard": 1398100,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "original bytes; already at target size"
+      },
+      "references": [
+        "assets/environment/modular_fire_escape/modules.glb#image=3"
+      ]
+    },
+    {
+      "key": "d08d81348b8ffa7be0a0458b5a2e859a4f73f368c9bf0ae852ab39811c776021",
+      "roles": [
+        "orm"
+      ],
+      "paths": {
+        "high": "assets/textures/high/d08d81348b8ffa7be0a0458b5a2e859a4f73f368c9bf0ae852ab39811c776021.jpg",
+        "standard": "assets/textures/standard/d08d81348b8ffa7be0a0458b5a2e859a4f73f368c9bf0ae852ab39811c776021.jpg",
+        "low": "assets/textures/low/d08d81348b8ffa7be0a0458b5a2e859a4f73f368c9bf0ae852ab39811c776021.jpg"
+      },
+      "dimensions": {
+        "high": [
+          512,
+          512
+        ],
+        "standard": [
+          512,
+          512
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 75992,
+        "standard": 75992,
+        "low": 75992
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 1398100,
+        "standard": 1398100,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original bytes; already at target size",
+        "low": "original bytes; already at target size"
+      },
+      "references": [
+        "assets/environment/modular_fire_escape/modules.glb#image=2"
+      ]
+    },
+    {
+      "key": "d14fee6c1a165c0c4a0d6d4170d832583a843d0308071d91a21f5d8fe92b4da2",
+      "roles": [
+        "baseColor"
+      ],
+      "paths": {
+        "high": "assets/textures/high/d14fee6c1a165c0c4a0d6d4170d832583a843d0308071d91a21f5d8fe92b4da2.jpg",
+        "standard": "assets/textures/standard/d14fee6c1a165c0c4a0d6d4170d832583a843d0308071d91a21f5d8fe92b4da2.jpg",
+        "low": "assets/textures/low/d14fee6c1a165c0c4a0d6d4170d832583a843d0308071d91a21f5d8fe92b4da2.jpg"
+      },
+      "dimensions": {
+        "high": [
+          512,
+          512
+        ],
+        "standard": [
+          512,
+          512
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 57425,
+        "standard": 57425,
+        "low": 57425
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 1398100,
+        "standard": 1398100,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "original bytes; already at target size"
+      },
+      "references": [
+        "assets/environment/modular_fire_escape/modules.glb#image=1"
+      ]
+    },
+    {
+      "key": "d20fe1262f7b43a68487be93b73b3c395119fb00eb6aeca7a084ced21cac9cca",
+      "roles": [
+        "orm"
+      ],
+      "paths": {
+        "high": "assets/textures/high/d20fe1262f7b43a68487be93b73b3c395119fb00eb6aeca7a084ced21cac9cca.jpg",
+        "standard": "assets/textures/standard/d20fe1262f7b43a68487be93b73b3c395119fb00eb6aeca7a084ced21cac9cca.jpg",
+        "low": "assets/textures/low/d20fe1262f7b43a68487be93b73b3c395119fb00eb6aeca7a084ced21cac9cca.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          512,
+          512
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 209132,
+        "standard": 110584,
+        "low": 110584
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 1398100,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "independent linear data-channel Lanczos",
+        "low": "independent linear data-channel Lanczos"
+      },
+      "references": [
+        "assets/environment/modular_factory_facade/modules.glb#image=15"
+      ]
+    },
+    {
+      "key": "dd2239e86a28d3d4897654c41bfad31207b85f2210e9a1711ce2f7de3b9c5fc5",
+      "roles": [
+        "normal"
+      ],
+      "paths": {
+        "high": "assets/textures/high/dd2239e86a28d3d4897654c41bfad31207b85f2210e9a1711ce2f7de3b9c5fc5.jpg",
+        "standard": "assets/textures/standard/dd2239e86a28d3d4897654c41bfad31207b85f2210e9a1711ce2f7de3b9c5fc5.jpg",
+        "low": "assets/textures/low/dd2239e86a28d3d4897654c41bfad31207b85f2210e9a1711ce2f7de3b9c5fc5.jpg"
+      },
+      "dimensions": {
+        "high": [
+          512,
+          512
+        ],
+        "standard": [
+          512,
+          512
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 111387,
+        "standard": 111387,
+        "low": 111387
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 1398100,
+        "standard": 1398100,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "original bytes; already at target size"
+      },
+      "references": [
+        "assets/environment/modular_chainlink_fence/modules.glb#image=0"
+      ]
+    },
+    {
+      "key": "df5d39e518d3e2323d4bd6dbcc88d15329e748fcbc8682ff26bb4cba43b8fc53",
+      "roles": [
+        "normal"
+      ],
+      "paths": {
+        "high": "assets/textures/high/df5d39e518d3e2323d4bd6dbcc88d15329e748fcbc8682ff26bb4cba43b8fc53.jpg",
+        "standard": "assets/textures/standard/df5d39e518d3e2323d4bd6dbcc88d15329e748fcbc8682ff26bb4cba43b8fc53.jpg",
+        "low": "assets/textures/low/df5d39e518d3e2323d4bd6dbcc88d15329e748fcbc8682ff26bb4cba43b8fc53.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 346011,
+        "standard": 346011,
+        "low": 145137
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 5592404,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "linear normal-vector Lanczos; renormalized"
+      },
+      "references": [
+        "assets/environment/modular_urban_apartments_facade/modules.glb#image=0"
+      ]
+    },
+    {
+      "key": "e0d3c6171be8d970447606c7ce68f4f26686dda2dd25e7c7b8d0c8f65bcde63b",
+      "roles": [
+        "normal"
+      ],
+      "paths": {
+        "high": "assets/textures/high/e0d3c6171be8d970447606c7ce68f4f26686dda2dd25e7c7b8d0c8f65bcde63b.jpg",
+        "standard": "assets/textures/standard/e0d3c6171be8d970447606c7ce68f4f26686dda2dd25e7c7b8d0c8f65bcde63b.jpg",
+        "low": "assets/textures/low/e0d3c6171be8d970447606c7ce68f4f26686dda2dd25e7c7b8d0c8f65bcde63b.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 604083,
+        "standard": 604083,
+        "low": 249663
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 5592404,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "linear normal-vector Lanczos; renormalized"
+      },
+      "references": [
+        "assets/environment/asphalt_02/asphalt_02_nor_gl_1k.jpg"
+      ]
+    },
+    {
+      "key": "e6a836987045f155b6856f739369081fd0aa93578282c57723318cc834a3d739",
+      "roles": [
+        "orm"
+      ],
+      "paths": {
+        "high": "assets/textures/high/e6a836987045f155b6856f739369081fd0aa93578282c57723318cc834a3d739.jpg",
+        "standard": "assets/textures/standard/e6a836987045f155b6856f739369081fd0aa93578282c57723318cc834a3d739.jpg",
+        "low": "assets/textures/low/e6a836987045f155b6856f739369081fd0aa93578282c57723318cc834a3d739.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          512,
+          512
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 514358,
+        "standard": 127857,
+        "low": 127857
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 1398100,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "independent linear data-channel Lanczos",
+        "low": "independent linear data-channel Lanczos"
+      },
+      "references": [
+        "assets/weapons/crowbar_01/crowbar_01_1k.gltf#image=2"
+      ]
+    },
+    {
+      "key": "e81065bcb683ac6fa74c601fd0152099944b694f33ff10cbd4b662c176b70e08",
+      "roles": [
+        "normal"
+      ],
+      "paths": {
+        "high": "assets/textures/high/e81065bcb683ac6fa74c601fd0152099944b694f33ff10cbd4b662c176b70e08.jpg",
+        "standard": "assets/textures/standard/e81065bcb683ac6fa74c601fd0152099944b694f33ff10cbd4b662c176b70e08.jpg",
+        "low": "assets/textures/low/e81065bcb683ac6fa74c601fd0152099944b694f33ff10cbd4b662c176b70e08.jpg"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 229189,
+        "standard": 229189,
+        "low": 123964
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 5592404,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "linear normal-vector Lanczos; renormalized"
+      },
+      "references": [
+        "assets/environment/modular_factory_facade/modules.glb#image=3"
+      ]
+    },
+    {
+      "key": "e96721e394dc6aea9decefd77d77ee7867ba4c34532b7c1a3e61b6583332d184",
+      "roles": [
+        "normal"
+      ],
+      "paths": {
+        "high": "assets/textures/high/e96721e394dc6aea9decefd77d77ee7867ba4c34532b7c1a3e61b6583332d184.jpg",
+        "standard": "assets/textures/standard/e96721e394dc6aea9decefd77d77ee7867ba4c34532b7c1a3e61b6583332d184.jpg",
+        "low": "assets/textures/low/e96721e394dc6aea9decefd77d77ee7867ba4c34532b7c1a3e61b6583332d184.jpg"
+      },
+      "dimensions": {
+        "high": [
+          2048,
+          2048
+        ],
+        "standard": [
+          2048,
+          2048
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 409608,
+        "standard": 409608,
+        "low": 165296
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 22369620,
+        "standard": 22369620,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "linear normal-vector Lanczos; renormalized"
+      },
+      "references": [
+        "assets/weapons/akm-2k.glb#image=0"
+      ]
+    },
+    {
+      "key": "f13463e5f0f625aeead360ad77119bff6aba97bd94af24907ee6f1fbea742a57",
+      "roles": [
+        "orm"
+      ],
+      "paths": {
+        "high": "assets/textures/high/f13463e5f0f625aeead360ad77119bff6aba97bd94af24907ee6f1fbea742a57.jpg",
+        "standard": "assets/textures/standard/f13463e5f0f625aeead360ad77119bff6aba97bd94af24907ee6f1fbea742a57.jpg",
+        "low": "assets/textures/low/f13463e5f0f625aeead360ad77119bff6aba97bd94af24907ee6f1fbea742a57.jpg"
+      },
+      "dimensions": {
+        "high": [
+          512,
+          512
+        ],
+        "standard": [
+          512,
+          512
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 80390,
+        "standard": 80390,
+        "low": 80390
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 1398100,
+        "standard": 1398100,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original bytes; already at target size",
+        "low": "original bytes; already at target size"
+      },
+      "references": [
+        "assets/environment/modular_fire_escape/modules.glb#image=5"
+      ]
+    },
+    {
+      "key": "f7a67f1c8f72294dc54ddea96253522dabdee99838746d6fb695eeef46120b63",
+      "roles": [
+        "baseColor"
+      ],
+      "paths": {
+        "high": "assets/textures/high/f7a67f1c8f72294dc54ddea96253522dabdee99838746d6fb695eeef46120b63.png",
+        "standard": "assets/textures/standard/f7a67f1c8f72294dc54ddea96253522dabdee99838746d6fb695eeef46120b63.png",
+        "low": "assets/textures/low/f7a67f1c8f72294dc54ddea96253522dabdee99838746d6fb695eeef46120b63.png"
+      },
+      "dimensions": {
+        "high": [
+          1024,
+          1024
+        ],
+        "standard": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 686627,
+        "standard": 686627,
+        "low": 201854
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 5592404,
+        "standard": 5592404,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "linear-light premultiplied-alpha Lanczos"
+      },
+      "references": [
+        "assets/hands/akm-arms-r5.glb#image=0",
+        "assets/hands/crowbar-arms-r5.glb#image=0",
+        "assets/hands/derringer-arms-r5.glb#image=0",
+        "assets/hands/shotgun-arms-r5.glb#image=0"
+      ]
+    },
+    {
+      "key": "ff23775d2f36d9dd745cf8419ef4cb3c5e5e80340ac1214f9e8ea64ff3bed494",
+      "roles": [
+        "baseColor"
+      ],
+      "paths": {
+        "high": "assets/textures/high/ff23775d2f36d9dd745cf8419ef4cb3c5e5e80340ac1214f9e8ea64ff3bed494.jpg",
+        "standard": "assets/textures/standard/ff23775d2f36d9dd745cf8419ef4cb3c5e5e80340ac1214f9e8ea64ff3bed494.jpg",
+        "low": "assets/textures/low/ff23775d2f36d9dd745cf8419ef4cb3c5e5e80340ac1214f9e8ea64ff3bed494.jpg"
+      },
+      "dimensions": {
+        "high": [
+          512,
+          512
+        ],
+        "standard": [
+          512,
+          512
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 81265,
+        "standard": 81265,
+        "low": 81265
+      },
+      "gpuRGBA8MipBytes": {
+        "high": 1398100,
+        "standard": 1398100,
+        "low": 1398100
+      },
+      "resizeMethods": {
+        "high": "original encoded bytes",
+        "standard": "original encoded bytes",
+        "low": "original bytes; already at target size"
+      },
+      "references": [
+        "assets/environment/modular_chainlink_fence/modules.glb#image=4"
+      ]
+    }
+  ],
+  "aliases": {
+    "assets/environment/asphalt_02/asphalt_02_Diffuse_1k.jpg": "assets/textures/high/1409acce88c0e6769a5cba15a037d98d59d20982ee56d1dee0de093ad3480158.jpg",
+    "assets/environment/asphalt_02/asphalt_02_arm_1k.jpg": "assets/textures/high/9a661a14e732f5cfacbffb27632569659797f1560360881ae2bb50ece37a0a0a.jpg",
+    "assets/environment/asphalt_02/asphalt_02_nor_gl_1k.jpg": "assets/textures/high/e0d3c6171be8d970447606c7ce68f4f26686dda2dd25e7c7b8d0c8f65bcde63b.jpg",
+    "assets/environment/concrete_floor_02/concrete_floor_02_Diffuse_1k.jpg": "assets/textures/high/2df2c5e7315866ce5af05ca79a446cd29ce258d0542069278e8b763018e065d5.jpg",
+    "assets/environment/concrete_floor_02/concrete_floor_02_arm_1k.jpg": "assets/textures/high/13efbb9a6bba26f928138e89049eca8762693a3b6c4cb7f911acef6069047543.jpg",
+    "assets/environment/concrete_floor_02/concrete_floor_02_nor_gl_1k.jpg": "assets/textures/high/28cb61310470ae6f9ac5037f2746d39168002c114b10762a00b9279c5cc5c8ac.jpg",
+    "assets/weapons/crowbar_01/textures/crowbar_01_arm_1k.jpg": "assets/textures/high/e6a836987045f155b6856f739369081fd0aa93578282c57723318cc834a3d739.jpg",
+    "assets/weapons/crowbar_01/textures/crowbar_01_diff_1k.jpg": "assets/textures/high/940d6566a26806daf0e729cbe1a641a964d96a0bc073aba769973f757a92adb3.jpg",
+    "assets/weapons/crowbar_01/textures/crowbar_01_nor_gl_1k.jpg": "assets/textures/high/09689be72e5dedb35ba6be5eaca4cc7865f5fb0899d9a91f856f040adec3a31e.jpg"
+  },
+  "estimates": {
+    "encodedBytes": {
+      "high": 20118407,
+      "standard": 17196342,
+      "low": 7812384
+    },
+    "gpuRGBA8MipBytes": {
+      "high": 329951836,
+      "standard": 250260060,
+      "low": 82487900
+    },
+    "method": "One unique RGBA8 GPU allocation per content key, full mip chain; excludes geometry, framebuffer, runtime-generated textures, driver overhead, and incompatible texture-state copies. Encoded totals count each unique image once per tier."
+  }
+}

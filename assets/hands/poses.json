@@ -1,0 +1,77 @@
+{
+  "rifle": {
+    "file": "akm-arms-r5.glb",
+    "offset": [
+      0.18,
+      -0.2,
+      -0.6
+    ],
+    "ads": [
+      0,
+      -0.1163217,
+      -0.38
+    ],
+    "length": 0.89,
+    "clipNames": [
+      "Ready",
+      "Fire",
+      "Reload"
+    ]
+  },
+  "pistol": {
+    "file": "derringer-arms-r5.glb",
+    "offset": [
+      0.15,
+      -0.2,
+      -0.46
+    ],
+    "ads": [
+      0,
+      -0.060366,
+      -0.28
+    ],
+    "length": 0.24,
+    "clipNames": [
+      "Ready",
+      "Fire",
+      "Reload"
+    ]
+  },
+  "pump": {
+    "file": "shotgun-arms-r5.glb",
+    "offset": [
+      0.2,
+      -0.2,
+      -0.6
+    ],
+    "ads": [
+      0,
+      -0.0919643,
+      -0.58
+    ],
+    "length": 0.94,
+    "clipNames": [
+      "Ready",
+      "Fire",
+      "Reload"
+    ]
+  },
+  "melee": {
+    "file": "crowbar-arms-r5.glb",
+    "offset": [
+      0.22,
+      -0.14,
+      -0.65
+    ],
+    "ads": [
+      0.22,
+      -0.14,
+      -0.65
+    ],
+    "length": 0.74,
+    "clipNames": [
+      "Ready",
+      "Fire"
+    ]
+  }
+}

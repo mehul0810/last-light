@@ -1,0 +1,307 @@
+/* Signal Nine district. Poly Haven CC0 modular architecture, assembled at metre scale.
+ * No source contact-sheet offsets are retained. Render geometry and collision are authored together.
+ * See assets/environment/architecture-manifest.json for the licensed source assets and processing.
+ */
+export async function buildDistrict({ THREE, scene, loader, onProgress = () => {} }) {
+  const root = new THREE.Group(); root.name = 'Signal Nine / Mercer district';
+  const colliders = [], lights = [], batches = new Map(), placements = [], authoredBlocks = [];
+  const base = 'assets/environment/';
+  const assets = {};
+  const paths = {
+    factory: 'modular_factory_facade/modules.glb',
+    urban: 'modular_urban_apartments_facade/modules.glb',
+    escape: 'modular_fire_escape/modules.glb',
+    fence: 'modular_chainlink_fence/modules.glb',
+    barrier: 'concrete_road_barrier/barrier.glb'
+  };
+  await Promise.all(Object.entries(paths).map(async ([key, path]) => {
+    onProgress(`Loading ${key === 'urban' ? 'apartment facades' : key === 'factory' ? 'brick workshops' : key === 'escape' ? 'fire escapes' : key === 'fence' ? 'yard fencing' : 'road barriers'}`);
+    const gltf = await loader.loadAsync(new URL(base + path, import.meta.url).href);
+    assets[key] = gltf.scene;
+    const preparedMaterials = new Set();
+    gltf.scene.traverse(o => {
+      if (!o.isMesh) return;
+      for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
+        if (preparedMaterials.has(m)) continue; preparedMaterials.add(m);
+        // Opaque dusty glass closes the unlit shells and avoids transparency-sorting artefacts.
+        if (/glass/i.test(m.name)) { m.transparent = false; m.opacity = 1; m.color.multiplyScalar(.39); m.roughness = .44; m.depthWrite = true; }
+        m.envMapIntensity = .48;
+        for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap']) if (m[k]) m[k].anisotropy = 4;
+      }
+    });
+  }));
+  const tloader = new THREE.TextureLoader();
+  async function groundMaterial(folder, names, repeats, color = 0xffffff) {
+    const [map, normalMap, arm] = await Promise.all(names.map(p => tloader.loadAsync(new URL(base + folder + '/' + p, import.meta.url).href)));
+    for (const t of [map, normalMap, arm]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...repeats); t.anisotropy = 8; }
+    map.colorSpace = THREE.SRGBColorSpace;
+    return new THREE.MeshStandardMaterial({ map, normalMap, roughnessMap: arm, metalnessMap: arm, aoMap: arm, color, roughness: 1, metalness: 0, normalScale: new THREE.Vector2(.6, .6) });
+  }
+  onProgress('Laying asphalt and footpaths');
+  const asphalt = await groundMaterial('asphalt_02', ['asphalt_02_Diffuse_1k.jpg', 'asphalt_02_nor_gl_1k.jpg', 'asphalt_02_arm_1k.jpg'], [28, 28], 0x9caaa9);
+  const concrete = await groundMaterial('concrete_floor_02', ['concrete_floor_02_Diffuse_1k.jpg', 'concrete_floor_02_nor_gl_1k.jpg', 'concrete_floor_02_arm_1k.jpg'], [1, 1], 0xa0aaa2);
+  const steel = new THREE.MeshStandardMaterial({ color: 0x424b49, roughness: .75, metalness: .68 });
+  const fadedPaint = new THREE.MeshStandardMaterial({ color: 0xb3ad92, roughness: .92 });
+  const roofMat = new THREE.MeshStandardMaterial({ color: 0x343b3c, roughness: .95 });
+  const timber = new THREE.MeshStandardMaterial({ color: 0x625347, roughness: .94 });
+  const warm = new THREE.MeshStandardMaterial({ color: 0xa89d78, emissive: 0xe8b875, emissiveIntensity: 2 });
+  const unitCube = new THREE.BoxGeometry(1, 1, 1);
+  const v = new THREE.Vector3(), q = new THREE.Quaternion(), s = new THREE.Vector3(), matrix = new THREE.Matrix4(), axis = new THREE.Vector3(0, 1, 0);
+  function collider(x0, x1, z0, z1, y0 = 0, y1 = 20, name = 'world') {
+    if (x1 - x0 < .001 || z1 - z0 < .001) return;
+    colliders.push({ minX: x0, maxX: x1, minZ: z0, maxZ: z1, minY: y0, maxY: y1, name });
+  }
+  function addInstance(geometry, material, m, tint = null, shadow = true) {
+    const key = geometry.uuid + '/' + material.uuid + '/' + shadow;
+    let b = batches.get(key); if (!b) { b = { geometry, material, matrices: [], colors: [], shadow }; batches.set(key, b); }
+    b.matrices.push(m.clone()); b.colors.push(tint);
+  }
+  function transform(x, y, z, yaw = 0, sx = 1, sy = 1, sz = 1) {
+    return matrix.compose(v.set(x, y, z), q.setFromAxisAngle(axis, yaw), s.set(sx, sy, sz)).clone();
+  }
+  function block(x, y, z, w, h, d, material = concrete, solid = false, yaw = 0, name = 'prop') {
+    authoredBlocks.push({x,y,z,w,h,d,yaw,color:material.color.getHex()});
+    if (material === concrete && (w > 2 || d > 2)) {
+      const geo = new THREE.BoxGeometry(w,h,d);
+      const pos=geo.attributes.position, nor=geo.attributes.normal, uv=geo.attributes.uv;
+      for(let i=0;i<pos.count;i++) {
+        if(Math.abs(nor.getY(i))>.5) uv.setXY(i,pos.getX(i)/2,pos.getZ(i)/2);
+        else if(Math.abs(nor.getX(i))>.5) uv.setXY(i,pos.getZ(i)/2,pos.getY(i)/2);
+        else uv.setXY(i,pos.getX(i)/2,pos.getY(i)/2);
+      }
+      addInstance(geo,material,transform(x,y,z,yaw));
+    } else addInstance(unitCube, material, transform(x, y, z, yaw, w, h, d));
+    if (solid) {
+      const dx = Math.abs(Math.cos(yaw)) * w / 2 + Math.abs(Math.sin(yaw)) * d / 2;
+      const dz = Math.abs(Math.sin(yaw)) * w / 2 + Math.abs(Math.cos(yaw)) * d / 2;
+      collider(x - dx, x + dx, z - dz, z + dz, y - h / 2, y + h / 2, name);
+    }
+  }
+  function module(kit, name, x, y, z, yaw = 0, tint = null, scale = 1, lean = 0, solid = false) {
+    const source = assets[kit].getObjectByName(name);
+    if (!source) throw new Error(`Missing district module ${kit}/${name}`);
+    source.updateWorldMatrix(true, true);
+    const inverse = new THREE.Matrix4().copy(source.matrixWorld).invert();
+    const world = transform(x, y, z, yaw, scale, scale, scale);
+    if (lean) world.multiply(new THREE.Matrix4().makeRotationX(lean));
+    const placedBounds = solid ? new THREE.Box3() : null;
+    source.traverse(mesh => {
+      if (!mesh.isMesh) return;
+      const relative = new THREE.Matrix4().multiplyMatrices(inverse, mesh.matrixWorld);
+      const result = new THREE.Matrix4().multiplyMatrices(world, relative);
+      addInstance(mesh.geometry, mesh.material, result, tint);
+      if (placedBounds) {
+        if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
+        placedBounds.union(mesh.geometry.boundingBox.clone().applyMatrix4(result));
+      }
+    });
+    if (placedBounds && !placedBounds.isEmpty()) {
+      const a=placedBounds.min,b=placedBounds.max;
+      collider(a.x-.035,b.x+.035,a.z-.035,b.z+.035,a.y,b.y,'salvaged '+name);
+    }
+    placements.push({ kit, name, x, y, z, yaw, scale, lean });
+  }
+  function floor(x, z, w, d, mat, y = .018) {
+    const geo=new THREE.PlaneGeometry(w,d); if(mat===concrete){const uv=geo.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*w/2,uv.getY(i)*d/2);} const mesh = new THREE.Mesh(geo, mat); mesh.rotation.x = -Math.PI / 2; mesh.position.set(x, y, z); mesh.receiveShadow = true; root.add(mesh); return mesh;
+  }
+  floor(0, 0, 84, 84, asphalt, -.025);
+  // Flush, traversable paving with a low visual curb; no fictitious collision across entrances.
+  for (const [x, z, w, d] of [[-6.5,-12,3,42],[6.5,-12,3,42],[-19,8,22,2],[19,8,22,2],[0,17,64,2],[19,25,26,14],[-31.5,-1,5,62]]) {
+    block(x, .015, z, w, .09, d, concrete);
+  }
+  // Painted edge marks and short broken centre lines have real road proportions.
+  for (let z = -29; z < 7; z += 6) floor(0, z, .11, 2.8, fadedPaint, -.018);
+  for (const x of [-4.8, 4.8]) floor(x, -13, .08, 37, fadedPaint, -.015);
+  for (let x = -4; x <= 4; x += 1.25) floor(x, 8.4, .55, 2.5, fadedPaint, -.01);
+
+  const H = Math.PI / 2;
+  function building({ name, kit, x0, x1, z0, z1, floors = 2, tint = 0xffffff, room = null }) {
+    const h = floors * 3, color = new THREE.Color(tint);
+    const cornice = kit === 'urban' ? 'cornice_standard_standard_01' : 'cornice01_standard_standard_01';
+    const winTypes = kit === 'urban' ? ['centered_large_02','centered_double_03'] : ['centered_large_01','centered_medium_01'];
+    const sideDefs = [
+      { side:'south', count:(x1-x0)/3, yaw:Math.PI, point:i=>[x0+i*3,z0] },
+      { side:'north', count:(x1-x0)/3, yaw:0, point:i=>[x0+(i+1)*3,z1] },
+      { side:'east', count:(z1-z0)/3, yaw:H, point:i=>[x1,z0+i*3] },
+      { side:'west', count:(z1-z0)/3, yaw:-H, point:i=>[x0,z0+(i+1)*3] }
+    ];
+    for (const sd of sideDefs) for (let i=0;i<sd.count;i++) {
+      const [x,z] = sd.point(i);
+      const isRoom = room && sd.side === room.side && z0+i*3 >= room.start-.01 && z0+i*3 < room.start+6-.01;
+      for (let level=0;level<floors;level++) {
+        if (level===0 && isRoom) {
+          if (Math.abs(z0+i*3-room.start)<.01) {
+            const rz = room.side === 'east' ? room.start : room.start+6;
+            module('factory','wall_door_garage_centered_01',x,0,rz,sd.yaw,color);
+            module('factory','dado_garage_centered_01',x,.02,rz,sd.yaw,color);
+          }
+          continue;
+        }
+        const isDoor = level === 0 && i === Math.floor(sd.count/2) && (sd.side === 'east' || sd.side === 'west');
+        const type = winTypes[(level + (i%3===0?1:0))%winTypes.length];
+        const pair = isDoor ? 'door_centered_small_01' : 'window_'+type;
+        module(kit,'wall_'+pair,x,level*3,z,sd.yaw,color);
+        module(kit,pair,x,level*3,z,sd.yaw,color);
+      }
+      module(kit,'crown_standard_standard_01',x,h,z,sd.yaw,color);
+      for(let level=1;level<floors;level++) module(kit,cornice,x,level*3,z,sd.yaw,color);
+      if (!isRoom) module(kit,'dado_standard_standard_01',x,.015,z,sd.yaw,color);
+      if (i % 2 === 0) for(let level=0;level<floors;level++) module(kit,'wall_pier_standard_01',x,level*3,z,sd.yaw,color);
+    }
+    // Complete roof caps, wall thickness and enclosed backs. There are no floating facade sheets.
+    block((x0+x1)/2,h-.07,(z0+z1)/2,x1-x0,.2,z1-z0,roofMat);
+    if (!room) collider(x0,x1,z0,z1,0,h+.8,name);
+    else {
+      const east=room.side==='east', inner=east?x1-6:x0+6;
+      collider(east?x0:inner,east?inner:x1,z0,z1,0,h+.8,name+' rear');
+      collider(east?inner:x0,east?x1:inner,z0,room.start,0,h+.8,name+' south wing');
+      collider(east?inner:x0,east?x1:inner,room.start+6,z1,0,h+.8,name+' north wing');
+      collider(east?inner:x0,east?x1:inner,room.start,room.start+6,2.82,h+.8,name+' upper floor');
+      const face=east?x1:x0;
+      collider(face-.22,face+.22,room.start,room.start+1.45,0,3,name+' doorway jamb');
+      collider(face-.22,face+.22,room.start+4.55,room.start+6,0,3,name+' doorway jamb');
+      // The interior is a 6x6 m room, open to the street. Wall panels face into the room.
+      for(let i=0;i<2;i++) {
+        module('factory','wall_standard_standard_01',inner,0,east?room.start+i*3:room.start+(i+1)*3,east?H:-H,color);
+        const ax=east?inner+(i+1)*3:x0+(i+1)*3;
+        module('factory','wall_standard_standard_01',ax,0,room.start,0,color);
+        module('factory','wall_standard_standard_01',ax-3,0,room.start+6,Math.PI,color);
+      }
+      block(east?x1-3:x0+3,2.9,room.start+3,6,.2,6,concrete);
+      floor(east?x1-3:x0+3,room.start+3,5.9,5.9,concrete,.061);
+      block(face,.12,room.start+3,.34,.14,3.1,concrete);
+    }
+  }
+  onProgress('Assembling Mercer Street');
+  building({name:'Mercer apartments',kit:'urban',x0:-29,x1:-8,z0:-31,z1:-10,floors:3,tint:0xc8c5b4});
+  building({name:'Northside clinic',kit:'factory',x0:-23,x1:-8,z0:-7,z1:8,floors:2,tint:0xc0c9bc,room:{side:'east',start:-4}});
+  building({name:'Mercer market',kit:'factory',x0:8,x1:29,z0:-14,z1:7,floors:2,tint:0xc6b8a4,room:{side:'west',start:-2}});
+  building({name:'Service garage',kit:'factory',x0:8,x1:26,z0:-32,z1:-20,floors:2,tint:0xacaeaa,room:{side:'west',start:-29}});
+  building({name:'North watch storage',kit:'factory',x0:-29,x1:-8,z0:18,z1:30,floors:2,tint:0xb6c0bc,room:{side:'east',start:21}});
+  building({name:'Signal Nine outbuilding',kit:'factory',x0:23,x1:32,z0:20,z1:29,floors:1,tint:0xa5acaa});
+
+  // Street signs are authored text on painted enamel, never a fake facade/road texture.
+  function sign(text, sub, x,y,z,yaw,w=4,h=.75,bg='#173432',fg='#d8ddc9') {
+    const canvas=document.createElement('canvas'); canvas.width=1024;canvas.height=Math.round(1024*h/w);
+    const c=canvas.getContext('2d'); c.fillStyle=bg;c.fillRect(0,0,canvas.width,canvas.height);
+    c.strokeStyle='#859386';c.lineWidth=4;c.strokeRect(8,8,canvas.width-16,canvas.height-16);
+    c.textAlign='center';c.textBaseline='middle';c.fillStyle=fg;c.font=`600 ${sub?68:82}px Arial`;
+    c.fillText(text,512,sub?canvas.height*.38:canvas.height*.5,960);
+    if(sub){c.font='26px Arial';c.fillStyle='#9faea7';c.fillText(sub,512,canvas.height*.76,930);}
+    const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
+    const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:tex,roughness:.77,metalness:.12}));
+    mesh.position.set(x,y,z);mesh.rotation.y=yaw;root.add(mesh);
+    block(x-Math.sin(yaw)*.04,y,z-Math.cos(yaw)*.04,w,h,.09,steel,false,yaw);
+  }
+  sign('NORTHSIDE CLINIC','URGENT CARE  •  ENTRANCE',-7.74,3.42,-1,H,5.6,.95,'#d4d7c8','#254d44');
+  sign('MERCER MARKET','GROCERIES  /  DELIVERY BAY',7.74,3.42,1,-H,5.6,.95,'#4c392e','#dfd4b5');
+  sign('MERCER MOTOR WORKS','SERVICE  •  PARTS  •  REPAIRS',7.73,3.37,-26,-H,5.8,.9);
+  sign('NORTH WATCH','EQUIPMENT STORAGE',-7.74,3.4,24,H,5.4,.9,'#343e48','#dbdcd2');
+  sign('MERCER ST.','DISTRICT 09',-7.7,2.6,6.4,H,2.4,.6);
+  sign('SIGNAL NINE','EMERGENCY ASSEMBLY POINT',19.8,2.2,30.82,Math.PI,5.3,.95,'#214842','#d9e1cc');
+  sign('EVACUATION →','KEEP THIS ROUTE CLEAR',7.7,1.75,7,-H,2.8,.65,'#a39a73','#202c29');
+  sign('QUARANTINE','NO THROUGH ROAD',-.2,1.65,-32.6,0,3.5,.8,'#9c8c61','#242a26');
+
+  // Fire escapes are assembled as actual platforms and rails against the apartment facade.
+  for(const z of [-24,-15]) for(const y of [3.9,6.9]) {
+    module('escape','modular_fire_escape_platform_middle',-7.4,y,z,H,null,.83);
+    module('escape','modular_fire_escape_railing_middle',-7.4,y+.74,z,H,null,.83);
+  }
+  module('escape','modular_fire_escape_stairs',-7.45,5.45,-23.7,H,null,.74);
+  module('escape','modular_fire_escape_ladder_bottom',-7.35,5.1,-14.7,H,null,.72);
+  // Anything below head height on the escape is represented by collision.
+  collider(-8,-6.85,-15.05,-14.35,1.8,7.3,'raised fire escape ladder');
+
+  function fenceLine(x0,z0,x1,z1) {
+    const length=Math.hypot(x1-x0,z1-z0),count=Math.round(length/2),dx=(x1-x0)/count,dz=(z1-z0)/count;
+    const yaw=Math.atan2(-dz,dx); // local -X points from the segment end back to the start
+    for(let i=1;i<=count;i++) module('fence','modular_chainlink_fence_double',x0+dx*i,0,z0+dz*i,yaw);
+    for(let i=0;i<=count;i++) module('fence','modular_chainlink_fence_post',x0+dx*i,0,z0+dz*i,0);
+    collider(Math.min(x0,x1)-.09,Math.max(x0,x1)+.09,Math.min(z0,z1)-.09,Math.max(z0,z1)+.09,0,2.53,'chainlink fence');
+  }
+  fenceLine(8,31,32,31); fenceLine(33,17,33,31); fenceLine(8,18,8,27);
+  // The court has an obvious 3 m entrance at its southwest corner and an open northern extraction lane.
+  fenceLine(11,17,21,17);
+  // Beyond the district buildings, low masonry closes the map; no redundant high-cost fence layers.
+
+  function barrier(x,z,yaw=0,scale=1,lift=0) {
+    const name=assets.barrier.children[0].name;
+    module('barrier',name,x,.015+lift,z,yaw,null,scale);
+    const dx=(Math.abs(Math.cos(yaw))*.78+Math.abs(Math.sin(yaw))*.35)*scale;
+    const dz=(Math.abs(Math.sin(yaw))*.78+Math.abs(Math.cos(yaw))*.35)*scale;
+    collider(x-dx,x+dx,z-dz,z+dz,lift,lift+.85*scale,'concrete road barrier');
+  }
+  for(const [x,z,r] of [[-2.7,-15,.05],[1.2,-10,-.18],[-1.8,5,.07],[1.8,12,-.1],[11.6,18.2,.08],[15.5,22.4,.14],[20.6,18.4,1.57],[-11,13,-.1],[-3,-31.8,0],[3,-31.8,0]]) barrier(x,z,r);
+
+  const postGeom=new THREE.CylinderGeometry(.047,.075,1,10),boltGeom=new THREE.CylinderGeometry(.012,.012,1,6);
+  function pole(x,z,y=6) {
+    addInstance(postGeom,steel,transform(x,y/2,z,0,1,y,1));collider(x-.09,x+.09,z-.09,z+.09,0,y,'street lamp');
+    block(x+.55,y-.1,z,1.15,.065,.09,steel);block(x+1.08,y-.15,z,.46,.13,.3,steel);
+    block(x+1.08,y-.223,z,.37,.025,.23,warm);
+  }
+  for(const [x,z]of[[-5.8,-23],[5.8,-5],[-5.8,12],[23,17.8]]) pole(x,z);
+  function practical(x,y,z,color,intensity,distance) { const l=new THREE.PointLight(color,intensity,distance,2);l.position.set(x,y,z);root.add(l);lights.push(l); }
+  practical(-7.15,2.65,-1,0xffd393,17,11);practical(10,2.5,-26,0xe2b976,10,9);practical(20.8,4.7,25,0xffd6a0,36,18);practical(11,2.5,1,0xe3c88c,8,8);
+  // Warm working fixtures lead the eye from the clinic entrance to the radio assembly point.
+  block(-7.77,2.8,-1,.15,.14,1.15,steel);
+  block(-7.67,2.77,-1,.03,.07,.94,warm);
+  pole(20.8,25,4.9);
+  // Three deliberate traces of interrupted work, made from the actual licensed kit meshes.
+  // Clinic staff removed a damaged door; a window frame lies beside the temporary entrance.
+  module('factory','door_centered_small_01',-7.16,.11,-7.1,H,null,1,-.22,true);
+  module('factory','window_centered_medium_01',-5.3,.15,5.4,0,null,1,-1.4,true);
+  // A spare roller shutter is staged against the garage, clear of its open service bay.
+  module('factory','door_garage_centered_01',7.08,.15,-27.2,-H,null,1,-.15,true);
+  // The evacuation crew stacked barriers and moved one fence section against the radio building.
+  barrier(18.8,20.3,.05);barrier(18.84,20.32,.03,1,.79);
+  module('fence','modular_chainlink_fence_double',21.7,.04,26.1,H,null,1,.43,true);
+  module('fence','modular_chainlink_fence_post',21.7,.04,26.1,H,null,1,.43,true);
+  module('fence','modular_chainlink_fence_post',21.7,.04,28.1,H,null,1,.43,true);
+  // Compact room dressing: open-sided shelving and benches have matching simple collision.
+  function shelf(x,z,yaw=0) {
+    for(const yy of[.18,.85,1.5]) block(x,yy,z,1.7,.055,.5,steel,false,yaw);
+    for(const xx of[-.78,.78])for(const zz of[-.21,.21]) {
+      const px=x+Math.cos(yaw)*xx+Math.sin(yaw)*zz,pz=z-Math.sin(yaw)*xx+Math.cos(yaw)*zz;
+      addInstance(boltGeom,steel,transform(px,.8,pz,0,1,1.6,1));
+    }
+    const dx=Math.abs(Math.cos(yaw))*.88+Math.abs(Math.sin(yaw))*.3,dz=Math.abs(Math.sin(yaw))*.88+Math.abs(Math.cos(yaw))*.3;
+    collider(x-dx,x+dx,z-dz,z+dz,0,1.55,'metal storage shelf');
+  }
+  shelf(-13.2,-2.7,H);shelf(13.1,2.5,H);shelf(13.1,-27.7,H);shelf(-13.1,25.6,H);
+  function pallet(x,z,yaw=0) {
+    for(let i=0;i<5;i++) block(x+(i-2)*.22,.11,z,.18,.07,.95,timber,false,yaw);
+    for(const zz of[-.36,.36])block(x,.06,z+zz,1.08,.08,.11,timber,false,yaw);
+    // Low pallet is still an obstacle because the controller does not have a step-up animation.
+    collider(x-.58,x+.58,z-.53,z+.53,0,.16,'wood pallet');
+  }
+  pallet(29.8,-9);pallet(28.8,9.5);pallet(17,29);pallet(-25.2,-8.5);
+  // Dark drain grates follow gutters. Their shallow surface cannot trap the player.
+  for(const [x,z]of[[-4.9,-20],[4.9,-8],[-4.9,4],[5.4,14]]) {
+    block(x,-.004,z,.35,.03,.66,steel);
+    for(let i=0;i<6;i++)block(x,.014,z-.26+i*.105,.28,.012,.022,roofMat);
+  }
+  // Deliberate playable limits are visible fences, masonry backs or low industrial retaining walls.
+  for(const [x,z,w,d]of[[-34,0,.6,66],[34,0,.6,66],[0,32,68,.6]]) block(x,.65,z,w,1.3,d,concrete,true,0,'district retaining wall');
+  block(0,.65,-33.8,68,1.3,.4,concrete,true,0,'south checkpoint retaining wall');
+  // Behind the south checkpoint, stacks visually close the road without blocking the forward starting view.
+  for(const x of[-1.55,0,1.55])barrier(x,-33,0,1.15);
+
+  onProgress('Finishing district geometry');
+  let instanceCount=0,triangleCount=0;
+  for(const b of batches.values()) {
+    const mesh=new THREE.InstancedMesh(b.geometry,b.material,b.matrices.length);
+    mesh.name='District / '+(b.material.name||'authored street detail');
+    b.matrices.forEach((m,i)=>{mesh.setMatrixAt(i,m);if(b.colors.some(Boolean))mesh.setColorAt(i,b.colors[i]||new THREE.Color(0xffffff));});
+    mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;
+    mesh.castShadow=b.shadow;mesh.receiveShadow=true;mesh.computeBoundingSphere();root.add(mesh);
+    instanceCount+=b.matrices.length;triangleCount+=(b.geometry.index?b.geometry.index.count:b.geometry.attributes.position.count)/3*b.matrices.length;
+  }
+  scene.add(root);
+  const bounds={minX:-33.5,maxX:33.5,minZ:-33.5,maxZ:31.5};
+  const landmarks={clinic:{x:-11,z:-1},market:{x:11,z:1},radio:{x:20,z:24},extraction:{x:14,z:28},shotgun:{x:11,z:-26},rifle:{x:-11,z:24}};
+  const spawnPoints=[{x:-31,z:-5},{x:31,z:-17},{x:1,z:28},{x:-30,z:12},{x:29,z:15},{x:31,z:9},{x:0,z:19},{x:-5,z:-10}];
+  return {root,colliders,spawnPoints,playerStart:{x:0,z:-27,yaw:Math.PI},landmarks,bounds,lights,
+    diagnostics:{instanceCount,triangleCount,drawBatches:batches.size,placements,authoredBlocks},
+    dispose(){scene.remove(root);}
+  };
+}
