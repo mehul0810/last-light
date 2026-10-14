@@ -1,13 +1,31 @@
 {
-  "candidate": "Last Light R5 recovered candidate",
-  "built": "2026-10-10",
-  "baseline": "Recovered persisted R1; not byte-identical lost R4",
-  "verification": "CPU real-asset tests and offline hand renders; browser visual/play QA pending",
+  "candidate": "Last Light Chapter 1 review build",
+  "baseline_archive_sha256": "cf5ac0c3d92c036ec0921557d3334c708d3e029627772f78de1fd6158a5a6e61",
   "files": [
     {
+      "path": ".gitignore",
+      "bytes": 86,
+      "sha256": "fdffbcb06464e5120b55dc85e233ac486f214f2bc70b83596a12fdfa6e130aaa"
+    },
+    {
       "path": "ASSET_CREDITS.md",
-      "bytes": 3150,
-      "sha256": "1070291bac19a8f470823ef917ceb6258ca8a964b106b37cfe9369d874126cbc"
+      "bytes": 3545,
+      "sha256": "3362e4254502adf8e486f40f9f7b043947425b98a1fe4332eb8ebdd51cd0faad"
+    },
+    {
+      "path": "PROVENANCE.md",
+      "bytes": 1847,
+      "sha256": "ce54fa4bafb074a09f4cf92d467f618ffeeb5f1ed4e9762774f6040bb491d921"
+    },
+    {
+      "path": "QA.md",
+      "bytes": 6363,
+      "sha256": "3593c0f0af2a7dd1360a80790817db166fb6e6a84aa47b591d3271c48b1da1ad"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3718,
+      "sha256": "b925e513fac808876eee17537acd142631491e74add41dda50ca50b055d0fdda"
     },
     {
       "path": "assets/environment/CREDITS.txt",
@@ -990,29 +1008,59 @@
       "sha256": "c32657809b4a8b694ac3c00fef1d739e43ef1b2bfa7f8c9839f058b7d133b722"
     },
     {
+      "path": "chapter.js",
+      "bytes": 1670,
+      "sha256": "37e0ea1785072abf79ef0dcbe68fd15a8eb27138deec5f4b447ec2f7ed89a040"
+    },
+    {
       "path": "environment.js",
-      "bytes": 20962,
-      "sha256": "e4fc3746fdef90f7b3cdaa6e93e69c26181e9f939911e9b4fb6c9f3d4ca69fe9"
+      "bytes": 23824,
+      "sha256": "ac2cd78883642f168dd45e63d4f3bbc64c8e857cc21fde55ad720475934ff0a1"
     },
     {
       "path": "game.js",
-      "bytes": 57739,
-      "sha256": "b8d0b5c5f5f54bae06b518e6d5050adfd1b6758b748089531d8087988cd859fc"
+      "bytes": 65725,
+      "sha256": "bba7ddecd8914371b2fbd41288eda125e5a24c6f27dec8d25229edacdbced035"
     },
     {
       "path": "index.html",
-      "bytes": 3620,
-      "sha256": "32dbab72e445427da527fe04b534761938e17bc371b1f04103a0aaec776d6997"
+      "bytes": 3780,
+      "sha256": "4cbd0b31e504fccfa53af0d54f521c597ff6e9d5d6423638eb20bed222efdff3"
+    },
+    {
+      "path": "inventory.js",
+      "bytes": 2614,
+      "sha256": "5a6d27d15e58acd05f23f3ea78e9b1bf925c3f0113932cd5cef6420a9fa07b1f"
+    },
+    {
+      "path": "package.json",
+      "bytes": 352,
+      "sha256": "8489dbc97e88c3aa1d4aca5befa6c258e1ee726dc2aa858dfa310c4637d1d060"
     },
     {
       "path": "style.css",
-      "bytes": 8045,
-      "sha256": "d30c5fe0791f4fe4e2e349bb2ee41be4b3f3cf3cdc60f79158e381c9eb506726"
+      "bytes": 8765,
+      "sha256": "351d02bb521ed81f25e284d4e94529a22fb133e78d3d7b628deee52275baf6a2"
+    },
+    {
+      "path": "tests/survival.test.js",
+      "bytes": 3286,
+      "sha256": "8dffddbf3892e46761fe50a7b5d9b76d9bbe8a7f286eb2e083a7fb05183bfd32"
     },
     {
       "path": "texture-policy.js",
       "bytes": 3539,
       "sha256": "c7e21b4a6da1e252c5c34cbb3c72a65fc548ad8debbf3faebf1cc8c1e600a821"
+    },
+    {
+      "path": "tools/manifest.py",
+      "bytes": 1286,
+      "sha256": "b00a3aad8e570a06d93a3274dad0b53d74b8177bd2d93fbfa5354d854ae584d3"
+    },
+    {
+      "path": "tools/serve.py",
+      "bytes": 733,
+      "sha256": "ff5e9603326fa252615abb2ad25c0a3245d3781ec42c86488ac151661fed266e"
     },
     {
       "path": "vendor/BufferGeometryUtils.js",

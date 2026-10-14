@@ -1,0 +1,36 @@
+# Chapter 1 review evidence — 14 October 2026
+
+## Environment and method
+
+MacBook Pro, Apple M1 Max, 32 GB memory. Isolated Playwright-controlled Chrome session, reported user agent HeadlessChrome 155.0.0.0, viewport 1440 × 900. Standard render quality and Standard textures for the chapter playthrough. All game assets served over loopback; existing user tabs were not operated. No teleport, invulnerability, forced progression, inventory injection or enemy-state mutation was used. Automation used actual keyboard, mouse and visible UI interactions; read-only diagnostics supplied position, health, enemy state and frame timing.
+
+## Observed passes
+
+- Exact R5 ZIP SHA-256 verified, safe archive extraction, all 207 baseline manifest entries matched. Baseline remains the initial Git commit.
+- The final repository checkout was replayed after the quest-priority fix with assertions at every stage, using the Hardened upgrade through the visible UI. It reached round 5 victory with three kills, 19 health, an empty backpack and no console errors; rolling FPS was 60.00 over 600 recent frames.
+- Required local models and textures loaded. Low, High and Standard selected through the settings UI and reloaded successfully; each reported its intended tier, 59 compatible texture signatures, four duplicate texture releases, and no final-page console errors. Standard was restored.
+- WASD walking and arrow-key camera turning worked. The player moved from the start through clinic and market doorways and into the watch post and radio yard. A diagonal shortcut met the market doorway jamb and stopped; routing through the opening worked.
+- All five journey rounds completed through held E interactions: clinic fuse, market battery, watch-post frequency, 35-second radio defence and river-gate extraction. Victory reported four infected eliminated, survivor level 3 and 1m 50s simulation time. No victory could occur before the required sequence in the chapter logic tests.
+- During the radio defence, actual rifle aim/fire and reload inputs killed four infected. Enemy pursuit, walk, attack, damage and death states were observed. An unattended earlier run died at zero health during defence; a fresh run reset chapter and inventory state.
+- A medical kit was used during combat. Food subsequently restored health from 66 to 91 and left the backpack empty after both consumables were used.
+- Rifle pickup entered storage at 8/12 load. Equipping it moved the weapon to primary and reduced storage to 3/12, while secondary and tertiary remained intact. Food was dropped, then gathered again; it re-entered storage as a new item.
+- A backpack at 8/12 rejected the five-unit shotgun. Using an ammunition bundle reduced storage to 6/12; the same world shotgun remained available, could then be gathered, and equipped primary. Pure logic tests additionally cover primary replacement, stowing, invalid categories, duplicate weapons, full-pack failure and exact consumable weight changes.
+- Shotgun firing consumed two shells and per-shell reload restored 4/18 to 6/16. Pistol firing/reload restored 1/36 to 2/35. Right-click aim views and hip views were captured. The initially pale shotgun stock was revised with original runtime wood and steel maps and re-rendered.
+- Crowbar contact killed one approaching zombie in a separate run, with health 83 and stamina about 65 afterward. A swing outside range consumed stamina but did not damage the distant enemy.
+- Two aimed pistol shots toward an occluded zombie behind the solid garage wall left its health at 105. Diagnostics confirmed the target was occluded.
+- A simulated window blur during held movement paused the run and cleared input. This was an intentional focus-loss test in the isolated page, not an interruption caused by the user's browser activity.
+- Empty equipped slots were tested: stowed pistol/crowbar left safe empty hands; fire/reload consumed nothing, and equipping the stored crowbar restored its active slot.
+- The final route check exposed nearby supply pickups taking priority over quest interactions. Available quest interactions now take precedence within reach and line of sight.
+- The victory screen's restart button returned to a fresh run. Pause/notes keep the simulation stopped; closing notes resumes gameplay. Texture selection explicitly applies on the next reload and ends the current run.
+
+## Performance observations
+
+Rolling frame-time averages during movement and the active defence were approximately **58.9–60.0 FPS** on this Mac/session. One 600-frame sample reported 16.5–16.8 ms frame intervals. The opening street reported about 589k rendered triangles and 137 draw calls; an interior view reported about 396k triangles and 49 calls. These are browser-frame and Three.js counters, not GPU profiling or a supported-device guarantee. Headless browser scheduling and this strong GPU limit generalization; mobile, integrated GPUs and prolonged high-tier play need separate measurements.
+
+## Visual assessment and limits
+
+The revision preserves real textured facades, asphalt, rigged hands and the licensed zombie, then adds cool dusk atmosphere, warm flickering emergency fires, original signs, modest masonry debris, ration/ammunition dressing, star muzzle flashes and richer impacts. It keeps an urban zombie evacuation journey rather than the reference's fantasy arena.
+
+The retained zombie is an older mobile character with one base appearance. Reload gestures remain abbreviated; there is no articulated magazine/shell handling mechanism. Shotgun geometry remains visibly low-poly despite its improved material pass. Sky and fires are authored gradients/sprites, with no volumetric smoke or full weather system. Mara is represented through story messages and the evacuation objective, not a voiced companion or cinematic NPC. No persistent saves or Chapter 2 content are included. These are review-build limits, not hidden production-quality claims.
+
+Screenshots are supplied separately from source in the task's `output/playwright` folder: baseline and revised street, backpack/equipment, full-pack rejection/recovery, rifle/shotgun/melee views, occlusion test, death and Chapter 1 completion. Browser console and action evidence remain in the local QA transcript. CI is not configured; this review uses local automated source/content checks and real browser play QA.

@@ -1,0 +1,14 @@
+{
+  "name": "last-light",
+  "version": "0.6.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node --check game.js && node --check environment.js && node --check inventory.js && node --check chapter.js",
+    "start": "python3 tools/serve.py"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

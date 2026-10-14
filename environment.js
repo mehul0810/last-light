@@ -286,6 +286,32 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   // Behind the south checkpoint, stacks visually close the road without blocking the forward starting view.
   for(const x of[-1.55,0,1.55])barrier(x,-33,0,1.15);
 
+  // Original outbreak wayfinding and warm emergency fires. Existing licensed facade
+  // meshes and PBR surfaces remain the architectural foundation.
+  const animatedFires=[];
+  function sign(text,sub,x,y,z,yaw=0){
+    const c=document.createElement('canvas');c.width=512;c.height=192;const ctx=c.getContext('2d');
+    ctx.fillStyle='#202e33';ctx.fillRect(0,0,512,192);ctx.strokeStyle='#cf9d63';ctx.lineWidth=7;ctx.strokeRect(8,8,496,176);
+    ctx.fillStyle='#eee2c7';ctx.font='bold 34px sans-serif';ctx.fillText(text,24,78);ctx.font='19px sans-serif';ctx.fillStyle='#d2b488';ctx.fillText(sub,24,132);
+    const map=new THREE.CanvasTexture(c);map.colorSpace=THREE.SRGBColorSpace;
+    const board=new THREE.Mesh(new THREE.PlaneGeometry(1.9,.72),new THREE.MeshStandardMaterial({map,roughness:.9,emissive:0xffffff,emissiveMap:map,emissiveIntensity:.17,side:THREE.DoubleSide}));board.position.set(x,y,z);board.rotation.y=yaw;root.add(board);
+  }
+  sign('NORTHSIDE CLINIC','EMERGENCY SUPPLIES →',-7.7,2.3,-3.9,H);
+  sign('MERCER MARKET','NO ENTRY AFTER CURFEW',7.7,2.4,3.6,-H);
+  sign('SIGNAL NINE','RIVER GATE / NORTH',22.8,2.3,22.5,-H);
+  function emergencyFire(x,z){
+    const bin=new THREE.Mesh(new THREE.CylinderGeometry(.24,.28,.62,14),steel);bin.position.set(x,.31,z);bin.castShadow=true;root.add(bin);collider(x-.29,x+.29,z-.29,z+.29,0,.65,'burn barrel');
+    const c=document.createElement('canvas');c.width=64;c.height=128;const ctx=c.getContext('2d'),g=ctx.createRadialGradient(32,92,2,32,76,54);g.addColorStop(0,'#fff4c6');g.addColorStop(.22,'#ffc45b');g.addColorStop(.52,'#e7661ab0');g.addColorStop(1,'#cf371000');ctx.fillStyle=g;ctx.fillRect(0,0,64,128);
+    const map=new THREE.CanvasTexture(c);map.colorSpace=THREE.SRGBColorSpace;const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map,color:0xffcc82,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));sprite.position.set(x,1,z);sprite.scale.set(.7,1.15,1);root.add(sprite);
+    const light=new THREE.PointLight(0xff923d,16,12,2);light.position.set(x,1.15,z);root.add(light);lights.push(light);animatedFires.push({sprite,light,phase:x+z});
+  }
+  emergencyFire(-5.7,-17);emergencyFire(5.8,5);emergencyFire(17.7,25.6);
+  // Small irregular masonry fragments use the retained concrete PBR maps. They
+  // stay beneath the foot plane and never form invisible blocking volumes.
+  const rubbleGeometry=new THREE.DodecahedronGeometry(1,0);
+  for(let i=0;i<52;i++){const side=i%2?-1:1,x=side*(5.15+(i%5)*.12),z=-22+(i*7%43),size=.08+(i%4)*.025;addInstance(rubbleGeometry,concrete,transform(x,.035,z,i*.79,size,size*.5,size*1.3));}
+  let ambienceTime=0;
+  function update(dt){ambienceTime+=dt;for(const f of animatedFires){const flicker=.83+Math.sin(ambienceTime*11+f.phase)*.09+Math.sin(ambienceTime*17+f.phase)*.06;f.light.intensity=16*flicker;f.sprite.scale.y=1.1*flicker;}}
   onProgress('Finishing district geometry');
   let instanceCount=0,triangleCount=0;
   for(const b of batches.values()) {
@@ -300,7 +326,7 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   const bounds={minX:-33.5,maxX:33.5,minZ:-33.5,maxZ:31.5};
   const landmarks={clinic:{x:-11,z:-1},market:{x:11,z:1},radio:{x:20,z:24},extraction:{x:14,z:28},shotgun:{x:11,z:-26},rifle:{x:-11,z:24}};
   const spawnPoints=[{x:-31,z:-5},{x:31,z:-17},{x:1,z:28},{x:-30,z:12},{x:29,z:15},{x:31,z:9},{x:0,z:19},{x:-5,z:-10}];
-  return {root,colliders,spawnPoints,playerStart:{x:0,z:-27,yaw:Math.PI},landmarks,bounds,lights,
+  return {root,colliders,spawnPoints,playerStart:{x:0,z:-27,yaw:Math.PI},landmarks,bounds,lights,update,
     diagnostics:{instanceCount,triangleCount,drawBatches:batches.size,placements,authoredBlocks},
     dispose(){scene.remove(root);}
   };
