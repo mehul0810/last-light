@@ -18,14 +18,19 @@
       "sha256": "3362e4254502adf8e486f40f9f7b043947425b98a1fe4332eb8ebdd51cd0faad"
     },
     {
+      "path": "DEPLOYMENTS.json",
+      "bytes": 1180,
+      "sha256": "5bacef1ae27dedae811a7214fb4888872e89e3f9c0862e0445aa297f98d1752e"
+    },
+    {
       "path": "PROVENANCE.md",
       "bytes": 1847,
       "sha256": "ce54fa4bafb074a09f4cf92d467f618ffeeb5f1ed4e9762774f6040bb491d921"
     },
     {
       "path": "QA.md",
-      "bytes": 7300,
-      "sha256": "84dfd24527ec22cf523894fecbbf68ea65e19acdce2c5bcded7cf369a892cf9c"
+      "bytes": 8241,
+      "sha256": "763e3973d4fb4507f1dcd804be33ea37c1baedb2255d557ba94c45ff986ab7a4"
     },
     {
       "path": "README.md",
