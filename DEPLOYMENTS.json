@@ -1,5 +1,5 @@
 {
-  "current": "0.7.1",
+  "current": "0.7.2",
   "releases": [
     {
       "release": "0.7.0",
@@ -59,6 +59,38 @@
         "moderate": 7,
         "low": 0,
         "review": "DEPENDENCY-REVIEW.md"
+      }
+    },
+    {
+      "release": "0.7.2",
+      "siteVersion": 5,
+      "projectId": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
+      "versionId": "appgprj_6ac92b328c6c819197ecc4107bfd97cd~appgver_1ca1099dfdf88191bf448a3e46686d63",
+      "deploymentId": "appgdep_6acf4324d3948191bfc6a1709a812ca4",
+      "status": "succeeded",
+      "url": "https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site",
+      "publishedAt": "2026-10-14T08:54:06.010898+00:00",
+      "githubCommit": "999a3f0268dac297eb8e73ce52eab82171ecdf17",
+      "githubTag": "v0.7.2",
+      "siteSourceCommit": "fbe85f7938785867bdd1205a3740104491e72011",
+      "packagedArchiveSha256": "a660023efd94e1ecb9ab3eb50e7580611f12cfd1f3a6f8909a161221909d9a6a",
+      "savedArchiveContentHash": "sha256:1889cda2d98353ced13c3e3eea2c4fb64cf2c8e0c31cc17fae4a5663911498ae",
+      "accessPolicyRevision": 1,
+      "audience": "owner-private",
+      "rollbackSiteVersion": 2,
+      "verification": {
+        "tests": 8,
+        "build": "passed",
+        "localIndependentSessions": "passed",
+        "localServerRestart": "passed",
+        "bestScoreRetention": "passed",
+        "syntheticCleanup": "passed",
+        "mobileViewport": "390\u00d7844, margins and basic touch fire/pause passed",
+        "nativeDeployment": "succeeded; exact source and Site v5 verified",
+        "hostedOwnerSession": "required; unauthenticated browser returns 401",
+        "physicalCrossDevice": "not verified",
+        "fullPhysicalMobileGameplay": "not verified",
+        "scoring": "prototype; client-reported metrics remain forgeable"
       }
     }
   ]
