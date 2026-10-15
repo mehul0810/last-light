@@ -68,7 +68,7 @@ export function updateSurvivor(a,dt,{world,nav,shelters,threats,actors,operateDo
   if(a.think<=0){a.think=.25;let closest=null,best=11;
     for(const t of threats){if(t.dead)continue;const pos=t.position||t.root.position,d=distance(p,pos);if(d<best&&world.visible({x:p.x,y:1.35,z:p.z},{x:pos.x,y:1.1,z:pos.z})){best=d;closest=pos;}}
     if(closest){a.fear=7;a.threat={x:closest.x,z:closest.z};if(a.stage==='hide'&&best<4){a.stage='exit';a.avoidShelter=a.shelter;}}
-    if(!a.shelter){const ranked=shelters.map(s=>({s,cost:distance(p,s.approach)+actors.filter(o=>o!==a&&o.person.alive&&o.shelter===s).length*7+(actors.filter(o=>o!==a&&o.person.alive&&o.shelter===s).length>=4?100:0)+(a.avoidShelter===s?75:0)+(a.threat&&distance(s.approach,a.threat)<3?25:0)})).sort((a,b)=>a.cost-b.cost);a.shelter=ranked[0]?.s;const taken=new Set(actors.filter(o=>o!==a&&o.shelter===a.shelter).map(o=>o.hideSlot));a.hideSlot=[0,1,2,3].find(i=>!taken.has(i))??a.index%4;a.stage='approach';}
+    if(!a.shelter){const ranked=shelters.filter(s=>!s.door.jammed).map(s=>({s,cost:distance(p,s.approach)+actors.filter(o=>o!==a&&o.person.alive&&o.shelter===s).length*7+(actors.filter(o=>o!==a&&o.person.alive&&o.shelter===s).length>=(s.capacity||4)?100:0)+(a.avoidShelter===s?75:0)+(a.threat&&distance(s.approach,a.threat)<3?25:0)})).sort((a,b)=>a.cost-b.cost);a.shelter=ranked[0]?.s;const taken=new Set(actors.filter(o=>o!==a&&o.shelter===a.shelter).map(o=>o.hideSlot));a.hideSlot=Array.from({length:a.shelter?.capacity||4},(_,i)=>(a.shelter?.capacity||4)-1-i).find(i=>!taken.has(i))??a.index%4;a.stage='approach';}
   }
   const s=a.shelter;if(!s)return;
   let target=s.approach;
@@ -78,9 +78,14 @@ export function updateSurvivor(a,dt,{world,nav,shelters,threats,actors,operateDo
   if(a.stage==='enter'){target=s.entry;if(!s.door.open&&distance(p,s.door.position)<2.4)operateDoor(s.door,true);if(distance(p,s.entry)<.65)a.stage='hide';}
   if(a.stage==='exit'){target=s.entry;if(distance(p,s.entry)<.75){operateDoor(s.door,true);a.stage='exitDoor';}}
   if(a.stage==='exitDoor'){target=s.approach;if(!s.door.open&&distance(p,s.door.position)<2.4)operateDoor(s.door,true);if(distance(p,s.approach)<.65){a.shelter=null;a.path=[];return;}}
-  if(a.stage==='hide'){target={x:s.entry.x+s.direction*(1.2+a.hideSlot*.72),y:0,z:s.hide.z};if(!s.door.open&&!inside){a.stage='approach';a.path=[];return;}
+  let waiting=false;
+  if(a.stage==='hide'){target={x:s.entry.x+s.direction*(.35+a.hideSlot*.68),y:0,z:s.hide.z};if(!s.door.open&&!inside){a.stage='approach';a.path=[];return;}
     if(inside&&s.door.open)operateDoor(s.door,false);
-    if(distance(p,target)<.24){a.state=a.person.infection>0?'wounded':'hide';a.speed=0;return;}}
+    // Fill the deepest assigned spots first so resting people never seal the narrow nook entrance.
+    waiting=actors.some(o=>o!==a&&o.person.alive&&o.shelter===s&&o.hideSlot>a.hideSlot&&o.state!=='hide');
+    if(waiting)target={x:s.entry.x+s.direction*(1.5+(a.hideSlot%3)*.75),y:0,z:s.entry.z-1+(a.hideSlot%2)*.7};
+    if(waiting&&distance(p,target)<.3){a.state='waiting';a.speed=0;return;}
+    if(!waiting&&distance(p,target)<.24){a.state=a.person.infection>0?'wounded':'hide';a.speed=0;return;}}
   a.state=a.fear>0?'flee':a.person.infection>0?'wounded':'walk';a.speed=a.person.kind==='animal'?(a.fear?3.6:1.8):(a.fear?3.15:1.65);if(a.person.infection>0)a.speed*=.7;
   a.pathTimer=(a.pathTimer||0)-dt;const blocked=!world.routeClear(p,target,.26);
   if(blocked){if(a.pathTimer<=0){a.path=nav.path(p,target);a.pathTimer=.9;}while(a.path?.length&&distance(p,a.path[0])<.35)a.path.shift();if(!a.path?.length){a.speed=0;return;}target=a.path[0];}

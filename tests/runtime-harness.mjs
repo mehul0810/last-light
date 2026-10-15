@@ -8,13 +8,14 @@ import {Backpack,ITEMS} from '../inventory.js';
 import {ChapterOne,ROUNDS} from '../chapter.js';
 import {Outbreak} from '../outbreak.js';
 import * as sim from '../survival-sim.js';
+import * as run from '../run-director.js';
 import {createCharacterFactory,createKnife} from '../characters.js';
 import {createRevolver,missionPanel,MissionMap} from '../survival-features.js';
 register('./three-loader.mjs',import.meta.url);
 const {GLTFLoader:RealLoader}=await import('../vendor/GLTFLoader.js');
 const {clone:cloneSkeleton}=await import('../vendor/SkeletonUtils.js');
 const root=new URL('../',import.meta.url),noop=()=>{};
-export async function harness({touch=false}={}){
+export async function harness({touch=false,seed=0}={}){
  const manifest=JSON.parse(await readFile(new URL('assets/texture-manifest.json',root),'utf8'));
  const listeners={},elements=new Map(),errors=[],assetPaths=new Set();
  const canvasContext=new Proxy({createLinearGradient:()=>({addColorStop:noop}),createRadialGradient:()=>({addColorStop:noop}),createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)})},{get:(o,k)=>k in o?o[k]:noop,set:(o,k,v)=>(o[k]=v,true)});
@@ -27,12 +28,12 @@ export async function harness({touch=false}={}){
  class WebGLRenderer {constructor(){this.shadowMap={};this.info={render:{calls:0,triangles:0}};}setPixelRatio(){}setSize(){}render(){}dispose(){}}
  class PMREMGenerator {fromEquirectangular(){return {texture:new Three.Texture(),dispose:noop};}dispose(){}}
  const THREE={...Three,TextureLoader,WebGLRenderer,PMREMGenerator};
- const imports={THREE,GLTFLoader:Loader,cloneSkeleton,buildDistrict,Backpack,ITEMS,ChapterOne,ROUNDS,Outbreak,...sim,createCharacterFactory,createKnife,createRevolver,missionPanel,MissionMap,
+ const imports={THREE,GLTFLoader:Loader,cloneSkeleton,buildDistrict,Backpack,ITEMS,ChapterOne,ROUNDS,Outbreak,...sim,...run,createCharacterFactory,createKnife,createRevolver,missionPanel,MissionMap,
  beginRankedRun:noop,saveRankedRun:async()=>({score:0}),setupOnline:()=>noop,preferredTextureTier:()=> 'standard',saveTextureTier:()=>true,configureTextures:()=>({deduplicate:()=>({testAdapter:true}),dispose:noop}),
- window,document,matchMedia:()=>({matches:touch}),innerWidth:1280,innerHeight:720,devicePixelRatio:1,requestAnimationFrame:()=>1,cancelAnimationFrame:noop,location:{reload:noop},fetch:async url=>({ok:true,json:async()=>JSON.parse(await readFile(new URL(url,root),'utf8'))}),console:{...console,error:(...args)=>errors.push(args.map(String).join(' '))}};
+ window,document,matchMedia:()=>({matches:touch}),innerWidth:1280,innerHeight:720,devicePixelRatio:1,requestAnimationFrame:()=>1,cancelAnimationFrame:noop,location:{reload:noop,search:'?seed='+seed.toString(16)},fetch:async url=>({ok:true,json:async()=>JSON.parse(await readFile(new URL(url,root),'utf8'))}),console:{...console,error:(...args)=>errors.push(args.map(String).join(' '))}};
  let source=await readFile(new URL('game.js',root),'utf8');source=source.replace(/^import .*;\n/gm,'').replaceAll('import.meta.url',JSON.stringify(new URL('game.js',root).href)).replace('\nloadGame();','');
- source+=`\nreturn {loadGame,start,resume,simulate,fire,throwKnife,useCure,meleeStrike,updateEnemy,updateCrowd,updateProjectiles,operateDoor,braceDoor,updateInteraction,supplyDrop,collect,useStored,chooseGun,updateWeapons,finish,
- get(){return {mode,scene,district,nav,spatialWorld,motor,player,camera,keys,input,enemies,crowd,bag,chapter,outbreak,projectiles,interactions,weapons,throwingKnives,health,stamina,kills,simTime,characterFactory,crowdBatch};},
+ source+=`\nreturn {loadGame,start,resume,simulate,fire,throwKnife,useCure,meleeStrike,updateEnemy,updateCrowd,updateProjectiles,operateDoor,braceDoor,updateDirector,updateInteraction,supplyDrop,collect,useStored,chooseGun,updateWeapons,finish,
+ get(){return {mode,scene,district,nav,spatialWorld,motor,player,camera,keys,input,enemies,crowd,bag,chapter,outbreak,director,runPlan,projectiles,interactions,weapons,throwingKnives,health,stamina,kills,simTime,characterFactory,crowdBatch};},
  spawn:spawnEnemy,step(n=1){for(let i=0;i<n;i++)simulate(1/60);},
  fixture({position,hp,staminaValue,clearEnemies=false}={}){if(position){player.position.set(...position);camera.position.copy(player.position);camera.position.y+=player.eye;}if(hp!==undefined)health=hp;if(staminaValue!==undefined)stamina=staminaValue;if(clearEnemies){for(const e of enemies){scene.remove(e.root);disposeMixer(e.mixer);}enemies.length=0;}},
  aim(point){camera.lookAt(point);yaw=camera.rotation.y;pitch=camera.rotation.x;},jump,toggleCrouch,diagnostics:window.lastLightDiagnostics,stop:disposeGame};`;

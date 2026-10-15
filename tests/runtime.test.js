@@ -40,7 +40,7 @@ test('actual mission interaction dispatch completes all five rounds in sequence'
  const h=await start(),a=h.api,g=a.get();for(const d of g.district.doors)a.operateDoor(d,true);
  const interact=kind=>{const i=g.interactions.find(i=>i.kind===kind&&!i.done&&i.priority===1&&i.condition());assert.ok(i,kind);a.fixture({position:[i.position.x+.8,0,i.position.z]});g.scene.updateMatrixWorld(true);a.aim(i.object.getWorldPosition(new h.THREE.Vector3()));g.input.usePressed=true;a.updateInteraction(1/60);assert.equal(g.input.usePressed,false);};
  interact('fuse');assert.equal(g.chapter.round,1);interact('battery');assert.equal(g.chapter.round,2);interact('fuse');assert.equal(g.chapter.round,3);interact('battery');assert.equal(g.chapter.phase,'defend');
- g.chapter.tick(35,true);interact('fuse');assert.equal(g.chapter.complete,true);assert.equal(a.get().mode,'victory');finish(h);
+ g.chapter.tick(35,true);interact('fuse');assert.equal(g.chapter.complete,true);assert.equal(a.get().mode,'victory');assert.ok(h.elements.get('dialogContent').innerHTML.includes('Run 00000000'));assert.ok(h.elements.get('dialogContent').innerHTML.includes('5/5 rounds completed'));finish(h);
 });
 test('keyboard and touch handlers invoke jump, duck, throw and pause without simulation while paused',async()=>{
  for(const touch of [false,true]){const h=await start({touch}),a=h.api,g=a.get();
@@ -64,4 +64,19 @@ test('door bracing spends stamina once, delays attackers, and opening removes th
 });
 test('a missed knife produces an impact distraction at its landing point',async()=>{
  const h=await start(),a=h.api,g=a.get();a.fixture({position:[0,0,-40]});a.aim(new h.THREE.Vector3(0,.1,-35));a.throwKnife();for(let i=0;i<150;i++)a.updateProjectiles(1/60);const noise=a.diagnostics().noise;assert.ok(noise.some(n=>n.radius===12&&Math.hypot(n.position[0],n.position[2]+40)>2));finish(h);
+});
+test('every seeded blocked entrance preserves a cureable opening and a traversable hatch release',async()=>{
+ for(const seed of [1,2,3]){const h=await start({seed}),a=h.api,g=a.get(),d=g.district.doors.find(d=>d.jammed),s=g.district.shelters.find(s=>s.door===d);assert.ok(d);assert.equal(g.crowd[0].person.infection,15);assert.equal(a.operateDoor(d,true),false);
+ a.fixture({position:[s.hatch.x-s.direction,0,s.hatch.z]});g.motor.setCrouch(true);for(let i=0;i<60;i++)g.motor.step(s.direction*.05,0,1/60);assert.ok((g.player.position.x-s.hatch.x)*s.direction>.6);
+ a.fixture({position:[s.entry.x,0,s.entry.z]});const interaction=g.interactions.find(i=>i.id==='door-'+d.name);assert.equal(interaction.action(),true);assert.equal(d.jammed,false);assert.equal(d.open,true);assert.equal(d.jamBar.visible,false);finish(h);}
+});
+test('seeded evacuation avoids jammed rooms and preserves separate hiding space for fourteen actors',async()=>{
+ for(const seed of [1,2,3]){const h=await start({seed}),a=h.api,g=a.get();g.outbreak.cure(g.crowd[0].person);for(let i=0;i<4200;i++)a.updateCrowd(1/60);assert.equal(g.crowd.filter(c=>c.state==='hide').length,14,'all actors hide for seed '+seed);assert.ok(g.crowd.every(c=>!c.shelter.door.jammed));for(let i=0;i<g.crowd.length;i++)for(let j=i+1;j<g.crowd.length;j++)assert.ok(g.crowd[i].position.distanceTo(g.crowd[j].position)>.38);finish(h);}
+});
+test('the radio-round gate blocks the direct entrance while a north detour reaches both final tasks',async()=>{
+ const h=await start(),a=h.api,g=a.get();assert.equal(g.district.routeGate.visible,false);assert.ok(g.spatialWorld.routeClear({x:9.5,z:16},{x:9.5,z:18}));g.chapter.round=3;a.updateDirector(1/60);assert.equal(g.district.routeGate.visible,true);assert.equal(g.district.routeBlocker.disabled,false);assert.equal(g.spatialWorld.routeClear({x:9.5,z:16},{x:9.5,z:18}),false);
+ for(const target of [g.district.landmarks.radio,g.district.landmarks.extraction]){const path=g.nav.path({x:5,z:14},target);assert.ok(path.length>0);const north=g.nav.path({x:5,z:14},{x:6,z:28}).concat(g.nav.path({x:6,z:28},target));assert.ok(north.length>0&&north.some(p=>p.z>=27),'north detour remains traversable');for(const p of path)assert.ok(g.spatialWorld.free(p.x,p.z,.3));}finish(h);
+});
+test('refuge breathing room never stops infection or an existing pursuer',async()=>{
+ const h=await start(),a=h.api,g=a.get(),s=g.district.shelters[0];a.fixture({position:[s.hide.x,0,s.hide.z]});a.toggleCrouch();g.outbreak.biteAvatar();const e=a.spawn({x:-5,z:-1},'drifter',true),before=e.root.position.clone();a.step(120);assert.ok(g.outbreak.avatarInfection<14);assert.ok(e.root.position.distanceTo(before)>.2);assert.ok(g.director.refuges.size>0);finish(h);
 });

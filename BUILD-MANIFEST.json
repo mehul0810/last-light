@@ -18,6 +18,11 @@
       "sha256": "7ff8a30df851959144570f3051ebed6e5c350266ffe6d65d4d5759b29ad01b29"
     },
     {
+      "path": "CANDIDATE.md",
+      "bytes": 5561,
+      "sha256": "82e46147074fadc1c3b237734322f7b078c4a1554a64885e965c35eb4cb2240b"
+    },
+    {
       "path": "DEPENDENCY-REVIEW.md",
       "bytes": 1694,
       "sha256": "c3d6e076127420773b901f58c368561dc73644811ee355c1721d1da200a79939"
@@ -39,8 +44,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 8850,
-      "sha256": "b520c3562f848ded782a4cbfde333fb5854542ce9190858bfb1215427e601ef0"
+      "bytes": 9088,
+      "sha256": "d103c729534f4067262fd153017a217eaf7afd0889b004b8d1e042d16b52b5c7"
     },
     {
       "path": "RELEASES.md",
@@ -1129,18 +1134,18 @@
     },
     {
       "path": "environment.js",
-      "bytes": 26817,
-      "sha256": "8eb502f488495ab99e1542019fecede7c892fc123829770d37543cf0ac76ff0d"
+      "bytes": 27795,
+      "sha256": "1d4adbe7fe0de49bbf7552e36e9e81de6af9928d0dd35a65108734246a3331a4"
     },
     {
       "path": "game.js",
-      "bytes": 82719,
-      "sha256": "be33426f5c2164e36de42f3522f44b3bfcc2fa5ba87532110044e53b207d6f59"
+      "bytes": 85031,
+      "sha256": "84f6a8725a7e44603c1c81a19f7067d91325ab8826efd4c4ceafcd12082835c3"
     },
     {
       "path": "index.html",
-      "bytes": 4857,
-      "sha256": "784d3b81e736b670d985068c33a8e11fe30aa70429e7c3a67718f2b3dc1c3522"
+      "bytes": 4881,
+      "sha256": "a7cd417343221003fd20eb360ece2c282889a69be7f6a88ea70cad1d88997d2c"
     },
     {
       "path": "inventory.js",
@@ -1189,13 +1194,13 @@
     },
     {
       "path": "package-lock.json",
-      "bytes": 191142,
-      "sha256": "4eb9a809c8b4dfc4a20945aa65202f6d80774e7fac41f7148aeaec9a18357a80"
+      "bytes": 191166,
+      "sha256": "c01d16ed515a7198520d18ac97a31ed5a7877be3a141907d024ed05d798cba33"
     },
     {
       "path": "package.json",
-      "bytes": 1627,
-      "sha256": "6f93fc8c41094ceb6c2b5b5debb3dd349607615f9e88e2c6a38c3791cb252b29"
+      "bytes": 1671,
+      "sha256": "90debb46c4121d30a944abc4a816659cbf2c587e2ec845f9d6942a35d6e78809"
     },
     {
       "path": "postcss.config.mjs",
@@ -1224,8 +1229,13 @@
     },
     {
       "path": "release.json",
-      "bytes": 258,
-      "sha256": "f63c26e8bf4273fef96d96a1dd8e3060fe35e5f3ef60e8242feaa7d4d3243755"
+      "bytes": 249,
+      "sha256": "d463aed5a34f69d84e8206dee38050ca739bba39803c85522b69bbbbc6fb2e73"
+    },
+    {
+      "path": "run-director.js",
+      "bytes": 3104,
+      "sha256": "92e7c0431d30256a70acb26f3f46e5e4a6aec99686ed2b176d314d9ee250f7c5"
     },
     {
       "path": "scoring.js",
@@ -1309,8 +1319,8 @@
     },
     {
       "path": "survival-sim.js",
-      "bytes": 8636,
-      "sha256": "975a043a426480ec862da0df8c8bdb010efa4d713969d201288163e8947d5d5d"
+      "bytes": 9170,
+      "sha256": "355defd2e44be6d77ed70ca7146a410dcde1a4ce33bd9f07d0ae1b2c9f0a702c"
     },
     {
       "path": "tests/outbreak.test.js",
@@ -1318,14 +1328,19 @@
       "sha256": "ebe96de195ffd80091c2c2931206ab233fbeddbcbe1a60285b4695fa9a445b8e"
     },
     {
+      "path": "tests/run-director.test.js",
+      "bytes": 2289,
+      "sha256": "4e083c10ef6dc6c033b5ed13b9f7088c771a032001f29e5fd0c1c13b64afdf6e"
+    },
+    {
       "path": "tests/runtime-harness.mjs",
-      "bytes": 5663,
-      "sha256": "ec2b8f4598136f9a311c37df37c0d9473a1f25bc6fe3133f7309a8837b5b3018"
+      "bytes": 5786,
+      "sha256": "585095e74fbd1312ac01edf965c1234d859a514c00a7aef0e0d3ab6aacdca015"
     },
     {
       "path": "tests/runtime.test.js",
-      "bytes": 9560,
-      "sha256": "9d9e354bb6061f816288192ce6f47d1ade6331da33d6a5ae04eb535694172c65"
+      "bytes": 12450,
+      "sha256": "a381db4e7b4f7f7eec820315ff389c0865939a383fd137d541e5326bf880ef95"
     },
     {
       "path": "tests/scoring.test.js",
@@ -1359,8 +1374,8 @@
     },
     {
       "path": "tools/prepare-game.mjs",
-      "bytes": 541,
-      "sha256": "6a27b89849b529a04b4c82dd92426aaafbd90cc129c876ef0a5d376a01dc3e7a"
+      "bytes": 559,
+      "sha256": "fd0d780aa0b9a5939ec0c92677de20bc64781295c005d884fb48979cd46ad46e"
     },
     {
       "path": "tools/render-characters.mjs",
@@ -1374,8 +1389,8 @@
     },
     {
       "path": "tools/verify-package.mjs",
-      "bytes": 761,
-      "sha256": "881e7910a3621e955cdfbca298df533390d305da5aff52d2e454b16f48b20f8b"
+      "bytes": 779,
+      "sha256": "c513d30b8aaf76a317b832dcc2e2f6a94da25c929f162f07324cb8720bc4ce6d"
     },
     {
       "path": "tsconfig.json",

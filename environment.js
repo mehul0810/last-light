@@ -190,7 +190,7 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
       block(face+dir*4.8,.53,room.start+5.65,1.7,1.06,.46,timber,true,0,name+' hiding counter');
       block(face+dir*4.9,1.8,room.start+5.86,.9,.5,.025,fadedPaint);
       const door=doors[doors.length-1];door.integrity=3.8;
-      shelters.push({name,door,direction:dir,hatch:{x:face,z:room.start+5.27},minX:Math.min(inner,face)+.25,maxX:Math.max(inner,face)-.25,minZ:room.start+.25,maxZ:room.start+5.75,
+      shelters.push({name,door,capacity:name==='North watch storage'?4:5,direction:dir,hatch:{x:face,z:room.start+5.27},minX:Math.min(inner,face)+.25,maxX:Math.max(inner,face)-.25,minZ:room.start+.25,maxZ:room.start+5.75,
         approach:{x:face-dir*1.2,y:0,z:room.start+3},entry:{x:face+dir*1.15,y:0,z:room.start+3},hide:{x:face+dir*3.5,y:0,z:room.start+4.95}});
 
     }
@@ -341,6 +341,12 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   const noiseZones=[{x:5,z:4.8,radius:1.35},{x:6,z:-25,radius:1.2}];
   const glass=new THREE.MeshStandardMaterial({color:0x88adb1,metalness:.45,roughness:.21});
   for(const zone of noiseZones)for(let i=0;i<18;i++){const a=i*2.4,r=(i%5)*.24;block(zone.x+Math.cos(a)*r,.022,zone.z+Math.sin(a)*r,.12+(i%3)*.04,.015,.05,glass,false,a);}
+  // A toppled yard gate creates a visible round-four detour. The north lane stays open.
+  const routeGate=new THREE.Group();routeGate.name='Fallen radio-yard gate';routeGate.position.set(9.5,0,17.65);routeGate.visible=false;
+  for(const y of [.18,.65,1.12]){const beam=new THREE.Mesh(new THREE.BoxGeometry(3.2,.16,.7),timber);beam.position.y=y;beam.castShadow=true;routeGate.add(beam);}
+  for(const x of [-1.5,1.5]){const post=new THREE.Mesh(new THREE.BoxGeometry(.16,1.25,.7),steel);post.position.set(x,.625,0);post.castShadow=true;routeGate.add(post);}root.add(routeGate);
+  const routeBlocker={minX:7.9,maxX:11.1,minZ:17.3,maxZ:18,minY:0,maxY:1.25,name:'fallen radio-yard gate',disabled:true};colliders.push(routeBlocker);
+  function setPressureRound(round){const active=round>=3;if(active===routeGate.visible)return false;routeGate.visible=active;routeBlocker.disabled=!active;return true;}
   let ambienceTime=0;
   function update(dt){for(const d of doors){d.angle+=(d.target-d.angle)*Math.min(1,dt*8);d.hinge.rotation.y=d.angle;}ambienceTime+=dt;for(const f of animatedFires){const flicker=.83+Math.sin(ambienceTime*11+f.phase)*.09+Math.sin(ambienceTime*17+f.phase)*.06;f.light.intensity=16*flicker;f.sprite.scale.y=1.1*flicker;}}
   onProgress('Finishing district geometry');
@@ -357,7 +363,7 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   const bounds={minX:-33.5,maxX:33.5,minZ:-50.5,maxZ:31.5};
   const landmarks={clinic:{x:-11,z:-1},market:{x:11,z:1},radio:{x:20,z:24},extraction:{x:14,z:28},shotgun:{x:11,z:-26},rifle:{x:-11,z:24}};
   const spawnPoints=[{x:0,z:-40},{x:-31,z:-5},{x:31,z:-17},{x:1,z:28},{x:-30,z:12},{x:29,z:15},{x:31,z:9},{x:0,z:19},{x:-5,z:-10}];
-  return {root,doors,shelters,noiseZones,colliders,spawnPoints,playerStart:{x:0,z:-47,yaw:Math.PI},landmarks,bounds,lights,update,
+  return {root,doors,shelters,noiseZones,routeGate,routeBlocker,setPressureRound,colliders,spawnPoints,playerStart:{x:0,z:-47,yaw:Math.PI},landmarks,bounds,lights,update,
     diagnostics:{instanceCount,triangleCount,drawBatches:batches.size,placements,authoredBlocks},
     dispose(){scene.remove(root);}
   };
