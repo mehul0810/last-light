@@ -58,3 +58,7 @@ Original municipal sign artwork, ration label, fire gradients, projected shotgun
 
 RELEASE 0.8.0 ORIGINAL WORK
 Runtime-authored six-shot Warden revolver, Breacher shotgun drum, repair panels, hinged doors, mission-map artwork and radio emblem are original project code/geometry. The revolver uses the retained CC0 hand rig, replacing the two-shot derringer visual. The video supplied by the user informed the left-aligned title/menu and city backdrop; no video frames, Dark Veil assets, title artwork or audio are distributed.
+
+## Original 0.10.0 additions
+
+Civilian bodies, faces, clothing, dogs, field/throwing knives, joint animation, interior partitions and hiding counters are original procedural geometry authored for Last Light. Existing Three.js, environment, zombie and first-person hand licenses above remain in force. No Dark Veil source, models, textures or art were copied. The reference article informed the validation approach, not asset provenance. These civilian models are modest-poly, not photorealistic.

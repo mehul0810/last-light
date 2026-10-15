@@ -1,6 +1,6 @@
 # Last Light
 
-A local-first, single-player first-person zombie survival RPG. Chapter 1, **The Last Crossing**, follows Mara's evacuation signal through five journey rounds in Blackwater. Release 0.9.1 is published on the existing owner-private ChatGPT Site.
+A local-first, single-player first-person zombie survival RPG. Chapter 1, **The Last Crossing**, follows Mara's evacuation signal through five journey rounds in Blackwater. Release 0.10.0 adds civilian evacuation, room hiding and knife survival combat. The existing ChatGPT Site remains owner-private.
 
 ## Play locally
 
@@ -12,7 +12,7 @@ python3 tools/serve.py
 
 Open `http://127.0.0.1:8766`. All runtime models, textures and Three.js files are included; no CDN or account is required. Use a desktop browser with WebGL. The server listens only on your machine and handles concurrent texture requests.
 
-WASD move, Space jump, C administer antiviral serum to yourself or a bitten nearby survivor, Shift sprint, mouse look, left click fire, right click aim, R reload, tap E once to interact, Q medical kit, Tab backpack and survivor upgrades, Escape pause. Arrow keys turn when pointer capture is unavailable. 1 selects the carbine, 2 the revolver, 3 the crowbar, and 4 the drum shotgun. B toggles carbine auto/single fire; M opens the task map. Mouse wheel cycles equipped weapons only. Touch includes jump and cure buttons. Touch controls are retained but the revised episode needs separate mobile device validation.
+WASD walk, Shift run, X toggle ducking, Space jump/vault low obstacles, G throw a knife/distraction, F brace a door from inside, C administer antiviral serum to yourself or a bitten nearby survivor, mouse look, left click fire, right click aim, R reload, tap E once to interact, Q medical kit, Tab backpack and survivor upgrades, Escape pause. Arrow keys turn when pointer capture is unavailable. 1 selects the carbine, 2 the revolver, 3 the field knife, and 4 the drum shotgun. B toggles carbine auto/single fire; M opens the task map. Mouse wheel cycles equipped weapons only. Touch includes jump, duck, throw, cure and backpack buttons. Touch controls are retained but the revised episode needs separate mobile device validation.
 
 ## Chapter 1
 
@@ -32,11 +32,11 @@ Backpack limit: **12 load units**, separate from exactly three equipped categori
 | --- | --- |
 | Primary large weapon | Signal-30 carbine or Breacher-30 drum shotgun, one at a time |
 | Secondary small weapon | Warden-6 revolver |
-| Tertiary melee | Crowbar |
+| Tertiary knife | Field knife |
 
-The crowbar fulfils the requested knife-like melee category using the retained licensed asset. Weapons cost 5 units for a large weapon and 2 for pistol/crowbar when stored. Equipped items do not consume backpack capacity. Food costs 1 unit and restores 25 health/35 stamina; a medical kit costs 2 and restores 55 health; mixed ammunition costs 2 and grants 10 pistol rounds, 7 shells and 18 rifle rounds. Quest parts use a separate quest pouch so filling the backpack cannot lock the story. Available quest interactions take priority within reach and line of sight. The world retains the newest 12 loose dropped items; dropped loot is not permanent storage.
+The third slot now holds an original field-knife model with the retained licensed hand animation. Throwing blades are separate from this permanent melee weapon: start with three, carry at most six on the belt, and recover a used blade into the backpack (one load unit). Use it from the backpack to refill the belt. Weapons cost 5 units for a large weapon and 2 for pistol/knife when stored. Equipped items do not consume backpack capacity. Food costs 1 unit and restores 25 health/35 stamina; a medical kit costs 2 and restores 55 health; mixed ammunition costs 2 and grants 10 pistol rounds, 7 shells and 18 rifle rounds. Quest parts use a separate quest pouch so filling the backpack cannot lock the story. Available quest interactions take priority within reach and line of sight. The world retains the newest 12 loose dropped items; dropped loot is not permanent storage.
 
-Every new run starts with all four weapon types: a loaded 30-round carbine, six-shot revolver, crowbar and stored 30-shell drum shotgun. Number keys exchange the primary weapon with storage. Four enterable district buildings have tap-E doors; closed doors block movement. Gunfire, footsteps, door hinges and the transmitter attract nearby infected even with sound muted. The HUD map tracks the player and all five task markers; completed tasks turn green.
+Every new run starts with all four weapon types: a loaded 30-round carbine, six-shot revolver, knife and stored 30-shell drum shotgun. Number keys exchange the primary weapon with storage. Four enterable district buildings have tap-E doors and separate rear hiding rooms. Closed doors block movement, sight, bites, bullets and knives. Each room also has a marked low escape hatch: duck with X to pass through. F braces a closed door once from inside, costs 25 stamina and adds three seconds of resistance; opening it discards the brace. Infected that followed a target to a door can break it after 3.8 seconds; broken doors cannot be closed again. Gunfire, footsteps, door hinges and the transmitter attract nearby infected even with sound muted. The HUD map tracks the player and all five task markers; completed tasks turn green.
 
 A single E tap gathers supplies with an object-to-hand pickup animation. Spare owned weapons yield reserve rounds. Gathering an unowned weapon equips it when its category is empty; otherwise it enters storage. **EQUIP** explicitly moves a weapon to its compatible category and returns the displaced weapon to storage. **STOW**, **DROP**, and **USE** act on individual items in Tab. Full-pack pickup failure leaves the world item available. Dropped weapons keep their ammunition state for the run. No save system is included: restarting or closing the page ends the run.
 
@@ -50,7 +50,7 @@ npm run check
 python3 tools/manifest.py --check
 ```
 
-No bundler is needed: this is a directly served ES module application. `window.lastLightDiagnostics()` exposes read-only runtime state, frame intervals, texture tier and render counters for QA. It provides no teleport, invulnerability or progression controls. Frame measurements are browser-frame timing, not GPU profiler results.
+The gameplay is a directly served ES module application; the hosted profile and scoring server also requires `npm run prepare:game` and `npm run build`. `window.lastLightDiagnostics()` exposes read-only runtime state, frame intervals, texture tier and render counters for QA. It provides no teleport, invulnerability or progression controls. Frame measurements are browser-frame timing, not GPU profiler results.
 
 See [ASSET_CREDITS.md](ASSET_CREDITS.md), [PROVENANCE.md](PROVENANCE.md), and [QA.md](QA.md). The reference informed atmosphere and feedback; no reference-game textures, models, logos or audio are distributed.
 
@@ -59,3 +59,11 @@ See [ASSET_CREDITS.md](ASSET_CREDITS.md), [PROVENANCE.md](PROVENANCE.md), and [Q
 Release 0.7.0 adds a supported Vinext/D1 server around the unchanged static game assets. `npm run prepare:game` copies the gameplay source and assets to ignored `public/play/`; the homepage redirects there. Use `npm run dev` for server-backed preview and the starter's `/signin-with-chatgpt?return_to=/play/index.html` loopback sign-in. Generate schema changes with `npm run db:generate`; apply only pending migrations to local D1 following the Sites starter workflow. `npm start` previews a built Worker; `python3 tools/serve.py` remains a gameplay-only preview without online APIs.
 
 Profiles use dispatch-provided ChatGPT identity, never browser-supplied account IDs. See RELEASES.md for scoring, privacy, versioning and rollback. Hosted source and GitHub source have separate commit identities; deployment receipts record their mapping.
+
+## Outbreak behavior and verification in 0.10.0
+
+Fourteen articulated civilians and dogs flee the lab area, choose less crowded shelters, open doors, route around furniture and crouch in separate hiding positions. A visible nearby infected makes a hidden survivor leave that room and seek another. Infected use vision, facing, sound and short memory; losing sight does not reveal a survivor's new location. Civilians can be bitten only by an attack that reaches them without a wall in between. Human and dog conversion occurs 15 seconds after the first bite; another bite does not reset the clock. Converted dogs remain quadrupeds. The player converting ends the run immediately. C treats the player first when infected, otherwise a visible bitten person/dog within 2.5 metres; nearby patients have a countdown readout. The first rescue of each survivor grants 20 XP and a spare belt blade; repeated treatment does not farm rewards. The end-of-run recap records rescues, conversions and broken doors.
+
+Walking is 3.25 m/s, running 5.8 m/s with stamina drain and louder steps, ducking 1.45 m/s with a lower viewpoint and shorter detection range. Jumping costs 12 stamina and moves the collision body; low barriers can be cleared, full-height walls cannot. Ducking cannot end under a low ceiling. Left-click with slot 3 makes a short knife strike; a quiet strike against an unaware target receives extra damage. G throws a physical, gravity-affected knife, costs eight stamina and consumes one blade. A missed blade makes a 12-metre impact distraction. Visible glass debris crunches even when ducking. Melee costs 14 stamina. Weapon, food, ammunition, serum and dropped-blade interactions preserve the twelve-unit backpack and three equipped categories.
+
+`npm test` runs pure logic and Node integration scenarios against the actual gameplay source and GLB geometry. The integration harness substitutes DOM, audio, texture decoding, network and WebGL; it is not a real browser playtest. It is excluded from the playable bundle. `node tools/verify-package.mjs` verifies source/build byte identity. `node tools/render-characters.mjs --motion` produces optional CPU geometry previews (requires the existing sharp package); these are not in-game screenshots. Browser control is paused by user instruction, so this release does not claim measured GPU FPS, visual melee feel, physical mobile QA or a newly completed human playthrough. See QA.md for the precise evidence and limits.

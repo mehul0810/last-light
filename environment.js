@@ -4,7 +4,7 @@
  */
 export async function buildDistrict({ THREE, scene, loader, onProgress = () => {} }) {
   const root = new THREE.Group(); root.name = 'Signal Nine / Mercer district';
-  const doors = [], colliders = [], lights = [], batches = new Map(), placements = [], authoredBlocks = [];
+  const shelters = [], doors = [], colliders = [], lights = [], batches = new Map(), placements = [], authoredBlocks = [];
   const base = 'assets/environment/';
   const assets = {};
   const paths = {
@@ -133,8 +133,7 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
         if (level===0 && isRoom) {
           if (Math.abs(z0+i*3-room.start)<.01) {
             const rz = room.side === 'east' ? room.start : room.start+6;
-            module('factory','wall_door_garage_centered_01',x,0,rz,sd.yaw,color);
-            module('factory','dado_garage_centered_01',x,.02,rz,sd.yaw,color);
+            // The ground-level entrance and low escape hatch are authored below with matching collision.
           }
           continue;
         }
@@ -160,7 +159,16 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
       collider(east?inner:x0,east?x1:inner,room.start,room.start+6,2.82,h+.8,name+' upper floor');
       const face=east?x1:x0;
       collider(face-.22,face+.22,room.start,room.start+1.45,0,3,name+' doorway jamb');
-      collider(face-.22,face+.22,room.start+4.55,room.start+6,0,3,name+' doorway jamb');
+      collider(face-.22,face+.22,room.start+4.55,room.start+4.82,0,3,name+' doorway jamb');
+      collider(face-.22,face+.22,room.start+5.72,room.start+6,0,3,name+' hatch jamb');
+      collider(face-.22,face+.22,room.start+4.82,room.start+5.72,1.16,3,name+' escape hatch lintel');
+      block(face,1.35,room.start+.725,.32,2.7,1.45,concrete);
+      block(face,1.35,room.start+4.685,.32,2.7,.27,concrete);
+      block(face,1.35,room.start+5.86,.32,2.7,.28,concrete);
+      block(face,1.93,room.start+5.27,.32,1.54,.9,concrete);
+      block(face,2.78,room.start+3,.32,.24,6,concrete);
+      block(face,1.18,room.start+5.27,.38,.04,.82,warm);
+      sign('DUCK / EXIT','X',face+(east?.25:-.25),1.5,room.start+5.27,east?H:-H,.8,.3);
       const hinge=new THREE.Group();hinge.position.set(face,0,room.start+1.5);root.add(hinge);
       const leaf=new THREE.Mesh(new THREE.BoxGeometry(.16,2.65,2.95),new THREE.MeshStandardMaterial({color:0x5e6259,metalness:.5,roughness:.76}));leaf.position.set(0,1.325,1.475);leaf.castShadow=true;leaf.receiveShadow=true;hinge.add(leaf);
       for(const sign of [-1,1]){const handle=new THREE.Mesh(new THREE.BoxGeometry(.09,.08,.22),new THREE.MeshStandardMaterial({color:0xb4ac8d,metalness:.7,roughness:.35}));handle.position.set(sign*.12,1.15,2.65);hinge.add(handle);}
@@ -176,6 +184,15 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
       block(east?x1-3:x0+3,2.9,room.start+3,6,.2,6,concrete);
       floor(east?x1-3:x0+3,room.start+3,5.9,5.9,concrete,.061);
       block(face,.12,room.start+3,.34,.14,3.1,concrete);
+      // A separate rear treatment/storage room with a clear 1.7 m passage.
+      const dir=east?-1:1,cx=face+dir*3.9;
+      block(cx,1.34,room.start+4.15,4.2,2.68,.14,concrete,true,0,name+' inner partition');
+      block(face+dir*4.8,.53,room.start+5.65,1.7,1.06,.46,timber,true,0,name+' hiding counter');
+      block(face+dir*4.9,1.8,room.start+5.86,.9,.5,.025,fadedPaint);
+      const door=doors[doors.length-1];door.integrity=3.8;
+      shelters.push({name,door,direction:dir,hatch:{x:face,z:room.start+5.27},minX:Math.min(inner,face)+.25,maxX:Math.max(inner,face)-.25,minZ:room.start+.25,maxZ:room.start+5.75,
+        approach:{x:face-dir*1.2,y:0,z:room.start+3},entry:{x:face+dir*1.15,y:0,z:room.start+3},hide:{x:face+dir*3.5,y:0,z:room.start+4.95}});
+
     }
   }
   onProgress('Assembling Mercer Street');
@@ -321,6 +338,9 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   // stay beneath the foot plane and never form invisible blocking volumes.
   const rubbleGeometry=new THREE.DodecahedronGeometry(1,0);
   for(let i=0;i<52;i++){const side=i%2?-1:1,x=side*(5.15+(i%5)*.12),z=-22+(i*7%43),size=.08+(i%4)*.025;addInstance(rubbleGeometry,concrete,transform(x,.035,z,i*.79,size,size*.5,size*1.3));}
+  const noiseZones=[{x:5,z:4.8,radius:1.35},{x:6,z:-25,radius:1.2}];
+  const glass=new THREE.MeshStandardMaterial({color:0x88adb1,metalness:.45,roughness:.21});
+  for(const zone of noiseZones)for(let i=0;i<18;i++){const a=i*2.4,r=(i%5)*.24;block(zone.x+Math.cos(a)*r,.022,zone.z+Math.sin(a)*r,.12+(i%3)*.04,.015,.05,glass,false,a);}
   let ambienceTime=0;
   function update(dt){for(const d of doors){d.angle+=(d.target-d.angle)*Math.min(1,dt*8);d.hinge.rotation.y=d.angle;}ambienceTime+=dt;for(const f of animatedFires){const flicker=.83+Math.sin(ambienceTime*11+f.phase)*.09+Math.sin(ambienceTime*17+f.phase)*.06;f.light.intensity=16*flicker;f.sprite.scale.y=1.1*flicker;}}
   onProgress('Finishing district geometry');
@@ -337,7 +357,7 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   const bounds={minX:-33.5,maxX:33.5,minZ:-50.5,maxZ:31.5};
   const landmarks={clinic:{x:-11,z:-1},market:{x:11,z:1},radio:{x:20,z:24},extraction:{x:14,z:28},shotgun:{x:11,z:-26},rifle:{x:-11,z:24}};
   const spawnPoints=[{x:0,z:-40},{x:-31,z:-5},{x:31,z:-17},{x:1,z:28},{x:-30,z:12},{x:29,z:15},{x:31,z:9},{x:0,z:19},{x:-5,z:-10}];
-  return {root,doors,colliders,spawnPoints,playerStart:{x:0,z:-47,yaw:Math.PI},landmarks,bounds,lights,update,
+  return {root,doors,shelters,noiseZones,colliders,spawnPoints,playerStart:{x:0,z:-47,yaw:Math.PI},landmarks,bounds,lights,update,
     diagnostics:{instanceCount,triangleCount,drawBatches:batches.size,placements,authoredBlocks},
     dispose(){scene.remove(root);}
   };

@@ -90,3 +90,27 @@ Node 24 logic suite: 13 passing checks, including 15-second boundaries, serum re
 ## 0.9.1 propagation check
 
 The target-selection test confirms an infected attacker chooses an unbitten lab neighbor, then an animal after that neighbor is bitten, and both conversions obey 15-second timing. Arc loaded local assets and started the chapter with 14 crowd actors and eight infected; it kept the tab hidden while DevTools was open, so visual playthrough and touch emulation remain unverified.
+
+
+## Release 0.10.0 — recovery and non-browser verification (15 October 2026)
+
+The fresh Mac task had working exec/filesystem tools. The clean v0.9.1 checkout at `9e3cfc2` was cloned into the writable recovery task; the older checkout was left unchanged. GitHub origin was fetched and still matched that base. The Site source was separately opened at `cd9606c6db67ec399f1f84feccc05f574855d54f`; Site v8 was confirmed owner-private, policy revision 1, zero external visitors. No repository AGENTS.md or repository .agents/skills instructions were found. Node 24.18.0 was used explicitly because the default shell node is 16.15.1.
+
+### Passing evidence
+
+- 33 tests: the prior 14 tests plus four movement/perception/navigation tests, fourteen runtime integration scenarios and a repeat-treatment rescue regression. The runtime fixture loads the actual GLB scene geometry, skeletons and animations, builds the actual district, executes production game.js, and substitutes only DOM, audio, texture decoding, network and WebGL. Fixture positions/state isolate scenarios; these are not claimed as normal-input browser playthroughs.
+- All fourteen civilians moved away from the outbreak, navigated through actual doorways, occupied distinct hiding positions in all four buildings, and closed the doors after a 62-second simulated evacuation. No pair overlapped within 0.4 m; fewer than 200 path searches were needed. Discovered civilians exited and selected another shelter.
+- Closed doors prevented selection and bites. A pursuer that saw its target before the door shut broke the door, entered and bit the target. Pursuit expired at the last seen location when visibility and hearing ended.
+- Movement fixtures verified physical low-barrier clearance, landing, full-wall blocking, no double jump and headroom-aware ducking/standing. Actual keyboard and touch handlers dispatched jump, duck and throw; touch PACK opened the backpack; focus loss paused and stopped simulation.
+- Melee/throwing knives damaged actual enemy instances. A knife thrown point-blank at a closed door did not tunnel through. A thrown knife consumed one belt blade, produced a recoverable world blade, entered the limited backpack and restored exactly one belt blade when used. Wall-blocked melee did no damage.
+- A patient could not be cured through a closed door. Serum at 14.99 seconds stopped conversion; exact 15-second boundaries are covered in the outbreak tests. Player conversion ended the run. Infected dogs became quadruped enemies, and conversion happened only once.
+- All four refuge hatches blocked a standing body and admitted the ducking body while their main door stayed shut. Bracing consumed stamina only once, added three seconds of resistance and was removed on opening. A missed knife emitted its distraction at the impact, not at the player. Repeated treatment counted one unique rescue.
+- Actual mission interaction dispatch progressed clinic, market, watch receiver, transmitter and extraction; the existing chapter test verifies the 35-second holdout and gated completion.
+- Syntax checks and production Vinext/Worker build passed. Build emitted existing framework source-map/dynamic-import/native-config warnings; no build errors.
+- Package verification compares eleven deployed gameplay files byte-for-byte against source, including the two new modules and release metadata. New touch/HUD elements are checked.
+- Built Worker HTTP smoke: `/play/`, game.js, characters.js, survival-sim.js and release.json returned 200; release reported 0.10.0; `/api/player` returned 401 without identity. No production profile/score data was changed.
+- CPU-rendered character sheet and three-second motion fixture generated from the actual procedural geometry and joint poses. These show proportions/pose variation only. Evidence is in the recovery checkout's ignored output/qa folder (final tests/check/build logs, HTTP results, characters.png and character-motion.mp4).
+
+### Limits and next visual check
+
+No browser was opened or controlled, and no Brave or alternate automation path was used. Actual WebGL visual quality, pointer capture, melee timing/feel, GPU frame pacing, the mobile layout and a fresh full normal-input survival playthrough remain unverified. A later visual pass needs the user to resume the approved isolated browser workflow, then play a flight/doorway/hiding/pursuit/cure encounter, the full five-round route, and touch controls. CPU simulation or geometry previews cannot establish those results. The older FPS/playthrough evidence above belongs to its stated releases and is not transferred to 0.10.0. Hosted signed-in cross-device persistence remains unverified as before.

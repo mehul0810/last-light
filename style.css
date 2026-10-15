@@ -10,3 +10,11 @@
 
 #infection{position:absolute;top:7.5rem;left:50%;transform:translateX(-50%);padding:.35rem .7rem;color:#ffdbbf;background:#381b1bcc;border:1px solid #a65742;font:700 .75rem/1.3 monospace;white-space:nowrap;z-index:3}
 #infection:empty{display:none}
+
+#stanceReadout{position:absolute;left:28px;top:172px;color:#d6c9a9;font-size:10px;letter-spacing:.12em;text-shadow:0 1px 4px #000} .touch #stanceReadout{top:148px;left:20px;font-size:9px} .touch .touch-actions{max-width:230px;flex-wrap:wrap} .touch #guide{display:none}
+
+#patientReadout{position:absolute;top:58%;left:50%;transform:translateX(-50%);text-align:center;color:#ffce9c;background:#251c1bd9;padding:6px 10px;font:11px/1.5 monospace;max-width:85vw}#patientReadout:empty{display:none}
+
+body.touch .touch-actions{grid-template-columns:repeat(3,48px);gap:6px;right:16px;bottom:110px}body.touch .touch-actions #touchFire{height:104px;grid-column:3;grid-row:span 2}
+@media(max-width:760px){body.touch #equipmentSlots{display:none}}
+@media(max-height:520px){body.touch .touch-actions{grid-template-columns:repeat(5,44px);bottom:88px;max-width:260px}body.touch .touch-actions button{height:44px}body.touch .touch-actions #touchFire{height:44px;grid-row:auto;grid-column:auto}body.touch #stick{bottom:110px}}

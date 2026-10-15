@@ -1,7 +1,8 @@
 {
-  "version": "0.9.1",
+  "version": "0.10.0",
   "chapter": 1,
   "scoringSeason": "chapter1-v1",
-  "gameplayCommit": "6fedb5255664338913ca430f176004dcf7535e57",
-  "siteProject": "appgprj_6ac92b328c6c819197ecc4107bfd97cd"
+  "siteProject": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
+  "sourceBase": "9e3cfc2",
+  "verification": "Node integration scenarios and production build; browser playtest paused"
 }

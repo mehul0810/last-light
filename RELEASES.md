@@ -2,6 +2,16 @@
 
 Every published gameplay change receives a new package/release.json version, a Git release tag, changelog entry, and a saved ChatGPT Site version. Existing Site versions are retained for rollback. Site project and owner-private audience are preserved.
 
+## 0.10.0 — Evacuation, shelter and knife combat
+
+- Replaces capsule civilians with original articulated, proportioned people, clothing/skin/hair variation and four-legged dogs. Civilian rendering uses four instanced geometry batches. The art remains modest-poly, not photorealistic.
+- Adds four partitioned hiding rooms and evacuation states: approach, enter, hide, exit and relocate when discovered. Door occupancy and reserved hiding positions reduce congestion.
+- Visibility/facing/hearing and expiring last-seen memory govern pursuit. Walls and doors block selection, bites, cures, bullets and knife projectiles. Following infected can break doors.
+- Duck-through alternate refuge exits, one-use door bracing, noisy glass/knife-impact distractions, first-rescue rewards and a concise rescue/conversion/door-loss recap.
+- Physical walking/running/ducking/jumping, stamina/noise tradeoffs, a field knife in the third slot, and finite gravity-affected throwing knives with backpack retrieval.
+- Retains the Mercer Lab outbreak, five escalating Chapter 1 rounds, 12-unit backpack, weapon/food drops, 15-second human/dog/player conversion and game over on player conversion. Restores the documented 28/23/19/14/5-second ambient pressure and six-second radio reinforcements, which 0.9.1 had silently shortened.
+- Adds repeatable Node scenarios, package verification and a CPU character/motion gallery. Browser automation remains paused. No profile schema, sharing/access or scoring-season change.
+
 ## 0.9.1 — Crowd propagation fix
 
 Published as owner-private Site version 8. GitHub release tag v0.9.1; deployment/source mapping in DEPLOYMENTS.json. Saved Site version 7 remains the rollback target.

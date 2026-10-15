@@ -2,10 +2,11 @@ export const ITEMS=Object.freeze({
  pistol:{name:'Warden six-shot revolver',weight:2,slot:'secondary',weapon:0},
  pump:{name:'Breacher drum shotgun',weight:5,slot:'primary',weapon:1},
  rifle:{name:'Signal-30 carbine',weight:5,slot:'primary',weapon:2},
- melee:{name:'Crowbar',weight:2,slot:'tertiary',weapon:3},
+ melee:{name:'Field knife',weight:2,slot:'tertiary',weapon:3},
  food:{name:'Food ration',weight:1,health:25,stamina:35},
  medkit:{name:'Medical kit',weight:2,health:55},
- ammo:{name:'Mixed ammunition',weight:2}
+ ammo:{name:'Mixed ammunition',weight:2},
+ knives:{name:'Throwing knife',weight:1}
 });
 export class Backpack {
  constructor(capacity=12,{starterLoadout=true}={}){this.capacity=capacity;this.items=[];this.equipped={primary:starterLoadout?'rifle':null,secondary:'pistol',tertiary:'melee'};this.sequence=0;this.take('medkit');this.take('food');if(starterLoadout)this.take('pump');}

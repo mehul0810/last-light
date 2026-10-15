@@ -1,0 +1,6 @@
+import {readFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const files=['index.html','style.css','game.js','characters.js','survival-sim.js','outbreak.js','inventory.js','chapter.js','survival-features.js','online.js','release.json'];
+for(const path of files){const source=await readFile(path),built=await readFile('dist/client/play/'+path);assert.ok(source.equals(built),path+' in the deployment must match source');}
+const html=await readFile('dist/client/play/index.html','utf8');for(const id of ['touchJump','touchCure','touchThrow','touchDuck','touchFire','patientReadout','stanceReadout'])assert.ok(html.includes('id="'+id+'"'));
+console.log('Verified '+files.length+' source/build byte matches and all new HUD/touch controls.');
