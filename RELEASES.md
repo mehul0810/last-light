@@ -4,6 +4,8 @@ Every published gameplay change receives a new package/release.json version, a G
 
 ## 0.10.0 — Evacuation, shelter and knife combat
 
+Published as owner-private Site v9 from GitHub tag `v0.10.0` / gameplay commit `6211d3d`. Site v8 remains the prior rollback.
+
 - Replaces capsule civilians with original articulated, proportioned people, clothing/skin/hair variation and four-legged dogs. Civilian rendering uses four instanced geometry batches. The art remains modest-poly, not photorealistic.
 - Adds four partitioned hiding rooms and evacuation states: approach, enter, hide, exit and relocate when discovered. Door occupancy and reserved hiding positions reduce congestion.
 - Visibility/facing/hearing and expiring last-seen memory govern pursuit. Walls and doors block selection, bites, cures, bullets and knife projectiles. Following infected can break doors.

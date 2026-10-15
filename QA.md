@@ -114,3 +114,10 @@ The fresh Mac task had working exec/filesystem tools. The clean v0.9.1 checkout 
 ### Limits and next visual check
 
 No browser was opened or controlled, and no Brave or alternate automation path was used. Actual WebGL visual quality, pointer capture, melee timing/feel, GPU frame pacing, the mobile layout and a fresh full normal-input survival playthrough remain unverified. A later visual pass needs the user to resume the approved isolated browser workflow, then play a flight/doorway/hiding/pursuit/cure encounter, the full five-round route, and touch controls. CPU simulation or geometry previews cannot establish those results. The older FPS/playthrough evidence above belongs to its stated releases and is not transferred to 0.10.0. Hosted signed-in cross-device persistence remains unverified as before.
+
+
+0.10.0 publication receipt: native owner-private deployment succeeded as **Site v9**, deployment `appgdep_6ad06e67eec48191bd132122f7dbf2cc`. Saved source `93a4d05d065175211b8ec3389bc0b133ecb39715` matches GitHub gameplay/tag commit `6211d3d22d24c52d0c11274cfa6c52b828dbbe32` across all 283 tracked files. Policy revision remains 1, only the owner is allowed, zero external visitors; v8 is the rollback version. The gameplay commit is immutable; this receipt is a later documentation commit.
+
+One local Worker hot reload after rebuilding dist temporarily redirected `/play/` to a 404. Stopping that owned process and launching the final built Worker afresh restored all HTTP checks, including exact served-source comparisons. The smoke server was stopped after verification. No browser control was used. GitHub's push response reported three existing dependency alerts (one high, two moderate); dependency versions were unchanged in this gameplay pass and those alerts were not re-audited or claimed fixed.
+
+The recommendations were applied to the connected evacuation/shelter/pursuit/cure/combat core. The established five chapter objectives remain; randomized blocked-route variants and civilian escort/follow missions were not added in this pass.

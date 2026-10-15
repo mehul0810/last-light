@@ -1,5 +1,5 @@
 {
-  "current": "0.9.1",
+  "current": "0.10.0",
   "releases": [
     {
       "release": "0.7.0",
@@ -179,6 +179,37 @@
         "nativeDeployment": "succeeded; Site version 8 and owner-only access read back",
         "fullGameplay": "not verified; Arc tab stayed hidden/black in computer-use session",
         "touchEmulation": "not verified",
+        "physicalDevice": "not verified",
+        "scoring": "prototype; client-reported metrics"
+      }
+    },
+    {
+      "release": "0.10.0",
+      "siteVersion": 9,
+      "projectId": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
+      "versionId": "appgprj_6ac92b328c6c819197ecc4107bfd97cd~appgver_f893e61d39d08191b377666db06c8d2d",
+      "deploymentId": "appgdep_6ad06e67eec48191bd132122f7dbf2cc",
+      "status": "succeeded",
+      "url": "https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site",
+      "publishedAt": "2026-10-15T06:11:01.009462+00:00",
+      "githubCommit": "6211d3d22d24c52d0c11274cfa6c52b828dbbe32",
+      "githubTag": "v0.10.0",
+      "siteSourceCommit": "93a4d05d065175211b8ec3389bc0b133ecb39715",
+      "packagedArchiveSha256": "774dac6131e945d0a81abe29bcdb2e0b0d7a5cebdf711236f849ac088a38f14c",
+      "savedArchiveContentHash": "sha256:08899d84bb0bccd5ab6efb4bb17df415f8893a313fb24fba18fb5e44532dfb93",
+      "accessPolicyRevision": 1,
+      "audience": "owner-private",
+      "rollbackSiteVersion": 8,
+      "verification": {
+        "tests": 33,
+        "syntax": "passed",
+        "build": "passed in GitHub and Site checkouts",
+        "sourceParity": "all 283 tracked GitHub files identical in Site checkout",
+        "packageParity": "11 deployed gameplay files byte-identical with source",
+        "http": "fresh built loopback Worker: play/modules/release 200; unauthenticated player API 401",
+        "nativeDeployment": "succeeded; Site version 9, source provenance and owner-only policy read back",
+        "fullGameplay": "not visually verified; browser control remains paused by user request",
+        "touchEmulation": "handler wiring verified in Node; actual layout/touch device not verified",
         "physicalDevice": "not verified",
         "scoring": "prototype; client-reported metrics"
       }
