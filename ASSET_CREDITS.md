@@ -62,3 +62,7 @@ Runtime-authored six-shot Warden revolver, Breacher shotgun drum, repair panels,
 ## Original 0.10.0 additions
 
 Civilian bodies, faces, clothing, dogs, field/throwing knives, joint animation, interior partitions and hiding counters are original procedural geometry authored for Last Light. Existing Three.js, environment, zombie and first-person hand licenses above remain in force. No Dark Veil source, models, textures or art were copied. The reference article informed the validation approach, not asset provenance. These civilian models are modest-poly, not photorealistic.
+
+## Original 29 October 2026 candidate additions
+
+Muted worn garments, sleeve/trouser/flesh volume, wound-colored patches, rounded boots, instanced accessory binding, hit/readout feedback and attack-contact timing are original Last Light code and geometry. They are layered on the retained Rosswet Mobile Thin Zombie body and animation under the CC BY 3.0 attribution above. The source body, texture and animation provenance remain unchanged. No Dark Veil model, texture, code, sound or screenshot is included. The offline model study uses only these original additions and the credited zombie asset; it is not recorded gameplay.

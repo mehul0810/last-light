@@ -1,6 +1,34 @@
-# 0.11.0-candidate.1 — unpublished follow-through
+# 0.11.0-candidate.2 — local zombie combat pass
 
 Branch: `candidate/0.11-follow-through`. Base: published v0.10.0 plus receipt commit `93a104d`. The live owner-private Site remains version 9; this candidate has not been sent to the Site source repository or deployed. `DEPLOYMENTS.json` still records 0.10.0 as current.
+
+## 29 October 2026 local combat changelog
+
+Source checkpoint: `dd171bf1f3ff632e617fc5b3f72bcc5b2be96fd3`, in `/Users/mehulgohil/Documents/Codex/2026-10-15/task-3/last-light`. This second candidate is a local commit only. It has not been pushed or deployed. The prior follow-through candidate remains part of this branch.
+
+- Added original worn clothing, sleeve/trouser volume, flesh patches and rounded boots over the existing licensed Rosswet Mobile zombie body. Drifters have muted coat variations; runners have a more readable high-visibility garment. Bone-bound pieces use three instanced geometry batches, including shadows, with no new model downloads or paid assets. The retained textured urban environment and engine remain intact.
+- Added a focused-enemy health/state readout, numeric hit confirmation, kill confirmation and directional injury indication. Focus information appears only for living, centered, unobstructed enemies within 20 metres. It does not reveal enemies through closed doors.
+- Split attacks into wind-up, contact, follow-through and recovery. Human contact occurs at 0.6 seconds, matching the retained attack clip's forward/downward strike rather than its raised-arm preparation. A target that moves behind the committed facing or out of range can evade it. A successful frontal contact still damages and starts the same 15-second infection timer. The overall human/dog attack cycle remains 1.55 seconds.
+- Added short collision-respecting impact impulses, a brief material response and damage/headshot-dependent staggering with a cooldown. Automatic fire cannot indefinitely restart the stagger animation. Existing ammunition consumption, reload economics and first-person hand clips are retained and tested.
+- Locomotion playback follows actual distance travelled, stops when movement is blocked and distinguishes running from investigative walking. The original movement speed ranges and campaign health multipliers remain unchanged.
+
+Progression/scaling was intentionally held after the reference review's scope changed. `chapter.js`, `inventory.js`, `outbreak.js`, `run-director.js` and `environment.js` are byte-identical to `dd171bf`; the runner chances, ambient intervals, six-second radio reinforcement interval, five task gates, enemy caps, backpack categories and cure rules remain in force. The hidden-spawn helper now correctly reports failure when the existing population cap rejects a spawn; it retains the same placement filter and random selection.
+
+### Independent verification of candidate.2
+
+- **52 tests pass**: the prior 40 scenarios plus 12 focused combat/model cases. They cover wind-up without damage, one contact per attack, dodge by moving behind an attacker, normal frontal damage/infection, recovery, wall-blocked impulses, anti-stagger locking, gait rates, focused health feedback/occlusion, fire/reload ammunition changes, attack-frame alignment, bone-bound garments and the unchanged 25-enemy desktop cap with zero wardrobe-buffer overflow.
+- The refuge regression now accepts movement, attacking or measurable door-bashing as evidence that an existing pursuer remains active. Requiring movement alone incorrectly rejected a zombie actively working a closed door. The infection clock must still progress.
+- Syntax checks and the production build pass. Fourteen gameplay files in the build match source bytes; new focus/feedback HUD elements are checked. Framework source-map and dynamic-import warnings remain; no dependency versions were changed.
+- An offline study uses the actual licensed skinned geometry, source texture, original garments and animation poses: `output/qa/zombie-study/zombie-study.png` and `zombie-motion-study.mp4`. The video is a two-second CPU projection at 1380×600/12 FPS. It is an internal geometry/motion check, not a browser screenshot, gameplay recording or GPU measurement.
+- Logs: `output/qa/zombie-pass-tests.txt`, `zombie-pass-check.txt`, `zombie-pass-build.txt`. Earlier candidate seed/layout evidence remains applicable because those systems were not changed.
+
+### Reference evidence and remaining dependency
+
+The dedicated reference controller reported a short **wave-one** Dark Veil session: W/S movement, centered aiming, automatic Rattler fire (40→28 ammo), visible enemy health reduction (49/56→35/56), reload, a mana-consuming spell, one confirmed kill/score 100, and enemies approaching from both sides. It reported moonlit fog, graveyard scenery and a resource HUD. This worker did not play that session. Its own Arc check established the visible title and exact `/game/` URL, but macOS display capture failed. No gameplay conclusions came from the uninspected canvas export.
+
+The requested ten-wave review did **not** complete. The dedicated controller reported that its current computer-use path could not provide relative mouse movement: a 300-pixel drag left the view unchanged under pointer lock. That automated session established no later-wave progression. A separate user-driven capture later showed wave 5/5, Blackwood Warden at 741/987 health, one soul remaining, player level 7 and score 35,880; a later screen showed The House with 59 gold and Bone Wand, armor and explosive-kills sigil offers. Boss defeat was not directly captured, and these screens do not establish a full ten-wave progression. They are recorded for future consideration only; no Last Light progression, enemy mix, shop, spell or scaling change was inferred from them. The public article URL is https://x.com/Dimillian/status/2110374345985994999; fresh direct retrieval returned 403. No Dark Veil source or art was copied.
+
+Last Light's browser QA hold remains active. The exact remaining dependency is approval and a supported control path for Last Light gameplay with actual relative mouse look, followed by first-person aim/fire/reload, hit feel, telegraph/dodge readability, crowd/pursuit/cure encounters, the five-round route, GPU frame pacing and touch layout. Code fixtures and offline projection cannot establish those outcomes. No browser/desktop input occurred after the explicit stop/hold instruction; subsequent work used source files and Node checks only.
 
 ## Reconciliation against the approved recommendations
 
@@ -16,7 +44,7 @@ Branch: `candidate/0.11-follow-through`. Base: published v0.10.0 plus receipt co
 | Varied entrances, people and supplies | An eight-digit layout code controls bounded civilian offsets, district supply offsets and the initial entrance variant. `?seed=00000001` repeats that layout; combat randomness is not claimed to be fully replayable. Patient zero, starter supplies, quest positions and all cure rules remain reliable. |
 | Concise run recap | Adds the layout code, completed rounds, supplies gathered and refuges used alongside existing kills, rescues, conversions, broken doors and time. |
 
-## Non-browser evidence
+## Earlier candidate.1 non-browser evidence
 
 - 40 automated tests pass, including the prior 33 tests and seven new run-director/runtime cases.
 - The real district and GLB geometry are loaded by the existing Node adapter. New cases verify blocked-entrance hatch traversal and release, fourteen-person evacuation with jammed rooms, finite refuge budgets, continued infection/pursuit during a refuge, bounded crossing surges, and physical access around the radio obstruction.
