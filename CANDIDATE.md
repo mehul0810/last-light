@@ -1,6 +1,17 @@
-# 0.11.0-candidate.2 — local zombie combat pass
+# 0.11.0-candidate.3 — private test preview
 
-Branch: `candidate/0.11-follow-through`. Base: published v0.10.0 plus receipt commit `93a104d`. The live owner-private Site remains version 9; this candidate has not been sent to the Site source repository or deployed. `DEPLOYMENTS.json` still records 0.10.0 as current.
+Branch: `candidate/0.11-follow-through`. The user explicitly requested all work be pushed and a private testing link on 2 November 2026. That supersedes the earlier local-only publication hold while preserving the separate browser-control hold. GitHub `main` remains at `93a104d`; the independent Dependabot branch is preserved. Candidate.2 gameplay source `f013807` was pushed without merging into main. This preview adds the Next.js 16.4.1 patch and updated release metadata; gameplay behavior is unchanged.
+
+## 2 November 2026 private preview preparation
+
+- Re-read remote heads/tags before writing: main `93a104d`, candidate `dd171bf`, and a separate Dependabot fast-uri branch. Verified `mehul0810/last-light` is PRIVATE. Pushed the complete local candidate.2 `f013807` with a normal fast-forward push.
+- Confirmed the existing Site is active, owner-private (only the owner), policy revision 1, zero external visitors, with versions 7–9 retained. Opened its canonical source before synchronization; no new Site/repository/access grant was created.
+- GitHub reported 15 open default-branch dependency alert records: 4 critical, 4 high, 5 medium and 2 low (some duplicate the same package advisory across package.json and package-lock.json). Patched this candidate's direct Next.js dependency from 16.4.0 to 16.4.1, which GitHub identifies as fixed for the reported Next advisories. No claim is made that all dependency alerts are resolved, and the unmerged default branch may continue to show its original alerts.
+- Advisory references: https://github.com/advisories/GHSA-673q-mjm6-r5xr and https://github.com/advisories/GHSA-2464-fhr4-w9xw. The app uses Vinext and a source search found no app-owned use-cache or next/image path, but the available patch is applied before updating the hosted server.
+- Re-run automated gameplay/model tests, syntax checks, production build and source/package comparison for this candidate before publication. Browser control remains paused: actual graphics, aim feel, GPU FPS, touch layout and a fresh normal-input chapter playthrough are not claimed verified.
+- Latest native Site version, source mapping, archive hashes and rollback version are recorded in DEPLOYMENTS.json after successful publication. The test build remains a candidate rather than a declaration of full gameplay sign-off.
+
+The dated notes below describe earlier stages; their local-only/unpublished statements are historical and superseded by the explicit November publication request.
 
 ## 29 October 2026 local combat changelog
 

@@ -19,8 +19,8 @@
     },
     {
       "path": "CANDIDATE.md",
-      "bytes": 11743,
-      "sha256": "cce2e340fa4a2fac55cb8e362c9c57e008489268ac01e65a9b028d7f5b712c40"
+      "bytes": 13966,
+      "sha256": "0af3cba55a873621331502b2dc07674290c588c6abb52b3a8a86b50d598a6f92"
     },
     {
       "path": "DEPENDENCY-REVIEW.md",
@@ -44,8 +44,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 9092,
-      "sha256": "38f2de5307bce4243beada1a10eb1d90f2517bfea4496352192a11230ffed90d"
+      "bytes": 9197,
+      "sha256": "ce4a666116567f6f114b929ec3601d1818e9640b1eb0ff174430b36a972f2424"
     },
     {
       "path": "RELEASES.md",
@@ -1145,7 +1145,7 @@
     {
       "path": "index.html",
       "bytes": 5109,
-      "sha256": "592d652f9ec9720079691b7ae467838d59e6c6f37e9eecb06f47acd857886f45"
+      "sha256": "9bc0ab4453e1981cc9b1948b854499edd768aa4f57e5b13d334a613e44bed83a"
     },
     {
       "path": "inventory.js",
@@ -1194,13 +1194,13 @@
     },
     {
       "path": "package-lock.json",
-      "bytes": 191166,
-      "sha256": "1e918be7ec0321778805cde54ac5b0cfa8252c6b68931dd7341f9c67ff0ea915"
+      "bytes": 190662,
+      "sha256": "8d173c382df23efd38173dd9298635144785459a9e6fdf93b8dd39eab84c7c9d"
     },
     {
       "path": "package.json",
       "bytes": 1743,
-      "sha256": "498bbd300c63c606b1d8dd4dfad04c19bb03c59b949b5ed268bcf045e94d3d1f"
+      "sha256": "47b20299a9b0423ae94817c5ebcad62af796912f7f4343bc1f11b61a045a9295"
     },
     {
       "path": "postcss.config.mjs",
@@ -1229,8 +1229,8 @@
     },
     {
       "path": "release.json",
-      "bytes": 267,
-      "sha256": "ae1a2166ae5cac33f1b9913b46e3c88061bbb4070c604e4e3928fc51f6557aff"
+      "bytes": 290,
+      "sha256": "52c0bb90e1b30f252c3880929e22a31bdc66cc9041da21efab9f98b4a1939ac9"
     },
     {
       "path": "run-director.js",

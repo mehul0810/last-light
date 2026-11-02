@@ -1,6 +1,6 @@
 {
   "name": "last-light",
-  "version": "0.11.0-candidate.2",
+  "version": "0.11.0-candidate.3",
   "private": true,
   "engines": {
     "node": ">=22.13.0"
@@ -17,7 +17,7 @@
   },
   "dependencies": {
     "drizzle-orm": "0.45.2",
-    "next": "16.4.0",
+    "next": "16.4.1",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },

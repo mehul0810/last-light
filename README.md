@@ -1,6 +1,6 @@
 # Last Light
 
-This branch prepares the unpublished 0.11.0-candidate.2 zombie combat pass. The live Site remains v0.10.0 / Site version 9. See [CANDIDATE.md](CANDIDATE.md) for the approved-scope reconciliation, test evidence and pending visual dependency.
+This branch contains the latest 0.11.0-candidate.3 private test build. It includes all candidate.2 gameplay plus the Next.js 16.4.1 patch. The existing owner-private Site is the test destination; deployment receipts and versions are recorded in DEPLOYMENTS.json. See [CANDIDATE.md](CANDIDATE.md) for evidence and the remaining browser-QA limits.
 
 A local-first, single-player first-person zombie survival RPG. Chapter 1, **The Last Crossing**, follows Mara's evacuation signal through five journey rounds in Blackwater. Release 0.10.0 adds civilian evacuation, room hiding and knife survival combat. The existing ChatGPT Site remains owner-private.
 
