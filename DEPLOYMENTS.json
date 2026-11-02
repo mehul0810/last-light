@@ -1,5 +1,5 @@
 {
-  "current": "0.13.0-candidate.1",
+  "current": "0.13.0-candidate.2",
   "releases": [
     {
       "release": "0.7.0",
@@ -412,6 +412,51 @@
         "physicalMobile": "not verified",
         "hostedSignedInSync": "not freshly verified",
         "scoring": "client-reported prototype; existing season retained"
+      },
+      "dependencyReview": "No dependency version or allow-scripts/security changes; existing default-branch alerts remain documented"
+    },
+    {
+      "release": "0.13.0-candidate.2",
+      "mode": "five-wave-zombie-rush",
+      "siteVersion": 15,
+      "projectId": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
+      "versionId": "appgprj_6ac92b328c6c819197ecc4107bfd97cd~appgver_468369c2a0ec8191ac647d7582c4d253",
+      "deploymentId": "appgdep_6ae8ae5eb3408191bd25206635b7dab7",
+      "status": "succeeded",
+      "url": "https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site",
+      "playUrl": "https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site/play/",
+      "publishedAt": "2026-11-02T15:38:21.683971+00:00",
+      "githubCommit": "6eb3155cb0400dba1f8740a9d813d8bb57e6c097",
+      "githubBranch": "candidate/0.11-follow-through",
+      "githubTag": "v0.13.0-candidate.2",
+      "siteSourceCommit": "d000f2711b82d817525ac592c843ae61c9b6ce93",
+      "packagedArchiveSha256": "afd354b94d54d7296b79095114e812d7b579245679a86aea98625b89e59f7e0e",
+      "savedArchiveContentHash": "sha256:42d20d320b4162fa88eea596061c7b831f146b3503589ada7950c4d2ca5e05c8",
+      "savedArchiveFileCount": 378,
+      "accessPolicyRevision": 1,
+      "audience": "owner-private",
+      "rollbackSiteVersion": 14,
+      "scoringSeason": "zombie-rush-v2",
+      "verification": {
+        "tests": 78,
+        "syntax": "passed in both checkouts",
+        "build": "passed in GitHub and canonical Site checkouts",
+        "css": "290 rules parsed successfully with PostCSS; layout not visually tested",
+        "sourceParity": "all 318 tracked source files match before packaging",
+        "packageParity": "19 runtime source/build files and six sampled assets match",
+        "http": "29 game/model/texture/font responses 200 with exact source bytes; /play/ 200 and unauthenticated player API 401",
+        "nativeDeployment": "succeeded; Site v15 exact source and owner-only policy revision 1 read back; v14 rollback retained",
+        "presentation": "six cached original weighted anatomy variants; 3,574 triangles per humanoid, shared maps; five atmosphere batches / 1,152 triangles, zero added colliders/lights/render targets; CPU sheet/24 poses inspected",
+        "animation": "grounded idle/walk/run and settled corpse, retained strike-contact timing and correct glTF V flip verified",
+        "menu": "separate actor excluded from wave accounting; menu mixer/materials/lights removed before run, shared geometry/maps retained",
+        "hud": "v14 redesigned title/HUD retained; weapon/throw bindings, ownership, modal/native-key state and brightness range dispatch verified",
+        "fullGameplay": "not human-playtested; browser/desktop automation remains paused",
+        "gpuPerformance": "not measured",
+        "physicalMobile": "not verified",
+        "hostedSignedInSync": "not freshly verified",
+        "scoring": "client-reported prototype; existing season retained",
+        "shader": "height haze source integration tested against vendored Three.js templates; actual GPU compilation/rendering not tested",
+        "reference": "official publisher/store stills inspected; requested IGN pages inaccessible; trailer sampling produced no frames, so no footage-watching or reference gameplay claim"
       },
       "dependencyReview": "No dependency version or allow-scripts/security changes; existing default-branch alerts remain documented"
     }
