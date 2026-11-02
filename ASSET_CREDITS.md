@@ -66,3 +66,5 @@ Civilian bodies, faces, clothing, dogs, field/throwing knives, joint animation, 
 ## Original 29 October 2026 candidate additions
 
 Muted worn garments, sleeve/trouser/flesh volume, wound-colored patches, rounded boots, instanced accessory binding, hit/readout feedback and attack-contact timing are original Last Light code and geometry. They are layered on the retained Rosswet Mobile Thin Zombie body and animation under the CC BY 3.0 attribution above. The source body, texture and animation provenance remain unchanged. No Dark Veil model, texture, code, sound or screenshot is included. The offline model study uses only these original additions and the credited zombie asset; it is not recorded gameplay.
+
+Zombie Rush: facial decay details, jaw/teeth, garment tears, palette changes and brute proportions are original runtime additions over the retained credited zombie rig. No new third-party assets were downloaded for this pass.

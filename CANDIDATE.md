@@ -1,3 +1,24 @@
+# 0.12.0-candidate.1 — Zombie Rush
+
+The user's new playtest feedback explicitly replaces the rescue/repair emphasis with a weapon-only, player-versus-zombies wave game. Prepared from clean `13a0dcd` in `/Users/mehulgohil/Documents/Codex/2026-10-15/task-3/last-light`, reusing the same private repository, candidate branch and owner-private Site. Main `93a104d` and the independent Dependabot branch were read and preserved. No repository AGENTS.md/.agents skill instructions were present. Browser/desktop control remains paused.
+
+## Product changes
+
+- V quick-slashes with the permanent knife, interrupts reload without creating ammunition, and returns to the prior firearm. 3 equips it immediately; click slashes. G throws a separate blade; E recovery goes directly to the belt. Melee range 2 m, 68 base damage, 10 stamina, contact at about 160 ms and 550 ms recovery. Hit/miss/low-stamina/cooldown feedback and a dedicated touch KNIFE button are visible. The field knife cannot be stowed/dropped.
+- Removed all living civilian and animal NPCs, their pathfinding/render batches, rescues, quest panels/parts, food, medical kits and serum pickups. The 15-second infection/cure loop is retired because the new mode has no medical items or rescue targets; bites deal health damage, zero health loses. Partial health restoration happens only after clearing a wave. Prior behavior is recoverable from the existing tags and Site v11.
+- Five exact compositions: 10 shamblers; 12 shamblers + 4 runners; 10 shamblers + 6 runners + 4 hounds; 12 shamblers + 8 runners + 4 brutes; 10 shamblers + 12 runners + 4 hounds + 4 brutes. Totals 10/16/20/24/30 (100 total), bounded active caps, awake multi-directional arrivals, failed-spawn retry without losing enemies, one-time intermission rewards and deliberate next-wave confirmation. All queued/live enemies must die before advancing.
+- Original zombie face decay (recessed sockets, cloudy eyes, jaw/teeth), pallor, torn edges and asymmetric head/gait distinguish the retained licensed mobile rig. Brutes have a larger/wider silhouette, slower heavy attacks, 245 base health and faster door breaking. The offline CPU study was inspected; this is not photorealism or actual browser appearance proof.
+- Replaced tiny rescue UI with a tactical HUD: readable health/ammo/stamina, active/inbound/cleared counts, wave progress/composition, persistent knife controls, cover map and final-contact guidance. Camera motion/reduced-motion support and prior faster movement remain. Weapon/ammunition/backpack limits, door/hatch/brace collision and noise remain.
+- New `zombie-rush-v1` score season isolates these substantially different runs while retaining old records. Result bounds now require the completed waves' kill totals, max 100, and all 100 for victory. Health upgrades cap at the existing scoring bound of 200. No schema/access/dependency changes.
+
+## Verification and limits
+
+50 tests pass; syntax, production build and 17 source/build byte comparisons pass. The runtime fixture spawns/kills the exact 100 enemies through five actual-source waves, verifies caps/retry/duplicate-kill handling, reward idempotence and final victory, and checks knife hit/miss/occlusion/reload interruption/recovery plus keyboard/touch bindings. Retained movement, gun, hit reaction, door/hatch/brace and scoring tests pass. Obsolete rescue/infection/repair/food tests were retired, so the earlier test count is not carried forward. Static checks resolve HUD/control IDs and reject removed controls.
+
+The fixture uses real GLB geometry and gameplay with DOM/audio/network/WebGL adapters and injected scenario damage/state; it is not a human combat playthrough. The CPU study in `output/qa/zombie-study/zombie-study.png` is geometry inspection only. Logs: `output/qa/rush-*`. GPU performance, actual HUD/material rendering, knife feel, spawn fairness and five-wave difficulty need the user's playtest. No browser or desktop input was used. Final built loopback HTTP checks passed (game/modules/CSS/release 200, retired infection module 404, profile and run APIs 401 without identity); exact served source bytes matched. Native deployment/source receipts are added after publication; intended rollback is private Site v11.
+
+## Historical candidates
+
 # 0.11.0-candidate.4 — movement and dusk-atmosphere preview
 
 Published as owner-private **Site v11** on 2 November 2026: [test Last Light](https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site/play/). Source/tag: `6e65510` / `v0.11.0-candidate.4`. Browser gameplay QA remains paused; this is a user-test candidate.

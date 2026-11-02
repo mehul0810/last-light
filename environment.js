@@ -313,7 +313,7 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   block(-4,1.3,-46,.22,2.6,7,steel,true,0,'lab west wall');
   block(4,1.3,-46,.22,2.6,7,steel,true,0,'lab east wall');
   block(0,2.6,-46,8,.3,7,steel,false);
-  sign('MERCER LAB','BIOHAZARD / SERUM',0,2.1,-42,0);
+  sign('MERCER LAB','BIOHAZARD / OUTBREAK',0,2.1,-42,0);
 
   // Original outbreak wayfinding and warm emergency fires. Existing licensed facade
   // meshes and PBR surfaces remain the architectural foundation.

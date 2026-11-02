@@ -1,8 +1,9 @@
 // Original contact timing and hit feedback rules. Metres/seconds; independent of rendering.
 export const ZOMBIES=Object.freeze({
-  drifter:{name:'DRIFTER',health:105,speed:1.25,damage:14,windup:.6,strike:.14,followThrough:.46,recovery:.35,range:1.55,staggerDamage:25,stagger:.3,walkReference:1.25,size:1,coat:0x53615c},
-  runner:{name:'RUNNER',health:80,speed:2.65,damage:11,windup:.6,strike:.12,followThrough:.48,recovery:.35,range:1.55,staggerDamage:35,stagger:.24,walkReference:2.65,size:.96,coat:0x9b783e},
-  animal:{name:'INFECTED DOG',health:65,speed:3.1,damage:14,windup:.4,strike:.12,followThrough:.68,recovery:.35,range:1.55,staggerDamage:25,stagger:.25,walkReference:3.1,size:1}
+  drifter:{name:'SHAMBLER ZOMBIE',health:105,speed:1.25,damage:14,windup:.6,strike:.14,followThrough:.46,recovery:.35,range:1.55,staggerDamage:25,stagger:.3,walkReference:1.25,size:1,coat:0x53615c},
+  runner:{name:'RUNNER ZOMBIE',health:80,speed:2.65,damage:11,windup:.6,strike:.12,followThrough:.48,recovery:.35,range:1.55,staggerDamage:35,stagger:.24,walkReference:2.65,size:.96,coat:0x9b783e},
+  brute:{name:'BRUTE ZOMBIE',health:245,speed:1.05,damage:24,windup:.8,strike:.16,followThrough:.5,recovery:.5,range:1.7,staggerDamage:65,stagger:.2,walkReference:1.05,size:1.18,coat:0x3f4441},
+ animal:{name:'INFECTED HOUND',health:65,speed:3.1,damage:14,windup:.4,strike:.12,followThrough:.68,recovery:.35,range:1.55,staggerDamage:25,stagger:.25,walkReference:3.1,size:1}
 });
 export function zombieProfile(type){return ZOMBIES[type]||ZOMBIES.drifter;}
 export class BiteSequence {

@@ -7,15 +7,22 @@ export function createZombieWardrobe(T,scene,capacity=512){
   function attach(e,boneName,point,size,tint,kind='box',rotation=null){const bone=e.visual.getObjectByName(boneName);if(!bone)return;const anchor=new T.Object3D(),orientation=rotation||e.root.getWorldQuaternion(new T.Quaternion());worldMatrix.compose(point,orientation,new T.Vector3(...size));inverse.copy(bone.matrixWorld).invert();anchor.matrix.multiplyMatrices(inverse,worldMatrix);anchor.matrix.decompose(anchor.position,anchor.quaternion,anchor.scale);bone.add(anchor);e.wardrobeParts.push({anchor,tint:new T.Color(tint),kind});}
   function near(e,boneName,offset,size,tint,kind='box'){const bone=e.visual.getObjectByName(boneName);if(!bone)return;const p=e.root.worldToLocal(bone.getWorldPosition(new T.Vector3()));p.add(new T.Vector3(...offset).multiplyScalar(e.bodyScale));attach(e,boneName,e.root.localToWorld(p),size.map(v=>v*e.bodyScale),tint,kind);}
   function sleeve(e,start,end,radius,tint,fraction=1){const a=e.visual.getObjectByName(start),b=e.visual.getObjectByName(end);if(!a||!b)return;const p=a.getWorldPosition(new T.Vector3()),delta=b.getWorldPosition(new T.Vector3()).sub(p),length=delta.length()*fraction;const center=p.addScaledVector(delta,.5*fraction);q.setFromUnitVectors(up,delta.normalize());attach(e,start,center,[radius*e.bodyScale,length,radius*e.bodyScale],tint,'limb',q.clone());}
-  function dress(e){e.wardrobeParts=[];if(e.type==='animal')return;e.root.updateMatrixWorld(true);const coat=e.type==='drifter'?[0x53615c,0x62584c,0x4b5b68][e.appearanceIndex%3]:e.profile.coat,pants=e.type==='runner'?0x42483a:0x323b3b;
+  function dress(e){e.wardrobeParts=[];if(e.type==='animal')return;e.root.updateMatrixWorld(true);const coat=e.type==='drifter'?[0x53615c,0x62584c,0x4b5b68][e.appearanceIndex%3]:e.profile.coat,pants=e.type==='runner'?0x363c32:0x303635;
     near(e,'ribs',[0,-.035,0],[.225,.235,.14],coat,'round');
     near(e,'hips',[0,.045,0],[.19,.10,.115],pants,'round');
     near(e,'ribs',[-.1,.045,.145],[.04,.06,.009],0x713f35,'round');
     near(e,'ribs',[.1,-.14,.145],[.045,.055,.009],0x7b5141,'round');
     if(e.type==='runner')near(e,'ribs',[0,.05,.15],[.36,.035,.016],0xc3ac65);
     for(const side of ['L','R']){sleeve(e,'upper_arm'+side,'forearm'+side,.085,coat,e.type==='runner'?.48:.85);sleeve(e,'forearm'+side,'hand'+side,.055,0x8d927a,.9);sleeve(e,'thigh'+side,'shin'+side,.10,pants,.9);sleeve(e,'shin'+side,'foot'+side,.066,side==='L'?pants:0x898c75,.86);near(e,'foot'+side,[0,-.005,.06],[.085,.075,.145],0x30332c,'round');}
-    near(e,'head',[.07,.055,.025],[.075,.10,.08],0x92917b,'round');
-    near(e,'head',[-.065,-.012,.06],[.09,.065,.055],0x7d806a,'round');
+    // Bone-bound facial decay: recessed sockets, cloudy eyes, exposed jaw and broken teeth.
+    near(e,'head',[.06,.08,.04],[.045,.065,.04],0x797e69,'round');
+    for(const side of [-1,1]){near(e,'head',[side*.043,.055,.12],[.028,.022,.014],0x252e29,'round');near(e,'head',[side*.043,.055,.133],[.010,.008,.008],0xc2c7ac,'round');}
+    near(e,'head',[0,-.025,.12],[.044,.036,.014],0x35201d,'round');
+    near(e,'head',[.035,-.04,.10],[.022,.04,.02],0x79473b,'round');
+    for(const x of [-.026,-.009,.010,.026])near(e,'head',[x,-.006,.138],[.012,.016,.01],0xb5ac8e);
+    // Uneven cloth ends and an exposed lower torso avoid clean civilian silhouettes.
+    for(const side of [-1,1])near(e,'ribs',[side*.12,-.19,.08],[.065,.10,.025],coat,'box');
+    near(e,'ribs',[0,-.18,.13],[.10,.055,.015],0x5c6253,'round');
     e.root.updateMatrixWorld(true);
   }
   function update(enemies){const counts={box:0,limb:0,round:0};overflow=0;for(const e of enemies){if(e.remove)continue;e.root.updateMatrixWorld(true);for(const part of e.wardrobeParts||[]){const index=counts[part.kind]++;if(index>=capacity){overflow++;continue;}const batch=batches[part.kind];batch.setMatrixAt(index,part.anchor.matrixWorld);color.copy(part.tint);if(e.hitFlash>0)color.lerp(flashColor,Math.min(.6,e.hitFlash*3));batch.setColorAt(index,color);}}
@@ -25,6 +32,6 @@ export function createZombieWardrobe(T,scene,capacity=512){
 
 export function animateZombiePresentation(e,dt){
   e.hitFlash=Math.max(0,(e.hitFlash||0)-dt);e.staggerCooldown=Math.max(0,(e.staggerCooldown||0)-dt);
-  if(e.type!=='animal'){const moving=e.motionSpeed>.08&&!e.dead;e.visual.rotation.z=moving?Math.sin(e.travelled*6+e.phase)*.025:0;e.visual.rotation.x=e.type==='runner'&&moving?.09:0;}
+  if(e.type!=='animal'){const moving=e.motionSpeed>.08&&!e.dead;e.visual.rotation.z=moving?Math.sin(e.travelled*5+e.phase)*(e.type==='drifter'?.045:.02):0;e.visual.rotation.x=e.type==='runner'&&moving?.13:e.type==='brute'?.04:0;if(e.head&&!e.dead)e.head.rotation.z+=Math.sin(e.phase+e.travelled*.8)*(e.type==='drifter'?.12:.05);}
   for(const material of e.skinMaterials||[]){if(material.emissive){material.emissive.setHex(0x6a3525);material.emissiveIntensity=e.hitFlash*2.5;}}
 }
