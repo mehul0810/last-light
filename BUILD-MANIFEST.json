@@ -19,8 +19,8 @@
     },
     {
       "path": "CANDIDATE.md",
-      "bytes": 23518,
-      "sha256": "487f8a380a43d116f8e86a5a0c9d1db181b86a5044d4e03a87a6e098e6f38148"
+      "bytes": 24212,
+      "sha256": "04c23aa8ac165f5d1150880e89a011fac2c563fa6ed65b69798031c0aa342430"
     },
     {
       "path": "DEPENDENCY-REVIEW.md",
@@ -29,8 +29,8 @@
     },
     {
       "path": "DEPLOYMENTS.json",
-      "bytes": 15420,
-      "sha256": "3df86470dc89d59b6841891dcc1804b2870a72934fa75040af3aa24a11453699"
+      "bytes": 18260,
+      "sha256": "e72e7d81e6bd7df59d779e74b0fa06c060628786b3e23191c9e40887d38851ca"
     },
     {
       "path": "PROVENANCE.md",
@@ -39,13 +39,13 @@
     },
     {
       "path": "QA.md",
-      "bytes": 29826,
-      "sha256": "302bcec3a70f8b5d9cbdb93d97aee6457d7d4a292917d4bc98bf82c1c968829e"
+      "bytes": 30442,
+      "sha256": "80768ee9856639d653cb989d9731fc399b47c40c280425407b812a42737c8d25"
     },
     {
       "path": "README.md",
-      "bytes": 5738,
-      "sha256": "e00e92f565a575596d51ae05bd58e0f44d4b809fc989dc2cca873b2ee605d801"
+      "bytes": 5862,
+      "sha256": "5a49154d7a5b15dd05a4d7cec50f64d85563281e49574a1097b899e9a8589ecb"
     },
     {
       "path": "RELEASES.md",

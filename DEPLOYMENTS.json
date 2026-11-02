@@ -1,5 +1,5 @@
 {
-  "current": "0.11.0-candidate.4",
+  "current": "0.12.0-candidate.1",
   "releases": [
     {
       "release": "0.7.0",
@@ -287,6 +287,48 @@
         "scoring": "prototype; client-reported metrics"
       },
       "dependencyReview": "No dependency version changes in this pass; existing main-branch alerts remain documented"
+    },
+    {
+      "release": "0.12.0-candidate.1",
+      "mode": "five-wave-zombie-rush",
+      "siteVersion": 12,
+      "projectId": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
+      "versionId": "appgprj_6ac92b328c6c819197ecc4107bfd97cd~appgver_b2604891074481919f43ce0325d393a0",
+      "deploymentId": "appgdep_6ae8700a57408191b90700d370cbcbd7",
+      "status": "succeeded",
+      "url": "https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site",
+      "playUrl": "https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site/play/",
+      "publishedAt": "2026-11-02T11:12:20.030785+00:00",
+      "githubCommit": "1492e4b3f0d65fcb5ddd10a2b961de8624192eb7",
+      "githubBranch": "candidate/0.11-follow-through",
+      "githubTag": "v0.12.0-candidate.1",
+      "siteSourceCommit": "9a49bd56979965f864729ff8b56f3cead0efc900",
+      "packagedArchiveSha256": "27a611873405172a0257163f1625e981d63404539fcfc180111dab4b6014fd66",
+      "savedArchiveContentHash": "sha256:c9961e832cc9c3c0c9f1a89d104b1e9b402f80c50cf2a99ffe304493544e24a8",
+      "savedArchiveFileCount": 363,
+      "accessPolicyRevision": 1,
+      "audience": "owner-private",
+      "rollbackSiteVersion": 11,
+      "scoringSeason": "zombie-rush-v1",
+      "verification": {
+        "tests": 50,
+        "syntax": "passed",
+        "build": "passed in GitHub and Site checkouts",
+        "sourceParity": "all 293 tracked files match across checkouts; two retired tracked files removed",
+        "packageParity": "17 source/build and final loopback HTTP source byte matches",
+        "http": "game/modules/CSS/release 200; retired infection module 404; unauthenticated profile/run APIs 401",
+        "nativeDeployment": "succeeded; Site v12, exact source provenance and owner-only policy read back; v11 rollback retained",
+        "waveLogic": "exact 100 enemies across five actual-source waves, caps, retry, duplicate-kill protection, one-shot rewards and victory verified using injected scenario damage/state",
+        "knife": "quick slash/return, reload cancellation, permanent equip, hits/misses, occlusion, throwing and direct belt recovery verified in Node",
+        "presentation": "offline licensed-geometry CPU sheet inspected; not WebGL/gameplay evidence",
+        "fullGameplay": "not human-playtested; browser-control hold remains",
+        "gpuPerformance": "not measured",
+        "physicalMobile": "not verified",
+        "hostedSignedInSync": "not freshly verified",
+        "scoring": "client-reported prototype; old season records preserved"
+      },
+      "productReconciliation": "living NPCs, rescue/repair objectives, non-weapon consumables and 15-second cure/conversion loop retired for requested weapon-only rush mode; bites use health damage",
+      "dependencyReview": "No dependency versions changed; existing default-branch alerts remain documented"
     }
   ]
 }

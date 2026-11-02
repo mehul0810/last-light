@@ -1,6 +1,6 @@
 # Last Light — Zombie Rush
 
-Current test build: **0.12.0-candidate.1** on the existing [owner-private playable Site](https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site/play/). Sign in as the owner. Source remains on `candidate/0.11-follow-through`; main is not merged. [CANDIDATE.md](CANDIDATE.md), [QA.md](QA.md) and [DEPLOYMENTS.json](DEPLOYMENTS.json) record checks, limitations and exact publication/rollback mappings.
+Published test build: **0.12.0-candidate.1 / private Site v12** at [Last Light](https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site/play/). Reload and sign in as the owner. Source/tag: `1492e4b` / `v0.12.0-candidate.1`; this later documentation commit records the receipt. Site v11 remains the rollback. Source remains on `candidate/0.11-follow-through`; main is not merged. [CANDIDATE.md](CANDIDATE.md), [QA.md](QA.md) and [DEPLOYMENTS.json](DEPLOYMENTS.json) record checks, limitations and exact publication mappings.
 
 The lab outbreak has overrun Blackwater. The player holds the district against five finite zombie waves. There are no living human or animal NPCs. The previous repair route, civilian rescues, food/medicine/serum pickups and 15-second conversion/cure loop are retired in this mode, following the new weapon-only zombie-rush request. Bites now damage health; zero health ends the run. Existing textured buildings, doors, duck-through hatches, weapon slots, backpack, movement and firing remain.
 
