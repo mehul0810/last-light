@@ -2550,6 +2550,68 @@
       "references": [
         "assets/environment/modular_chainlink_fence/modules.glb#image=4"
       ]
+    },
+    {
+      "key": "1f95f5f06ec5c2b7bf0c8225217c59b0b5900d690b6ed8144ef54a1cebab78ff",
+      "roles": [
+        "color"
+      ],
+      "paths": {
+        "high": "assets/textures/high/pixelhouse-albedo.jpg",
+        "standard": "assets/textures/standard/pixelhouse-albedo.jpg",
+        "low": "assets/textures/low/pixelhouse-albedo.jpg"
+      },
+      "dimensions": {
+        "high": [
+          2048,
+          2048
+        ],
+        "standard": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 1564300,
+        "standard": 346386,
+        "low": 98418
+      },
+      "source": "Pixelhouse Zombie · CC BY 3.0"
+    },
+    {
+      "key": "0a26fe64bc1295909fdf3ca1932defd011742a31eb0c1fdd72ff7c3f372986dd",
+      "roles": [
+        "normal"
+      ],
+      "paths": {
+        "high": "assets/textures/high/pixelhouse-normal.jpg",
+        "standard": "assets/textures/standard/pixelhouse-normal.jpg",
+        "low": "assets/textures/low/pixelhouse-normal.jpg"
+      },
+      "dimensions": {
+        "high": [
+          2048,
+          2048
+        ],
+        "standard": [
+          1024,
+          1024
+        ],
+        "low": [
+          512,
+          512
+        ]
+      },
+      "encodedBytes": {
+        "high": 1662425,
+        "standard": 294728,
+        "low": 102204
+      },
+      "source": "Pixelhouse Zombie · CC BY 3.0"
     }
   ],
   "aliases": {

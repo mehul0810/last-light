@@ -5,4 +5,6 @@ for(const path of files){const source=await readFile(path),built=await readFile(
 const html=await readFile('dist/client/play/index.html','utf8');for(const id of ['touchJump','touchMelee','touchThrow','touchDuck','touchFire','throwAction','throwCount','throwHint','killCount','tacticsReadout','bossReadout','bossHealth','bossPhase','waveReadout','waveProgress','knifeReadout','knifeCooldown','stanceReadout','staminaReadout','enemyReadout','enemyReadoutLabel','enemyHealthFill','combatFeedback','damageDirection'])assert.ok(html.includes('id="'+id+'"'));
 console.log('Verified '+files.length+' source/build byte matches and all new HUD/touch controls.');
 
+for(const file of ['assets/zombies/pixelhouse/zombie.glb','assets/textures/standard/pixelhouse-albedo.jpg','assets/textures/low/pixelhouse-normal.jpg','assets/fonts/BebasNeue-Regular.ttf','assets/fonts/Barlow-Regular.ttf','assets/fonts/Barlow-SemiBold.ttf'])assert.ok((await readFile(file)).equals(await readFile('dist/client/play/'+file)),file+' asset bytes must match');
+for(const id of ['slotRifle','slotPistol','slotKnife','slotShotgun'])assert.ok(html.includes('id="'+id+'"'));
 for(const id of ['touchCure','touchHeal','patientReadout','infection'])assert.ok(!html.includes('id="'+id+'"'),'Retired control '+id+' must not ship');

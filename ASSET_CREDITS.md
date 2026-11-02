@@ -70,3 +70,22 @@ Muted worn garments, sleeve/trouser/flesh volume, wound-colored patches, rounded
 Zombie Rush: facial decay details, jaw/teeth, garment tears, palette changes and brute proportions are original runtime additions over the retained credited zombie rig. No new third-party assets were downloaded for this pass.
 
 Patient Zero pass: original shared procedural surface detail, chipped hems, clinical garment extensions and boss silhouette additions. The retained credited zombie rig/texture and animations remain the base; no third-party film assets or new downloads were used.
+
+## 0.13.0 sculpted zombie replacement and typography
+
+Zombie mesh, UVs, diffuse and normal maps: **Pixelhouse**, “Zombie” (2012).
+Source: https://opengameart.org/content/zombie
+Author: http://www.pixelhouse.com.ar/
+License: Creative Commons Attribution 3.0 Unported
+https://creativecommons.org/licenses/by/3.0/
+Source archive: https://opengameart.org/sites/default/files/zombie.zip
+SHA-256: 062733d16d1ac3146fd82de55ffadb71ab09fcad119c2f8002edae50b9d2a880
+The author's original notice is retained at assets/zombies/pixelhouse/AUTHOR-NOTICE.txt. Last Light converts FBX to glTF, welds identical vertex records, normalizes scale/forward axis and adapts the credited Rosswet Mobile motion onto the Pixelhouse skeleton. The resulting derivative combines both CC BY 3.0 assets; both authors remain credited. The native Pixelhouse animation data is used only in the conversion intermediate, with the production clips replaced by retargeted Rosswet motion. Shared material palettes, boss/brute proportions, animation overlays and the title-screen showcase/lighting are original Last Light work. High textures retain exact source bytes; standard/low are resized derivatives, with resized normal vectors renormalized. No film, Dark Veil or other proprietary character assets are included. This is a textured game model, not a claim of photorealism.
+
+Bebas Neue font: Ryoichi Tsunekawa / Dharma Type.
+https://github.com/google/fonts/tree/main/ofl/bebasneue
+Barlow font: Jeremy Tribby.
+https://github.com/google/fonts/tree/main/ofl/barlow
+Both are distributed locally under SIL Open Font License 1.1. Full license notices are included in assets/fonts/*-OFL.txt. No external font service is contacted.
+
+Offline conversion uses ufbx by Samuli Raivio, https://github.com/ufbx/ufbx (MIT/public domain). It is not a runtime dependency or bundled library. See tools/asset-source/README.md for reproducibility and provenance. The small conversion bridge and CPU geometry study are original project tooling.

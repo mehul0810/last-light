@@ -14,13 +14,13 @@
     },
     {
       "path": "ASSET_CREDITS.md",
-      "bytes": 5608,
-      "sha256": "cbc9c647ffea827b16ca58f1ed0caf87fed9a730a7ec6b9616ac387e20d09c17"
+      "bytes": 7602,
+      "sha256": "0fc7b95f49bc288fc3cef9938ac522d92b8c6b92181bcd857a18bbc2c7f2afd2"
     },
     {
       "path": "CANDIDATE.md",
-      "bytes": 29356,
-      "sha256": "a981448a87471b1ae3ff0d30f858c484d8890461bdba4a13ec51eec3602e032f"
+      "bytes": 33852,
+      "sha256": "d322f657507fc754eb6f964024005a96aa86588c8e9a40493067cf6edc013c68"
     },
     {
       "path": "DEPENDENCY-REVIEW.md",
@@ -39,13 +39,13 @@
     },
     {
       "path": "QA.md",
-      "bytes": 33553,
-      "sha256": "a7c717ef4dd0df363fc723140733627a58a49fd0adfb1fe6eaea4c41a6399555"
+      "bytes": 38024,
+      "sha256": "5d93d19dba05e1665f3a323fc85a1d67a1496f9fb10c4215b54b7f05bacca68b"
     },
     {
       "path": "README.md",
-      "bytes": 8017,
-      "sha256": "ace529a5aff181a568752f293e1cee965f290bffddcc3efd639f1a43a43925f2"
+      "bytes": 8003,
+      "sha256": "1f233348632a7435cbe4acd309e25010fbe2a72caa31168cafa20b7ee272127e"
     },
     {
       "path": "RELEASES.md",
@@ -60,7 +60,7 @@
     {
       "path": "app/api/runs/route.ts",
       "bytes": 2549,
-      "sha256": "a07981a7a46625406a4140a514bb2c9b3ead7a1445afe9abde75428eb028966e"
+      "sha256": "1a824260cb8fff4f2967eef32d9c2c0873474520e7488de738d31a4813f59bfd"
     },
     {
       "path": "app/chatgpt-auth.ts",
@@ -74,8 +74,8 @@
     },
     {
       "path": "app/layout.tsx",
-      "bytes": 507,
-      "sha256": "d7a74f713dca2da890e01fa01f2be142e13bb88806d812144d151708a97df911"
+      "bytes": 509,
+      "sha256": "11b991dc62cea1e3ce564e8b318cec912f512c45f78a46441cacbf7f617513fb"
     },
     {
       "path": "app/page.tsx",
@@ -118,6 +118,31 @@
       "sha256": "8ca31e6dcb64ee747482de9b1bf547496b53d2afbd9b9d1ab3b5188061c63bd2"
     },
     {
+      "path": "assets/fonts/Barlow-OFL.txt",
+      "bytes": 4377,
+      "sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f"
+    },
+    {
+      "path": "assets/fonts/Barlow-Regular.ttf",
+      "bytes": 104068,
+      "sha256": "95aa02c7c43096e0dd44d787ba6216864a67157e402adab59b35572e0c1577ea"
+    },
+    {
+      "path": "assets/fonts/Barlow-SemiBold.ttf",
+      "bytes": 108348,
+      "sha256": "86577cb32f8abe3673db53ca0f4221e6856751a4f6730c867e00f720f8bb1fc5"
+    },
+    {
+      "path": "assets/fonts/BebasNeue-OFL.txt",
+      "bytes": 4337,
+      "sha256": "72082f6cb4d04be2ecf7cc7d9e1e7d73787f0af8a5a278a47cade70c16b78341"
+    },
+    {
+      "path": "assets/fonts/BebasNeue-Regular.ttf",
+      "bytes": 61400,
+      "sha256": "08e4623805102d819f58601e46e345648846075e363b2ceb23313c2d1c83ec73"
+    },
+    {
       "path": "assets/hands/akm-arms-r5.glb",
       "bytes": 429648,
       "sha256": "5084adb12cc8abb4608f52c5da21f5248145330b6c90bb882a2a11cd3a970470"
@@ -144,8 +169,8 @@
     },
     {
       "path": "assets/texture-manifest.json",
-      "bytes": 73959,
-      "sha256": "2d46e4f3cc2cf9b8188ef227afec879223056ac25cc7bba0ae14216f95691d31"
+      "bytes": 75401,
+      "sha256": "fcc187d4e94ead9b8f1b22ca02c204a6781697ff4d4bae1072a01431c063c0af"
     },
     {
       "path": "assets/textures/high/0581e99d5d74ce5d7638599bf9fac846152a1c6cea2ce5ff3d5bf0c398fafaff.jpg",
@@ -443,6 +468,16 @@
       "sha256": "ff23775d2f36d9dd745cf8419ef4cb3c5e5e80340ac1214f9e8ea64ff3bed494"
     },
     {
+      "path": "assets/textures/high/pixelhouse-albedo.jpg",
+      "bytes": 1564300,
+      "sha256": "1f95f5f06ec5c2b7bf0c8225217c59b0b5900d690b6ed8144ef54a1cebab78ff"
+    },
+    {
+      "path": "assets/textures/high/pixelhouse-normal.jpg",
+      "bytes": 1662425,
+      "sha256": "0a26fe64bc1295909fdf3ca1932defd011742a31eb0c1fdd72ff7c3f372986dd"
+    },
+    {
       "path": "assets/textures/low/0581e99d5d74ce5d7638599bf9fac846152a1c6cea2ce5ff3d5bf0c398fafaff.jpg",
       "bytes": 89314,
       "sha256": "d209f1f749fa96ad138169024fefa5591533df2bfadf9bf7ac90db12eea29bf9"
@@ -736,6 +771,16 @@
       "path": "assets/textures/low/ff23775d2f36d9dd745cf8419ef4cb3c5e5e80340ac1214f9e8ea64ff3bed494.jpg",
       "bytes": 81265,
       "sha256": "ff23775d2f36d9dd745cf8419ef4cb3c5e5e80340ac1214f9e8ea64ff3bed494"
+    },
+    {
+      "path": "assets/textures/low/pixelhouse-albedo.jpg",
+      "bytes": 98418,
+      "sha256": "104a3ec8de83b99c6cfc1a4f813d71def8661418ac2ebc95c6e1abf01bb1e894"
+    },
+    {
+      "path": "assets/textures/low/pixelhouse-normal.jpg",
+      "bytes": 102204,
+      "sha256": "59f21ad31360d28867bed2fe7387451acd36ebd8e370a8d448ff441f93442e55"
     },
     {
       "path": "assets/textures/standard/0581e99d5d74ce5d7638599bf9fac846152a1c6cea2ce5ff3d5bf0c398fafaff.jpg",
@@ -1033,6 +1078,16 @@
       "sha256": "ff23775d2f36d9dd745cf8419ef4cb3c5e5e80340ac1214f9e8ea64ff3bed494"
     },
     {
+      "path": "assets/textures/standard/pixelhouse-albedo.jpg",
+      "bytes": 346386,
+      "sha256": "f9c0c742243fa2d7fb2f06a41135c04eb789e4fa34de66c5996b3adaa8258d85"
+    },
+    {
+      "path": "assets/textures/standard/pixelhouse-normal.jpg",
+      "bytes": 294728,
+      "sha256": "00d87bced23559510f92b87aac14e2895fe41917daee1182f22e5443fcfe63a4"
+    },
+    {
       "path": "assets/weapons/akm-2k.glb",
       "bytes": 165876,
       "sha256": "aeba0196566f5c6faf0d230f02b3c8240e158614888c62c457b0ca60ff60e57e"
@@ -1056,6 +1111,16 @@
       "path": "assets/weapons/shotgun.glb",
       "bytes": 49476,
       "sha256": "f17d067b660a0578e31133b48f18a3c761ee0803fe76fc956c33e92b587b3e18"
+    },
+    {
+      "path": "assets/zombies/pixelhouse/AUTHOR-NOTICE.txt",
+      "bytes": 1057,
+      "sha256": "68dcbcbfebcc7a465c7eb545a46e321642eb629e5bc9627122c75a8e8dc36dd3"
+    },
+    {
+      "path": "assets/zombies/pixelhouse/zombie.glb",
+      "bytes": 898844,
+      "sha256": "570a04d574b0d8e57ec8c9a3311b5f1ba782ba2d8a27909a646f5703de12d2ea"
     },
     {
       "path": "assets/zombies/thin-zombie.glb",
@@ -1144,13 +1209,13 @@
     },
     {
       "path": "game.js",
-      "bytes": 85335,
-      "sha256": "53a23b2dcb2a042146fedf188420cf661c1f76bd49060cd460e1be2c2b26d6d3"
+      "bytes": 86980,
+      "sha256": "78d0596a5343d7362e73d57ced3514797c8cff6514aedb21e7f421fa05317fe6"
     },
     {
       "path": "index.html",
-      "bytes": 5414,
-      "sha256": "9f9cead6711ee33670f68e8aa332d416fbced2147033122a6a1e0ceae2bfbf04"
+      "bytes": 7811,
+      "sha256": "61329869a4008807f8cda271b4594be9498ec7307b1b2645ff685395dcf03df4"
     },
     {
       "path": "inventory.js",
@@ -1190,17 +1255,17 @@
     {
       "path": "online.js",
       "bytes": 5401,
-      "sha256": "52fa3469d5e5f11699c003591d27526034ba0f2f61a6a1b8321e53760028f78e"
+      "sha256": "b2473946b0d6e97f0fe6dab4b3e439d0a4f9aba4c2d1fe3bd925086b3ba3e045"
     },
     {
       "path": "package-lock.json",
       "bytes": 190662,
-      "sha256": "1d4e56d28267907cf8aad2711a6952ac3d8671e862709cdbbeb30610a4a611b6"
+      "sha256": "358a066cdbef0d326154597ac0e740a1c6882dc0cfb0ef1ea91e77e3902d813b"
     },
     {
       "path": "package.json",
       "bytes": 1816,
-      "sha256": "03582eacb4b88a86c3ae069317004402682851fc82ff984c64e277b406ed81ee"
+      "sha256": "5f4ad54d8ae944bbcb11f9d18c62fd08d782c3934724b6f0690c4efdd6f93d38"
     },
     {
       "path": "player-motion.js",
@@ -1234,8 +1299,8 @@
     },
     {
       "path": "release.json",
-      "bytes": 347,
-      "sha256": "f9ab103fb792e483f9ec8f7a215e28d03ae2d4ed1ecb40eaaa059a9f57928c5e"
+      "bytes": 406,
+      "sha256": "67536f801c4af1016eb61df3c6c7d526e9d26e8df54813932b59ea7380bb5f06"
     },
     {
       "path": "run-director.js",
@@ -1314,8 +1379,8 @@
     },
     {
       "path": "style.css",
-      "bytes": 16051,
-      "sha256": "8a6d748a030368e7107a2c7ff9cec8b3a21c0271ff985d208a0fa088e32fc792"
+      "bytes": 20058,
+      "sha256": "f7ab7c27aee168cfd88ad22242a588612605bd8b4c87d69cfd06f4162224c993"
     },
     {
       "path": "survival-features.js",
@@ -1329,8 +1394,8 @@
     },
     {
       "path": "tests/boss-runtime.test.js",
-      "bytes": 5227,
-      "sha256": "7454c5512c8e5b570539cc48e7288b3a94bda07329aa7f40a335894c5265dc93"
+      "bytes": 5232,
+      "sha256": "505bc62cfcb8ea1a5296d7e7af9c9a57fe03a6315386be1f43d9aa0f4760ad55"
     },
     {
       "path": "tests/feel-runtime.test.js",
@@ -1349,8 +1414,8 @@
     },
     {
       "path": "tests/runtime-harness.mjs",
-      "bytes": 6206,
-      "sha256": "bc719e8e0d55f287ec5d8788c6d12f987bce3c58100cad563b6a88eda51e82cb"
+      "bytes": 6227,
+      "sha256": "bd98609c5c829aafd0ec5841aaf3095327eac7a5e5a01641f9a5f7e315a460c2"
     },
     {
       "path": "tests/runtime.test.js",
@@ -1378,6 +1443,11 @@
       "sha256": "67a1c19c48591e1987b781fb3a6e91564888f300beef4cfb28bd025970979daa"
     },
     {
+      "path": "tests/visual-overhaul.test.js",
+      "bytes": 6118,
+      "sha256": "5061f44f0d526afca9b64c445d60077292cbfc8b763a42e401d775380a7940c4"
+    },
+    {
       "path": "tests/zombie-ai.test.js",
       "bytes": 3620,
       "sha256": "f50c0c62307abd195967f8534b335287a255360fe12528016f98e215d4241980"
@@ -1389,13 +1459,28 @@
     },
     {
       "path": "tests/zombie-runtime.test.js",
-      "bytes": 4789,
-      "sha256": "5a048e5fe8941ab8199004512b2dde4e1fb63b386830499e48083ae84313894b"
+      "bytes": 5184,
+      "sha256": "f13ce692ea7d016f3375acf7a130a6e26652be87a1a83526395772ee8ce50f52"
     },
     {
       "path": "texture-policy.js",
       "bytes": 3539,
       "sha256": "c7e21b4a6da1e252c5c34cbb3c72a65fc548ad8debbf3faebf1cc8c1e600a821"
+    },
+    {
+      "path": "tools/asset-source/README.md",
+      "bytes": 2315,
+      "sha256": "bc9dcbe26c2fb107551c0fcec05595e449c4201ec6d4d8fd6255c58e42757c03"
+    },
+    {
+      "path": "tools/asset-source/ufbx-export.c",
+      "bytes": 3592,
+      "sha256": "82685a461f046c3fcfdb8beae0415e8848db22f373c65f089ca4931e9535d78b"
+    },
+    {
+      "path": "tools/convert-pixelhouse.py",
+      "bytes": 5070,
+      "sha256": "135898a09b5fad7c2ba77e9a256098fd2ed42f1ca63fbe70f2fda95593ac44e3"
     },
     {
       "path": "tools/manifest.py",
@@ -1408,14 +1493,24 @@
       "sha256": "2de83ca99a58ed269f508d75a1362cac73ab67644914718de8a4bc2d50edfbf2"
     },
     {
+      "path": "tools/prepare-pixelhouse-textures.mjs",
+      "bytes": 1843,
+      "sha256": "c3fa5ff0f722f7ed370f453f812cfcf6d476554cbaca0e53acbb96d3113f250e"
+    },
+    {
       "path": "tools/render-characters.mjs",
       "bytes": 2710,
       "sha256": "534628184611fff01b0b463c03df82cf789ef4c42bcf87c7bd4f1fd71217153a"
     },
     {
       "path": "tools/render-zombie-study.mjs",
-      "bytes": 3803,
-      "sha256": "aabefb396455034da137ceab5fd2533566d2d569fed4a42e03a73d523dd57a7e"
+      "bytes": 3829,
+      "sha256": "f968699f18b61e1d1503d535e869eb8d913e6c5f8c66e35a0205a2c8a6970b27"
+    },
+    {
+      "path": "tools/retarget-zombie.mjs",
+      "bytes": 7259,
+      "sha256": "f1f94a9f259bcf94d9aa27462be0b963f4e1e307be175b6232e5ff06f7a406e1"
     },
     {
       "path": "tools/serve.py",
@@ -1424,8 +1519,8 @@
     },
     {
       "path": "tools/verify-package.mjs",
-      "bytes": 1307,
-      "sha256": "099cce8b41c1e4ced600665d76a48d366254e4ca6752546c2b8652fb8e48a92d"
+      "bytes": 1790,
+      "sha256": "71a069fa6ca2eb0520475572424058a015b40991a7a047e841c11d2e52b74e2f"
     },
     {
       "path": "tsconfig.json",
@@ -1474,8 +1569,8 @@
     },
     {
       "path": "zombie-presentation.js",
-      "bytes": 6818,
-      "sha256": "0f5b651e24aaac32f7a9db6a7071f0f104ad0c79cc369d1850428d846f96a2fe"
+      "bytes": 1922,
+      "sha256": "cce0cc6ac3a9e48ea2d0b7868c97885b9d969cda0d031ab0bf05d47fd3dca2e7"
     }
   ]
 }

@@ -1,3 +1,24 @@
+# 0.13.0-candidate.1 — sculpted infected and interface overhaul
+
+Prepared from clean candidate `c204cc5` in `/Users/mehulgohil/Documents/Codex/2026-10-15/task-3/last-light`. Reuses the existing private repository, `candidate/0.11-follow-through` and existing owner-private Site; no main merge. Site v13 remains the intended rollback. Browser/desktop automation remains paused. No applicable repository AGENTS.md/.agents skill instructions were present.
+
+- Replaced the mobile zombie body and primitive clothing/face overlays with Pixelhouse's fully rigged, textured zombie anatomy: recessed eyes, a damaged mouth, sculpted hands and torn clothing. High has the supplied 2K albedo/normal maps; standard uses 1K maps and low 512px. Identical vertex records are welded to 2,169 vertices / 3,574 triangles. One skin material per humanoid; geometry/maps remain shared. Removed all three garment draw batches. GPU frame pacing is unmeasured; no photorealism or movie-production equivalence is claimed.
+- Converted the credited CC BY 3.0 FBX offline with ufbx and adapted all 17 existing Rosswet clips onto the new skeleton. Corrected source-axis orientation, FBX/glTF V-coordinate convention, hip displacement, grounded locomotion and corpse settling; retained windup/contact timing, bite dodge windows and existing combat logic. The conversion scripts and source attribution are reviewable. Fonts are bundled under OFL with notices. No new runtime dependencies or external font requests.
+- Rebuilt the opening as a condensed two-line title, transmission/briefing information, prominent start action, numbered navigation, concise run facts and a live Patient Zero showcase. Two non-shadowed showcase lights and its separate mixer exist only in the menu and are removed before a run; it is never counted as a wave enemy or kill.
+- Replaced accumulated HUD overrides with one responsive stylesheet: condensed wave/health/ammo numerals, restrained chart lines, corner-anchored vitals/ammunition, four silhouette weapon buttons with selected/ownership state, smaller utility guidance, consistent boss/target feedback and map. Persistent G throwing action/count and V/3 knife guidance remain. Touch retains direct fire/melee/throw controls, reserved control space and safe-area rules.
+- Added native dialog semantics and inert background controls; menu/dialog Tab and Space no longer get swallowed by gameplay bindings. Reduced-motion support remains and disables idle menu motion. Actual browser focus traversal/layout and mobile physical-device use still need the user's review.
+- Five-wave compositions, progressively smarter pursuit, Patient Zero charge, 100-total progression, 12-unit pack, weapon-only pickups, knife controls, movement speed, scoring season/data and private access remain unchanged.
+
+## Verification
+
+74 tests pass: the prior 66 scenarios retained, four obsolete primitive-render assertions revised for actual shared skins/materials and eight new presentation/asset/UI cases. Tests execute production gameplay and real GLB geometry with DOM/audio/network/WebGL adapters. They include all five waves/100 enemies, knife/gun hits and occlusion, boss charge timing/collision, feet/height across idle/walk/run, grounded death pose, retained strike contact, local texture tier resolution, exact V flip, menu actor/light teardown, weapon hotbar dispatch/ownership, native menu keys and dialog background state. They are not a human playthrough.
+
+Offline CPU textured-geometry sheet and 24 pose samples were generated and inspected in `output/qa/zombie-study/`. The study uses actual skinned vertices, UVs and albedo with simple CPU lighting. It does not evaluate WebGL normal maps, actual scene lighting, screen layout or GPU performance. Current source/rendering is reviewable; browser visuals, HUD overlap/feel, physical mobile and fresh signed-in persistence remain unverified under the existing hold. No browser/desktop inputs or production profile data were used.
+
+Final verification for 0.13.0-candidate.1: 74/74 tests, syntax checks, 290 parsed CSS rules and the production Vinext/Worker build passed. Eighteen source/build runtime files and six sampled new assets matched; loopback HTTP verified 28 game/model/map/font files byte-for-byte, /play/ returned 200 and unauthenticated /api/player returned 401. The local build emitted the existing framework sourcemap/route-classification warnings without errors. Browser visual/play-feel QA remained paused.
+
+## Historical candidates
+
 # 0.12.0-candidate.2 — Patient Zero and combat HUD
 
 Published as owner-private **Site v13**: https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site/play/. Source/tag `0b79932` / `v0.12.0-candidate.2`; canonical Site source `56d5863cbb37411bb655afc7b920e65e3c40b65a`. This later documentation commit records the receipt, outside the deployed artifact.

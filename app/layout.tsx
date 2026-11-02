@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Last Light · Chapter 1",
+  title: "Last Light · Zombie Rush",
   description: "A private first-person zombie survival game with synced survivor profiles.",
   icons: {
     icon: "/favicon.svg",
