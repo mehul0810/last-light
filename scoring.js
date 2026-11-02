@@ -1,5 +1,5 @@
 import {ROUNDS} from './chapter.js';
-export const SEASON='zombie-rush-v1';
+export const SEASON='zombie-rush-v2';
 export function validateResult(value,elapsedSeconds){
  if(!value || typeof value!=='object')throw new Error('Invalid result');
  const {kills,rounds,won,health,seconds}=value;

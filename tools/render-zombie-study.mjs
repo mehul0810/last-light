@@ -6,7 +6,7 @@ import sharp from 'sharp';
 import {animateZombiePresentation} from '../zombie-presentation.js';
 const {api:a,THREE:T}=await harness();a.start();a.resume();a.fixture({clearEnemies:true});
 const skin=await sharp('assets/textures/high/9988caf7bb29fd811292d44f274558059dffc54781ea5f61823ce25108521073.png').resize(256,256).raw().toBuffer({resolveWithObject:true});
-const actors=['drifter','runner','brute'].map((type,i)=>{const e=a.spawn({x:(i-1)*1.9,z:-38},type);e.root.rotation.y=-.15;e.phase=i*1.71;a.playAnimation(e,type==='runner'?'run':i===2?'attack1_l':'walk',i!==2,.01,i===2?e.profile.windup+.5:null);return e;});
+const actors=['drifter','runner','boss'].map((type,i)=>{const e=a.spawn({x:(i-1)*1.9,z:-38},type);e.root.rotation.y=-.15;e.phase=i*1.71;a.playAnimation(e,type==='runner'?'run':i===2?'attack1_l':'walk',i!==2,.01,i===2?e.profile.windup+.5:null);return e;});
 const camera=new T.PerspectiveCamera(32,2.3,.1,100);camera.position.set(0,2.3,-29);camera.lookAt(0,1,-38);camera.updateMatrixWorld();
 const sun=new T.Vector3(-.5,1,1).normalize();
 async function render(time,path){const triangles=[];
@@ -17,7 +17,7 @@ async function render(time,path){const triangles=[];
   }
  }
  for(const e of actors){e.mixer.setTime(time);e.motionSpeed=e.speed;e.travelled=time*e.speed;animateZombiePresentation(e,0);e.root.updateMatrixWorld(true);e.visual.traverse(o=>{if(o.isSkinnedMesh){o.skeleton.update();geometry(o.geometry,o.matrixWorld,o.material.color,o);}});for(const part of e.wardrobeParts)geometry(a.get().zombieWardrobe.geometry[part.kind],part.anchor.matrixWorld,part.tint);}
- triangles.sort((a,b)=>b.depth-a.depth);const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="600"><rect width="1380" height="600" fill="#23323a"/><text x="35" y="38" fill="#e4dec7" font-family="sans-serif" font-size="20">LAST LIGHT · Licensed zombie rig / original decay details and motion study</text><text x="35" y="67" fill="#b8c4c7" font-family="sans-serif" font-size="14">CPU geometry inspection · Shambler / Runner / Brute attack · No browser or GPU gameplay capture</text>${triangles.map(t=>`<polygon points="${t.points}" fill="${t.color}" stroke="${t.color}" stroke-width=".25"/>`).join('')}</svg>`;
+ triangles.sort((a,b)=>b.depth-a.depth);const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="600"><rect width="1380" height="600" fill="#23323a"/><text x="35" y="38" fill="#e4dec7" font-family="sans-serif" font-size="20">LAST LIGHT · Licensed zombie rig / original surface/decay detail and Patient Zero study</text><text x="35" y="67" fill="#b8c4c7" font-family="sans-serif" font-size="14">CPU geometry inspection · Shambler / Runner / Patient Zero attack · No browser or GPU gameplay capture</text>${triangles.map(t=>`<polygon points="${t.points}" fill="${t.color}" stroke="${t.color}" stroke-width=".25"/>`).join('')}</svg>`;
  await sharp(Buffer.from(svg)).png().toFile(path);
 }
 await mkdir('output/qa/zombie-study',{recursive:true});await render(.45,'output/qa/zombie-study/zombie-study.png');if(process.argv.includes('--motion'))for(let i=0;i<24;i++)await render(i/12,'output/qa/zombie-study/'+String(i).padStart(3,'0')+'.png');a.stop();console.log('Wrote offline zombie geometry study.');

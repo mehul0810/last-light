@@ -1,3 +1,23 @@
+# 0.12.0-candidate.2 — Patient Zero and combat HUD
+
+Prepared from clean `0008d0f` in `/Users/mehulgohil/Documents/Codex/2026-10-15/task-3/last-light`, using the existing private repository/candidate branch and owner-private Site. Fresh refs matched candidate `0008d0f`, main `93a104d` and the independent Dependabot branch `cf7e64a`. Repository/local skill guidance was checked; no repository AGENTS.md/.agents skill instructions were present. Browser QA remains paused.
+
+- Added a persistent G THROW KNIFE HUD action with a blade silhouette, count, readiness/low-stamina explanation and E recovery instructions. It is clickable with a free cursor; mouse capture keeps G as the direct action. Touch retains its throw control/count. V quick slash, 3 + click melee, belt limits and recovery remain.
+- Removed filled card treatment from combat stats in favor of open instrument markings, segmented health/stamina, larger ammo numerals, a total kill tally and compact wave/tactical information. Added a dedicated boss health/charge-phase bar. Menus/loadout remain conventional dialogs. No automated visual/layout sign-off is claimed.
+- Wave intelligence now adds actual behaviors: direct pursuit; bounded last-known-position search; runner/hound flank lanes; sharing observed positions with nearby peers; capped visible-motion interception. Search/hidden pursuit never follows current unseen player coordinates. A delayed throwing-blade hit records its launch origin, so moving into cover after throwing does not reveal the new hidden position. Policy perception/memory and bounded replanning improve each wave; existing population caps remain.
+- Added one Patient Zero boss first in wave five, replacing one shambler. Wave totals remain 10/16/20/24/30, 100 overall. Boss health is 1,150 with current scaling, size about 2.5 m, wider silhouette/clinical rags, stagger resistance and weighted knockback. It braces for 1.15 s, dashes along a committed heading, contacts once for 26 damage, collides with geometry and recovers for 1.1 s. Under half health, pace/cadence increase while telegraph remains 0.95 s. Regular heavy melee and door breaking remain.
+- Boss movement/nav use its own 0.46 m radius/2.5 m headroom. Firearm/throwing-blade body hit volumes now scale with actual actor size, fixing upper-body misses on larger models. Closed doors still block attacks; there is no teleporting or extra spawn count.
+- Added original shared 128 px surface detail to skin/garments, muted roughness/flash response, chipped hems and boss-specific garment/mass details. No new downloads, lights or render targets. Original garments remain three instanced batches and tested without overflow at 24 ordinary zombies plus the boss. The licensed mobile rig remains visibly limited; movie-level realism is not claimed.
+- New scoring season zombie-rush-v2 preserves older run records separately. No schema, access policy, dependency version, main merge or billing changes. Existing weapon-only mode, 12-unit pack, permanent knife, faster movement and five-wave gates are retained.
+
+## Current evidence
+
+66 tests pass (50 prior plus 16 new AI/boss/HUD/clearance/material cases), syntax and production build pass, and 18 deployment files match source bytes. New cases cover visible-only lead/flank/search, actual shared-sighting behavior, boss first/unique accounting, telegraph/sidestep/one-hit/recovery, wall/door blocking, scaled hit volume, health/kill HUD wiring, on-screen throw binding/readiness, larger-body clearance and shared material/wardrobe capacity. The existing exact 100-enemy/five-wave fixture also passes. Scenario damage/state and DOM/audio/network/WebGL adapters are used; this is not a normal-input playthrough.
+
+The actual-geometry CPU sheet in `output/qa/zombie-study/zombie-study.png` was regenerated and inspected with Patient Zero. It shows geometry, basic texture projection and pose only; it does not evaluate the PBR roughness/bump maps, browser HUD, GPU performance or combat feel. Logs are in `output/qa/boss-*`. Browser/desktop input was not used. The remaining verification dependency is the user's playtest for appearance, HUD layout, AI/boss fairness, ammunition balance, GPU pacing and mobile play. Source/HTTP/native deployment receipts are recorded after final packaging; intended rollback is private Site v12.
+
+## Historical candidates
+
 # 0.12.0-candidate.1 — Zombie Rush
 
 Published as owner-private **Site v12**: https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site/play/. GitHub source/tag `1492e4b` / `v0.12.0-candidate.1`; canonical Site source `9a49bd56979965f864729ff8b56f3cead0efc900`. This later documentation commit records the native receipt, outside the immutable deployed source.

@@ -1,9 +1,9 @@
 {
-  "version": "0.12.0-candidate.1",
+  "version": "0.12.0-candidate.2",
   "chapter": 1,
-  "scoringSeason": "zombie-rush-v1",
+  "scoringSeason": "zombie-rush-v2",
   "siteProject": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
-  "sourceBase": "13a0dcd",
-  "verification": "Private user-test candidate; automated wave/knife/build checks; browser QA remains paused",
+  "sourceBase": "0008d0f",
+  "verification": "Private user-test candidate; automated HUD/AI/boss/build checks; browser visual and play-feel QA remains paused",
   "mode": "five-wave-zombie-rush"
 }

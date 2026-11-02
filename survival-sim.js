@@ -11,7 +11,7 @@ export class CollisionWorld {
     const n=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.10));
     for(let i=0;i<n;i++){if(this.free(p.x+dx/n,p.z,r,height,p.y||0))p.x+=dx/n;if(this.free(p.x,p.z+dz/n,r,height,p.y||0))p.z+=dz/n;}
   }
-  routeClear(a,b,r=.32){const n=Math.max(1,Math.ceil(distance(a,b)/.2));for(let i=1;i<=n;i++)if(!this.free(a.x+(b.x-a.x)*i/n,a.z+(b.z-a.z)*i/n,r))return false;return true;}
+  routeClear(a,b,r=.32,height=1.78){const n=Math.max(1,Math.ceil(distance(a,b)/.2));for(let i=1;i<=n;i++)if(!this.free(a.x+(b.x-a.x)*i/n,a.z+(b.z-a.z)*i/n,r,height))return false;return true;}
   // Segment/AABB slabs; returns the first fraction of travel, 1 for an unobstructed segment.
   trace(a,b,skip=null){let nearest=1;
     for(const c of this.colliders){if(c.disabled||c===skip)continue;let lo=0,hi=1;

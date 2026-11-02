@@ -14,13 +14,13 @@
     },
     {
       "path": "ASSET_CREDITS.md",
-      "bytes": 5344,
-      "sha256": "8e60abc447b9063a746d0c125d172026bff36223cd3039c382f09fee5f858f34"
+      "bytes": 5608,
+      "sha256": "cbc9c647ffea827b16ca58f1ed0caf87fed9a730a7ec6b9616ac387e20d09c17"
     },
     {
       "path": "CANDIDATE.md",
-      "bytes": 24212,
-      "sha256": "04c23aa8ac165f5d1150880e89a011fac2c563fa6ed65b69798031c0aa342430"
+      "bytes": 28571,
+      "sha256": "f6119211565072040c7c1b614453250e1731b2e740242d1914533aca83205e86"
     },
     {
       "path": "DEPENDENCY-REVIEW.md",
@@ -39,13 +39,13 @@
     },
     {
       "path": "QA.md",
-      "bytes": 30442,
-      "sha256": "80768ee9856639d653cb989d9731fc399b47c40c280425407b812a42737c8d25"
+      "bytes": 32886,
+      "sha256": "c6f801cc4687d27d830d7c64830e400a61b01a20abbc0708c597c1fa18f40728"
     },
     {
       "path": "README.md",
-      "bytes": 5862,
-      "sha256": "5a49154d7a5b15dd05a4d7cec50f64d85563281e49574a1097b899e9a8589ecb"
+      "bytes": 7882,
+      "sha256": "118a95173225d8b9680f1d828e7245c057b8d5825984e6e3bd6e4bf984fa4762"
     },
     {
       "path": "RELEASES.md",
@@ -60,7 +60,7 @@
     {
       "path": "app/api/runs/route.ts",
       "bytes": 2549,
-      "sha256": "8ace2f0111dfd3492849468204a30908ae6e8a29d97273f7c4c3662754da6c90"
+      "sha256": "a07981a7a46625406a4140a514bb2c9b3ead7a1445afe9abde75428eb028966e"
     },
     {
       "path": "app/chatgpt-auth.ts",
@@ -1089,8 +1089,8 @@
     },
     {
       "path": "chapter.js",
-      "bytes": 2886,
-      "sha256": "30cc4612a7e46acedd8ff98c5beb983c22a3fcfd92a2ec4e3b277fb7cfd2a7a5"
+      "bytes": 3028,
+      "sha256": "af7ee9234ad3180825f348317d8f91a61789c4d67ec8a280fbd56b7b17ccc61c"
     },
     {
       "path": "characters.js",
@@ -1144,13 +1144,13 @@
     },
     {
       "path": "game.js",
-      "bytes": 80582,
-      "sha256": "2fed85090ed1e5aea26e30b73a645d2c6fadc47ff4ea6cb60874fdbf71c45563"
+      "bytes": 85335,
+      "sha256": "53a23b2dcb2a042146fedf188420cf661c1f76bd49060cd460e1be2c2b26d6d3"
     },
     {
       "path": "index.html",
-      "bytes": 4688,
-      "sha256": "e5583617b7a345a6308dd60e4856cbd62effc11300aebf40c86ea2c118235a58"
+      "bytes": 5414,
+      "sha256": "9f9cead6711ee33670f68e8aa332d416fbced2147033122a6a1e0ceae2bfbf04"
     },
     {
       "path": "inventory.js",
@@ -1190,17 +1190,17 @@
     {
       "path": "online.js",
       "bytes": 5401,
-      "sha256": "3487c3772f53c9abb85c5bd9b61d2a25fb7cdb85adc4874853ea937bb8d99bcf"
+      "sha256": "52fa3469d5e5f11699c003591d27526034ba0f2f61a6a1b8321e53760028f78e"
     },
     {
       "path": "package-lock.json",
       "bytes": 190662,
-      "sha256": "02238f00d7f3a0ea1c40f2ae06609382ff790a4b09f662b42dce14b897b56b34"
+      "sha256": "1d4e56d28267907cf8aad2711a6952ac3d8671e862709cdbbeb30610a4a611b6"
     },
     {
       "path": "package.json",
-      "bytes": 1787,
-      "sha256": "3f5d00c20f3cd4e6a5dd89b57f061b41dc6955877ac40259398c318d4dc9ed61"
+      "bytes": 1816,
+      "sha256": "03582eacb4b88a86c3ae069317004402682851fc82ff984c64e277b406ed81ee"
     },
     {
       "path": "player-motion.js",
@@ -1234,8 +1234,8 @@
     },
     {
       "path": "release.json",
-      "bytes": 325,
-      "sha256": "117d32cd38c41274ed71e4e312434491ec143d3b3833ded90d2b77bc84a24fa1"
+      "bytes": 347,
+      "sha256": "f9ab103fb792e483f9ec8f7a215e28d03ae2d4ed1ecb40eaaa059a9f57928c5e"
     },
     {
       "path": "run-director.js",
@@ -1245,7 +1245,7 @@
     {
       "path": "scoring.js",
       "bytes": 1038,
-      "sha256": "e5bafcf4fa58413dade7a63feae1ca1662b63134da45f9374fd1aabaee5c0558"
+      "sha256": "ae934d4e44639ad12cab85834834e78bee74089f9a9bbaa566d78d659f221310"
     },
     {
       "path": "scripts/build-verified.sh",
@@ -1314,8 +1314,8 @@
     },
     {
       "path": "style.css",
-      "bytes": 10952,
-      "sha256": "014a6d0185a0f38748a405b5625bd33ab462ad0ee8ca0e11192e4659f3152738"
+      "bytes": 16051,
+      "sha256": "8a6d748a030368e7107a2c7ff9cec8b3a21c0271ff985d208a0fa088e32fc792"
     },
     {
       "path": "survival-features.js",
@@ -1324,8 +1324,13 @@
     },
     {
       "path": "survival-sim.js",
-      "bytes": 9170,
-      "sha256": "355defd2e44be6d77ed70ca7146a410dcde1a4ce33bd9f07d0ae1b2c9f0a702c"
+      "bytes": 9189,
+      "sha256": "62f24b438cc17c85ced1dced8a3e8844cdd8e25013b0401da07294bccc809a08"
+    },
+    {
+      "path": "tests/boss-runtime.test.js",
+      "bytes": 5227,
+      "sha256": "7454c5512c8e5b570539cc48e7288b3a94bda07329aa7f40a335894c5265dc93"
     },
     {
       "path": "tests/feel-runtime.test.js",
@@ -1344,8 +1349,8 @@
     },
     {
       "path": "tests/runtime-harness.mjs",
-      "bytes": 6122,
-      "sha256": "05a3f67ced5065ebc6cb079a09d6b12ca66522d738a5ba931950f6a1c14bed2e"
+      "bytes": 6206,
+      "sha256": "bc719e8e0d55f287ec5d8788c6d12f987bce3c58100cad563b6a88eda51e82cb"
     },
     {
       "path": "tests/runtime.test.js",
@@ -1355,7 +1360,7 @@
     {
       "path": "tests/scoring.test.js",
       "bytes": 1300,
-      "sha256": "07ae157c4f1c1b91b9a0fca79c6afcabcc5b1c3fbbb48a7fc87155c935c11605"
+      "sha256": "efefe60db9047a1fa0aefc682d6466831c30517f6dba70cba4c7fa133d55d2f7"
     },
     {
       "path": "tests/simulation.test.js",
@@ -1371,6 +1376,11 @@
       "path": "tests/three-loader.mjs",
       "bytes": 193,
       "sha256": "67a1c19c48591e1987b781fb3a6e91564888f300beef4cfb28bd025970979daa"
+    },
+    {
+      "path": "tests/zombie-ai.test.js",
+      "bytes": 3620,
+      "sha256": "f50c0c62307abd195967f8534b335287a255360fe12528016f98e215d4241980"
     },
     {
       "path": "tests/zombie-combat.test.js",
@@ -1394,8 +1404,8 @@
     },
     {
       "path": "tools/prepare-game.mjs",
-      "bytes": 633,
-      "sha256": "49aa8542c35748b1add9b3a996527a8bfe9a77dd8382e820b4204f7321e47821"
+      "bytes": 648,
+      "sha256": "2de83ca99a58ed269f508d75a1362cac73ab67644914718de8a4bc2d50edfbf2"
     },
     {
       "path": "tools/render-characters.mjs",
@@ -1404,8 +1414,8 @@
     },
     {
       "path": "tools/render-zombie-study.mjs",
-      "bytes": 3784,
-      "sha256": "76123ed171558d386daa04e23c74b0912f1e8333c1a2537fac9e7def245ea104"
+      "bytes": 3803,
+      "sha256": "aabefb396455034da137ceab5fd2533566d2d569fed4a42e03a73d523dd57a7e"
     },
     {
       "path": "tools/serve.py",
@@ -1414,8 +1424,8 @@
     },
     {
       "path": "tools/verify-package.mjs",
-      "bytes": 1185,
-      "sha256": "a498410607fa791ce49f1a6340cf126c18e59d80d32ffde62d024d81cbdcb4fa"
+      "bytes": 1307,
+      "sha256": "099cce8b41c1e4ced600665d76a48d366254e4ca6752546c2b8652fb8e48a92d"
     },
     {
       "path": "tsconfig.json",
@@ -1453,14 +1463,19 @@
       "sha256": "6f6d890794fbe23f3e35cceb327f49d5977432a5aaf715e040a6408932da395b"
     },
     {
+      "path": "zombie-ai.js",
+      "bytes": 3479,
+      "sha256": "e1d4646744f48f42c060cea03c5c78f82e9a20ec5f6d098f8a0bbeff38e32613"
+    },
+    {
       "path": "zombie-combat.js",
-      "bytes": 2352,
-      "sha256": "392726975cd8feefa69fd8ee178cd4a21c9280439b822fd487cce6fce0babe3b"
+      "bytes": 2631,
+      "sha256": "cc577b0d51175720bde9d52c8d99055bf1e75aa50cba1876c6c27e10d1bd100e"
     },
     {
       "path": "zombie-presentation.js",
-      "bytes": 5543,
-      "sha256": "356f3012d95121674be650c53d7c27991bfd9a2fea71848c52a731aab102cb6f"
+      "bytes": 6818,
+      "sha256": "0f5b651e24aaac32f7a9db6a7071f0f104ad0c79cc369d1850428d846f96a2fe"
     }
   ]
 }
