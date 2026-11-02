@@ -89,3 +89,5 @@ https://github.com/google/fonts/tree/main/ofl/barlow
 Both are distributed locally under SIL Open Font License 1.1. Full license notices are included in assets/fonts/*-OFL.txt. No external font service is contacted.
 
 Offline conversion uses ufbx by Samuli Raivio, https://github.com/ufbx/ufbx (MIT/public domain). It is not a runtime dependency or bundled library. See tools/asset-source/README.md for reproducibility and provenance. The small conversion bridge and CPU geometry study are original project tooling.
+
+0.13.0-candidate.2: original weighted body/head proportions, asymmetrical Patient Zero arm volume, UV-seam-aware normal recalculation, height-aware single-pass haze, cooler district lighting, verge weeds and curled paper geometry. Reference stills from the user-supplied games informed lighting/anatomy/environment direction only; no reference asset or screenshot is distributed. Details and exact observation limits are in REFERENCE-REVIEW.md. The Pixelhouse and Rosswet CC BY 3.0 credits above still apply to the model/motion derivatives.

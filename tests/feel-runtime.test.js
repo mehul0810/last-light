@@ -18,8 +18,8 @@ test('running into a closed door stays blocked without phantom footsteps or stam
 test('camera-motion off removes sprint FOV and lean while retaining faster movement and ADS',async()=>{
  const h=await start(),a=h.api,g=a.get();g.settings.bob=false;g.keys.KeyW=true;g.keys.ShiftLeft=true;a.step(60);assert.ok(g.pace.actualSpeed>7);assert.equal(g.camera.fov,75);assert.equal(g.camera.rotation.z,0);g.input.aim=true;a.step(50);assert.equal(g.pace.sprinting,false);assert.ok(Math.abs(g.camera.fov-54)<.03);finish(h);
 });
-test('dusk sky and street accents boot with bounded geometry and no additional dynamic lights',async()=>{
- const h=await start(),g=h.api.get();assert.equal(g.scene.background.isTexture,true);assert.deepEqual(g.district.diagnostics.atmosphere,{batches:3,triangles:600,puddles:24,markers:6,addedLights:0});assert.equal(g.district.lights.length,7);
+test('layered dusk and original street dressing retain bounded geometry and seven practical lights',async()=>{
+ const h=await start(),g=h.api.get();assert.equal(g.scene.background.isTexture,true);assert.deepEqual(g.district.diagnostics.atmosphere,{batches:5,triangles:1152,puddles:24,markers:6,weeds:64,papers:20,addedLights:0});assert.equal(g.district.lights.length,7);
  const puddles=g.district.root.getObjectByName('Rain-darkened street patches'),lenses=g.district.root.getObjectByName('Amber evacuation lenses');assert.equal(puddles.count,24);assert.equal(puddles.castShadow,false);assert.equal(puddles.material.transparent,false);const before=g.district.root.children.length,geometry=lenses.geometry.uuid;
  for(let i=0;i<600;i++)g.district.update(1/60);assert.equal(g.district.root.children.length,before);assert.equal(lenses.geometry.uuid,geometry);assert.ok(lenses.material.emissiveIntensity>=1.15&&lenses.material.emissiveIntensity<=1.55);finish(h);
 });

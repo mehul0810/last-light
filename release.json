@@ -1,9 +1,9 @@
 {
-  "version": "0.13.0-candidate.1",
+  "version": "0.13.0-candidate.2",
   "chapter": 1,
   "scoringSeason": "zombie-rush-v2",
   "siteProject": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
-  "sourceBase": "c204cc505f31d1b9c927fa092acdb2b64321ea3b",
-  "verification": "Private user-test candidate; 74 automated checks, offline textured geometry study and build; actual WebGL/HUD/play-feel QA remains paused",
+  "sourceBase": "4ba8dd6ca540bbeefa659ddcb0258d2d966237e6",
+  "verification": "Private user-test candidate; 78 automated tests, build, offline geometry and reference-still review; WebGL/HUD/play-feel QA remains paused",
   "mode": "five-wave-zombie-rush"
 }

@@ -1,5 +1,6 @@
 // Node-only integration fixture. Executes production gameplay and real GLB geometry,
 // with DOM/audio/network/WebGL adapters. It is deliberately excluded from /play/.
+import {applyHeightFog} from '../cinematic-lighting.js';
 import {readFile,access} from 'node:fs/promises';
 import {register} from 'node:module';
 import * as Three from '../vendor/three.module.js';
@@ -31,7 +32,7 @@ export async function harness({touch=false,seed=0}={}){
  class WebGLRenderer {constructor(){this.shadowMap={};this.info={render:{calls:0,triangles:0}};}setPixelRatio(){}setSize(){}render(){}dispose(){}}
  class PMREMGenerator {fromEquirectangular(){return {texture:new Three.Texture(),dispose:noop};}dispose(){}}
  const THREE={...Three,TextureLoader,WebGLRenderer,PMREMGenerator};
- const imports={THREE,GLTFLoader:Loader,cloneSkeleton,buildDistrict,Backpack,ITEMS,ChapterOne,ROUNDS,waveComposition,PlayerPace,movementFov,...sim,...run,...combat,...ai,createZombieWardrobe,animateZombiePresentation,createCharacterFactory,createKnife,createRevolver,MissionMap,
+ const imports={applyHeightFog,THREE,GLTFLoader:Loader,cloneSkeleton,buildDistrict,Backpack,ITEMS,ChapterOne,ROUNDS,waveComposition,PlayerPace,movementFov,...sim,...run,...combat,...ai,createZombieWardrobe,animateZombiePresentation,createCharacterFactory,createKnife,createRevolver,MissionMap,
  beginRankedRun:noop,saveRankedRun:async()=>({score:0}),setupOnline:()=>noop,preferredTextureTier:()=> 'standard',saveTextureTier:()=>true,configureTextures:()=>({deduplicate:()=>({testAdapter:true}),dispose:noop}),
  window,document,matchMedia:query=>({matches:query==='(pointer:coarse)'&&touch}),innerWidth:1280,innerHeight:720,devicePixelRatio:1,requestAnimationFrame:()=>1,cancelAnimationFrame:noop,location:{reload:noop,search:'?seed='+seed.toString(16)},fetch:async url=>({ok:true,json:async()=>JSON.parse(await readFile(new URL(url,root),'utf8'))}),console:{...console,error:(...args)=>errors.push(args.map(String).join(' '))}};
  let source=await readFile(new URL('game.js',root),'utf8');source=source.replace(/^import .*;\n/gm,'').replaceAll('import.meta.url',JSON.stringify(new URL('game.js',root).href)).replace('\nloadGame();','');

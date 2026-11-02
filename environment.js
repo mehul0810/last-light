@@ -265,7 +265,7 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   }
   for(const [x,z]of[[-5.8,-23],[5.8,-5],[-5.8,12],[23,17.8]]) pole(x,z);
   function practical(x,y,z,color,intensity,distance) { const l=new THREE.PointLight(color,intensity,distance,2);l.position.set(x,y,z);root.add(l);lights.push(l); }
-  practical(-7.15,2.65,-1,0xffd393,17,11);practical(10,2.5,-26,0xe2b976,10,9);practical(20.8,4.7,25,0xffd6a0,36,18);practical(11,2.5,1,0xe3c88c,8,8);
+  practical(-7.15,2.65,-1,0xffd393,17,11);practical(-4.72,5.72,-23,0xffc98c,42,17);practical(20.8,4.7,25,0xffd6a0,36,18);practical(6.88,5.72,-5,0xffd89b,34,16);
   // Warm working fixtures lead the eye from the clinic entrance to the radio assembly point.
   block(-7.77,2.8,-1,.15,.14,1.15,steel);
   block(-7.67,2.77,-1,.03,.07,.94,warm);

@@ -1,3 +1,18 @@
+# 0.13.0-candidate.2 — reference-informed atmosphere and infected variation
+
+Continues clean `4ba8dd6` on the same private candidate branch. User-supplied House of the Dead: Remake, Undead Nightmare and State of Decay 2 references were reviewed through accessible official publisher/store stills; the three IGN fetches failed and trailer sampling produced no frames. No footage was watched and no browser/desktop input was used. [REFERENCE-REVIEW.md](REFERENCE-REVIEW.md) records exact sources, inspected material, translation and limitations. Site v14 is the intended rollback.
+
+- Added original, cached weighted mesh variants over the credited sculpted zombie: slim runner chest, heavier brute/boss torso, asymmetrical boss arm volume and three subtle shambler head widths. Six geometry variants maximum, shared albedo/normal maps, same 3,574 triangles per skin, one material and no accessory draw batches. UV seams are smoothed without merging intentional source hard normals. Head hit-volume fitting follows the final geometry.
+- Changed the district to cooler blue-gray fill/key light, a more subdued sky and warm light pools at existing street fixtures. Seven practical/fire lights remain, with no new gameplay shadow/light count. Added single-pass height-dependent haze: absent close to the camera, gradually thicker over distant pavement and lighter around faces. First-person weapons are excluded. No new render targets, compositing passes or motion blur.
+- Added an adjustable 0.75–1.5 scene-brightness control. Added 64 small original curb weed tufts and 20 curled paper scraps in two opaque instanced batches. The atmosphere now uses five batches / 1,152 triangles; no route/door collision, spawn, wave, attack, inventory, scoring or movement behavior changed.
+- The v14 title-screen/HUD overhaul and persistent G/V/3 knife guidance remain. Browser visual/play-feel QA remains paused. The reference images are evidence only in ignored output and are excluded from source/package assets.
+
+78 tests pass, including four new haze/depth/geometry-cache/lighting/brightness cases, all retained five-wave/AI/knife/boss regressions and grounded new-mesh pose checks. The CPU textured-geometry sheet and 24 pose samples were regenerated and inspected. Shader source integration is checked against vendored Three.js templates, including instancing and skinned transformed positions; this is not a GPU shader compilation or appearance test. Actual WebGL lighting/normal maps/haze, HUD layout/contrast, frame pacing and physical mobile still require the user's playtest. No AAA/photorealistic or reference-game-fidelity claim is made.
+
+Final 0.13.0-candidate.2 checks: 78/78 tests and syntax passed; production Vinext/Worker build passed with the existing framework warnings. Nineteen runtime files plus six sampled new assets matched source/build bytes. The built loopback Worker served 29 runtime/model/texture/font files with exact source bytes, /play/ returned 200 and unauthenticated /api/player returned 401. No browser or production profiles were used.
+
+## Historical candidates
+
 # 0.13.0-candidate.1 — sculpted infected and interface overhaul
 
 Published owner-private as Site v14: https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site/play/. Source/tag `61dc268611fc8be49c02c32206817c04ac8105eb` / `v0.13.0-candidate.1`; canonical Site source `94d2b6562bdf9d1d0a99d8c9c20c45d8977ffdff`. Native deployment `appgdep_6ae8aaaa1a4c81918904e80d2d936ecb` succeeded; owner-only revision 1 policy and zero external visitors read back; Site v13 rollback retained. All 315 tracked files matched before packaging. The later receipt is outside the immutable tagged/deployed source.
