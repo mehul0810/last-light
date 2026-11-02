@@ -1,5 +1,5 @@
 {
-  "current": "0.12.0-candidate.1",
+  "current": "0.12.0-candidate.2",
   "releases": [
     {
       "release": "0.7.0",
@@ -329,6 +329,48 @@
       },
       "productReconciliation": "living NPCs, rescue/repair objectives, non-weapon consumables and 15-second cure/conversion loop retired for requested weapon-only rush mode; bites use health damage",
       "dependencyReview": "No dependency versions changed; existing default-branch alerts remain documented"
+    },
+    {
+      "release": "0.12.0-candidate.2",
+      "mode": "five-wave-zombie-rush",
+      "siteVersion": 13,
+      "projectId": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
+      "versionId": "appgprj_6ac92b328c6c819197ecc4107bfd97cd~appgver_de2027e373f48191b79242eb9527deb9",
+      "deploymentId": "appgdep_6ae87baeac8081918341d1ac2229136f",
+      "status": "succeeded",
+      "url": "https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site",
+      "playUrl": "https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site/play/",
+      "publishedAt": "2026-11-02T12:02:03.442958+00:00",
+      "githubCommit": "0b79932a3098dcfbbb6ddd7790aaf2ae5054eb37",
+      "githubBranch": "candidate/0.11-follow-through",
+      "githubTag": "v0.12.0-candidate.2",
+      "siteSourceCommit": "56d5863cbb37411bb655afc7b920e65e3c40b65a",
+      "packagedArchiveSha256": "639a24e0ffd60fcb9a1861562aa13a3f151098d8dcbfca1af71308bab28e2ca7",
+      "savedArchiveContentHash": "sha256:7508624aea7bcb27b67bfb2a64e38607a21095fe8ce4bd0de8209c1c1e7717b2",
+      "savedArchiveFileCount": 364,
+      "accessPolicyRevision": 1,
+      "audience": "owner-private",
+      "rollbackSiteVersion": 12,
+      "scoringSeason": "zombie-rush-v2",
+      "verification": {
+        "tests": 66,
+        "syntax": "passed",
+        "build": "passed in GitHub and Site checkouts",
+        "sourceParity": "all 296 tracked source files match before packaging",
+        "packageParity": "18 source/build and final loopback HTTP source byte matches",
+        "http": "all 18 game/module/CSS/metadata responses 200 with exact bytes; unauthenticated player API 401",
+        "nativeDeployment": "succeeded; Site v13/source and owner-only policy read back; Site v12 rollback retained",
+        "ai": "search/flank/shared sightings/visible lead and delayed-blade origin verified without hidden-position tracking",
+        "boss": "unique first wave-five boss; harmless telegraph, sidestep, single-hit dash, recovery, enrage warning, door collision, larger headroom/body hit volumes and 100-total victory fixtures passed",
+        "hud": "actual throw handler/readiness/count/recovery hint, kill tally and boss health/phase wiring verified with DOM adapter; layout unverified",
+        "presentation": "offline real-geometry CPU study inspected; shared material/three-batch capacity checked; no WebGL/film-realism proof",
+        "fullGameplay": "not human-playtested; browser control remains paused",
+        "gpuPerformance": "not measured",
+        "physicalMobile": "not verified",
+        "hostedSignedInSync": "not freshly verified",
+        "scoring": "client-reported prototype; prior seasons retained"
+      },
+      "dependencyReview": "No dependency version changes; existing default-branch alerts remain documented"
     }
   ]
 }

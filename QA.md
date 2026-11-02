@@ -2,6 +2,8 @@
 
 ## 0.12.0-candidate.2 — AI, Patient Zero and HUD (2 November 2026)
 
+Published as private **Site v13**, native deployment succeeded. Source/tag `0b79932` / `v0.12.0-candidate.2`; saved Site source `56d5863cbb37411bb655afc7b920e65e3c40b65a`. Saved provenance and owner-only policy revision 1/zero external visitors were read back. Site v12 remains saved and was verified for rollback. This is a later documentation receipt, outside the deployed artifact.
+
 - **66 tests pass**. Sixteen new cases verify intelligence-stage changes, opposite flank approaches and near-target closing, blocked-lane fallback, last-known-only hidden pursuit, visible lead capped to 1.2 m, deterministic local search, actual shared sightings without hidden tracking, and unique first boss in wave five.
 - Boss fixtures verify harmless telegraph, committed heading/sidestep, one contact per dash, recovery, collision stopping, no charge without sight/route, readable enraged windup, real-geometry door blocking, 1,150 HP, scaled upper-body firearm hits and resistance to stagger. Closed-door damage remains blocked. The same 100-enemy full-wave source fixture reaches victory using injected damage; it does not establish human difficulty/ammunition balance.
 - HUD binding cases exercise the actual on-screen throw handler, belt count, disabled/readiness state, E hint, kill tally and boss phase/health visibility. Static/generated control IDs resolve. Actual browser/CSS layout is not evaluated by the DOM adapter.
@@ -9,7 +11,7 @@
 - Syntax, production Vinext/Worker build and **18** source/build byte matches pass; existing framework source-map/native-config warnings remain. Existing firing, knife, inventory, movement, cover, wave gates and scoring regressions pass. Scoring uses zombie-rush-v2 to retain previous-difficulty records separately, without database migration/deletion.
 - Offline CPU character study was regenerated and inspected with actual licensed skinned geometry and original boss/decay additions. It does not render PBR surface maps like WebGL and is not a browser screenshot or gameplay capture. Retained mobile-model quality limits remain.
 
-No browser or desktop input was used. Browser QA remains paused. Actual movie-like appearance has not been established; HUD readability/layout, charge/AI fairness, encounter/ammunition balance, physical mobile input and GPU pacing need the user's playtest. Exact source parity, HTTP and private publication receipts follow after packaging; Site v12 is the intended rollback.
+No browser or desktop input was used. Browser QA remains paused. Actual movie-like appearance has not been established; HUD readability/layout, charge/AI fairness, encounter/ammunition balance, physical mobile input and GPU pacing need the user's playtest. Both source checkouts passed 66 tests, syntax and production builds; all 296 tracked files matched before packaging. Final built loopback HTTP checks returned exact source bytes for all 18 shipped files (200) and rejected the unauthenticated profile API request (401). The owned server was stopped. Exact native IDs/hashes are in DEPLOYMENTS.json; no production profile/score fixtures were created.
 
 ## 0.12.0-candidate.1 — Zombie Rush (2 November 2026)
 
