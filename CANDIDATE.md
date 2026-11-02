@@ -1,5 +1,7 @@
 # 0.13.0-candidate.1 — sculpted infected and interface overhaul
 
+Published owner-private as Site v14: https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site/play/. Source/tag `61dc268611fc8be49c02c32206817c04ac8105eb` / `v0.13.0-candidate.1`; canonical Site source `94d2b6562bdf9d1d0a99d8c9c20c45d8977ffdff`. Native deployment `appgdep_6ae8aaaa1a4c81918904e80d2d936ecb` succeeded; owner-only revision 1 policy and zero external visitors read back; Site v13 rollback retained. All 315 tracked files matched before packaging. The later receipt is outside the immutable tagged/deployed source.
+
 Prepared from clean candidate `c204cc5` in `/Users/mehulgohil/Documents/Codex/2026-10-15/task-3/last-light`. Reuses the existing private repository, `candidate/0.11-follow-through` and existing owner-private Site; no main merge. Site v13 remains the intended rollback. Browser/desktop automation remains paused. No applicable repository AGENTS.md/.agents skill instructions were present.
 
 - Replaced the mobile zombie body and primitive clothing/face overlays with Pixelhouse's fully rigged, textured zombie anatomy: recessed eyes, a damaged mouth, sculpted hands and torn clothing. High has the supplied 2K albedo/normal maps; standard uses 1K maps and low 512px. Identical vertex records are welded to 2,169 vertices / 3,574 triangles. One skin material per humanoid; geometry/maps remain shared. Removed all three garment draw batches. GPU frame pacing is unmeasured; no photorealism or movie-production equivalence is claimed.
