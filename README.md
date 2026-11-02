@@ -1,6 +1,6 @@
 # Last Light
 
-This branch contains **0.11.0-candidate.4**, the running/responsiveness and dusk-atmosphere test build. [Test Last Light](https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site/play/) while signed in as the Site owner; publication receipts and rollback mappings are in [DEPLOYMENTS.json](DEPLOYMENTS.json). See [CANDIDATE.md](CANDIDATE.md) for changes and [QA.md](QA.md) for evidence and the browser-QA limits. GitHub main remains unchanged.
+Play **0.11.0-candidate.4**, the running/responsiveness and dusk-atmosphere test build, at [Last Light](https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site/play/) while signed in as the Site owner. Published as private **Site v11** on 2 November 2026; source/tag `6e65510` / `v0.11.0-candidate.4`. This later documentation commit records its receipt. Version 10 remains the rollback; exact mappings are in [DEPLOYMENTS.json](DEPLOYMENTS.json). See [CANDIDATE.md](CANDIDATE.md) for changes and [QA.md](QA.md) for evidence and the browser-QA limits. GitHub main remains unchanged.
 
 A local-first, single-player first-person zombie survival RPG. Chapter 1, **The Last Crossing**, follows Mara's evacuation signal through five journey rounds in Blackwater. Release 0.10.0 adds civilian evacuation, room hiding and knife survival combat. The existing ChatGPT Site remains owner-private.
 

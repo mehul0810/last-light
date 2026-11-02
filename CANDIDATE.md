@@ -1,5 +1,7 @@
 # 0.11.0-candidate.4 — movement and dusk-atmosphere preview
 
+Published as owner-private **Site v11** on 2 November 2026: [test Last Light](https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site/play/). Source/tag: `6e65510` / `v0.11.0-candidate.4`. Browser gameplay QA remains paused; this is a user-test candidate.
+
 ## 2 November 2026 running and presentation pass
 
 Prepared on top of the verified candidate.3/receipt `f13af0c`, using the same `candidate/0.11-follow-through` branch and existing owner-private Site. Source was clean and remote refs matched before implementation: main `93a104d`, candidate `f13af0c`, independent Dependabot branch `cf7e64a`. No applicable repository AGENTS.md or .agents/skills were present. The prior 0.11.0-candidate.3 Site v10 is the intended rollback.
@@ -16,7 +18,7 @@ Prepared on top of the verified candidate.3/receipt `f13af0c`, using the same `c
 
 No browser or desktop input was used. Last Light's browser-QA hold is unchanged. GPU timing, actual lighting/material appearance, running/aim comfort, difficulty balance across the five tasks and physical mobile gameplay require a later authorized human playtest with supported relative mouse look. Older playthrough/FPS evidence is not transferred to this version. No dependency versions, access policy, database, scoring season or main branch were changed in this pass.
 
-Fresh built loopback HTTP checks returned 200 for the game/modules/candidate.4 metadata and 401 for the unauthenticated profile API, with served JS bytes matched to source. Native publication receipts are recorded after the supported private deployment; the artifact remains a user-test candidate. Logs: `output/qa/pace-{tests,check,prepare,build}.txt` and the HTTP/source-match evidence.
+Fresh final built loopback HTTP checks returned 200 for the game/HUD/CSS/modules/candidate.4 metadata and 401 for the unauthenticated profile API, with served game/CSS/JS bytes matched to source. The owned server was stopped afterward. Both GitHub and Site checkouts passed 63 tests, syntax and production build; all 295 tracked files matched before packaging. Native private deployment `appgdep_6ae86366dfcc8191b0af4c8b1f0c4438` succeeded as Site v11; exact saved source `9b0c4339458f269e13be53d9ed794bb3441dd4bb`, owner-only policy revision 1 and zero external visitors were read back. Site v10 was read back and retained for rollback. DEPLOYMENTS.json records both archive hashes and exact version/source IDs. This receipt is a later documentation commit, outside the immutable deployed source. Logs: `output/qa/pace-{tests,check,prepare,build,worker}.txt`, `pace-http.json` and `pace-source-parity.json`.
 
 ## Earlier candidate.3 publication
 

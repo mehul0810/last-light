@@ -1,5 +1,5 @@
 {
-  "current": "0.11.0-candidate.3",
+  "current": "0.11.0-candidate.4",
   "releases": [
     {
       "release": "0.7.0",
@@ -249,6 +249,44 @@
         "scoring": "prototype; client-reported metrics"
       },
       "dependencyReview": "Next.js patched to 16.4.1; not all default-branch alerts resolved, main remains unchanged"
+    },
+    {
+      "release": "0.11.0-candidate.4",
+      "siteVersion": 11,
+      "projectId": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
+      "versionId": "appgprj_6ac92b328c6c819197ecc4107bfd97cd~appgver_b2662b0a38348191beb14df20e40dee1",
+      "deploymentId": "appgdep_6ae86366dfcc8191b0af4c8b1f0c4438",
+      "status": "succeeded",
+      "url": "https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site",
+      "playUrl": "https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site/play/",
+      "publishedAt": "2026-11-02T10:18:24.194608+00:00",
+      "githubCommit": "6e65510dcfb81fa21057ae35d66855cdaf76fae0",
+      "githubBranch": "candidate/0.11-follow-through",
+      "githubTag": "v0.11.0-candidate.4",
+      "siteSourceCommit": "9b0c4339458f269e13be53d9ed794bb3441dd4bb",
+      "packagedArchiveSha256": "623af96e75a73b43122e7afa62d88345925af0dfa264199f07cccf042264fe31",
+      "savedArchiveContentHash": "sha256:e1cc671eff48c941f2a3e2ac013b71fcb24d8728a2810f1982dc7ecaff1a2c9a",
+      "savedArchiveFileCount": 364,
+      "accessPolicyRevision": 1,
+      "audience": "owner-private",
+      "rollbackSiteVersion": 10,
+      "verification": {
+        "tests": 63,
+        "syntax": "passed",
+        "build": "passed in GitHub and Site checkouts",
+        "sourceParity": "all 295 tracked GitHub files identical in Site checkout before packaging",
+        "packageParity": "17 deployed gameplay/metadata files byte-identical with source",
+        "http": "fresh final built loopback Worker: root/play/modules/CSS/release 200, exact served source; unauthenticated player API 401",
+        "nativeDeployment": "succeeded; Site v11, exact source provenance and owner-only policy read back",
+        "movement": "runtime sprint travel, run/fire interrupt, touch handlers, collision/footsteps/stamina, exhaustion, analogue/diagonal limits and camera-motion-off checks passed",
+        "scene": "three instanced accent batches, 600 triangles, no added district dynamic lights; stable geometry across updates",
+        "fullGameplay": "not visually verified; browser control remains paused by user request",
+        "gpuPerformance": "not measured",
+        "touchEmulation": "Node handlers passed; actual layout/device not verified",
+        "physicalDevice": "not verified",
+        "scoring": "prototype; client-reported metrics"
+      },
+      "dependencyReview": "No dependency version changes in this pass; existing main-branch alerts remain documented"
     }
   ]
 }
