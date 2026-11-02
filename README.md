@@ -1,6 +1,6 @@
 # Last Light
 
-This branch contains the latest 0.11.0-candidate.3 private test build. It includes all candidate.2 gameplay plus the Next.js 16.4.1 patch. The existing owner-private Site is the test destination; deployment receipts and versions are recorded in DEPLOYMENTS.json. See [CANDIDATE.md](CANDIDATE.md) for evidence and the remaining browser-QA limits.
+Play the latest **0.11.0-candidate.3** at [Last Light](https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site/play/) while signed in as the Site owner. Published as private Site version 10 on 2 November 2026, it includes all candidate.2 gameplay plus the Next.js 16.4.1 patch. The source is tagged `v0.11.0-candidate.3` at `7edc98b`; this later documentation commit records its receipt. GitHub `main` remains unchanged. See [DEPLOYMENTS.json](DEPLOYMENTS.json) for source/version/rollback mappings and [CANDIDATE.md](CANDIDATE.md) for evidence and the remaining browser-QA limits.
 
 A local-first, single-player first-person zombie survival RPG. Chapter 1, **The Last Crossing**, follows Mara's evacuation signal through five journey rounds in Blackwater. Release 0.10.0 adds civilian evacuation, room hiding and knife survival combat. The existing ChatGPT Site remains owner-private.
 

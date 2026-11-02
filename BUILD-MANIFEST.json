@@ -19,18 +19,18 @@
     },
     {
       "path": "CANDIDATE.md",
-      "bytes": 13966,
-      "sha256": "0af3cba55a873621331502b2dc07674290c588c6abb52b3a8a86b50d598a6f92"
+      "bytes": 14702,
+      "sha256": "0372378690435150b2fd6d18319e16cb503e4f8111e6182b92b1530d7d852ca6"
     },
     {
       "path": "DEPENDENCY-REVIEW.md",
-      "bytes": 1694,
-      "sha256": "c3d6e076127420773b901f58c368561dc73644811ee355c1721d1da200a79939"
+      "bytes": 2685,
+      "sha256": "b204c168920893f44fbf3dd0713e03c5eedd7612d24f7bf643e39453e275d913"
     },
     {
       "path": "DEPLOYMENTS.json",
-      "bytes": 10816,
-      "sha256": "400b69cfba875d7cd878f32fd7c1456c179ced722ff15aa7adc84090d91a230a"
+      "bytes": 12953,
+      "sha256": "db23465d2cb23806a155e29a46fac7032942cd32531fee635289392a958f1510"
     },
     {
       "path": "PROVENANCE.md",
@@ -39,13 +39,13 @@
     },
     {
       "path": "QA.md",
-      "bytes": 22096,
-      "sha256": "c4a39abdc2bce646cb8d36e2b256b691582dc304bf91b78a5b17cbe30a8e447e"
+      "bytes": 24417,
+      "sha256": "d94b393bc81edea3474f1038d76c1d73395a846f513c1256cebdbe0c450c39c6"
     },
     {
       "path": "README.md",
-      "bytes": 9197,
-      "sha256": "ce4a666116567f6f114b929ec3601d1818e9640b1eb0ff174430b36a972f2424"
+      "bytes": 9436,
+      "sha256": "ebe3562653776b7ee8376da8990f367e87cb31c1299a36ab48523dc3a723cabd"
     },
     {
       "path": "RELEASES.md",

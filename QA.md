@@ -1,4 +1,17 @@
-# Chapter 1 review evidence — 14 October 2026
+# Last Light review evidence
+
+## Current private test build — 2 November 2026
+
+Release **0.11.0-candidate.3**, GitHub source/tag `7edc98b` / `v0.11.0-candidate.3`, is published as private **Site v10** at https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site/play/. The native deployment succeeded; saved source `4fb75ebe2b53edda65ea857c09545195aa04f199` and owner-only access (policy revision 1, zero external visitors) were read back. Prior v9 is retained for rollback. Exact deployment IDs and both archive hashes are in DEPLOYMENTS.json. This receipt was committed after packaging.
+
+- Both GitHub and Site checkouts passed **52 tests** and the production Vinext/Worker build. Syntax checks passed. These include actual-source simulation/model/combat checks; the integration harness substitutes browser rendering/input services and is not a browser playtest.
+- All 291 tracked source files matched across checkouts before packaging; 14 built gameplay files matched source bytes. A fresh built Worker served root, `/play/`, gameplay modules and candidate.3 release metadata with HTTP 200; `/api/player` returned 401 without identity. Served JS bytes were compared with source. The owned server was stopped after verification.
+- The candidate includes the previous follow-through and zombie combat/presentation work, with gameplay byte-identical to candidate.2 `f013807`; this publication pass adds Next.js 16.4.1 and release metadata. GitHub main and the independent Dependabot branch were preserved. Current dependency-review limits are in DEPENDENCY-REVIEW.md.
+- No browser or desktop input was used. Last Light browser QA remains paused. Actual WebGL appearance, pointer capture, combat feel, GPU frame pacing, touch layout and a fresh complete normal-input chapter run remain unverified. A later visual pass requires the user to resume the supported Last Light browser workflow with working relative mouse look. Hosted signed-in cross-device persistence remains unverified. Historical FPS, mobile and playthrough evidence below applies only to its stated older release.
+
+Logs are in the ignored `output/qa/november-preview-{tests,check,prepare,build,worker}.txt` and `november-preview-http.json`. See CANDIDATE.md for the combat and reference-evidence boundaries. No production profile or score fixture was created.
+
+## Chapter 1 review — 14 October 2026
 
 ## Environment and method
 

@@ -1,5 +1,5 @@
 {
-  "current": "0.10.0",
+  "current": "0.11.0-candidate.3",
   "releases": [
     {
       "release": "0.7.0",
@@ -213,6 +213,42 @@
         "physicalDevice": "not verified",
         "scoring": "prototype; client-reported metrics"
       }
+    },
+    {
+      "release": "0.11.0-candidate.3",
+      "siteVersion": 10,
+      "projectId": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
+      "versionId": "appgprj_6ac92b328c6c819197ecc4107bfd97cd~appgver_35782551070081918c9e608a2d424ee3",
+      "deploymentId": "appgdep_6ae85e98538c81919579c1d6b98deaa7",
+      "status": "succeeded",
+      "url": "https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site",
+      "playUrl": "https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site/play/",
+      "publishedAt": "2026-11-02T09:57:54.955594+00:00",
+      "githubCommit": "7edc98b28527582f546080a19d5dd32f0d4b9611",
+      "githubGameplayCommit": "f013807aca52bd4d6d3f31ae7f1059b93f940d0d",
+      "githubBranch": "candidate/0.11-follow-through",
+      "githubTag": "v0.11.0-candidate.3",
+      "siteSourceCommit": "4fb75ebe2b53edda65ea857c09545195aa04f199",
+      "packagedArchiveSha256": "0344da9bbc7ee3179dae8154a22260fe73afd62ac9f8a62332661768845847e9",
+      "savedArchiveContentHash": "sha256:eec520ab99e72091c9cac8f4a3b811c13bb4b45990b696a99c71264c031e53ac",
+      "savedArchiveFileCount": 362,
+      "accessPolicyRevision": 1,
+      "audience": "owner-private",
+      "rollbackSiteVersion": 9,
+      "verification": {
+        "tests": 52,
+        "syntax": "passed",
+        "build": "passed in GitHub and Site checkouts",
+        "sourceParity": "all 291 tracked GitHub files identical in Site checkout before packaging",
+        "packageParity": "14 deployed gameplay files byte-identical with source",
+        "http": "fresh built loopback Worker: root/play/modules/release 200; unauthenticated player API 401",
+        "nativeDeployment": "succeeded; Site version 10, exact source provenance and owner-only policy read back",
+        "fullGameplay": "not visually verified; browser control remains paused by user request",
+        "touchEmulation": "not verified for this candidate",
+        "physicalDevice": "not verified",
+        "scoring": "prototype; client-reported metrics"
+      },
+      "dependencyReview": "Next.js patched to 16.4.1; not all default-branch alerts resolved, main remains unchanged"
     }
   ]
 }
