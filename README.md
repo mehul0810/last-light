@@ -1,71 +1,49 @@
 # Last Light — Zombie Rush
 
-Published candidate: **0.14.0-candidate.1 / private Site v16**, a three-chapter / fifteen-wave campaign with automatic three-second wave countdowns, deliberate chapter gates, later pack tactics, hatch-routing hounds and a newly drawn game HUD. Same owner-private preview: [Last Light](https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site/play/). Site v15 is the rollback; main remains separate. Source/tag: `f3d8477` / `v0.14.0-candidate.1`; canonical Site source `2eed5c6f9fdc6881644f51b3fe388b671fc58fb8`. [CAMPAIGN.md](CAMPAIGN.md), [CANDIDATE.md](CANDIDATE.md), [QA.md](QA.md) and [DEPLOYMENTS.json](DEPLOYMENTS.json) record behavior, checks and publication. Browser QA remains paused; the user remains the playtester.
+GitHub review candidate: **0.14.1-candidate.1**, adding device records, existing private-board improvements, persistent preferences and a fuller game HUD. **Not deployed:** the existing owner-private [playable link](https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site/play/) still serves **0.14.0-candidate.1 / Site v16**. Publishing this candidate requires a new Site source-write credential, which the current request prohibits. Site v16 and prior rollback versions are unchanged; main remains separate. See [LEADERBOARD.md](LEADERBOARD.md), [CANDIDATE.md](CANDIDATE.md), [QA.md](QA.md) and [DEPLOYMENTS.json](DEPLOYMENTS.json). Browser QA remains paused; the user remains the playtester.
 
-The lab outbreak has overrun Blackwater. The player holds the district against five finite zombie waves. There are no living human or animal NPCs. The previous repair route, civilian rescues, food/medicine/serum pickups and 15-second conversion/cure loop are retired in this mode, following the new weapon-only zombie-rush request. Bites now damage health; zero health ends the run. Existing textured buildings, doors, duck-through hatches, weapon slots, backpack, movement and firing remain.
+The Mercer Lab outbreak has overrun Blackwater. One survivor holds the existing district through three chapters and fifteen finite zombie waves. There are no living human or animal NPCs, food, medicine or serum pickups. The earlier rescue/cure/conversion loop was retired following the weapon-only zombie-rush request. Bites damage health; zero health ends the run. Buildings, doors, low escape hatches, weapon slots, backpack, movement and firing remain.
 
-## Knife and controls
+## Controls
 
 | Input | Action |
 | --- | --- |
-| **V** | Quick knife slash, then return to the prior firearm; can cancel a reload without granting ammunition |
+| **V** | Quick knife slash, then return to the prior firearm; cancels reload without granting ammunition |
 | **3**, then **left click** | Equip the permanent field knife and slash |
 | **G** | Throw a separate belt blade; start with 3, maximum 6 |
-| **E** | Recover a thrown blade directly to the belt, collect ammunition, recover weapons or operate a door |
-| 1 / 2 / 4 | Carbine / revolver / exchange primary for stored shotgun |
+| **E** | Recover blades, collect ammunition/weapons or operate a door |
+| 1 / 2 / 4 | Carbine / revolver / exchange primary for the stored shotgun |
 | Left / right click | Fire / aim |
 | R / B | Reload / carbine auto-single mode |
 | WASD / Shift / X / Space | Move / run / duck / jump |
-| F / M / Tab / Escape | Brace a closed door from inside / district map / loadout and upgrades / pause |
+| F / M / Tab / Escape | Brace a closed door from inside / map / loadout and upgrades / pause |
 
-Melee reaches 2 m, costs 10 stamina, contacts after about 160 ms and recovers in 550 ms. Hits, misses, low stamina and throwing-blade count have explicit feedback. Walls and closed doors block melee and thrown blades. The field knife cannot be dropped or stowed. Throwing costs 8 stamina; a missed knife also produces an impact distraction. Touch has a dedicated KNIFE button plus THROW, FIRE, reload, jump, duck and loadout controls.
+Melee reaches 2m, costs 10 stamina, contacts after about 160ms and recovers in 550ms. Walls and closed doors block melee and thrown blades. The permanent field knife cannot be dropped or stowed. Throwing costs 8 stamina; missed blades also make an impact distraction. Persistent G/V/3 guidance, belt count/readiness and hit/miss feedback remain. Touch has direct fire, aim, knife, throw, reload, jump, duck, pack, brace and weapon-swap controls. The map is also available from Pause.
 
-## Combat display and throwing
+## Campaign
 
-A persistent **G THROW KNIFE** action shows belt count, readiness and E recovery instructions. It is also clickable when the cursor is available; under mouse capture, use G. Touch retains its THROW button and count. V/3 melee controls are unchanged. The combat HUD uses open instrument markings and segmented bars rather than filled website cards, with a dedicated total-kill tally, ammunition, wave counts and boss health/phase display.
-
-## Five waves
-
-| Wave | Composition | Total | Active cap desktop / touch |
+| Chapter | Five wave totals | Fifth-wave boss | Total |
 | --- | --- | --- | --- |
-| 1 — Breach | 10 shamblers | 10 | 6 / 5 |
-| 2 — Street rush | 12 shamblers, 4 runners | 16 | 10 / 8 |
-| 3 — Hunting pack | 10 shamblers, 6 runners, 4 infected hounds | 20 | 12 / 10 |
-| 4 — Heavy front | 12 shamblers, 8 runners, 4 brutes | 24 | 16 / 12 |
-| 5 — Last stand | 9 shamblers, 12 runners, 4 hounds, 4 brutes, Patient Zero | 30 | 18 / 14 |
+| Blackwater | 10 / 16 / 20 / 24 / 30 | Patient Zero | 100 |
+| Containment | 20 / 24 / 28 / 32 / 36 | The Warden | 140 |
+| Last Light | 26 / 30 / 34 / 38 / 42 | The Origin | 170 |
 
-All **100** must be eliminated to win. Spawn intervals tighten from 1.6 to 0.7 seconds; health/speed multipliers rise modestly to 1.15/1.08. Enemies arrive awake from free, reachable positions at least 12 m away, favoring occluded/peripheral approaches. Failed spawns preserve the queue. The next wave is gated on all inbound and active enemies being eliminated, then a deliberate Enter/button confirmation. Final-three-contact bearing guidance helps find stragglers.
+Every wave requires an empty inbound queue and no live wave enemies. Within a chapter, the next wave starts after a visible three-second active-time countdown; pause/focus loss freezes it. Chapters 1 and 2 end at explicit START NEXT CHAPTER gates. Victory requires all 15 waves and 410 kills. Failed spawns preserve the queue; rewards and final score submission occur once. Non-final clearances restore up to 25 health and award ammunition and a belt blade. Details and exact regression scope: [CAMPAIGN.md](CAMPAIGN.md).
 
-Shamblers are slow, runners close quickly, hounds have low silhouettes, and brutes are larger with 245 base health, slower attacks and stronger door breaking. Sight, hearing, last-known-position pursuit, collisions and committed attack/dodge timing remain. Buildings provide cover; F braces a door once for 25 stamina, and X passes through marked low hatches.
+Shamblers, runners, infected hounds and brutes gain bounded search, flanking, shared sightings, visible-motion prediction and later-chapter encirclement. Hidden pursuit uses remembered/heard positions. Hounds route through low hatches; larger bosses use their own clearance grid. Boss charges have visible windups, committed headings, collision stops and recovery. Desktop wave peaks remain 18 active enemies, touch 14. The three bosses reuse the existing boss archetype with scaling.
 
-Between the first four cleared waves: restore up to 25 health, award 36 carbine rounds, 18 revolver rounds, 12 shells and one throwing blade. Magazines refill from reserves. Rewards occur once per clearance; there are no medical or food inventory items. Health upgrades cap at 200.
+## Equipment, HUD and records
 
-## Smarter waves and Patient Zero
+Three equipped categories: primary carbine/shotgun, secondary revolver and permanent field knife. The backpack holds 12 load units. It starts with the stored shotgun and an ammunition bundle, using 7 units. Pickups contain only weapons, ammunition and throwing blades. Walking/running remain 3.8/7.2m/s; sprint fatigue, jumping, ducking, cover and door bracing remain.
 
-| Wave | Behavior added |
-| --- | --- |
-| 1 | Direct sight/sound pursuit, short last-seen memory |
-| 2 | Search free points around the last observed/heard position |
-| 3 | Runners and hounds split into side approaches, then close directly |
-| 4 | Nearby enemies share an actual sighting; longer searches |
-| 5 | Limited visible-motion interception and the longest search/coordination range |
+Canvas health/stamina arcs, ammunition ticks, chapter/wave marks, kill tally, countdown and weapon/knife instruments share native accessible control hit areas. A missing Canvas context retains DOM controls and stats. Touch action layouts preserve at least 44px hit areas in tested sizes. The HUD stays on the existing 10Hz schedule with capped DPR. Settings persist locally when storage is available.
 
-Searches never read a hidden player's current position. Prediction is limited to a visible target and at most 1.2 m. Replanning intervals remain bounded; population caps are unchanged.
+**THIS DEVICE** records the latest 50 finished runs in this browser without a profile; blocked storage is labeled page-only. Best/recent sorting and explicit clearing are available. **PRIVATE SITE** uses only the existing database, profiles and audience; it is not a global leaderboard. Existing-profile results support rank, personal standing and retry with the original run ID. No accounts, external services, credentials or access grants are created. The unchanged season is `three-chapter-campaign-v1`; earlier rows remain. Scores are client-reported and not competitively verified. See [LEADERBOARD.md](LEADERBOARD.md).
 
-Patient Zero arrives first in wave five, replacing one shambler, so the run still has 100 enemies. The original larger/wider body has **1,150 health** at wave-five scaling and resists stagger/knockback. A charge requires sight and a clear route at 4–13 m: a 1.15-second brace precedes a committed straight dash, which can be sidestepped or stopped by geometry. It hits once for 26 damage, then recovers for 1.1 seconds. Below half health, movement and charge cadence rise, but the warning remains at least 0.95 seconds. Regular heavy melee and stronger door breaking remain. The boss uses a navigation grid with its own body/headroom clearance, and larger enemies have scaled firearm/knife hit volumes.
-
-Original micro-surface variation, muted skin/cloth response, chipped hems, dimmer hit flash and Patient Zero's hanging clinical garment aim for a more grounded presentation. The retained rig is a mobile model: this is **not film-quality photorealism**. An offline geometry study was inspected; actual WebGL appearance still needs the user's playtest.
-
-## Weapon-only inventory
-
-Exactly three equipped categories: primary (carbine or shotgun), secondary (revolver), permanent field knife. The backpack holds **12 load units**: stored large weapons cost 5, the revolver 2, stored ammunition 2 and spare throwing blades 1. It starts with the shotgun and one stored ammunition bundle (7 load); the other weapons are equipped. E ammunition pickups immediately refill reserves, and E blade recovery immediately refills the belt. Stored ammunition can be used or dropped from Tab. Dropped weapons retain their run ammunition state; loose world drops are bounded to 12.
-
-Walking/running remain 3.8/7.2 m/s, with prompt direction changes, fire-interrupted sprint, fatigue recovery and optional camera motion. Original dusk accents and texture/render quality tiers are retained. The zombie presentation uses the licensed mobile rig with original torn clothing, pale decay colors, recessed eyes, exposed jaw/teeth and asymmetric posture. It is stylized real-time art, not photorealism.
+The current zombie presentation uses the credited Pixelhouse mesh and retargeted Rosswet motion with original cached silhouette variations, decay colors, head tracking, warm/cool district lighting and height haze. This is stylized real-time art, not photorealism. Credits and licensing: [ASSET_CREDITS.md](ASSET_CREDITS.md).
 
 ## Testing and local play
 
-Use Node 22.13+ (Node 24 used for verification): `npm test`, `npm run check`, `npm run prepare:game`, `npm run build`, then `node tools/verify-package.mjs`. For a browser-local static game: `python3 tools/serve.py`, then the printed loopback URL. The static game needs no network assets; hosted profiles/scores require the private Site.
+Use Node 22.13+ (Node 24 used here): `npm test`, `npm run check`, `npm run build`, then `node tools/verify-package.mjs`. For local static play run `python3 tools/serve.py` and open its printed loopback URL. Assets are local; private leaderboard calls require the existing Site. Device records still work without it.
 
-The ranked mode uses season **zombie-rush-v2**, preserving prior season records without combining their scores. Scores remain explicitly client-reported/unverified. No saves, Chapter 2 or public access are added.
-
-**66 automated tests pass**, including actual-source/GLB wave, knife, firing, cover and movement fixtures. The harness substitutes DOM, audio, texture decoding, network and WebGL; it is not a normal-input browser playthrough. Offline CPU character sheets inspect geometry only. Browser QA remains paused: actual lighting/material appearance, HUD layout, knife feel, full-wave difficulty, GPU timing and physical mobile play require the user playtest. Details are in QA.md.
+**114 tests pass**, plus syntax, production build and package comparisons. Gameplay fixtures use real source/GLB with DOM/audio/network/WebGL adapters; SQL fixtures use the existing schema in isolated SQLite. Full-campaign progression uses injected damage and is not a human combat playthrough. Five offline Canvas HUD renders were inspected. Browser scene/HUD composition, physical mobile, GPU pacing, balance and fresh hosted authenticated score sync remain unverified under the browser-QA hold. Exact checks and publication limits are in [QA.md](QA.md).

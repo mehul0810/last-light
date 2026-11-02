@@ -2,6 +2,12 @@
 
 Every published gameplay change receives a new package/release.json version, a Git release tag, changelog entry, and a saved ChatGPT Site version. Existing Site versions are retained for rollback. Site project and owner-private audience are preserved.
 
+## 0.14.1-candidate.1 — records and control instruments (not deployed)
+
+GitHub review candidate only. Adds profile-free device run history, best/recent rankings, reliable local-first saving and existing private-board ranking/retry details. Completes persistent preferences, stored-shotgun hotbar access and pause-map return. Extends the Canvas HUD into weapon/knife/pause/touch controls with shared native hit areas. Three-chapter progression, combat, AI, score season and existing assets remain.
+
+114 tests, syntax, production build and package checks pass; five offline Canvas studies were inspected. Actual browser/physical-touch play and fresh hosted score sync remain unverified. No browser input was used. Publication requires a fresh Site source-write credential; the current request prohibits creating credentials, so no canonical-source write, Site version or deployment was made. The owner-private link remains Site v16 / 0.14.0-candidate.1, with its existing rollback. See LEADERBOARD.md and CANDIDATE.md.
+
 ## 0.10.0 — Evacuation, shelter and knife combat
 
 Published as owner-private Site v9 from GitHub tag `v0.10.0` / gameplay commit `6211d3d`. Site v8 remains the prior rollback.

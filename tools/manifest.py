@@ -16,5 +16,5 @@ if __name__ == '__main__':
         if entries!=expected:raise SystemExit('Manifest mismatch: regenerate after intentional changes')
         print(f'Verified {len(entries)} files')
     else:
-        manifest.write_text(json.dumps({'candidate':'Last Light Chapter 1 review build','baseline_archive_sha256':'cf5ac0c3d92c036ec0921557d3334c708d3e029627772f78de1fd6158a5a6e61','files':entries},indent=2)+'\n')
+        manifest.write_text(json.dumps({'candidate':'Last Light three-chapter review build','baseline_archive_sha256':'cf5ac0c3d92c036ec0921557d3334c708d3e029627772f78de1fd6158a5a6e61','files':entries},indent=2)+'\n')
         print(f'Recorded {len(entries)} files')

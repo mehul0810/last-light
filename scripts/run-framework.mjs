@@ -6,6 +6,16 @@ const [command, ...args] = process.argv.slice(2);
 if (!["dev", "build"].includes(command)) throw new Error("Expected dev or build.");
 const managedLinux = readExecutionProfile() === "managed-linux";
 
+// Static game modules are copied rather than bundled. Refresh them before a
+// build so a successful framework build cannot publish stale gameplay.
+if (command === "build") {
+  const prepared = spawnSync(process.execPath, [
+    fileURLToPath(new URL("../tools/prepare-game.mjs", import.meta.url)),
+  ], { stdio: "inherit" });
+  if (prepared.error) throw prepared.error;
+  if (prepared.status !== 0) process.exit(prepared.status ?? 1);
+}
+
 if (managedLinux && command === "build") {
   const result = spawnSync("bash", [
     fileURLToPath(new URL("./build-verified.sh", import.meta.url)), ...args,

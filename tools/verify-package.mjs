@@ -1,6 +1,6 @@
 import {readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
-const files=['index.html','style.css','game.js','environment.js','characters.js','survival-sim.js','run-director.js','zombie-combat.js','zombie-ai.js','zombie-presentation.js','player-motion.js','district-atmosphere.js','cinematic-lighting.js','combat-hud.js','inventory.js','chapter.js','survival-features.js','online.js','scoring.js','release.json'];
+const files=['index.html','style.css','game.js','environment.js','characters.js','survival-sim.js','run-director.js','zombie-combat.js','zombie-ai.js','zombie-presentation.js','player-motion.js','district-atmosphere.js','cinematic-lighting.js','combat-hud.js','inventory.js','chapter.js','survival-features.js','online.js','run-records.js','player-settings.js','scoring.js','release.json'];
 for(const path of files){const source=await readFile(path),built=await readFile('dist/client/play/'+path);assert.ok(source.equals(built),path+' in the deployment must match source');}
 const html=await readFile('dist/client/play/index.html','utf8');for(const id of ['touchJump','touchMelee','touchThrow','touchDuck','touchFire','throwAction','throwCount','throwHint','killCount','tacticsReadout','bossReadout','bossHealth','bossPhase','waveReadout','waveProgress','knifeReadout','knifeCooldown','stanceReadout','staminaReadout','enemyReadout','enemyReadoutLabel','enemyHealthFill','combatFeedback','damageDirection'])assert.ok(html.includes('id="'+id+'"'));
 console.log('Verified '+files.length+' source/build byte matches and all new HUD/touch controls.');
@@ -8,3 +8,5 @@ console.log('Verified '+files.length+' source/build byte matches and all new HUD
 for(const file of ['assets/zombies/pixelhouse/zombie.glb','assets/textures/standard/pixelhouse-albedo.jpg','assets/textures/low/pixelhouse-normal.jpg','assets/fonts/BebasNeue-Regular.ttf','assets/fonts/Barlow-Regular.ttf','assets/fonts/Barlow-SemiBold.ttf'])assert.ok((await readFile(file)).equals(await readFile('dist/client/play/'+file)),file+' asset bytes must match');
 for(const id of ['hudCanvas','countdownStatus','bossName','slotRifle','slotPistol','slotKnife','slotShotgun'])assert.ok(html.includes('id="'+id+'"'));
 for(const id of ['touchCure','touchHeal','patientReadout','infection'])assert.ok(!html.includes('id="'+id+'"'),'Retired control '+id+' must not ship');
+
+await assert.rejects(readFile('dist/client/play/leaderboard-data.js'),{code:'ENOENT'},'Backend database helpers must not ship as playable static modules');

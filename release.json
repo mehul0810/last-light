@@ -1,12 +1,16 @@
 {
-  "version": "0.14.0-candidate.1",
+  "version": "0.14.1-candidate.1",
   "scoringSeason": "three-chapter-campaign-v1",
   "siteProject": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
-  "sourceBase": "d5c3300f6acbdd598c7e217a9176247a6f09db82",
-  "verification": "Private user-test candidate; campaign/AI/HUD logic, offline Canvas and geometry studies; browser/WebGL/play-feel QA remains paused",
+  "sourceBase": "1d75a5a68bddf8b0ab5a5f8fcef62368b6512c76",
+  "verification": "GitHub review candidate; Node/SQLite/DOM tests, offline HUD studies and production build; not deployed because a new source-write credential is prohibited; browser QA paused",
   "mode": "three-chapter-campaign",
   "chapters": 3,
   "wavesPerChapter": 5,
   "totalWaves": 15,
-  "totalInfected": 410
+  "totalInfected": 410,
+  "leaderboard": {
+    "device": "last 50 finished runs in browser storage, page-only fallback when blocked",
+    "privateSite": "existing profiles only, unchanged authorized D1 and audience"
+  }
 }
