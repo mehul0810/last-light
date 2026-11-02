@@ -1,27 +1,30 @@
-export const ROUNDS=Object.freeze([
- {title:'Breach',composition:{drifter:10},interval:1.6,cap:6,touchCap:5,health:1,speed:1},
- {title:'Street rush',composition:{drifter:12,runner:4},interval:1.25,cap:10,touchCap:8,health:1.02,speed:1.02},
- {title:'The hunting pack',composition:{drifter:10,runner:6,animal:4},interval:1.05,cap:12,touchCap:10,health:1.06,speed:1.04},
- {title:'Heavy front',composition:{drifter:12,runner:8,brute:4},interval:.85,cap:16,touchCap:12,health:1.1,speed:1.06},
- {title:'Last stand',composition:{drifter:9,runner:12,animal:4,brute:4,boss:1},interval:.7,cap:18,touchCap:14,health:1.15,speed:1.08}
-].map(w=>Object.freeze({...w,composition:Object.freeze(w.composition),total:Object.values(w.composition).reduce((a,b)=>a+b,0)})));
-export const TYPE_NAMES=Object.freeze({drifter:'shamblers',runner:'runners',animal:'infected hounds',brute:'brutes',boss:'Patient Zero boss'});
-export const waveComposition=wave=>Object.entries(wave.composition).map(([type,count])=>`${count} ${TYPE_NAMES[type]}`).join(' · ');
-export class ChapterOne {
- constructor({seed=0,touch=false}={}){this.seed=seed>>>0;this.touch=touch;this.round=0;this.completed=0;this.complete=false;this.phase='ready';this.live=new Set();this.queue=[];this.spawned=0;this.killed=0;this.delay=0;}
- get current(){return ROUNDS[this.round];}
- get alive(){return this.live.size;}
- get remaining(){return this.queue.length+this.alive;}
- get cap(){return this.touch?this.current.touchCap:this.current.cap;}
- begin(){if(!['ready','clear'].includes(this.phase)||this.complete)return false;if(this.phase==='clear')this.round++;
-  this.queue=Object.entries(this.current.composition).flatMap(([type,count])=>Array(count).fill(type));
-  let state=(this.seed+this.round*104729)>>>0;for(let i=this.queue.length-1;i>0;i--){state=(Math.imul(state,1664525)+1013904223)>>>0;const j=state%(i+1);[this.queue[i],this.queue[j]]=[this.queue[j],this.queue[i]];}
-  if(this.queue.includes('boss')){this.queue.splice(this.queue.indexOf('boss'),1);this.queue.unshift('boss');}
-  this.live.clear();this.spawned=0;this.killed=0;this.delay=1.5;this.phase='active';return true;
- }
- tick(dt){if(this.phase!=='active')return null;this.delay=Math.max(0,this.delay-dt);if(this.delay<1e-8)this.delay=0;return this.delay===0&&this.queue.length&&this.alive<this.cap?this.queue[0]:null;}
+const wave=(title,composition,interval,cap,touchCap,health=1,speed=1)=>({title,composition,interval,cap,touchCap,health,speed});
+export const CHAPTERS=Object.freeze([
+ {title:'Blackwater',subtitle:'The breach',story:'Mercer Lab is lost. Hold the district and learn how the infected hunt.',boss:'PATIENT ZERO'},
+ {title:'Containment',subtitle:'The pack adapts',story:'The perimeter has failed. Hunting packs spread through the streets and the hounds find low entrances.',boss:'THE WARDEN'},
+ {title:'Last Light',subtitle:'Hold until dawn',story:'Signal Nine is transmitting. Survive the final coordinated assault and break the siege.',boss:'THE ORIGIN'}
+].map(Object.freeze));
+const chapters=[
+ [wave('Breach',{drifter:10},1.6,6,5),wave('Street rush',{drifter:12,runner:4},1.25,10,8,1.02,1.02),wave('Hunting pack',{drifter:10,runner:6,animal:4},1.05,12,10,1.06,1.04),wave('Heavy front',{drifter:12,runner:8,brute:4},.85,16,12,1.1,1.06),wave('Patient Zero',{drifter:9,runner:12,animal:4,brute:4,boss:1},.7,18,14,1.15,1.08)],
+ [wave('Perimeter lost',{drifter:10,runner:6,animal:4},1.0,12,10,1.16,1.08),wave('Split approach',{drifter:10,runner:8,brute:6},.9,14,11,1.18,1.1),wave('Low ground',{drifter:10,runner:8,animal:6,brute:4},.8,16,12,1.2,1.12),wave('The breach line',{drifter:10,runner:12,animal:4,brute:6},.75,18,14,1.22,1.14),wave('The Warden',{drifter:11,runner:12,animal:6,brute:6,boss:1},.7,18,14,1.25,1.16)],
+ [wave('Night hunters',{drifter:8,runner:10,animal:4,brute:4},.85,16,12,1.26,1.16),wave('Closing circle',{drifter:10,runner:10,animal:4,brute:6},.8,18,14,1.28,1.18),wave('No safe corner',{drifter:8,runner:12,animal:8,brute:6},.75,18,14,1.3,1.2),wave('Signal Nine',{drifter:10,runner:14,animal:6,brute:8},.7,18,14,1.32,1.22),wave('The Origin',{drifter:11,runner:14,animal:8,brute:8,boss:1},.65,18,14,1.35,1.24)]
+];
+export const ROUNDS=Object.freeze(chapters.flatMap((waves,chapterIndex)=>waves.map((w,waveIndex)=>Object.freeze({...w,chapterIndex,waveIndex,bossName:CHAPTERS[chapterIndex].boss,composition:Object.freeze(w.composition),total:Object.values(w.composition).reduce((a,b)=>a+b,0)}))));
+export const TOTAL_KILLS=ROUNDS.reduce((n,w)=>n+w.total,0);
+export const TYPE_NAMES=Object.freeze({drifter:'shamblers',runner:'runners',animal:'infected hounds',brute:'brutes',boss:'boss'});
+export const waveComposition=w=>Object.entries(w.composition).map(([type,count])=>`${count} ${type==='boss'?w.bossName:TYPE_NAMES[type]}`).join(' · ');
+export class Campaign {
+ constructor({seed=0,touch=false}={}){Object.assign(this,{seed:seed>>>0,touch,round:0,completed:0,complete:false,phase:'ready',live:new Set(),queue:[],spawned:0,killed:0,delay:0,countdown:0,rewarded:0});}
+ get current(){return ROUNDS[this.round];}get chapterIndex(){return Math.floor(this.round/5);}get currentChapter(){return CHAPTERS[this.chapterIndex];}get waveIndex(){return this.round%5;}get chaptersCompleted(){return Math.floor(this.completed/5);}get alive(){return this.live.size;}get remaining(){return this.queue.length+this.alive;}get cap(){return this.touch?this.current.touchCap:this.current.cap;}
+ begin({countdown=false}={}){if(!['ready','clear'].includes(this.phase)||this.complete)return false;if(this.phase==='clear')this.round++;return this.prepare(countdown);}
+ prepare(countdown){this.queue=Object.entries(this.current.composition).flatMap(([type,n])=>Array(n).fill(type));let state=(this.seed+this.round*104729)>>>0;for(let i=this.queue.length-1;i>0;i--){state=(Math.imul(state,1664525)+1013904223)>>>0;const j=state%(i+1);[this.queue[i],this.queue[j]]=[this.queue[j],this.queue[i]];}if(this.queue.includes('boss')){this.queue.splice(this.queue.indexOf('boss'),1);this.queue.unshift('boss');}this.live.clear();this.spawned=0;this.killed=0;this.countdown=countdown?3:0;this.delay=countdown?0:1.5;this.phase=countdown?'countdown':'active';return true;}
+ nextChapter(){if(this.phase!=='chapter-clear'||this.complete)return false;this.round++;return this.prepare(true);}
+ tick(dt){if(this.phase==='countdown'){this.countdown=Math.max(0,this.countdown-Math.max(0,dt));if(this.countdown<1e-8){this.countdown=0;this.phase='active';}else return null;}if(this.phase!=='active')return null;this.delay=Math.max(0,this.delay-dt);if(this.delay<1e-8)this.delay=0;return this.delay===0&&this.queue.length&&this.alive<this.cap?this.queue[0]:null;}
  spawnedEnemy(id){if(this.phase!=='active'||!this.queue.length||this.live.has(id)||this.alive>=this.cap)return false;this.queue.shift();this.live.add(id);this.spawned++;this.delay=this.current.interval;return true;}
  retry(){this.delay=.5;}
- killedEnemy(id){if(!this.live.delete(id))return false;this.killed++;if(!this.queue.length&&!this.alive){this.completed++;this.complete=this.completed===ROUNDS.length;this.phase=this.complete?'complete':'clear';}return true;}
- snapshot(){return {wave:this.round+1,phase:this.phase,completed:this.completed,total:this.current.total,alive:this.alive,inbound:this.queue.length,remaining:this.remaining,spawned:this.spawned,killed:this.killed,cap:this.cap};}
+ killedEnemy(id){if(!this.live.delete(id))return false;this.killed++;if(!this.queue.length&&!this.alive){this.completed++;this.complete=this.completed===ROUNDS.length;this.phase=this.complete?'complete':this.completed%5===0?'chapter-clear':'clear';}return true;}
+ claimReward(){if(!['clear','chapter-clear'].includes(this.phase)||this.rewarded>=this.completed)return false;this.rewarded=this.completed;return true;}
+ snapshot(){return {chapter:this.chapterIndex+1,chapterTitle:this.currentChapter.title,wave:this.waveIndex+1,globalWave:this.round+1,phase:this.phase,completed:this.completed,chaptersCompleted:this.chaptersCompleted,countdown:this.countdown,total:this.current.total,alive:this.alive,inbound:this.queue.length,remaining:this.remaining,spawned:this.spawned,killed:this.killed,cap:this.cap};}
 }
+// Retain the module boundary used by existing systems and fixtures.
+export {Campaign as ChapterOne};

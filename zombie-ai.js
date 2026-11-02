@@ -6,12 +6,13 @@ const TIERS=[
  {name:'PACK HUNT',hint:'Nearby packs share sightings. Change cover after being seen.',memory:10,search:7,hearing:1.25,range:19,fov:-.05,repath:.8,turn:7.5,flank:3.2,share:18,lead:0},
  {name:'COORDINATED',hint:'The pack anticipates visible movement. Sidestep the boss charge.',memory:12,search:9,hearing:1.35,range:20,fov:-.1,repath:.7,turn:8,flank:3.6,share:24,lead:.2}
 ].map(Object.freeze);
-export const intelligenceForWave=index=>TIERS[Math.max(0,Math.min(4,index))];
+export function intelligenceForWave(index){index=Math.max(0,Math.min(14,index));if(index<5)return TIERS[index];const chapter=Math.floor(index/5),step=index%5;return Object.freeze({...TIERS[4],name:chapter===1?'ENCIRCLEMENT':'SIEGE PACK',hint:chapter===1?'The pack splits around cover. Hounds can enter through low hatches.':'They spread out and lead visible movement. Break sight before changing direction.',memory:12+chapter+step*.35,search:9+chapter+step*.4,hearing:1.35+index*.012,range:20+chapter,fov:-.1,repath:Math.max(.5,.7-(index-4)*.018),turn:8+chapter*.4,flank:3.6+step*.1,share:24+chapter,lead:.2+chapter*.035,encircle:2+chapter*.2});}
 export function pursuitPoint(position,target,{policy,type,id=0,velocity={x:0,z:0},visible=false,free=()=>true}={}){
  let x=target.x,z=target.z,tactic='pursue';
  if(!visible)return {x,z,tactic:'last-known'};
  const dx=x-position.x,dz=z-position.z,d=Math.hypot(dx,dz);
  if(policy.lead&&d>3){let vx=velocity.x*policy.lead,vz=velocity.z*policy.lead,len=Math.hypot(vx,vz);if(len>1.2){vx*=1.2/len;vz*=1.2/len;}if(free(x+vx,z+vz)){x+=vx;z+=vz;tactic='intercept';}}
+ if(policy.encircle&&['drifter','brute'].includes(type)&&d>3.5&&d<13){const a=(id%6)*Math.PI/3,fx=x+Math.cos(a)*policy.encircle,fz=z+Math.sin(a)*policy.encircle;if(free(fx,fz)){x=fx;z=fz;tactic='encircle';}}
  if(policy.flank&&['runner','animal'].includes(type)&&d>5&&d<18){const side=id%2?1:-1,nx=dx/d,nz=dz/d,fx=x-nx*2-nz*policy.flank*side,fz=z-nz*2+nx*policy.flank*side;if(free(fx,fz)){x=fx;z=fz;tactic='flank';}}
  return {x,z,tactic};
 }

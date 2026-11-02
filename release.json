@@ -1,9 +1,12 @@
 {
-  "version": "0.13.0-candidate.2",
-  "chapter": 1,
-  "scoringSeason": "zombie-rush-v2",
+  "version": "0.14.0-candidate.1",
+  "scoringSeason": "three-chapter-campaign-v1",
   "siteProject": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
-  "sourceBase": "4ba8dd6ca540bbeefa659ddcb0258d2d966237e6",
-  "verification": "Private user-test candidate; 78 automated tests, build, offline geometry and reference-still review; WebGL/HUD/play-feel QA remains paused",
-  "mode": "five-wave-zombie-rush"
+  "sourceBase": "d5c3300f6acbdd598c7e217a9176247a6f09db82",
+  "verification": "Private user-test candidate; campaign/AI/HUD logic, offline Canvas and geometry studies; browser/WebGL/play-feel QA remains paused",
+  "mode": "three-chapter-campaign",
+  "chapters": 3,
+  "wavesPerChapter": 5,
+  "totalWaves": 15,
+  "totalInfected": 410
 }

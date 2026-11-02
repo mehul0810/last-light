@@ -12,7 +12,7 @@ export async function POST(request:Request){
   const profile=await env.DB.prepare('SELECT user_id FROM profiles WHERE user_id=?').bind(user.userId).first();if(!profile)return json({error:'Create a profile before a ranked run'},409);
   const latest=await env.DB.prepare('SELECT started_at FROM runs WHERE user_id=? ORDER BY started_at DESC LIMIT 1').bind(user.userId).first<{started_at:number}>();
   if(latest&&Date.now()-latest.started_at<3000)return json({error:'Please wait before starting another run'},429);
-  const id=crypto.randomUUID();await env.DB.prepare('INSERT INTO runs(id,user_id,season,build_version,started_at) VALUES(?,?,?,?,?)').bind(id,user.userId,SEASON,'0.13.0-candidate.2',Date.now()).run();return json({runId:id});
+  const id=crypto.randomUUID();await env.DB.prepare('INSERT INTO runs(id,user_id,season,build_version,started_at) VALUES(?,?,?,?,?)').bind(id,user.userId,SEASON,'0.14.0-candidate.1',Date.now()).run();return json({runId:id});
  }
  if(body?.action!=='finish'||typeof body.runId!=='string')return json({error:'Invalid action'},400);
  const run=await env.DB.prepare('SELECT started_at,score FROM runs WHERE id=? AND user_id=? AND season=?').bind(body.runId,user.userId,SEASON).first<{started_at:number,score:number|null}>();if(!run)return json({error:'Run not found'},404);if(run.score!==null)return json({score:run.score,alreadySaved:true});
