@@ -1,5 +1,5 @@
 {
-  "current": "0.13.0-candidate.2",
+  "current": "0.14.0-candidate.1",
   "releases": [
     {
       "release": "0.7.0",
@@ -459,6 +459,68 @@
         "reference": "official publisher/store stills inspected; requested IGN pages inaccessible; trailer sampling produced no frames, so no footage-watching or reference gameplay claim"
       },
       "dependencyReview": "No dependency version or allow-scripts/security changes; existing default-branch alerts remain documented"
+    },
+    {
+      "release": "0.14.0-candidate.1",
+      "mode": "three-chapter-campaign",
+      "siteVersion": 16,
+      "projectId": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
+      "versionId": "appgprj_6ac92b328c6c819197ecc4107bfd97cd~appgver_b465cddf97588191877c7dc60aad60ff",
+      "deploymentId": "appgdep_6ae8c115c18c819185e1fe5c3682e64c",
+      "status": "succeeded",
+      "url": "https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site",
+      "playUrl": "https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site/play/",
+      "publishedAt": "2026-11-02T16:58:17.613966+00:00",
+      "githubCommit": "f3d8477c571fe30058cb6a7e3848391b136b9516",
+      "githubBranch": "candidate/0.11-follow-through",
+      "githubTag": "v0.14.0-candidate.1",
+      "siteSourceCommit": "2eed5c6f9fdc6881644f51b3fe388b671fc58fb8",
+      "packagedArchiveSha256": "7cb2077d1624150f7323c8dfca79817df75294cc60c41e42faeb6bd4c9c9d478",
+      "savedArchiveContentHash": "sha256:dfc7f725233c07f65d5faa7a0e6feb4dd7e34a6d92fd31ede120475186ae44cb",
+      "savedArchiveFileCount": 379,
+      "accessPolicyRevision": 1,
+      "audience": "owner-private",
+      "rollbackSiteVersion": 15,
+      "scoringSeason": "three-chapter-campaign-v1",
+      "campaign": {
+        "chapters": 3,
+        "wavesPerChapter": 5,
+        "totalWaves": 15,
+        "totalInfected": 410,
+        "chapterTotals": [
+          100,
+          140,
+          170
+        ],
+        "bosses": [
+          "Patient Zero",
+          "The Warden",
+          "The Origin"
+        ],
+        "setting": "existing Blackwater district"
+      },
+      "verification": {
+        "tests": 88,
+        "syntax": "passed in both checkouts",
+        "build": "passed in GitHub and canonical Site checkouts",
+        "css": "332 rules parsed successfully; browser layout not tested",
+        "sourceParity": "all 322 tracked source files match before packaging",
+        "packageParity": "20 runtime source/build files and six sampled assets match",
+        "http": "30 game/module/model/texture/font responses 200 with exact source bytes; /play/ 200 and unauthenticated player API 401",
+        "nativeDeployment": "succeeded; Site v16/source and owner-only policy revision 1 read back; v15 rollback retained",
+        "progression": "all 15 exact compositions / 410 injected scenario kills, three-second boundaries, no early spawns, retries, idempotent rewards, chapter confirmation gates and single final victory/save verified",
+        "countdown": "active simulation clock; pause/blur/hidden frame freeze, Enter cannot skip; initial/confirmed chapters start their own countdown",
+        "ai": "visible-only later encirclement and near-range direct close; last-known search preserved; alerted hounds physically traverse all four closed-door low hatches",
+        "presentation": "skin-region colors and observed-position head animation checked; six shared geometry variants / one skin material retained; offline skinned sheet and 24 poses inspected",
+        "hud": "production Canvas layer rendered offline at desktop/countdown/touch portrait/touch landscape sizes, overlap/reserve spacing corrected; native bindings, accessible text and no-2D-context fallback checked",
+        "fullGameplay": "not human-playtested; browser/desktop automation remains paused",
+        "webgl": "actual shader/material appearance and full DOM/Canvas/scene compositing unverified",
+        "gpuPerformance": "not measured",
+        "physicalMobile": "not verified",
+        "hostedSignedInSync": "not freshly verified",
+        "scoring": "new campaign season preserves old rows; client-reported prototype, 15-wave/410-kill and partial progress bounds tested"
+      },
+      "dependencyReview": "No runtime/dependency version, schema, access or script permission changes; temporary offline Canvas renderer lives only in /tmp"
     }
   ]
 }

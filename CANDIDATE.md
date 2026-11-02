@@ -1,5 +1,7 @@
 # 0.14.0-candidate.1 — three chapters and game instruments
 
+Published owner-private as Site v16: https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site/play/. Source/tag `f3d8477c571fe30058cb6a7e3848391b136b9516` / `v0.14.0-candidate.1`; canonical Site source `2eed5c6f9fdc6881644f51b3fe388b671fc58fb8`. Native deployment `appgdep_6ae8c115c18c819185e1fe5c3682e64c` succeeded. Exact saved source, owner-only policy revision 1 and zero external visitors were read back; Site v15 is retained for rollback. Both checkouts passed 88 tests, syntax, builds and package checks; all 322 tracked files matched before packaging. The owned loopback server was stopped. No browser/desktop input, public access change or GitHub main merge occurred. This later receipt is outside the immutable tagged/deployed gameplay source.
+
 Prepared from clean candidate/receipt `d5c3300` in the existing checkout and private branch. Reuses the same owner-private Site; Site v15 is the intended rollback. Repository instruction search found no AGENTS.md/.agents skills. Browser/desktop automation remains paused.
 
 - Added three named chapters with five waves each: Blackwater (100 enemies), Containment (140), Last Light (170), 410 overall. All remain in the existing district. Each fifth wave contains one escalating boss encounter (Patient Zero / The Warden / The Origin); these use the existing boss archetype. Peak wave caps remain 18 desktop / 14 touch.
