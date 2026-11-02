@@ -1,8 +1,8 @@
 {
-  "version": "0.11.0-candidate.3",
+  "version": "0.11.0-candidate.4",
   "chapter": 1,
   "scoringSeason": "chapter1-v1",
   "siteProject": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
-  "sourceBase": "f013807",
-  "verification": "Private user-test preview; automated tests/build checked; browser gameplay QA remains paused"
+  "sourceBase": "f13af0c",
+  "verification": "Private user-test candidate; automated movement/combat/build checks; browser visual and play-feel QA remains paused"
 }

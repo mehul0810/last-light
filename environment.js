@@ -1,3 +1,4 @@
+import {createDistrictAtmosphere} from './district-atmosphere.js';
 /* Signal Nine district. Poly Haven CC0 modular architecture, assembled at metre scale.
  * No source contact-sheet offsets are retained. Render geometry and collision are authored together.
  * See assets/environment/architecture-manifest.json for the licensed source assets and processing.
@@ -347,8 +348,9 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   for(const x of [-1.5,1.5]){const post=new THREE.Mesh(new THREE.BoxGeometry(.16,1.25,.7),steel);post.position.set(x,.625,0);post.castShadow=true;routeGate.add(post);}root.add(routeGate);
   const routeBlocker={minX:7.9,maxX:11.1,minZ:17.3,maxZ:18,minY:0,maxY:1.25,name:'fallen radio-yard gate',disabled:true};colliders.push(routeBlocker);
   function setPressureRound(round){const active=round>=3;if(active===routeGate.visible)return false;routeGate.visible=active;routeBlocker.disabled=!active;return true;}
+  const atmosphere=createDistrictAtmosphere(THREE,root);
   let ambienceTime=0;
-  function update(dt){for(const d of doors){d.angle+=(d.target-d.angle)*Math.min(1,dt*8);d.hinge.rotation.y=d.angle;}ambienceTime+=dt;for(const f of animatedFires){const flicker=.83+Math.sin(ambienceTime*11+f.phase)*.09+Math.sin(ambienceTime*17+f.phase)*.06;f.light.intensity=16*flicker;f.sprite.scale.y=1.1*flicker;}}
+  function update(dt){atmosphere.update(dt);for(const d of doors){d.angle+=(d.target-d.angle)*Math.min(1,dt*8);d.hinge.rotation.y=d.angle;}ambienceTime+=dt;for(const f of animatedFires){const flicker=.83+Math.sin(ambienceTime*11+f.phase)*.09+Math.sin(ambienceTime*17+f.phase)*.06;f.light.intensity=16*flicker;f.sprite.scale.y=1.1*flicker;}}
   onProgress('Finishing district geometry');
   let instanceCount=0,triangleCount=0;
   for(const b of batches.values()) {
@@ -364,7 +366,7 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   const landmarks={clinic:{x:-11,z:-1},market:{x:11,z:1},radio:{x:20,z:24},extraction:{x:14,z:28},shotgun:{x:11,z:-26},rifle:{x:-11,z:24}};
   const spawnPoints=[{x:0,z:-40},{x:-31,z:-5},{x:31,z:-17},{x:1,z:28},{x:-30,z:12},{x:29,z:15},{x:31,z:9},{x:0,z:19},{x:-5,z:-10}];
   return {root,doors,shelters,noiseZones,routeGate,routeBlocker,setPressureRound,colliders,spawnPoints,playerStart:{x:0,z:-47,yaw:Math.PI},landmarks,bounds,lights,update,
-    diagnostics:{instanceCount,triangleCount,drawBatches:batches.size,placements,authoredBlocks},
+    diagnostics:{instanceCount,triangleCount,drawBatches:batches.size,atmosphere:atmosphere.diagnostics,placements,authoredBlocks},
     dispose(){scene.remove(root);}
   };
 }

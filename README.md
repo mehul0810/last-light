@@ -1,6 +1,6 @@
 # Last Light
 
-Play the latest **0.11.0-candidate.3** at [Last Light](https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site/play/) while signed in as the Site owner. Published as private Site version 10 on 2 November 2026, it includes all candidate.2 gameplay plus the Next.js 16.4.1 patch. The source is tagged `v0.11.0-candidate.3` at `7edc98b`; this later documentation commit records its receipt. GitHub `main` remains unchanged. See [DEPLOYMENTS.json](DEPLOYMENTS.json) for source/version/rollback mappings and [CANDIDATE.md](CANDIDATE.md) for evidence and the remaining browser-QA limits.
+This branch contains **0.11.0-candidate.4**, the running/responsiveness and dusk-atmosphere test build. [Test Last Light](https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site/play/) while signed in as the Site owner; publication receipts and rollback mappings are in [DEPLOYMENTS.json](DEPLOYMENTS.json). See [CANDIDATE.md](CANDIDATE.md) for changes and [QA.md](QA.md) for evidence and the browser-QA limits. GitHub main remains unchanged.
 
 A local-first, single-player first-person zombie survival RPG. Chapter 1, **The Last Crossing**, follows Mara's evacuation signal through five journey rounds in Blackwater. Release 0.10.0 adds civilian evacuation, room hiding and knife survival combat. The existing ChatGPT Site remains owner-private.
 
@@ -15,6 +15,12 @@ python3 tools/serve.py
 Open `http://127.0.0.1:8766`. All runtime models, textures and Three.js files are included; no CDN or account is required. Use a desktop browser with WebGL. The server listens only on your machine and handles concurrent texture requests.
 
 WASD walk, Shift run, X toggle ducking, Space jump/vault low obstacles, G throw a knife/distraction, F brace a door from inside, C administer antiviral serum to yourself or a bitten nearby survivor, mouse look, left click fire, right click aim, R reload, tap E once to interact, Q medical kit, Tab backpack and survivor upgrades, Escape pause. Arrow keys turn when pointer capture is unavailable. 1 selects the carbine, 2 the revolver, 3 the field knife, and 4 the drum shotgun. B toggles carbine auto/single fire; M opens the task map. Mouse wheel cycles equipped weapons only. Touch includes jump, duck, throw, cure and backpack buttons. Touch controls are retained but the revised episode needs separate mobile device validation.
+
+## Movement and presentation
+
+Walk at 3.8 m/s or hold Shift for a 7.2 m/s sprint (full pace in about 120 ms). The full stamina budget supports roughly 6.25 seconds of running, followed by a short recovery delay; exhaustion must recover to 24% before sprint restarts. Firing or aiming interrupts sprint even while Shift is held. Stopping and direction changes do not leave residual sliding. Footsteps, stamina use and view motion follow actual movement, including collisions. Touch retains full-stick running and fire interruption.
+
+Camera motion adds a restrained 75–81° sprint view, stride and landing response; aiming remains 54°. Disable **Camera motion** in Settings to keep a fixed walking/running view without bob or lean. It defaults off when the system requests reduced motion. The district retains its textured buildings and licensed characters, with a visible dusk sky, warm/cool lighting separation, environment-lit wet asphalt patches and amber evacuation studs. These are authored real-time graphics, not photorealism or a claim of final visual sign-off.
 
 ## Chapter 1
 

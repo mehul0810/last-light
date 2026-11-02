@@ -1,4 +1,24 @@
-# 0.11.0-candidate.3 — private test preview
+# 0.11.0-candidate.4 — movement and dusk-atmosphere preview
+
+## 2 November 2026 running and presentation pass
+
+Prepared on top of the verified candidate.3/receipt `f13af0c`, using the same `candidate/0.11-follow-through` branch and existing owner-private Site. Source was clean and remote refs matched before implementation: main `93a104d`, candidate `f13af0c`, independent Dependabot branch `cf7e64a`. No applicable repository AGENTS.md or .agents/skills were present. The prior 0.11.0-candidate.3 Site v10 is the intended rollback.
+
+- Increased walk/run from 3.25/5.8 to **3.8/7.2 m/s**; crouch 1.65 and aimed walking 2.25 m/s. Full sprint arrives in roughly 120 ms, with immediate direction changes/stopping and proportional analogue movement. Collision subdivision remains in the existing CharacterMotor/CollisionWorld.
+- Firing interrupts Run instead of dropping the pressed-fire event. A 200 ms recovery window prevents a quick tap from immediately lowering the weapon again. Aiming/reloading still suppress sprint; held Run resumes when those conditions clear.
+- Sprint drains 16 stamina/s instead of 21; a full bar lasts about 6.25 seconds. Recovery is 18/s after 0.65 seconds. Exhaustion latches until 24%, preventing frame-by-frame sprint/recover oscillation. Actual blocked movement spends no sprint stamina and generates no phantom footsteps. Second Wind continues to reduce the drain. Jump, melee, cure, inventory and five-round progression costs/gates remain intact.
+- Added eased sprint FOV (75–81°, ADS 54°), distance-driven strides, small lateral lean, landing response and blended weapon lowering. Camera motion can be disabled and defaults off for prefers-reduced-motion. The HUD now distinguishes actual running and exhaustion recovery and shows stamina numerically.
+- Made the existing generated dusk sky visible, tuned warm directional/cool ambient illumination and fog depth, and added original wet-asphalt patches plus low amber evacuation studs. Accents use **three instanced batches / 600 triangles**, no added dynamic lights or shadow casters, and no new external assets/downloads. These are environment-lit PBR surfaces, not screen-space building reflections. Existing texture/render quality tiers are retained.
+
+### Independent checks
+
+**63 tests pass** (52 prior + 11 new), syntax checks and production build pass, and **17** built gameplay/metadata files match source bytes. New tests exercise full-speed travel, fire interrupt with Run held, touch stick/fire handlers, diagonal/analogue limits, immediate turns/stops, fatigue/recovery, wall blocking without footsteps/drain, camera-motion-off/ADS, and bounded scene geometry/light counts. The original infection, cures, hiding, pursuit, knife combat and five mission-gate regressions pass. The runtime harness executes actual gameplay and GLB geometry with DOM/audio/network/WebGL adapters; it is not a visual browser playtest.
+
+No browser or desktop input was used. Last Light's browser-QA hold is unchanged. GPU timing, actual lighting/material appearance, running/aim comfort, difficulty balance across the five tasks and physical mobile gameplay require a later authorized human playtest with supported relative mouse look. Older playthrough/FPS evidence is not transferred to this version. No dependency versions, access policy, database, scoring season or main branch were changed in this pass.
+
+Fresh built loopback HTTP checks returned 200 for the game/modules/candidate.4 metadata and 401 for the unauthenticated profile API, with served JS bytes matched to source. Native publication receipts are recorded after the supported private deployment; the artifact remains a user-test candidate. Logs: `output/qa/pace-{tests,check,prepare,build}.txt` and the HTTP/source-match evidence.
+
+## Earlier candidate.3 publication
 
 Branch: `candidate/0.11-follow-through`. The user explicitly requested all work be pushed and a private testing link on 2 November 2026. That supersedes the earlier local-only publication hold while preserving the separate browser-control hold. GitHub `main` remains at `93a104d`; the independent Dependabot branch is preserved. Candidate.2 gameplay source `f013807` was pushed without merging into main. This preview adds the Next.js 16.4.1 patch and updated release metadata; gameplay behavior is unchanged.
 

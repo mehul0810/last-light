@@ -1,6 +1,15 @@
 # Last Light review evidence
 
-## Current private test build — 2 November 2026
+## 0.11.0-candidate.4 — running and presentation checks (2 November 2026)
+
+- **63 tests pass**, including 11 new movement/scene regressions. Actual-source fixtures cover about 6.83 metres travelled during the first second of running, immediate shot/ammo consumption with Shift held, touch full-stick running and touch-fire interruption, door blocking without phantom footsteps/drain, diagonal speed limits, analogue scaling, no stop/turn drift, approximately 6.25-second sprint budget, exhaustion/recovery hysteresis and fixed FOV/zero lean with Camera motion disabled. Aim still settles to 54°. Existing five-round, inventory, 15-second infection/cure, human/dog conversion, hiding/pursuit and melee/throwing knife regressions pass.
+- Syntax checks and the production Vinext/Worker build pass. **17 files** are compared byte-for-byte between source and built /play/. The real-assets Node harness substitutes DOM, audio, network, texture decoding and WebGL; these are simulation/geometry checks, not normal-input browser gameplay.
+- Scene checks establish that the sky texture is assigned to the background; street accents remain three instanced batches with 600 triangles, 24 wet patches and six low amber markers. District dynamic light count stays seven; repeated updates do not grow geometry/object counts. This is a structural performance bound, not a GPU FPS measurement or a visual assessment.
+- Last Light browser control remains paused. No browser/desktop input was used. Actual WebGL appearance, frame pacing, sprint/aim comfort, cross-round difficulty, mobile layout and physical-device play remain unverified. The precise dependency is a later authorized supported Last Light playtest with relative mouse look. Historical captures/metrics below remain scoped to their older releases.
+
+Source preparation starts at `f13af0c`; candidate.3 private Site v10 is retained for rollback. Fresh built loopback HTTP checks passed for root/game/modules/release (200, candidate.4, exact served JS bytes) and unauthenticated profile API (401). Exact new source and native publication receipts are added after deployment. Logs are in ignored `output/qa/pace-*` files. No production profile/score fixtures were created.
+
+## Earlier private test build — 2 November 2026
 
 Release **0.11.0-candidate.3**, GitHub source/tag `7edc98b` / `v0.11.0-candidate.3`, is published as private **Site v10** at https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site/play/. The native deployment succeeded; saved source `4fb75ebe2b53edda65ea857c09545195aa04f199` and owner-only access (policy revision 1, zero external visitors) were read back. Prior v9 is retained for rollback. Exact deployment IDs and both archive hashes are in DEPLOYMENTS.json. This receipt was committed after packaging.
 
