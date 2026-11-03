@@ -1,0 +1,41 @@
+{
+  "artwork": "Original generated menu layers; native UI remains interactive",
+  "entries": [
+    {
+      "file": "city.webp",
+      "width": 1672,
+      "height": 941,
+      "alpha": false,
+      "bytes": 197672,
+      "sha256": "064555588b990be371cba167329fdf4913f8026eb693807ab33819f227a9c3a7",
+      "sourcePngSha256": "d9d3f3fe61377dd2a9b01aad5f85284b701ec82170a09f90b09d9bdd7d749f7c"
+    },
+    {
+      "file": "infected.webp",
+      "width": 512,
+      "height": 768,
+      "alpha": true,
+      "bytes": 49344,
+      "sha256": "39689b18b44455f4f05546d1a2ededbfde270539e13e3764863385b7d5d354e0",
+      "sourcePngSha256": "2fcec0e29c6f29f7ae3c6a6e40451a20f92d8ccecae7538572bf5b5dd9233dd6"
+    },
+    {
+      "file": "title.webp",
+      "width": 780,
+      "height": 504,
+      "alpha": true,
+      "bytes": 178226,
+      "sha256": "17f7f9d0b8b9a554fd412405623681ad90c898023395b1010e26570de0b482a0",
+      "sourcePngSha256": "c3ee20d0f6a85f4ba74cc9f1899589d16d74a9a6136d2b363bd7e5494625bc25"
+    },
+    {
+      "file": "plates.webp",
+      "width": 1086,
+      "height": 362,
+      "alpha": true,
+      "bytes": 84572,
+      "sha256": "92a5e927300a7a97eaa96f5e7943a64c63819db68f8e77eacf5ba92b821a77a7",
+      "sourcePngSha256": "e536c021a6024e069f66af5619884fc1e879f58c93676a0d484c62e115b42d58"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101310"><title>Last Light · Three Chapter Campaign</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css"><script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080f16"><title>Last Light · Three Chapter Campaign</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./opening-menu.css"><link rel="preload" as="image" href="./assets/menu/city.webp"><link rel="preload" as="image" href="./assets/menu/title.webp"><script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script></head>
 <body><canvas id="world" aria-label="Last Light first-person zombie survival game"></canvas><div id="shade"></div><div id="hurt"></div>
 <main id="hud" hidden><canvas id="hudCanvas" aria-hidden="true"></canvas><span id="countdownStatus" class="screen-reader" role="status" aria-live="polite"></span>
  <section id="objective" aria-label="Current wave"><small class="hud-eyebrow">BLACKWATER / CONTAINMENT</small><span id="chapter">WAVE 1 / 5 · BREACH</span><p id="objectiveText">10 shamblers</p><div id="waveReadout">0 ACTIVE / 10 INBOUND</div><div class="wave-track"><i id="waveProgress"></i></div></section>
@@ -24,12 +24,18 @@
  <div id="touchControls"><div id="stick" aria-label="Move"><i></i></div><div id="touchActions" class="touch-actions"><button id="touchMelee">KNIFE</button><button id="touchJump">JUMP</button><button id="touchDuck">DUCK</button><button id="touchThrow">THROW</button><button id="touchAim">AIM</button><button id="touchReload">RELOAD</button><button id="touchFire">FIRE</button><button id="touchSwap">WEAPON</button><button id="touchPack">PACK</button><button id="touchBrace">BRACE</button></div></div>
 </main>
 <section id="menu" aria-label="Last Light main menu">
-<header class="menu-top"><a class="wordmark" href="./" aria-label="Last Light home"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M17 2h3l-4 13h13L12 34l5-15H5Z" fill="currentColor"/></svg><span>BLACKWATER<br><small>EMERGENCY FREQUENCY 09</small></span></a><span class="build-label">CAMPAIGN <i></i> PRIVATE TEST / 0.14.1-candidate.1</span></header>
-<div class="menu-body"><div class="eyebrow"><i></i> TRANSMISSION LOST / 03:17 AM</div><h1>LAST<span>LIGHT<span class="title-dot">.</span></span></h1><p class="menu-premise">The outbreak escaped Mercer Lab.<br><strong>Blackwater is all that’s left.</strong></p>
-<div class="start-block"><button id="deploy" class="primary" disabled>PREPARING BLACKWATER…</button><div id="loadStatus" role="status">Loading the district and equipment</div><button id="retry" hidden>RETRY LOADING</button></div>
-<nav class="menu-options" aria-label="Briefing and settings"><button id="briefingOpen"><small>01</small> DISTRICT MAP <span>↗</span></button><button id="arsenalOpen"><small>02</small> WEAPONS & KNIFE <span>↗</span></button><button id="profilesOpen"><small>03</small> LEADERBOARD & RECORDS <span>↗</span></button><button id="settingsOpen"><small>04</small> CONTROLS & SETTINGS <span>↗</span></button></nav>
-</div><aside class="creature-dossier" aria-label="Wave five boss preview"><span class="dossier-rule"></span><small>MERCER LAB / SUBJECT 001</small><h2>PATIENT<br>ZERO</h2><p>CONTAINMENT FAILED<span>ENCOUNTER / WAVE 05</span></p></aside>
-<footer class="menu-bottom"><div class="run-facts"><span><b>03</b> CHAPTERS</span><span><b>15</b> WAVES</span><span><b>01</b> SURVIVOR</span></div><div class="menu-extra"><button id="sound">SOUND OFF</button><button id="creditsOpen">CREDITS</button></div><span class="footer-location">BLACKWATER DISTRICT<br>HOLD UNTIL LAST LIGHT</span></footer></section>
+<canvas id="openingCanvas" aria-hidden="true"></canvas>
+<h1 id="openingTitle" aria-label="LAST LIGHT"><img src="./assets/menu/title.webp" width="780" height="504" alt=""><span class="opening-title-fallback">LAST<br>LIGHT</span></h1>
+<nav id="openingActions" aria-label="Main menu">
+<button id="deploy" disabled>LOADING DISTRICT</button>
+<button id="briefingOpen">MISSION BRIEFING</button>
+<button id="arsenalOpen">ARSENAL</button>
+<button id="profilesOpen">LEADERBOARD</button>
+<button id="settingsOpen">SETTINGS</button>
+</nav>
+<div id="loadStatus" role="status" aria-live="polite">Preparing the district…</div><button id="retry" hidden>RETRY LOADING</button>
+<button id="sound" aria-pressed="false">SOUND OFF</button><button id="creditsOpen">CREDITS</button><small id="openingVersion">0.14.2-candidate.1</small>
+</section>
 <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" hidden><div class="panel"><div id="dialogLabel" class="eyebrow">SIGNAL NINE</div><h2 id="dialogTitle"></h2><div id="dialogContent"></div><div id="dialogActions"></div></div></section>
 <section id="fieldNotes" role="dialog" aria-modal="true" aria-labelledby="loadoutTitle" hidden><div class="notes"><button id="closeNotes" aria-label="Close loadout">×</button><div class="eyebrow">FIELD LOADOUT</div><h2 id="loadoutTitle">Weapons. Ammunition. Blades.</h2><ol id="missionList"></ol><div id="inventoryFeedback" role="status"></div><div id="inventoryList"></div><h3 id="skillHeading">SURVIVOR · LEVEL 1</h3><div id="perks"></div><p class="notes-help">Tab or Escape returns to combat. The run is paused here.</p></div></section>
 <script type="module" src="./game.js"></script></body></html>

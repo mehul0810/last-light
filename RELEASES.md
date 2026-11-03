@@ -2,6 +2,18 @@
 
 Every published gameplay change receives a new package/release.json version, a Git release tag, changelog entry, and a saved ChatGPT Site version. Existing Site versions are retained for rollback. Site project and owner-private audience are preserved.
 
+## 0.14.2-candidate.1 — cinematic Blackwater opening (local only)
+
+Continues clean `791365a1aadedaaf26305efd9c564ff50f8d0ad7` on the existing candidate. The approved Downloads image was visually inspected before implementation; its hash and provenance are recorded in [OPENING-MENU.md](OPENING-MENU.md) and assets/menu/PROVENANCE.md. No browser input, credential creation, push, Site version/deployment or access change.
+
+- Replaced the website-like opening layout with a full-screen blue-grey city/river crossing, distant radio beacon, warm fires, infected figures, separate weathered title and compact native menu. Added live Mission Briefing; retained Start, Arsenal, Leaderboard, Settings, Sound and Credits actions.
+- Four original generated art layers total 509,814 bytes. Bounded Canvas fog/fire/beacon/river/idle motion uses 30/15 desktop/touch paint caps and 1.5/1 DPR caps. Native accessible controls share layout coordinates; static, hidden, modal, fallback/error and teardown behavior are tested. No hidden 3D scene render, menu-only boss or added gameplay lights.
+- Campaign, HUD, combat, inventory, records/preferences and score season remain unchanged. No new runtime dependency or third-party game artwork.
+
+123 tests and syntax pass. Seven production Canvas layout studies plus error/focus states and an approved-reference comparison were inspected offline. Full browser design QA remains blocked under the explicit pause; these are not browser, GPU-performance or human-playability evidence. [design-qa.md](design-qa.md) records the exact gate. Publication remains on hold; the last verified live version is private Site v16 / 0.14.0-candidate.1.
+
+---
+
 ## 0.14.1-candidate.1 — records and control instruments (not deployed)
 
 GitHub review candidate only. Adds profile-free device run history, best/recent rankings, reliable local-first saving and existing private-board ranking/retry details. Completes persistent preferences, stored-shotgun hotbar access and pause-map return. Extends the Canvas HUD into weapon/knife/pause/touch controls with shared native hit areas. Three-chapter progression, combat, AI, score season and existing assets remain.
