@@ -1,3 +1,9 @@
+# 2026-11-03 — private Site v17 published
+
+Published owner-private as **Site v17 / 0.15.0-candidate.1** at https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site/play/. Gameplay commit/tag `3abf18f71f50be3dc625504c366481798780f78f` / `v0.15.0-candidate.1`; canonical source `7d143573542e831409aabbaa1106028ba41c270e`. Native deployment succeeded. Post-publication read-back confirmed exact saved source, unchanged owner-only policy revision 1, zero external visitors and retained v16 rollback. Both checkouts passed 132 tests, syntax and builds. Live service checks verified 43 exact files plus canonical HTML with all source retained and one insertion; release/season match, anonymous game and identity-free player API both return 401. Browser/WebGL/audio/touch/FPS, human balance and fresh signed-in score sync remain unverified. [SITE-V17-RECEIPT.md](SITE-V17-RECEIPT.md) records exact IDs, hashes and limits. This receipt was committed after packaging; the deployed source remains immutable. Earlier local-only/hold notes below describe the implementation stage, superseded by this publication receipt.
+
+---
+
 # Last Light review evidence
 
 ## 0.12.0-candidate.2 — AI, Patient Zero and HUD (2 November 2026)

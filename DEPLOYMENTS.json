@@ -1,5 +1,5 @@
 {
-  "current": "0.14.0-candidate.1",
+  "current": "0.15.0-candidate.1",
   "releases": [
     {
       "release": "0.7.0",
@@ -521,6 +521,78 @@
         "scoring": "new campaign season preserves old rows; client-reported prototype, 15-wave/410-kill and partial progress bounds tested"
       },
       "dependencyReview": "No runtime/dependency version, schema, access or script permission changes; temporary offline Canvas renderer lives only in /tmp"
+    },
+    {
+      "release": "0.15.0-candidate.1",
+      "mode": "three-chapter-campaign",
+      "siteVersion": 17,
+      "projectId": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
+      "versionId": "appgprj_6ac92b328c6c819197ecc4107bfd97cd~appgver_3e759f83381c8191aea0418d31ac35c2",
+      "deploymentId": "appgdep_6aea2613ff208191b0bb7afc4bb48f01",
+      "status": "succeeded",
+      "url": "https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site",
+      "playUrl": "https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site/play/",
+      "publishedAt": "2026-11-03T18:21:21.649586+00:00",
+      "githubCommit": "3abf18f71f50be3dc625504c366481798780f78f",
+      "githubBranch": "candidate/0.11-follow-through",
+      "githubTag": "v0.15.0-candidate.1",
+      "siteSourceCommit": "7d143573542e831409aabbaa1106028ba41c270e",
+      "packagedArchiveSha256": "2fdc26569b0265cc4ad6973e23d3b51ca0261e789a7fea0cec789e0e44088ce7",
+      "packagedArchiveBytes": 53493549,
+      "packagedArchiveFileCount": 830,
+      "savedArchiveContentHash": "sha256:a94142c94b3b9feeaded63a57953fb7db177ecdfefd6d1ac9bc337d15398266c",
+      "savedArchiveBytes": 62320640,
+      "savedArchiveFileCount": 395,
+      "accessPolicyRevision": 1,
+      "audience": "owner-private",
+      "rollbackSiteVersion": 16,
+      "scoringSeason": "blackwater-wardens-v1",
+      "campaign": {
+        "chapters": 3,
+        "wavesPerChapter": 5,
+        "totalWaves": 15,
+        "totalInfected": 410,
+        "wardensPerChapterFinalWave": [
+          1,
+          2,
+          3
+        ],
+        "houndCountsWaves3And4": [
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            8
+          ]
+        ]
+      },
+      "verification": {
+        "tests": 132,
+        "syntax": "passed in both checkouts",
+        "build": "passed in GitHub and canonical Site checkouts",
+        "css": "431 rules parsed",
+        "sourceParity": "all 353 tracked source files matched before packaging",
+        "packageParity": "25 runtime files and eleven sampled assets matched",
+        "localHttp": "44 exact files; 200/401/403/404 route checks",
+        "publishedHttp": "44 selected files checked: 43 exact; canonical HTML 200 with full source plus 1,114-character insertion; release/season confirmed",
+        "publishedAuth": "anonymous game 401; service access without visitor identity player API 401",
+        "nativeDeployment": "terminal succeeded; saved version/source and owner-only policy revision 1 read back; v16 retained",
+        "offline": "seven menu sizes plus error/focus/comparison, three map states and four CPU skin/armor poses inspected",
+        "fullGameplay": "not human-playtested; browser/desktop QA remains paused",
+        "webgl": "unverified",
+        "audio": "audibility unverified",
+        "gpuPerformance": "not measured",
+        "physicalMobile": "not verified",
+        "hostedSignedInSync": "not freshly verified",
+        "scoring": "client-reported prototype; old rows and device season keys preserved"
+      },
+      "receipt": "SITE-V17-RECEIPT.md"
     }
   ]
 }

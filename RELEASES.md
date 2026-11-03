@@ -2,7 +2,9 @@
 
 Every published gameplay change receives a new package/release.json version, a Git release tag, changelog entry, and a saved ChatGPT Site version. Existing Site versions are retained for rollback. Site project and owner-private audience are preserved.
 
-## 0.15.0-candidate.1 — chapter environments and Warden encounters (local only)
+## 0.15.0-candidate.1 — chapter environments and Warden encounters
+
+Published owner-private as **Site v17 / 0.15.0-candidate.1** at https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site/play/. Gameplay commit/tag `3abf18f71f50be3dc625504c366481798780f78f` / `v0.15.0-candidate.1`; canonical source `7d143573542e831409aabbaa1106028ba41c270e`. Native deployment succeeded. Post-publication read-back confirmed exact saved source, unchanged owner-only policy revision 1, zero external visitors and retained v16 rollback. Both checkouts passed 132 tests, syntax and builds. Live service checks verified 43 exact files plus canonical HTML with all source retained and one insertion; release/season match, anonymous game and identity-free player API both return 401. Browser/WebGL/audio/touch/FPS, human balance and fresh signed-in score sync remain unverified. [SITE-V17-RECEIPT.md](SITE-V17-RECEIPT.md) records exact IDs, hashes and limits. This receipt was committed after packaging; the deployed source remains immutable. Earlier local-only/hold notes below describe the implementation stage, superseded by this publication receipt.
 
 Continues local cinematic opening checkpoint `8ba9ab8` on the same candidate. All three approved chapter images were materialized on this Mac and visually inspected. [CHAPTER-ENVIRONMENTS.md](CHAPTER-ENVIRONMENTS.md) records exact reference identities/hashes, environments, counts, limits and verification. No browser input, credential creation, hosted version/deployment, audience change or main merge.
 

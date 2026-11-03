@@ -24,8 +24,8 @@
     },
     {
       "path": "CANDIDATE.md",
-      "bytes": 50044,
-      "sha256": "38be9d33814560f9959b5c4fb223d6ccdee5fdffbd5f7002ecfe78c11582a4a0"
+      "bytes": 51163,
+      "sha256": "ef371b6593e07d872f1eb24217ece1896b7c06cd45bf14bdce952906acc5596e"
     },
     {
       "path": "CHAPTER-ENVIRONMENTS.md",
@@ -39,8 +39,8 @@
     },
     {
       "path": "DEPLOYMENTS.json",
-      "bytes": 31209,
-      "sha256": "816b90ca255a20fdf8498b42524ff016ec8554ab1c931a50ce875d45eae0a166"
+      "bytes": 34348,
+      "sha256": "ca05395d6a6c6bd2241d2d6027b80d0fa4b176765e83e3994a0d1c52037ee4a3"
     },
     {
       "path": "LEADERBOARD.md",
@@ -59,13 +59,13 @@
     },
     {
       "path": "QA.md",
-      "bytes": 54548,
-      "sha256": "e838a1db74a9efb51e4c5eae62602a0575af1fb1ded7c10f8e9afc08b00a5afa"
+      "bytes": 55667,
+      "sha256": "eaf14c3f8064752086b5fcec16dda727e94592f02e2ca6ec613bb9ca82935291"
     },
     {
       "path": "README.md",
-      "bytes": 6822,
-      "sha256": "2c9915b9176ab5b03ab85a7526e08473baa28896997a7ad14236b7d60ba064a2"
+      "bytes": 6916,
+      "sha256": "93d27db15ffa4638ab075b89a5f9fd03c9236a2ff0ea390e10228fea788f1982"
     },
     {
       "path": "REFERENCE-REVIEW.md",
@@ -74,8 +74,13 @@
     },
     {
       "path": "RELEASES.md",
-      "bytes": 11653,
-      "sha256": "9f52b502f66a05a01eb08cfab9e5cc944620b596d00fe96c923da789fdc5fc44"
+      "bytes": 12709,
+      "sha256": "f0bc334c951efb73b113a437596f078fe6730481918cf468114c28b30d0276ff"
+    },
+    {
+      "path": "SITE-V17-RECEIPT.md",
+      "bytes": 4339,
+      "sha256": "6dca7ca67593046ea6eabe9a6b3d562460648de470129247693c44c2e256949f"
     },
     {
       "path": "app/api/player/route.ts",
