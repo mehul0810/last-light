@@ -12,3 +12,27 @@ test('static motion is independent of wall time and a portrait cover fills the v
 test('mission briefing, sound, settings and chapter-one entry retain existing native flows',async()=>{const h=await harness(),a=h.api;h.elements.get('briefingOpen').onclick();assert.equal(h.elements.get('dialogTitle').textContent,'Hold Blackwater.');assert.ok(h.elements.get('dialogContent').innerHTML.includes('Mercer Lab'));h.elements.get('dialogActions').children[0].onclick();assert.equal(h.elements.get('dialog').hidden,true);h.elements.get('sound').onclick();assert.equal(a.get().settings.sound,true);h.elements.get('settingsOpen').onclick();assert.ok(h.elements.get('dialogContent').innerHTML.includes('brightness'));a.start();assert.equal(a.get().mode,'paused');assert.equal(h.elements.get('menu').hidden,true);assert.equal(a.get().openingMenu.running,false);assert.equal(a.get().chapter.completed,0);a.resume();assert.equal(a.get().chapter.phase,'countdown');a.stop();});
 
 test('animation reuses native layout until resize and touch keeps a one-pixel-ratio canvas',async()=>{const f=fixture({motion:true});await f.opener.loaded;f.step(100);const layout=f.opener.layout;f.step(200);assert.equal(f.opener.layout,layout);const oldWidth=globalThis.innerWidth,oldHeight=globalThis.innerHeight,oldRatio=globalThis.devicePixelRatio;try{globalThis.innerWidth=390;globalThis.innerHeight=844;globalThis.devicePixelRatio=3;f.state.touch=true;f.step(300);assert.notEqual(f.opener.layout,layout);assert.equal(f.opener.layout.width,390);assert.equal(f.canvas.width,390);assert.equal(f.elements.get('deploy').style.left,'22px');}finally{if(oldWidth===undefined)delete globalThis.innerWidth;else globalThis.innerWidth=oldWidth;if(oldHeight===undefined)delete globalThis.innerHeight;else globalThis.innerHeight=oldHeight;if(oldRatio===undefined)delete globalThis.devicePixelRatio;else globalThis.devicePixelRatio=oldRatio;f.opener.stop();}});
+
+test('default menu scheduler preserves the native global receiver through startup, repaint and shutdown',async()=>{
+ const f=fixture();await f.opener.loaded;f.opener.stop();
+ const oldRAF=globalThis.requestAnimationFrame,oldCAF=globalThis.cancelAnimationFrame,pending=new Map();let next=0,opener;
+ globalThis.requestAnimationFrame=function(callback){if(this!==globalThis)throw new TypeError('Illegal invocation');pending.set(++next,callback);return next;};
+ globalThis.cancelAnimationFrame=function(id){if(this!==globalThis)throw new TypeError('Illegal invocation');pending.delete(id);};
+ try{
+  opener=new OpeningMenu({canvas:f.canvas,menu:f.menu,doc:f.doc,state:()=>f.state,loadImage:async()=>({width:1672,height:941})});
+  await opener.loaded;assert.equal(pending.size,1);
+  const[id,callback]=pending.entries().next().value;pending.delete(id);callback(100);
+  assert.ok(f.classes.has('opening-canvas'));assert.equal(pending.size,1);
+  opener.stop();assert.equal(pending.size,0);
+ }finally{
+  opener?.stop();if(oldRAF===undefined)delete globalThis.requestAnimationFrame;else globalThis.requestAnimationFrame=oldRAF;
+  if(oldCAF===undefined)delete globalThis.cancelAnimationFrame;else globalThis.cancelAnimationFrame=oldCAF;
+ }
+});
+
+test('a failed decorative menu constructor cannot prevent district load or chapter entry',async()=>{
+ const h=await harness({openingMenuConstructor:class{constructor(){throw new TypeError('Illegal invocation');}}});
+ assert.equal(h.api.get().mode,'menu');assert.equal(h.elements.get('deploy').disabled,false);
+ assert.equal(h.api.get().openingMenu,undefined);assert.equal(h.warnings.length,1);assert.match(h.warnings[0],/using native menu controls/);h.api.start();h.api.resume();
+ assert.equal(h.api.get().chapter.phase,'countdown');h.api.stop();
+});

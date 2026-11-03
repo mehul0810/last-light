@@ -24,8 +24,8 @@
     },
     {
       "path": "CANDIDATE.md",
-      "bytes": 51163,
-      "sha256": "ef371b6593e07d872f1eb24217ece1896b7c06cd45bf14bdce952906acc5596e"
+      "bytes": 51977,
+      "sha256": "e373229840cb3eb6a9d2851c35aea9d0ee7e49d03b652fb72f0f41fbb4953b7c"
     },
     {
       "path": "CHAPTER-ENVIRONMENTS.md",
@@ -59,13 +59,13 @@
     },
     {
       "path": "QA.md",
-      "bytes": 55667,
-      "sha256": "eaf14c3f8064752086b5fcec16dda727e94592f02e2ca6ec613bb9ca82935291"
+      "bytes": 56481,
+      "sha256": "7aa97e4e7eed960dc85439d270ede2eefa25d35e71757e4890b602dd3f03c790"
     },
     {
       "path": "README.md",
-      "bytes": 6916,
-      "sha256": "93d27db15ffa4638ab075b89a5f9fd03c9236a2ff0ea390e10228fea788f1982"
+      "bytes": 7663,
+      "sha256": "1990b0c7e6626420f86338cd4c124d692d6b639270e9b3c8453c39495eb35956"
     },
     {
       "path": "REFERENCE-REVIEW.md",
@@ -74,13 +74,18 @@
     },
     {
       "path": "RELEASES.md",
-      "bytes": 12709,
-      "sha256": "f0bc334c951efb73b113a437596f078fe6730481918cf468114c28b30d0276ff"
+      "bytes": 13514,
+      "sha256": "a35dd2f9bc2641664ec301340d5262b60a3e60b4ab7de2731300c78ae9761572"
     },
     {
       "path": "SITE-V17-RECEIPT.md",
       "bytes": 4339,
       "sha256": "6dca7ca67593046ea6eabe9a6b3d562460648de470129247693c44c2e256949f"
+    },
+    {
+      "path": "STARTUP-FIX.md",
+      "bytes": 4616,
+      "sha256": "d01947405d6c5a16efc6fbbea232ef2bf2d92726d2d8ba560ea361a3867bf1b0"
     },
     {
       "path": "app/api/player/route.ts",
@@ -1314,13 +1319,13 @@
     },
     {
       "path": "game.js",
-      "bytes": 94991,
-      "sha256": "fa3a70623eaa4e12157a7b3e64684548944120f24850c04cbf8639f9418605b6"
+      "bytes": 95172,
+      "sha256": "e3808b40f6a7c1df9de20333a19284b1efc6426bb53127304085e4c20371b080"
     },
     {
       "path": "index.html",
       "bytes": 7137,
-      "sha256": "544352b2966fa4ca949b2d93136fdf5b491cf4ba82bf54d2fb25579cc1304889"
+      "sha256": "00c0e5fc471ff7380defe0e7a8e4ba19c5d2d112e865d230b537c3923fdadeb6"
     },
     {
       "path": "inventory.js",
@@ -1374,18 +1379,18 @@
     },
     {
       "path": "opening-menu.js",
-      "bytes": 10908,
-      "sha256": "5732e935e86c7c1db60ffb78dae79fa1841eed90b8529897a818d3c38c698ef0"
+      "bytes": 10966,
+      "sha256": "a5cc0c9274e963ec1105705363f26a44078168a1491a6282c4479912b3034a58"
     },
     {
       "path": "package-lock.json",
       "bytes": 190662,
-      "sha256": "e934a858c2ee35f57dad4280b1943c19ea787905838812d818897281d27b4eae"
+      "sha256": "15143ab79804bcfeba56b2b4d289976b253d0a322ffe3c34e5c10495c52a0da1"
     },
     {
       "path": "package.json",
       "bytes": 2058,
-      "sha256": "c8ad48a970e2dd16863f2168ec7cab62022d48dac4701b5cedcb5839009f2167"
+      "sha256": "eb473c84ae7955fc921a88a3bc2805dfa5c354eb1825bb6b4bb4f9e4c82e49c5"
     },
     {
       "path": "player-motion.js",
@@ -1424,8 +1429,8 @@
     },
     {
       "path": "release.json",
-      "bytes": 1039,
-      "sha256": "56bb46d657cf137d54d75e6c37accdd764a0b63b185d415ec652086ef8521b1f"
+      "bytes": 1105,
+      "sha256": "ae56a9a3e60bfac982639073162b4385bf68cecbea50ea43da405064162925ec"
     },
     {
       "path": "run-director.js",
@@ -1539,8 +1544,8 @@
     },
     {
       "path": "tests/chapter-world.test.js",
-      "bytes": 8389,
-      "sha256": "1a4b3b71195251f51ddf871e4e848eca0e84785bd7f1de0f37c2918e412115f8"
+      "bytes": 8451,
+      "sha256": "d022b321f2edf708c941cccd836b567d038e42abd7d2053444a0f2c661a329fe"
     },
     {
       "path": "tests/cinematic.test.js",
@@ -1564,8 +1569,8 @@
     },
     {
       "path": "tests/opening-menu.test.js",
-      "bytes": 8537,
-      "sha256": "89e8a60f2a5320b82bbeac910260e42e57fa217292a39788bfa20770e63865c1"
+      "bytes": 10324,
+      "sha256": "9701e7d07b44a54d03bb279bb2f4df4e12dcb073abce62b534f28226fe5b66d8"
     },
     {
       "path": "tests/player-motion.test.js",
@@ -1584,8 +1589,8 @@
     },
     {
       "path": "tests/runtime-harness.mjs",
-      "bytes": 7247,
-      "sha256": "3895ad46980fd2e6288081d9e5285f35744b7af446b71fd4d584cca71938582d"
+      "bytes": 7373,
+      "sha256": "7362d94051b08c1bdd445eee5e35e78f670162e5a3f79e9fa414683a03d23416"
     },
     {
       "path": "tests/runtime.test.js",

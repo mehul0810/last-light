@@ -47,7 +47,7 @@ export function paintOpening(ctx,images,state,layout,time=0){
 }
 
 export class OpeningMenu{
- constructor({canvas,menu,doc=document,state,raf=requestAnimationFrame,caf=cancelAnimationFrame,loadImage=src=>new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(new Error('Menu artwork could not load: '+src));image.src=src;})}){
+ constructor({canvas,menu,doc=document,state,raf=callback=>globalThis.requestAnimationFrame(callback),caf=handle=>globalThis.cancelAnimationFrame(handle),loadImage=src=>new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(new Error('Menu artwork could not load: '+src));image.src=src;})}){
   this.canvas=canvas;this.menu=menu;this.doc=doc;this.state=state;this.raf=raf;this.caf=caf;this.ctx=canvas.getContext('2d');this.images={};this.listeners=[];this.running=true;this.focus='';this.hover='';this.lastPaint=-Infinity;this.lastSignature='';this.startedAt=null;this.error=null;
   const listen=(el,event,fn)=>{el?.addEventListener(event,fn);this.listeners.push([el,event,fn]);};
   for(const id of [...MENU_ACTIONS,'sound','creditsOpen']){const el=doc.getElementById(id);listen(el,'pointerenter',()=>{this.hover=id;});listen(el,'pointerleave',()=>{this.hover='';});listen(el,'focus',()=>{this.focus=id;});listen(el,'blur',()=>{this.focus='';});}

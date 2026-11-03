@@ -1,9 +1,9 @@
 {
-  "version": "0.15.0-candidate.1",
+  "version": "0.15.1-candidate.1",
   "scoringSeason": "blackwater-wardens-v1",
   "siteProject": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
-  "sourceBase": "8ba9ab8045999a027094ac402467a6e75778c888",
-  "verification": "Local chapter/encounter candidate; automated and offline checks only. Browser QA and publication remain on hold. No credentials created.",
+  "sourceBase": "d86cadd5e2e7cccf7e8bde2449f5d42800c24243",
+  "verification": "Startup scheduler receiver fix and native-menu fallback; automated/offline checks only. Browser QA remains paused. Publication pending existing authorized source-write access; no new credential created.",
   "mode": "three-chapter-campaign",
   "chapters": 3,
   "wavesPerChapter": 5,

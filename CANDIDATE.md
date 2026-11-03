@@ -1,3 +1,9 @@
+# 0.15.1-candidate.1 — startup repair, publication blocked
+
+Startup repair **0.15.1-candidate.1** is built and tested locally. Native animation schedulers retain their global receiver; a decorative-menu constructor failure now falls back and continues district loading. New regression reproduced the old `Illegal invocation` before the repair. **134/134 tests, syntax, production build and package checks pass.** Live v17 canonical asset audit passed; browser recovery remains unverified under the QA pause. **Not published:** the current request prohibits new credentials and Sites returned no existing source-write credential, so canonical synchronization/publication is blocked. The live URL still serves v17 / 0.15.0-candidate.1. See [STARTUP-FIX.md](STARTUP-FIX.md) for evidence and exact dependency.
+
+---
+
 # 2026-11-03 — private Site v17 published
 
 Published owner-private as **Site v17 / 0.15.0-candidate.1** at https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site/play/. Gameplay commit/tag `3abf18f71f50be3dc625504c366481798780f78f` / `v0.15.0-candidate.1`; canonical source `7d143573542e831409aabbaa1106028ba41c270e`. Native deployment succeeded. Post-publication read-back confirmed exact saved source, unchanged owner-only policy revision 1, zero external visitors and retained v16 rollback. Both checkouts passed 132 tests, syntax and builds. Live service checks verified 43 exact files plus canonical HTML with all source retained and one insertion; release/season match, anonymous game and identity-free player API both return 401. Browser/WebGL/audio/touch/FPS, human balance and fresh signed-in score sync remain unverified. [SITE-V17-RECEIPT.md](SITE-V17-RECEIPT.md) records exact IDs, hashes and limits. This receipt was committed after packaging; the deployed source remains immutable. Earlier local-only/hold notes below describe the implementation stage, superseded by this publication receipt.
