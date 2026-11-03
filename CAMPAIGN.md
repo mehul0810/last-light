@@ -4,11 +4,11 @@ All three chapters take place in the existing Blackwater district. They introduc
 
 | Chapter | Five wave totals | Boss in wave five | Total |
 | --- | --- | --- | --- |
-| 1 · Blackwater | 10 / 16 / 20 / 24 / 30 | Patient Zero | 100 |
-| 2 · Containment | 20 / 24 / 28 / 32 / 36 | The Warden | 140 |
-| 3 · Last Light | 26 / 30 / 34 / 38 / 42 | The Origin | 170 |
+| 1 · Blackwater | 10 / 16 / 20 / 24 / 30 | 1 Warden | 100 |
+| 2 · Containment | 20 / 24 / 28 / 32 / 36 | 2 Wardens | 140 |
+| 3 · Last Light | 26 / 30 / 34 / 38 / 42 | 3 Wardens | 170 |
 
-410 infected overall. Mixtures include shamblers, runners, hounds and brutes; each fifth wave contains exactly one boss, queued first. Boss names mark the existing boss archetype's escalating encounter, not three entirely new character assets. Exact compositions, health/speed multipliers, caps and intervals are exported from chapter.js. Desktop peaks at 18 active wave enemies and touch at 14; the global safety caps remain 25/15.
+410 infected overall. Mixtures include shamblers, runners, hounds and brutes; each fifth wave contains Wardens equal to its chapter number, spaced through the queue. Wardens reuse the existing boss archetype; original armored vests distinguish the heavy variant. Exact compositions, health/speed multipliers, caps and intervals are exported from chapter.js. Desktop peaks at 18 active wave enemies and touch at 14; the global safety caps remain 25/15.
 
 ## Progression contract
 
@@ -30,10 +30,12 @@ A new production Canvas HUD draws health/stamina arcs, ammunition ticks, chapter
 
 Skin-only vertex color variation and observed-position head tracking refine the retained credited zombie asset. Textures, geometry cache limits and draw counts remain bounded. Attack contact timing is unchanged. No new third-party models, images or reference-game assets were copied.
 
-Scoring season is three-chapter-campaign-v1; older score rows remain. The result validator checks completed-wave kill prefixes, the next wave's maximum, all 410 kills for victory and all 15 waves. The existing database columns support these counts, so no schema migration/access change is required. Scores remain client-reported prototype results.
+Scoring season is blackwater-wardens-v1; older score rows remain. The result validator checks completed-wave kill prefixes, the next wave's maximum, all 410 kills for victory and all 15 waves. The existing database columns support these counts, so no schema migration/access change is required. Scores remain client-reported prototype results.
 
 ## Evidence limits
 
 The Node integration fixture executes real game logic and the real GLB with DOM/audio/network/WebGL adapters. The full campaign test uses injected lethal scenario damage to check exact compositions, countdowns, rewards, chapter gates and one-time victory/save. It is not a normal-input combat playthrough or difficulty sign-off.
 
 Offline HUD studies render the actual production Canvas drawing code at desktop, countdown, touch portrait and landscape sizes using a temporary isolated native Canvas package. They exposed portrait title/kill and landscape countdown overlaps which were corrected. They do not show the DOM map/buttons, actual scene background, browser font/compositing, or touch feel. Offline skinned-geometry/24-pose studies remain geometry inspection only. Browser/desktop automation stays paused; actual WebGL materials/shaders, final full HUD layout/contrast, GPU frame pacing, physical mobile and human 15-wave difficulty remain unverified.
+
+Current environment transitions, exact Warden/hound/armored compositions and source/verification details are in [CHAPTER-ENVIRONMENTS.md](CHAPTER-ENVIRONMENTS.md). The district retains its footprint and evolves through lab, workshop containment and dawn siege states.

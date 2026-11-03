@@ -1,3 +1,16 @@
+# 0.15.0-candidate.1 — chapter environments and Warden encounters (local only)
+
+Continues local cinematic opening checkpoint `8ba9ab8` on the same candidate. All three approved chapter images were materialized on this Mac and visually inspected. [CHAPTER-ENVIRONMENTS.md](CHAPTER-ENVIRONMENTS.md) records exact reference identities/hashes, environments, counts, limits and verification. No browser input, credential creation, hosted version/deployment, audience change or main merge.
+
+- Added three environment evolutions within existing Blackwater: lab breach, failed workshop containment and dawn river/radio siege. Prebuilt cover has matching phased collision, checked sector arrivals, cache rebuild/rollback, tactical-map labels and a bounded original river/bridge/tower vista. No additional lights or growing per-transition scene allocations.
+- Wave five contains 1/2/3 staggered Wardens. Hounds occur only in waves three/four at 2/4, 4/6 and 6/8 per chapter. Other variants fill the retained wave totals (410 overall), active caps, countdowns and explicit chapter gates. Multi-Warden counts/target health remain readable in the existing HUD.
+- Added a positioned two-pulse hound warning plus 650ms pause before a bounded rush, with a silent-mode visual cue. Added original textured/bone-following armored vests, body resistance and bare-head weakness over the existing licensed heavy character. One new 57,378-byte original generated texture; menu imagery stays separate. No new runtime dependency.
+- Uses `blackwater-wardens-v1` to separate changed difficulty while preserving older server rows/device keys and existing leaderboard/auth/access behavior.
+
+132 tests, syntax and the production build pass. Twenty-five runtime and eleven sampled asset comparisons pass; 44 loopback HTTP files match final source. Local user-test URL: http://127.0.0.1:8787/play/. Tests include exact counts/stagger, full 15-wave source progression, chapter collision/arrivals/reachable spawns/hatches, rollback, cue timing/cancel/recovery, armor damage/transforms and multi-boss HUD. Production opening/map and CPU pose studies were inspected offline. Browser/WebGL/audio/physical-touch/performance and human balance verification remain unavailable under the pause. The live private Site is not updated; a verified loopback build is the intended user-test route for this pass.
+
+---
+
 # 0.14.2-candidate.1 — cinematic Blackwater opening (local only)
 
 Continues clean `791365a1aadedaaf26305efd9c564ff50f8d0ad7` on the existing candidate. The approved Downloads image was visually inspected before implementation; its hash and provenance are recorded in [OPENING-MENU.md](OPENING-MENU.md) and assets/menu/PROVENANCE.md. No browser input, credential creation, push, Site version/deployment or access change.

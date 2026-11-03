@@ -1,0 +1,5 @@
+// Production tactical maps/collision states only. No browser/3D appearance claim.
+import{harness}from'../tests/runtime-harness.mjs';import{MissionMap}from'../survival-features.js';import{mkdir,writeFile}from'node:fs/promises';import{pathToFileURL}from'node:url';
+const{createCanvas}=await import(pathToFileURL(process.argv[2]));const h=await harness(),a=h.api,g=a.get(),report=[];a.start();a.resume();await mkdir('output/qa/chapter-study',{recursive:true});
+for(let i=0;i<3;i++){a.stageChapterEnvironment(i,true);const c=createCanvas(640,640);new MissionMap(c,g.district,g.chapter).draw(g.player.position,h.api.diagnostics().yaw,true);await writeFile('output/qa/chapter-study/chapter-'+(i+1)+'.png',c.toBuffer('image/png'));report.push({chapter:i+1,label:g.district.chapterWorld.current.label,arrival:g.player.position.toArray(),activeCover:g.district.colliders.filter(c=>c.chapterPhase!==undefined&&!c.disabled),geometry:g.district.chapterWorld.diagnostics});}
+await writeFile('output/qa/chapter-study/collision-states.json',JSON.stringify(report,null,2)+'\n');a.stop();console.log('Rendered three production tactical-map/collision states, not 3D gameplay.');

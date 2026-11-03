@@ -1,5 +1,5 @@
 import{ROUNDS,TOTAL_KILLS}from'./chapter.js';
-export const SEASON='three-chapter-campaign-v1';
+export const SEASON='blackwater-wardens-v1';
 export function validateResult(value,elapsedSeconds){if(!value||typeof value!=='object')throw new Error('Invalid result');const{kills,rounds,won,health,seconds}=value;
  if(!Number.isInteger(kills)||kills<0||kills>TOTAL_KILLS||!Number.isInteger(rounds)||rounds<0||rounds>ROUNDS.length||typeof won!=='boolean'||!Number.isInteger(health)||health<0||health>200||!Number.isFinite(seconds)||seconds<0||seconds>86400)throw new Error('Invalid result');
  const cleared=ROUNDS.slice(0,rounds).reduce((n,w)=>n+w.total,0),next=ROUNDS[rounds]?.total||0;

@@ -1,9 +1,9 @@
 {
-  "version": "0.14.2-candidate.1",
-  "scoringSeason": "three-chapter-campaign-v1",
+  "version": "0.15.0-candidate.1",
+  "scoringSeason": "blackwater-wardens-v1",
   "siteProject": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
-  "sourceBase": "791365a1aadedaaf26305efd9c564ff50f8d0ad7",
-  "verification": "Local cinematic opening candidate; automated and offline checks only. Browser QA and publication remain on hold. No credentials created.",
+  "sourceBase": "8ba9ab8045999a027094ac402467a6e75778c888",
+  "verification": "Local chapter/encounter candidate; automated and offline checks only. Browser QA and publication remain on hold. No credentials created.",
   "mode": "three-chapter-campaign",
   "chapters": 3,
   "wavesPerChapter": 5,
@@ -13,5 +13,15 @@
     "device": "last 50 finished runs in browser storage, page-only fallback when blocked",
     "privateSite": "existing profiles only, unchanged authorized D1 and audience"
   },
-  "opening": "Layered original generated city/character/title/plate artwork with native menu controls and bounded Canvas atmosphere"
+  "opening": "Layered original generated city/character/title/plate artwork with native menu controls and bounded Canvas atmosphere",
+  "environments": "Three evolutions of existing Blackwater with sector arrivals, phased cover, river/crossing/mast, night-to-dawn light",
+  "wardensPerFinalWave": [
+    1,
+    2,
+    3
+  ],
+  "houndWaves": [
+    3,
+    4
+  ]
 }

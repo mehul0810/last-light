@@ -1,6 +1,6 @@
 import {readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
-const files=['index.html','style.css','opening-menu.css','opening-menu.js','game.js','environment.js','characters.js','survival-sim.js','run-director.js','zombie-combat.js','zombie-ai.js','zombie-presentation.js','player-motion.js','district-atmosphere.js','cinematic-lighting.js','combat-hud.js','inventory.js','chapter.js','survival-features.js','online.js','run-records.js','player-settings.js','scoring.js','release.json'];
+const files=['index.html','style.css','opening-menu.css','opening-menu.js','game.js','environment.js','characters.js','survival-sim.js','run-director.js','zombie-combat.js','zombie-ai.js','zombie-presentation.js','player-motion.js','district-atmosphere.js','cinematic-lighting.js','combat-hud.js','inventory.js','chapter.js','chapter-environments.js','survival-features.js','online.js','run-records.js','player-settings.js','scoring.js','release.json'];
 for(const path of files){const source=await readFile(path),built=await readFile('dist/client/play/'+path);assert.ok(source.equals(built),path+' in the deployment must match source');}
 const html=await readFile('dist/client/play/index.html','utf8');for(const id of ['touchJump','touchMelee','touchThrow','touchDuck','touchFire','throwAction','throwCount','throwHint','killCount','tacticsReadout','bossReadout','bossHealth','bossPhase','waveReadout','waveProgress','knifeReadout','knifeCooldown','stanceReadout','staminaReadout','enemyReadout','enemyReadoutLabel','enemyHealthFill','combatFeedback','damageDirection'])assert.ok(html.includes('id="'+id+'"'));
 console.log('Verified '+files.length+' source/build byte matches and all new HUD/touch controls.');
@@ -16,3 +16,6 @@ assert.ok(menu.entries.reduce((n,e)=>n+e.bytes,0)<600000,'Opening artwork budget
 for(const e of menu.entries)assert.ok((await readFile('assets/menu/'+e.file)).equals(await readFile('dist/client/play/assets/menu/'+e.file)),e.file+' menu asset bytes must match');
 for(const id of ['openingCanvas','openingTitle','openingActions','openingVersion','deploy','briefingOpen','arsenalOpen','profilesOpen','settingsOpen','sound'])assert.ok(html.includes('id="'+id+'"'));
 console.log('Verified four menu artwork files, 600 KB budget and native opening controls.');
+
+assert.ok((await readFile('assets/zombies/armored/vest.webp')).equals(await readFile('dist/client/play/assets/zombies/armored/vest.webp')),'Armored surface must match source');
+console.log('Verified original armor texture bytes.');

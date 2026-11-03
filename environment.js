@@ -1,3 +1,4 @@
+import {createChapterEnvironment} from './chapter-environments.js';
 import {createDistrictAtmosphere} from './district-atmosphere.js';
 /* Signal Nine district. Poly Haven CC0 modular architecture, assembled at metre scale.
  * No source contact-sheet offsets are retained. Render geometry and collision are authored together.
@@ -197,6 +198,7 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
     }
   }
   onProgress('Assembling Mercer Street');
+  building({name:'Mercer Lab block',kit:'factory',x0:8,x1:26,z0:-50,z1:-38,floors:2,tint:0xb6c0bc});
   building({name:'Mercer apartments',kit:'urban',x0:-29,x1:-8,z0:-31,z1:-10,floors:3,tint:0xc8c5b4});
   building({name:'Northside clinic',kit:'factory',x0:-23,x1:-8,z0:-7,z1:8,floors:2,tint:0xc0c9bc,room:{side:'east',start:-4}});
   building({name:'Mercer market',kit:'factory',x0:8,x1:29,z0:-14,z1:7,floors:2,tint:0xc6b8a4,room:{side:'west',start:-2}});
@@ -217,6 +219,7 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
     mesh.position.set(x,y,z);mesh.rotation.y=yaw;root.add(mesh);
     block(x-Math.sin(yaw)*.04,y,z-Math.cos(yaw)*.04,w,h,.09,steel,false,yaw);
   }
+  sign('MERCER LAB','RESEARCH WING / CONTAINMENT',7.74,3.42,-44,-H,6,.95,'#4a5456','#e6dfc9');
   sign('NORTHSIDE CLINIC','URGENT CARE  •  ENTRANCE',-7.74,3.42,-1,H,5.6,.95,'#d4d7c8','#254d44');
   sign('MERCER MARKET','GROCERIES  /  DELIVERY BAY',7.74,3.42,1,-H,5.6,.95,'#4c392e','#dfd4b5');
   sign('MERCER MOTOR WORKS','SERVICE  •  PARTS  •  REPAIRS',7.73,3.37,-26,-H,5.8,.9);
@@ -313,21 +316,21 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   block(-4,1.3,-46,.22,2.6,7,steel,true,0,'lab west wall');
   block(4,1.3,-46,.22,2.6,7,steel,true,0,'lab east wall');
   block(0,2.6,-46,8,.3,7,steel,false);
-  sign('MERCER LAB','BIOHAZARD / OUTBREAK',0,2.1,-42,0);
+  emergencySign('MERCER LAB','BIOHAZARD / OUTBREAK',0,2.1,-42,0);
 
   // Original outbreak wayfinding and warm emergency fires. Existing licensed facade
   // meshes and PBR surfaces remain the architectural foundation.
   const animatedFires=[];
-  function sign(text,sub,x,y,z,yaw=0){
+  function emergencySign(text,sub,x,y,z,yaw=0){
     const c=document.createElement('canvas');c.width=512;c.height=192;const ctx=c.getContext('2d');
     ctx.fillStyle='#202e33';ctx.fillRect(0,0,512,192);ctx.strokeStyle='#cf9d63';ctx.lineWidth=7;ctx.strokeRect(8,8,496,176);
     ctx.fillStyle='#eee2c7';ctx.font='bold 34px sans-serif';ctx.fillText(text,24,78);ctx.font='19px sans-serif';ctx.fillStyle='#d2b488';ctx.fillText(sub,24,132);
     const map=new THREE.CanvasTexture(c);map.colorSpace=THREE.SRGBColorSpace;
     const board=new THREE.Mesh(new THREE.PlaneGeometry(1.9,.72),new THREE.MeshStandardMaterial({map,roughness:.9,emissive:0xffffff,emissiveMap:map,emissiveIntensity:.17,side:THREE.DoubleSide}));board.position.set(x,y,z);board.rotation.y=yaw;root.add(board);
   }
-  sign('NORTHSIDE CLINIC','EMERGENCY SUPPLIES →',-7.7,2.3,-3.9,H);
-  sign('MERCER MARKET','NO ENTRY AFTER CURFEW',7.7,2.4,3.6,-H);
-  sign('SIGNAL NINE','RIVER GATE / NORTH',22.8,2.3,22.5,-H);
+  emergencySign('NORTHSIDE CLINIC','TAKE COVER / LOW HATCH →',-7.7,2.3,-3.9,H);
+  emergencySign('MERCER MARKET','NO ENTRY AFTER CURFEW',7.7,2.4,3.6,-H);
+  emergencySign('SIGNAL NINE','RIVER GATE / NORTH',22.8,2.3,22.5,-H);
   function emergencyFire(x,z){
     const bin=new THREE.Mesh(new THREE.CylinderGeometry(.24,.28,.62,14),steel);bin.position.set(x,.31,z);bin.castShadow=true;root.add(bin);collider(x-.29,x+.29,z-.29,z+.29,0,.65,'burn barrel');
     const c=document.createElement('canvas');c.width=64;c.height=128;const ctx=c.getContext('2d'),g=ctx.createRadialGradient(32,92,2,32,76,54);g.addColorStop(0,'#fff4c6');g.addColorStop(.22,'#ffc45b');g.addColorStop(.52,'#e7661ab0');g.addColorStop(1,'#cf371000');ctx.fillStyle=g;ctx.fillRect(0,0,64,128);
@@ -348,9 +351,10 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   for(const x of [-1.5,1.5]){const post=new THREE.Mesh(new THREE.BoxGeometry(.16,1.25,.7),steel);post.position.set(x,.625,0);post.castShadow=true;routeGate.add(post);}root.add(routeGate);
   const routeBlocker={minX:7.9,maxX:11.1,minZ:17.3,maxZ:18,minY:0,maxY:1.25,name:'fallen radio-yard gate',disabled:true};colliders.push(routeBlocker);
   function setPressureRound(round){const active=round>=3;if(active===routeGate.visible)return false;routeGate.visible=active;routeBlocker.disabled=!active;return true;}
+  const chapterWorld=createChapterEnvironment(THREE,{root,colliders,barrierSource:assets.barrier,concrete,steel,timber,fires:animatedFires});chapterWorld.set(0);
   const atmosphere=createDistrictAtmosphere(THREE,root);
   let ambienceTime=0;
-  function update(dt){atmosphere.update(dt);for(const d of doors){d.angle+=(d.target-d.angle)*Math.min(1,dt*8);d.hinge.rotation.y=d.angle;}ambienceTime+=dt;for(const f of animatedFires){const flicker=.83+Math.sin(ambienceTime*11+f.phase)*.09+Math.sin(ambienceTime*17+f.phase)*.06;f.light.intensity=16*flicker;f.sprite.scale.y=1.1*flicker;}}
+  function update(dt){chapterWorld.update(dt);atmosphere.update(dt);for(const d of doors){d.angle+=(d.target-d.angle)*Math.min(1,dt*8);d.hinge.rotation.y=d.angle;}ambienceTime+=dt;for(const f of animatedFires){const flicker=.83+Math.sin(ambienceTime*11+f.phase)*.09+Math.sin(ambienceTime*17+f.phase)*.06;f.light.intensity=(f.baseIntensity||16)*flicker;f.sprite.scale.y=1.1*flicker;}}
   onProgress('Finishing district geometry');
   let instanceCount=0,triangleCount=0;
   for(const b of batches.values()) {
@@ -363,10 +367,10 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   }
   scene.add(root);
   const bounds={minX:-33.5,maxX:33.5,minZ:-50.5,maxZ:31.5};
-  const landmarks={clinic:{x:-11,z:-1},market:{x:11,z:1},radio:{x:20,z:24},extraction:{x:14,z:28},shotgun:{x:11,z:-26},rifle:{x:-11,z:24}};
+  const landmarks={lab:{x:0,z:-43},garage:{x:11,z:-26},northGate:{x:0,z:31},clinic:{x:-11,z:-1},market:{x:11,z:1},radio:{x:20,z:24},extraction:{x:14,z:28},shotgun:{x:11,z:-26},rifle:{x:-11,z:24}};
   const spawnPoints=[{x:0,z:-40},{x:-31,z:-5},{x:31,z:-17},{x:1,z:28},{x:-30,z:12},{x:29,z:15},{x:31,z:9},{x:0,z:19},{x:-5,z:-10}];
-  return {root,doors,shelters,noiseZones,routeGate,routeBlocker,setPressureRound,colliders,spawnPoints,playerStart:{x:0,z:-47,yaw:Math.PI},landmarks,bounds,lights,update,
-    diagnostics:{instanceCount,triangleCount,drawBatches:batches.size,atmosphere:atmosphere.diagnostics,placements,authoredBlocks},
+  return {root,doors,shelters,noiseZones,routeGate,routeBlocker,setPressureRound,chapterWorld,colliders,spawnPoints,playerStart:{x:0,z:-47,yaw:Math.PI},landmarks,bounds,lights,update,
+    diagnostics:{chapters:chapterWorld.diagnostics,instanceCount,triangleCount,drawBatches:batches.size,atmosphere:atmosphere.diagnostics,placements,authoredBlocks},
     dispose(){scene.remove(root);}
   };
 }

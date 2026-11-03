@@ -1,6 +1,8 @@
 # Last Light — Zombie Rush
 
-Local review candidate: **0.14.2-candidate.1**, a cinematic layered Blackwater title scene with native game menu controls. Previous pushed candidate: 0.14.1-candidate.1 (records/HUD). **Not deployed:** the existing owner-private [playable link](https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site/play/) was last verified at **0.14.0-candidate.1 / Site v16**. Publication/credential approval remains pending; this pass does not push or publish. Browser QA stays paused. See [OPENING-MENU.md](OPENING-MENU.md), [CANDIDATE.md](CANDIDATE.md), [QA.md](QA.md) and [DEPLOYMENTS.json](DEPLOYMENTS.json).
+Local review candidate: **0.15.0-candidate.1**, combining the cinematic opening, three Blackwater environment states and the requested Warden/hound/armored encounters. Local opening rollback: 0.14.2-candidate.1. Prior pushed candidate: 0.14.1-candidate.1. **No hosted update:** the existing owner-private [Site](https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site/play/) was last verified at **0.14.0-candidate.1 / v16**. Publication/credential approval and browser QA remain on hold. See [CHAPTER-ENVIRONMENTS.md](CHAPTER-ENVIRONMENTS.md), [OPENING-MENU.md](OPENING-MENU.md), [QA.md](QA.md) and [DEPLOYMENTS.json](DEPLOYMENTS.json).
+
+Local user-test build: **http://127.0.0.1:8787/play/** while the owned loopback Worker is running on this Mac. HTTP verified 0.15.0-candidate.1 and 44 exact source/asset files; this is not browser visual QA. Device records are available; this local database has no private leaderboard tables.
 
 The Mercer Lab outbreak has overrun Blackwater. One survivor holds the existing district through three chapters and fifteen finite zombie waves. There are no living human or animal NPCs, food, medicine or serum pickups. The earlier rescue/cure/conversion loop was retired following the weapon-only zombie-rush request. Bites damage health; zero health ends the run. Buildings, doors, low escape hatches, weapon slots, backpack, movement and firing remain.
 
@@ -24,13 +26,13 @@ Melee reaches 2m, costs 10 stamina, contacts after about 160ms and recovers in 5
 
 | Chapter | Five wave totals | Fifth-wave boss | Total |
 | --- | --- | --- | --- |
-| Blackwater | 10 / 16 / 20 / 24 / 30 | Patient Zero | 100 |
-| Containment | 20 / 24 / 28 / 32 / 36 | The Warden | 140 |
-| Last Light | 26 / 30 / 34 / 38 / 42 | The Origin | 170 |
+| Blackwater | 10 / 16 / 20 / 24 / 30 | 1 Warden | 100 |
+| Containment | 20 / 24 / 28 / 32 / 36 | 2 Wardens | 140 |
+| Last Light | 26 / 30 / 34 / 38 / 42 | 3 Wardens | 170 |
 
 Every wave requires an empty inbound queue and no live wave enemies. Within a chapter, the next wave starts after a visible three-second active-time countdown; pause/focus loss freezes it. Chapters 1 and 2 end at explicit START NEXT CHAPTER gates. Victory requires all 15 waves and 410 kills. Failed spawns preserve the queue; rewards and final score submission occur once. Non-final clearances restore up to 25 health and award ammunition and a belt blade. Details and exact regression scope: [CAMPAIGN.md](CAMPAIGN.md).
 
-Shamblers, runners, infected hounds and brutes gain bounded search, flanking, shared sightings, visible-motion prediction and later-chapter encirclement. Hidden pursuit uses remembered/heard positions. Hounds route through low hatches; larger bosses use their own clearance grid. Boss charges have visible windups, committed headings, collision stops and recovery. Desktop wave peaks remain 18 active enemies, touch 14. The three bosses reuse the existing boss archetype with scaling.
+Shamblers, runners, infected hounds and brutes gain bounded search, flanking, shared sightings, visible-motion prediction and later-chapter encirclement. Hidden pursuit uses remembered/heard positions. Hounds route through low hatches; larger bosses use their own clearance grid. Boss charges have visible windups, committed headings, collision stops and recovery. Desktop wave peaks remain 18 active enemies, touch 14. Wave five brings 1/2/3 Wardens, staggered within each wave. Hounds appear only in waves three/four, with more in wave four. Armored zombies resist torso damage and expose a bare-head weakness. Existing base character/rigs are reused with original armor. Sector confirmation relocates the player to Motor Works and later the north approach while retaining gear/health.
 
 ## Equipment, HUD and records
 
@@ -38,7 +40,7 @@ Three equipped categories: primary carbine/shotgun, secondary revolver and perma
 
 Canvas health/stamina arcs, ammunition ticks, chapter/wave marks, kill tally, countdown and weapon/knife instruments share native accessible control hit areas. A missing Canvas context retains DOM controls and stats. Touch action layouts preserve at least 44px hit areas in tested sizes. The HUD stays on the existing 10Hz schedule with capped DPR. Settings persist locally when storage is available.
 
-**THIS DEVICE** records the latest 50 finished runs in this browser without a profile; blocked storage is labeled page-only. Best/recent sorting and explicit clearing are available. **PRIVATE SITE** uses only the existing database, profiles and audience; it is not a global leaderboard. Existing-profile results support rank, personal standing and retry with the original run ID. No accounts, external services, credentials or access grants are created. The unchanged season is `three-chapter-campaign-v1`; earlier rows remain. Scores are client-reported and not competitively verified. See [LEADERBOARD.md](LEADERBOARD.md).
+**THIS DEVICE** records the latest 50 finished runs in this browser without a profile; blocked storage is labeled page-only. Best/recent sorting and explicit clearing are available. **PRIVATE SITE** uses only the existing database, profiles and audience; it is not a global leaderboard. Existing-profile results support rank, personal standing and retry with the original run ID. No accounts, external services, credentials or access grants are created. The unchanged season is `blackwater-wardens-v1`; earlier rows remain. Scores are client-reported and not competitively verified. See [LEADERBOARD.md](LEADERBOARD.md).
 
 The current zombie presentation uses the credited Pixelhouse mesh and retargeted Rosswet motion with original cached silhouette variations, decay colors, head tracking, warm/cool district lighting and height haze. This is stylized real-time art, not photorealism. Credits and licensing: [ASSET_CREDITS.md](ASSET_CREDITS.md).
 
@@ -46,4 +48,4 @@ The current zombie presentation uses the credited Pixelhouse mesh and retargeted
 
 Use Node 22.13+ (Node 24 used here): `npm test`, `npm run check`, `npm run build`, then `node tools/verify-package.mjs`. For local static play run `python3 tools/serve.py` and open its printed loopback URL. Assets are local; private leaderboard calls require the existing Site. Device records still work without it.
 
-**123 tests pass**, plus syntax, production build and package comparisons. Gameplay fixtures use real source/GLB with DOM/audio/network/WebGL adapters; SQL fixtures use the existing schema in isolated SQLite. Full-campaign progression uses injected damage and is not a human combat playthrough. Five offline Canvas HUD renders were inspected. Browser scene/HUD composition, physical mobile, GPU pacing, balance and fresh hosted authenticated score sync remain unverified under the browser-QA hold. Exact checks and publication limits are in [QA.md](QA.md).
+**132 tests pass**, plus syntax, production build and package comparisons. Gameplay fixtures use real source/GLB with DOM/audio/network/WebGL adapters; SQL fixtures use the existing schema in isolated SQLite. Full-campaign progression uses injected damage and is not a human combat playthrough. Five offline Canvas HUD renders were inspected. Browser scene/HUD composition, physical mobile, GPU pacing, balance and fresh hosted authenticated score sync remain unverified under the browser-QA hold. Exact checks and publication limits are in [QA.md](QA.md).

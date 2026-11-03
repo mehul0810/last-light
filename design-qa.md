@@ -13,3 +13,7 @@ Required surfaces: title/assets were visually inspected; layout/color/copy were 
 The [design-qa skill](skill://Plugin_fa77aec24fc08191bc6e57f377126d76/design-qa/SKILL.md) says: “If browser-rendered evidence is missing, `final result` is `blocked`.” The user's explicit hold takes precedence over its browser-capture steps. Independent implementation/testing is complete within the authorized scope; visual sign-off is not claimed.
 
 final result: blocked
+
+Chapter/encounter extension: approved chapter pixels were viewed (paths/hashes in CHAPTER-ENVIRONMENTS.md). Production tactical maps and CPU skin/armor poses were inspected. The original oversized box vest was replaced by smaller beveled, textured plates/straps before final inspection. Actual 3D environments, lighting, multi-Warden HUD composition and audible hound warning have no browser-rendered evidence under the continuing hold. This extends the blocked scope without changing the final result.
+
+The final loopback build is HTTP-verified at 0.15.0-candidate.1 and available for the user's own test. No automated browser interaction, console capture or visual screenshot was performed. Accessible HTTP/build/source evidence does not change the browser visual QA result.

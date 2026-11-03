@@ -6,7 +6,7 @@
 
 The separate **PRIVATE SITE** tab reads the existing Site database and audience. It shows one best run per existing survivor, rank, cleared chapters/waves, time, run count and a YOU marker. Personal standing remains available outside the top 50. Equal scores favor the earlier completion, with deterministic further ties. Existing profiles can be renamed or explicitly deleted with their scores. No new profile/account is created by this candidate. A missing profile or unavailable private service leaves device records usable.
 
-The Site is currently owner-private. This is not a public/global leaderboard, and the implementation grants no new access. No external backend, analytics, credentials or paid service was added. Existing D1 tables and the `three-chapter-campaign-v1` season are reused; earlier seasons are preserved. Results are client-reported, not independently verified competitive scores.
+The Site is currently owner-private. This is not a public/global leaderboard, and the implementation grants no new access. No external backend, analytics, credentials or paid service was added. Existing D1 tables and the `blackwater-wardens-v1` season records the new difficulty; earlier server seasons and local keys are preserved. Results are client-reported, not independently verified competitive scores.
 
 ## Save and retry behavior
 
@@ -35,3 +35,5 @@ The build entry point now refreshes static game source automatically before bund
 The local authenticated read returned 503 because the existing local Worker database has no profiles table. Its schema/state was not changed. Thus the SQL fixtures establish query behavior, not fresh hosted authenticated sync. Five offline production Canvas studies were inspected; they do not establish browser font/layout, DOM/scene compositing, physical touch, WebGL appearance or frame pacing. Browser QA remains paused.
 
 This is a GitHub review candidate, **not deployed**. The existing playable link still serves **0.14.0-candidate.1 / Site v16**. The supported canonical source helper requires a fresh Site source-write credential; none was returned for reuse, and the request expressly prohibits creating credentials. The helper was cancelled without editing the canonical Site source. No credential, saved Site version, deployment, public access change or main merge was created. v16 and its prior rollback versions remain unchanged.
+
+0.15.0 introduces the Warden campaign season after encounter/environment changes. The local-first/retry/profile scope above remains. Hosted publication remains pending; local signed-in database sync has not been verified.
