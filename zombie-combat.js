@@ -1,6 +1,7 @@
 // Original contact timing and hit feedback rules. Metres/seconds; independent of rendering.
 export const ZOMBIES=Object.freeze({
   drifter:{name:'SHAMBLER ZOMBIE',health:105,speed:1.25,damage:14,windup:.6,strike:.14,followThrough:.46,recovery:.35,range:1.55,staggerDamage:25,stagger:.3,walkReference:1.25,size:1,coat:0x53615c},
+  stalker:{name:'STALKER',health:85,speed:2.2,damage:13,windup:.5,strike:.12,followThrough:.55,recovery:.4,range:1.45,staggerDamage:30,stagger:.25,walkReference:2.2,size:.95,radius:.3},
   runner:{name:'RUNNER ZOMBIE',health:80,speed:2.65,damage:11,windup:.6,strike:.12,followThrough:.48,recovery:.35,range:1.55,staggerDamage:35,stagger:.24,walkReference:2.65,size:.96,coat:0x9b783e},
   boss:{name:'WARDEN',health:1000,speed:1.55,damage:30,windup:.95,strike:.16,followThrough:.55,recovery:.75,range:2.2,staggerDamage:2000,stagger:0,walkReference:1.55,size:1.38,coat:0x595c55,radius:.46,mass:4,canStagger:false},
   brute:{name:'ARMORED ZOMBIE',armor:.55,health:245,speed:1.05,damage:24,windup:.8,strike:.16,followThrough:.5,recovery:.5,range:1.7,staggerDamage:65,stagger:.2,walkReference:1.05,size:1.18,coat:0x3f4441},

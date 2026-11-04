@@ -13,7 +13,7 @@ export function pursuitPoint(position,target,{policy,type,id=0,velocity={x:0,z:0
  const dx=x-position.x,dz=z-position.z,d=Math.hypot(dx,dz);
  if(policy.lead&&d>3){let vx=velocity.x*policy.lead,vz=velocity.z*policy.lead,len=Math.hypot(vx,vz);if(len>1.2){vx*=1.2/len;vz*=1.2/len;}if(free(x+vx,z+vz)){x+=vx;z+=vz;tactic='intercept';}}
  if(policy.encircle&&['drifter','brute'].includes(type)&&d>3.5&&d<13){const a=(id%6)*Math.PI/3,fx=x+Math.cos(a)*policy.encircle,fz=z+Math.sin(a)*policy.encircle;if(free(fx,fz)){x=fx;z=fz;tactic='encircle';}}
- if(policy.flank&&['runner','animal'].includes(type)&&d>5&&d<18){const side=id%2?1:-1,nx=dx/d,nz=dz/d,fx=x-nx*2-nz*policy.flank*side,fz=z-nz*2+nx*policy.flank*side;if(free(fx,fz)){x=fx;z=fz;tactic='flank';}}
+ if(policy.flank&&['runner','stalker','animal'].includes(type)&&d>5&&d<18){const side=id%2?1:-1,nx=dx/d,nz=dz/d,fx=x-nx*2-nz*policy.flank*side,fz=z-nz*2+nx*policy.flank*side;if(free(fx,fz)){x=fx;z=fz;tactic='flank';}}
  return {x,z,tactic};
 }
 export function searchPoint(anchor,id,step,free=()=>true){for(let i=0;i<6;i++){const angle=(id*.83+(step+i)*2.4),r=1.4+(i%3)*.7,x=anchor.x+Math.cos(angle)*r,z=anchor.z+Math.sin(angle)*r;if(free(x,z))return {x,z};}return {x:anchor.x,z:anchor.z};}

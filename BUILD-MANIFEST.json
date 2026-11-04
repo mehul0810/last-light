@@ -14,8 +14,8 @@
     },
     {
       "path": "ASSET_CREDITS.md",
-      "bytes": 9995,
-      "sha256": "0696c54a6a228901ddeedb6551355130e54923183b7a7b971a030fd144f2638e"
+      "bytes": 10595,
+      "sha256": "69ecac3643977f8158f733697b1151b37ac39396e21c1e749123cc085455faef"
     },
     {
       "path": "CAMPAIGN.md",
@@ -34,8 +34,8 @@
     },
     {
       "path": "CLOUD-HANDOFF.md",
-      "bytes": 6623,
-      "sha256": "2b128352ac7c530356ace4389a25434d0b044ae7d0b348e79f295bccfebc4583"
+      "bytes": 7052,
+      "sha256": "635cc7c4b452bb22453fc39f4884f82cbe7a4623404a74c79893e0e7bb4fb04f"
     },
     {
       "path": "DEPENDENCY-REVIEW.md",
@@ -54,8 +54,8 @@
     },
     {
       "path": "LIVE-FEEDBACK.md",
-      "bytes": 5389,
-      "sha256": "9befe25e5b49c1fb04638a2bd2f5d1aae404de5faea0e303e08c1fb9f28c7bd6"
+      "bytes": 6935,
+      "sha256": "bd9fed7958ef2407148ca01caf9708763350575c0ff8602c07fee4a4059e6b7f"
     },
     {
       "path": "OPENING-MENU.md",
@@ -1264,13 +1264,13 @@
     },
     {
       "path": "chapter.js",
-      "bytes": 5541,
-      "sha256": "032197995bb3629efe341f9d91071f44b7b2dd277f49c65a951b263b77340ba0"
+      "bytes": 5560,
+      "sha256": "2a2f76d4a8c5ae5a93de0654cc187e24ecd2c2f38fdfb8a1dcc5eac8157f1411"
     },
     {
       "path": "characters.js",
-      "bytes": 8385,
-      "sha256": "e8a37f4b300cccc8762fdff9ee3cd05be26df11e092d83382fac8231929c7e7b"
+      "bytes": 13422,
+      "sha256": "dc6dba4823c90f562479874ce9657ff7307978c7e10c24b54d8ffc5185654142"
     },
     {
       "path": "cinematic-lighting.js",
@@ -1394,8 +1394,8 @@
     },
     {
       "path": "game.js",
-      "bytes": 95960,
-      "sha256": "c3de532295c57ec5ecf8ac957067367ad66b0e2e3ed1438e06ccd21472f6fb82"
+      "bytes": 96758,
+      "sha256": "2fc7444a6989888db4ed7d805e1373a85fcd398714a6cea7c5ad671005acd98e"
     },
     {
       "path": "index.html",
@@ -1609,8 +1609,8 @@
     },
     {
       "path": "tests/boss-runtime.test.js",
-      "bytes": 5232,
-      "sha256": "505bc62cfcb8ea1a5296d7e7af9c9a57fe03a6315386be1f43d9aa0f4760ad55"
+      "bytes": 5401,
+      "sha256": "d14f9c26ee9594ded31bc2777b428092400ac4cd83ca78932e5f551f75ef7130"
     },
     {
       "path": "tests/build-freshness.test.js",
@@ -1619,13 +1619,13 @@
     },
     {
       "path": "tests/campaign.test.js",
-      "bytes": 6480,
-      "sha256": "400aca423cdae48a6db532d791ce75606ebdf334d4447f66209e8cd8e15d0898"
+      "bytes": 6500,
+      "sha256": "f9c501473c83ec83559b152b71d5bf6c928220bc314f7e1d49de5f26adbbd732"
     },
     {
       "path": "tests/chapter-world.test.js",
-      "bytes": 10296,
-      "sha256": "c69e9a6e0446469622c8dc3c6f36fe273270d354cc6516fa6f3c249052dbc9b0"
+      "bytes": 10666,
+      "sha256": "57c65cccfc8160c6d3ff5763ff72a6cb4903b5a09bc82e9d8c212a44fd863e83"
     },
     {
       "path": "tests/cinematic.test.js",
@@ -1641,6 +1641,11 @@
       "path": "tests/leaderboard-data.test.js",
       "bytes": 4612,
       "sha256": "564b02ce020e3feb76260eba56b48097f93ccdfd4e1d20a81d438d5865a791d8"
+    },
+    {
+      "path": "tests/lineup-runtime.test.js",
+      "bytes": 1796,
+      "sha256": "dea52dd81e734fa9af6475e1153cca0c925d25004abe28e2ddb049fccaa1627b"
     },
     {
       "path": "tests/online-panel.test.js",
@@ -1809,8 +1814,8 @@
     },
     {
       "path": "vendor/BufferGeometryUtils.js",
-      "bytes": 31768,
-      "sha256": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6"
+      "bytes": 31780,
+      "sha256": "3de832095679e56578beddf70f3e90846a47ec8a886fa8eb21c973cdaef88922"
     },
     {
       "path": "vendor/GLTFLoader.js",
@@ -1839,18 +1844,18 @@
     },
     {
       "path": "zombie-ai.js",
-      "bytes": 4256,
-      "sha256": "6dc944652d365ca5c23312be04ac02377ce07ff2b977fca18f7d651d1c38830b"
+      "bytes": 4266,
+      "sha256": "f28549a4526b179881d24fb54b43cd30788d1b4b89aa2cc0dff4efa5d1472971"
     },
     {
       "path": "zombie-combat.js",
-      "bytes": 3541,
-      "sha256": "545004ef537b4a2ea128f93148e073c5cc93493b9129bb3bfac087f065675054"
+      "bytes": 3727,
+      "sha256": "851d1eb5926f48d30ee837524416d4d052246ed108eaa41971112571dcc78d40"
     },
     {
       "path": "zombie-presentation.js",
-      "bytes": 8700,
-      "sha256": "b599d246d3d1c3dec983a8941718df8fc2a7fc6889790b73eeb49a7c350ef437"
+      "bytes": 22147,
+      "sha256": "ff963b11ed344e73084c727d56a73a49385f6ed9e2edadf67eb3a394f0cf217b"
     }
   ]
 }

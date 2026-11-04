@@ -1,3 +1,4 @@
+import {mergeGeometries} from './vendor/BufferGeometryUtils.js';
 // Original modest-poly articulated people and dogs. No external character download.
 // Civilian parts are instanced across the crowd (four draw calls), not 20+ calls per person.
 export function createCharacterFactory(T){
@@ -32,6 +33,7 @@ export function createCharacterFactory(T){
     return {root,body,head,arms,legs,feet,kind:'person',index,phase:index*1.71};
   }
   function dog(index=0,infected=false){
+    if(infected)return infectedDog(index);
     const root=new T.Group(),body=pivot(root,0,0,0),fur=infected?0x716b4b:[0x94724c,0x48413a,0xb5a58a][index%3],dark=0x292a25;
     part(body,'round',fur,[.20,.23,.42],[0,.56,0]);part(body,'round',fur,[.17,.23,.18],[0,.65,.31]);
     const head=pivot(body,0,.78,.39);part(head,'round',fur,[.14,.16,.17],[0,0,0]);part(head,'round',fur,[.09,.078,.15],[0,-.044,.16]);part(head,'round',dark,[.07,.04,.04],[0,-.025,.28]);
@@ -40,6 +42,31 @@ export function createCharacterFactory(T){
     const tail=pivot(body,0,.65,-.37);const tip=part(tail,'limb',fur,[.04,.36,.04],[0,.10,-.12]);tip.rotation.x=-.7;
     const rig={root,body,head,legs,tail,arms:[],kind:'animal',index,phase:index*1.71};root.userData.rig=rig;return rig;
   }
+  // Shared vertex-coloured meshes give infected hounds a lean canine profile.
+  // One mesh per moving section keeps animated packs bounded in draw calls.
+  let infectedParts=null;const furCanvas=document.createElement('canvas');furCanvas.width=furCanvas.height=256;const furContext=furCanvas.getContext('2d'),furPixels=furContext.createImageData(256,256);let furSeed=71213;for(let y=0;y<256;y++)for(let x=0;x<256;x++){furSeed=(Math.imul(furSeed,1664525)+1013904223)>>>0;const grain=((furSeed>>>24)-128)*.17+Math.sin(y*1.4+x*.13)*5,value=Math.max(125,Math.min(230,190+grain)),i=(y*256+x)*4;furPixels.data[i]=value;furPixels.data[i+1]=value;furPixels.data[i+2]=value;furPixels.data[i+3]=255;}furContext.putImageData(furPixels,0,0);const furTexture=new T.CanvasTexture(furCanvas);furTexture.colorSpace=T.SRGBColorSpace;const infectedMaterial=new T.MeshStandardMaterial({color:0xffffff,map:furTexture,vertexColors:true,roughness:.96});
+  function infectedDog(index){
+    if(!infectedParts){
+      const make=(pieces)=>{const parts=pieces.map(({shape='sphere',scale,position,rotation=[0,0,0],color,patch=false})=>{
+        let g;if(shape==='body'){const rings=[[-1,.22,.35],[-.8,.63,.72],[-.45,.75,.82],[0,.7,.79],[.45,.9,.95],[.78,.7,.8],[1,.18,.35]],n=12,vertices=[],uv=[],indices=[];for(let r=0;r<rings.length;r++){const [z,rx,ry]=rings[r];for(let j=0;j<=n;j++){const a=j/n*Math.PI*2;vertices.push(Math.cos(a)*rx,Math.sin(a)*ry,z);uv.push(j/n,r/(rings.length-1));}}for(let r=0;r<rings.length-1;r++)for(let j=0;j<n;j++){const a=r*(n+1)+j,b=a+n+1;indices.push(a,a+1,b,b,a+1,b+1);}g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(vertices,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(indices);g.computeVertexNormals();}else g=shape==='cone'?new T.ConeGeometry(1,1,8):shape==='cylinder'?new T.CylinderGeometry(.72,1,1,10):new T.SphereGeometry(1,12,8);
+        g.applyMatrix4(new T.Matrix4().compose(new T.Vector3(...position),new T.Quaternion().setFromEuler(new T.Euler(...rotation)),new T.Vector3(...scale)));
+        const pos=g.getAttribute('position'),colors=new Float32Array(pos.count*3),base=new T.Color(color),dark=new T.Color(0x272c2a),wound=new T.Color(0x753b34),c=new T.Color();
+        for(let i=0;i<pos.count;i++){const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i),noise=Math.sin(x*31+y*17+z*23)*Math.sin(x*13-z*19);c.copy(base);if(patch&&noise>.75)c.lerp(wound,.58);else if(patch&&noise<-.35)c.lerp(dark,.55);colors[i*3]=c.r;colors[i*3+1]=c.g;colors[i*3+2]=c.b;}
+        g.setAttribute('color',new T.BufferAttribute(colors,3));return g;});const merged=mergeGeometries(parts);for(const part of parts)part.dispose();merged.computeBoundingSphere();return merged;};
+      infectedParts={
+        torso:make([{shape:'body',scale:[.20,.21,.46],position:[0,.60,-.015],color:0x51534b,patch:true}]),
+        head:make([{scale:[.105,.125,.16],position:[0,0,0],color:0x454a44,patch:true},{shape:'cylinder',scale:[.095,.26,.085],position:[0,-.035,.17],rotation:[Math.PI/2,0,0],color:0x474a42,patch:true},{scale:[.08,.035,.11],position:[0,-.085,.16],color:0x302d2a},{scale:[.027,.02,.028],position:[0,-.015,.30],color:0x1c211f},...[-1,1].flatMap(side=>[{shape:'cone',scale:[.055,.18,.065],position:[side*.078,.13,-.04],rotation:[0,0,-side*.18],color:0x373b37},{scale:[.012,.011,.01],position:[side*.084,.015,.10],color:0xbaa47a},{shape:'cone',scale:[.012,.045,.012],position:[side*.05,-.085,.23],rotation:[Math.PI,0,0],color:0xd0c7b0}])]),
+        upper:make([{shape:'cylinder',scale:[.065,.24,.06],position:[0,-.12,0],color:0x4a4d46,patch:true}]),
+        lower:make([{shape:'cylinder',scale:[.034,.23,.034],position:[0,-.115,0],color:0x454942,patch:true},{scale:[.055,.035,.10],position:[0,-.225,.04],color:0x292e2a}]),
+        tail:make([{shape:'cylinder',scale:[.035,.32,.035],position:[0,-.08,-.13],rotation:[-.9,0,0],color:0x42453f,patch:true}])
+      };
+    }
+    const root=new T.Group(),body=pivot(root,0,0,0);root.name='Infected hound';
+    function mesh(parent,part){const m=new T.Mesh(infectedParts[part],infectedMaterial);m.castShadow=true;parent.add(m);return m;}
+    mesh(body,'torso');const head=pivot(body,0,.72,.36);mesh(head,'head');
+    const legs=[];for(const side of [-1,1])for(const z of [-.28,.24]){const hip=pivot(body,side*.135,.49,z),knee=pivot(hip,0,-.23,0);mesh(hip,'upper');mesh(knee,'lower');legs.push({hip,knee,phaseSign:side*(z>0?-1:1)});}
+    const tail=pivot(body,0,.67,-.38);mesh(tail,'tail');const rig={root,body,head,legs,tail,arms:[],kind:'animal',infected:true,index,phase:index*1.71};root.userData.rig=rig;return rig;
+  }
   function animate(rig,{speed=0,state='walk',infection=0,time=0,angle=0,dt=1/60}={}){
     const hide=state==='hide'||state==='wounded'&&speed===0,run=speed>2.2,cycle=time*(run?11:6.5)+rig.phase,stride=Math.sin(cycle)*(speed>.1?(run?.85:.46):.015),lift=Math.abs(Math.cos(cycle));
     const turn=Math.atan2(Math.sin(angle-rig.root.rotation.y),Math.cos(angle-rig.root.rotation.y));rig.root.rotation.y+=turn*Math.min(1,dt*9);
@@ -47,9 +74,9 @@ export function createCharacterFactory(T){
     rig.body.rotation.x=hide?.24:infection>.0?.15:run?.13:0;
     rig.head.rotation.y=state==='flee'?Math.sin(time*1.4+rig.phase)*.65:Math.sin(time*.6+rig.phase)*.12;
     rig.head.rotation.x=infection>0?.13:hide?-.15:0;
-    rig.legs.forEach(({hip,knee},i)=>{const side=i%2?1:-1;hip.rotation.x=hide?-1.0:stride*side;knee.rotation.x=hide?1.65:Math.max(0,-stride*side)*(run?1.3:.8);});
+    rig.legs.forEach(({hip,knee,phaseSign},i)=>{const side=phaseSign??(i%2?1:-1);hip.rotation.x=hide?-1.0:stride*side*(rig.infected?.72:1);knee.rotation.x=hide?1.65:Math.max(0,-stride*side)*(rig.infected?.8:run?1.3:.8);});
     rig.arms.forEach(({shoulder,elbow},i)=>{shoulder.rotation.x=hide?-.8:-stride*(i?1:-1);shoulder.rotation.z=(i?1:-1)*.08;elbow.rotation.x=hide?-1.1:run?-1.15:-.25;});
-    if(rig.tail)rig.tail.rotation.z=Math.sin(time*(run?8:3)+rig.phase)*.2;
+    if(rig.tail)rig.tail.rotation.z=Math.sin(time*(run?8:3)+rig.phase)*(rig.infected?.05:.2);
     rig.root.updateMatrixWorld(true);
     if(rig.feet){let lowest=Infinity;for(const foot of rig.feet)lowest=Math.min(lowest,new T.Box3().setFromObject(foot).min.y);if(lowest<rig.root.position.y){rig.body.position.y+=(rig.root.position.y-lowest)/rig.root.scale.y;rig.root.updateMatrixWorld(true);}}
     if(rig.kind==='animal'&&state==='attack'){rig.head.rotation.x=-.25;rig.body.position.z=.08*Math.sin(time*15);}
@@ -61,7 +88,8 @@ export function createCharacterFactory(T){
     const hidden=new T.Matrix4().makeScale(0,0,0);
     return {calls:batches.length,update(){for(const {mesh,entries} of batches){entries.forEach(({rig,part},i)=>mesh.setMatrixAt(i,rig.root.visible?part.matrixWorld:hidden));mesh.instanceMatrix.needsUpdate=true;}},dispose(){for(const {mesh}of batches){scene.remove(mesh);mesh.dispose();}}};
   }
-  return {human,dog,animate,batch,material,geometry};
+  function dispose(release=asset=>asset?.dispose?.()){for(const g of Object.values(geometry))release(g);for(const g of Object.values(infectedParts||{}))release(g);release(material);release(infectedMaterial);release(furTexture);}
+  return {human,dog,animate,batch,material,geometry,dispose};
 }
 
 export function createKnife(T){

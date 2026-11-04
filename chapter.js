@@ -11,7 +11,7 @@ const chapters=[
 ];
 export const ROUNDS=Object.freeze(chapters.flatMap((waves,chapterIndex)=>waves.map((w,waveIndex)=>Object.freeze({...w,chapterIndex,waveIndex,bossName:CHAPTERS[chapterIndex].boss,composition:Object.freeze(w.composition),total:Object.values(w.composition).reduce((a,b)=>a+b,0)}))));
 export const TOTAL_KILLS=ROUNDS.reduce((n,w)=>n+w.total,0);
-export const TYPE_NAMES=Object.freeze({drifter:'shamblers',runner:'runners',animal:'infected hounds',brute:'armored zombies',boss:'Wardens'});
+export const TYPE_NAMES=Object.freeze({drifter:'shamblers',runner:'runners',stalker:'stalkers',animal:'infected hounds',brute:'armored zombies',boss:'Wardens'});
 export const waveComposition=w=>Object.entries(w.composition).map(([type,count])=>`${count} ${type==='boss'?w.bossName:TYPE_NAMES[type]}`).join(' · ');
 export class Campaign {
  constructor({seed=0,touch=false}={}){Object.assign(this,{seed:seed>>>0,touch,round:0,completed:0,complete:false,phase:'ready',live:new Set(),queue:[],spawned:0,killed:0,delay:0,countdown:0,rewarded:0});}
