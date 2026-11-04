@@ -1,5 +1,7 @@
 # Last Light cloud continuation
 
+**Current follow-up:** Site v18 was reported to load, but its gameplay did not match the approved maps and lineup. The candidate has an in-progress separate-map pass; the approved lineup and faithful 3D character work remain outstanding. See LIVE-FEEDBACK.md before continuing. Older publication descriptions below are historical.
+
 Updated 2026-11-04 after the Mac source/art push was reconciled into an isolated cloud checkout. Coordinate a single active implementation owner; fetch and inspect the remote before editing to preserve later work.
 
 ## Repository and starting point

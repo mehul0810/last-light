@@ -34,8 +34,8 @@
     },
     {
       "path": "CLOUD-HANDOFF.md",
-      "bytes": 6291,
-      "sha256": "e5932d9bb166fc137bb6f37e4f877aa1583077fa33d7f22ac6d17022f4fe9018"
+      "bytes": 6623,
+      "sha256": "2b128352ac7c530356ace4389a25434d0b044ae7d0b348e79f295bccfebc4583"
     },
     {
       "path": "DEPENDENCY-REVIEW.md",
@@ -54,8 +54,8 @@
     },
     {
       "path": "LIVE-FEEDBACK.md",
-      "bytes": 3319,
-      "sha256": "3c07a5509be1a740502df35cf5ff8c600d1c2f5a6be2555c51e087671c90a7dd"
+      "bytes": 4756,
+      "sha256": "2afcc73e721cc56a9698b6007f62245aa76a6486b5fd3e310db61b3013e77b8d"
     },
     {
       "path": "OPENING-MENU.md",
@@ -74,8 +74,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7963,
-      "sha256": "cf800a1873980212bd2a1f86ea72ca8761fcc276f26f0a2b727a6a04c6896804"
+      "bytes": 7627,
+      "sha256": "0d99cc41aebb0150e8d43e45edc3819b7c222e68d8f214fe7e91ae0411f2fb31"
     },
     {
       "path": "REFERENCE-REVIEW.md",
@@ -1254,8 +1254,13 @@
     },
     {
       "path": "chapter-environments.js",
-      "bytes": 8126,
-      "sha256": "27a3bfa69c9d5071d6bd92b991828fd281236c7beb5f0200186aefc5b69d86fc"
+      "bytes": 8114,
+      "sha256": "e5f82c106099b452d622dd9b05c360c50f6d335cb24cd938a8df8364b9bffac3"
+    },
+    {
+      "path": "chapter-maps.js",
+      "bytes": 10254,
+      "sha256": "a0a94c3da1cdfa1bcd2e7891a0532c77360addff853e5fc3aa4f7c8738f6e8d5"
     },
     {
       "path": "chapter.js",
@@ -1384,13 +1389,13 @@
     },
     {
       "path": "environment.js",
-      "bytes": 28611,
-      "sha256": "2673eb6e3011e91a1e0524d79f7d45ee4a28b670280115d2a042b43fa508ae50"
+      "bytes": 30397,
+      "sha256": "48d0955790c620655eebfc1d6560ca404984da70898571ab8146e62708b252ff"
     },
     {
       "path": "game.js",
-      "bytes": 95612,
-      "sha256": "81ae86700c2d00a0a500905a55486f875912870be74b5a3df82aef5147e8cc80"
+      "bytes": 95960,
+      "sha256": "c3de532295c57ec5ecf8ac957067367ad66b0e2e3ed1438e06ccd21472f6fb82"
     },
     {
       "path": "index.html",
@@ -1459,8 +1464,8 @@
     },
     {
       "path": "package.json",
-      "bytes": 2058,
-      "sha256": "eb473c84ae7955fc921a88a3bc2805dfa5c354eb1825bb6b4bb4f9e4c82e49c5"
+      "bytes": 2090,
+      "sha256": "e366cfe2b57a9986f374e5a6b4874db2e081f66dcca35e6faabeb56fed8b1924"
     },
     {
       "path": "player-motion.js",
@@ -1589,8 +1594,8 @@
     },
     {
       "path": "survival-features.js",
-      "bytes": 3525,
-      "sha256": "c7ef0ef9c10b632d320be13fb6eff75ebd864352da3df6b7f1dd37706a2c265b"
+      "bytes": 3794,
+      "sha256": "892296b7725775f9e5a9fd76ec5fe2f9e5b87e6dc382befff73ef0a47b668232"
     },
     {
       "path": "survival-sim.js",
@@ -1619,8 +1624,8 @@
     },
     {
       "path": "tests/chapter-world.test.js",
-      "bytes": 8451,
-      "sha256": "d022b321f2edf708c941cccd836b567d038e42abd7d2053444a0f2c661a329fe"
+      "bytes": 10296,
+      "sha256": "c69e9a6e0446469622c8dc3c6f36fe273270d354cc6516fa6f3c249052dbc9b0"
     },
     {
       "path": "tests/cinematic.test.js",
@@ -1739,8 +1744,8 @@
     },
     {
       "path": "tools/prepare-game.mjs",
-      "bytes": 789,
-      "sha256": "f04a73af174a17b51529708e599d9f447348d3f729fa475f6dff47b8fba8396e"
+      "bytes": 807,
+      "sha256": "210a14770646f23f948fc443ff77f389b3ae78d86996ce88af1bdd02d39ee680"
     },
     {
       "path": "tools/prepare-menu-assets.mjs",
@@ -1794,8 +1799,8 @@
     },
     {
       "path": "tools/verify-package.mjs",
-      "bytes": 3006,
-      "sha256": "f0d13e23d6415817b3f71ae5b4e650b62ebf88b4ddded019e91e0b7eda7fc003"
+      "bytes": 3024,
+      "sha256": "fd4665c16ffc77cef46779c0cd47f884f65dbe27cbd3fb12f683e3f15b82583c"
     },
     {
       "path": "tsconfig.json",

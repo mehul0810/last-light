@@ -1,4 +1,5 @@
-import {createChapterEnvironment} from './chapter-environments.js';
+import {createChapterEnvironment,CHAPTER_ENVIRONMENTS} from './chapter-environments.js';
+import {createChapterMaps} from './chapter-maps.js';
 import {createDistrictAtmosphere} from './district-atmosphere.js';
 /* Signal Nine district. Poly Haven CC0 modular architecture, assembled at metre scale.
  * No source contact-sheet offsets are retained. Render geometry and collision are authored together.
@@ -217,7 +218,7 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
     const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
     const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:tex,roughness:.77,metalness:.12}));
     mesh.position.set(x,y,z);mesh.rotation.y=yaw;root.add(mesh);
-    block(x-Math.sin(yaw)*.04,y,z-Math.cos(yaw)*.04,w,h,.09,steel,false,yaw);
+    block(x-Math.sin(yaw)*.08,y,z-Math.cos(yaw)*.08,w,h,.09,steel,false,yaw);
   }
   sign('MERCER LAB','RESEARCH WING / CONTAINMENT',7.74,3.42,-44,-H,6,.95,'#4a5456','#e6dfc9');
   sign('NORTHSIDE CLINIC','URGENT CARE  •  ENTRANCE',-7.74,3.42,-1,H,5.6,.95,'#d4d7c8','#254d44');
@@ -227,7 +228,7 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   sign('MERCER ST.','DISTRICT 09',-7.7,2.6,6.4,H,2.4,.6);
   sign('SIGNAL NINE','EMERGENCY ASSEMBLY POINT',19.8,2.2,30.82,Math.PI,5.3,.95,'#214842','#d9e1cc');
   sign('EVACUATION →','KEEP THIS ROUTE CLEAR',7.7,1.75,7,-H,2.8,.65,'#a39a73','#202c29');
-  sign('QUARANTINE','NO THROUGH ROAD',-.2,1.65,-32.6,0,3.5,.8,'#9c8c61','#242a26');
+  sign('QUARANTINE','NO THROUGH ROAD',7.74,3.5,-31,-H,3.5,.8,'#9c8c61','#242a26');
 
   // Fire escapes are assembled as actual platforms and rails against the apartment facade.
   for(const z of [-24,-15]) for(const y of [3.9,6.9]) {
@@ -351,10 +352,10 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   for(const x of [-1.5,1.5]){const post=new THREE.Mesh(new THREE.BoxGeometry(.16,1.25,.7),steel);post.position.set(x,.625,0);post.castShadow=true;routeGate.add(post);}root.add(routeGate);
   const routeBlocker={minX:7.9,maxX:11.1,minZ:17.3,maxZ:18,minY:0,maxY:1.25,name:'fallen radio-yard gate',disabled:true};colliders.push(routeBlocker);
   function setPressureRound(round){const active=round>=3;if(active===routeGate.visible)return false;routeGate.visible=active;routeBlocker.disabled=!active;return true;}
-  const chapterWorld=createChapterEnvironment(THREE,{root,colliders,barrierSource:assets.barrier,concrete,steel,timber,fires:animatedFires});chapterWorld.set(0);
+  const oldChapterWorld=createChapterEnvironment(THREE,{root,colliders,barrierSource:assets.barrier,concrete,steel,timber,fires:animatedFires});oldChapterWorld.set(0);
   const atmosphere=createDistrictAtmosphere(THREE,root);
   let ambienceTime=0;
-  function update(dt){chapterWorld.update(dt);atmosphere.update(dt);for(const d of doors){d.angle+=(d.target-d.angle)*Math.min(1,dt*8);d.hinge.rotation.y=d.angle;}ambienceTime+=dt;for(const f of animatedFires){const flicker=.83+Math.sin(ambienceTime*11+f.phase)*.09+Math.sin(ambienceTime*17+f.phase)*.06;f.light.intensity=(f.baseIntensity||16)*flicker;f.sprite.scale.y=1.1*flicker;}}
+  function update(dt){oldChapterWorld.update(dt);for(const d of chapterWorld.index?chapterMaps[chapterWorld.index-1].doors:[]){d.angle+=(d.target-d.angle)*Math.min(1,dt*8);d.hinge.rotation.y=d.angle;}atmosphere.update(dt);for(const d of doors){d.angle+=(d.target-d.angle)*Math.min(1,dt*8);d.hinge.rotation.y=d.angle;}ambienceTime+=dt;for(const f of animatedFires){const flicker=.83+Math.sin(ambienceTime*11+f.phase)*.09+Math.sin(ambienceTime*17+f.phase)*.06;f.light.intensity=(f.baseIntensity||16)*flicker;f.sprite.scale.y=1.1*flicker;}}
   onProgress('Finishing district geometry');
   let instanceCount=0,triangleCount=0;
   for(const b of batches.values()) {
@@ -365,11 +366,22 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
     mesh.castShadow=b.shadow;mesh.receiveShadow=true;mesh.computeBoundingSphere();root.add(mesh);
     instanceCount+=b.matrices.length;triangleCount+=(b.geometry.index?b.geometry.index.count:b.geometry.attributes.position.count)/3*b.matrices.length;
   }
+  // Keep the original district as chapter one; two separately authored worlds
+  // have independent geometry, collision, shelters and navigation routes.
+  const baseGroup=new THREE.Group();baseGroup.name='Breach / Mercer Lab map';while(root.children.length)baseGroup.add(root.children[0]);root.add(baseGroup);
+  const baseColliders=colliders.slice(),baseDoors=doors.slice(),baseShelters=shelters.slice();for(const d of baseDoors)d.mapIndex=0;
+  const chapterMaps=createChapterMaps(THREE,{root,colliders,asphalt,concrete,steel,timber,assets});
+  const groups=[baseGroup,...chapterMaps.map(m=>m.group)],sets=[baseColliders,...chapterMaps.map(m=>m.colliders)],saved=sets.map((set,i)=>set.map(c=>i===0?!!c.disabled:false));let active=0;
+  const chapterWorld={get index(){return active;},get current(){return CHAPTER_ENVIRONMENTS[active];},phases:groups,diagnostics:oldChapterWorld.diagnostics,set(index){
+    if(!CHAPTER_ENVIRONMENTS[index])throw new RangeError('Invalid chapter environment');if(index===active)return false;
+    saved[active]=sets[active].map(c=>!!c.disabled);for(const c of sets[active])c.disabled=true;groups[active].visible=false;
+    active=index;sets[active].forEach((c,i)=>{c.disabled=saved[active][i];});groups[active].visible=true;return true;
+  }};
   scene.add(root);
   const bounds={minX:-33.5,maxX:33.5,minZ:-50.5,maxZ:31.5};
   const landmarks={lab:{x:0,z:-43},garage:{x:11,z:-26},northGate:{x:0,z:31},clinic:{x:-11,z:-1},market:{x:11,z:1},radio:{x:20,z:24},extraction:{x:14,z:28},shotgun:{x:11,z:-26},rifle:{x:-11,z:24}};
   const spawnPoints=[{x:0,z:-40},{x:-31,z:-5},{x:31,z:-17},{x:1,z:28},{x:-30,z:12},{x:29,z:15},{x:31,z:9},{x:0,z:19},{x:-5,z:-10}];
-  return {root,doors,shelters,noiseZones,routeGate,routeBlocker,setPressureRound,chapterWorld,colliders,spawnPoints,playerStart:{x:0,z:-47,yaw:Math.PI},landmarks,bounds,lights,update,
+  return {root,get doors(){return chapterWorld.index?chapterMaps[chapterWorld.index-1].doors:baseDoors;},allDoors:[...baseDoors,...chapterMaps.flatMap(m=>m.doors)],get shelters(){return chapterWorld.index?chapterMaps[chapterWorld.index-1].shelters:baseShelters;},get noiseZones(){return chapterWorld.index?[]:noiseZones;},routeGate,routeBlocker,setPressureRound,chapterWorld,colliders,spawnPoints,playerStart:{x:0,z:-36,yaw:Math.PI},landmarks,bounds,lights,update,
     diagnostics:{chapters:chapterWorld.diagnostics,instanceCount,triangleCount,drawBatches:batches.size,atmosphere:atmosphere.diagnostics,placements,authoredBlocks},
     dispose(){scene.remove(root);}
   };
