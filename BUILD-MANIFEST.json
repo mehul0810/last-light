@@ -39,8 +39,8 @@
     },
     {
       "path": "CLOUD-HANDOFF.md",
-      "bytes": 9036,
-      "sha256": "5a9dc9543e9bc2feb28e172f040c9af1f13a45d28896b01b3b0cf09a31597229"
+      "bytes": 10145,
+      "sha256": "9c99adc86e5f8446f34066d025817f092b8e201aa1db230b018195f4b4783725"
     },
     {
       "path": "COMPUTER-USE-TESTING.md",
@@ -1283,6 +1283,31 @@
       "sha256": "28a75f74adfc226a773d1c00d5779c26412eea40a104da5c77f7d0f0fc30f0e8"
     },
     {
+      "path": "campaign-v2-armory.js",
+      "bytes": 1193,
+      "sha256": "51086614a9982a3f24339d0ad5ee2a8d3919574762763c81fa5c419e4ef1609b"
+    },
+    {
+      "path": "campaign-v2-checkpoints.js",
+      "bytes": 2921,
+      "sha256": "03ddc15a74fb053a686596d3fb102d1ddc0d30721d7132765ced7b3a0cff0fc3"
+    },
+    {
+      "path": "campaign-v2-scoring.js",
+      "bytes": 1177,
+      "sha256": "4cb385966f29f0ef1cff46c9a2e39066164771f45903f162dc1bc18989cc1cf9"
+    },
+    {
+      "path": "campaign-v2-survivor.js",
+      "bytes": 2285,
+      "sha256": "f9d886847b22c8a453dc050b1654a8b8c8902b5597fe4f16901385fd48385296"
+    },
+    {
+      "path": "campaign-v2.js",
+      "bytes": 3238,
+      "sha256": "a3b611f2bd68e6193407e0650c6568ae9fb27cf61092ba69301ea791796bb196"
+    },
+    {
       "path": "chapter-environments.js",
       "bytes": 8114,
       "sha256": "e5f82c106099b452d622dd9b05c360c50f6d335cb24cd938a8df8364b9bffac3"
@@ -1294,8 +1319,8 @@
     },
     {
       "path": "chapter.js",
-      "bytes": 5694,
-      "sha256": "bb9d01987a9856db9b6acb6600011f6d2ddde0f42c900bdd0c784685cc381c6a"
+      "bytes": 5914,
+      "sha256": "cbdd9351a34db016eb06ecc2493585650e66d708b220afef04b146b0c0d2d2a9"
     },
     {
       "path": "characters.js",
@@ -1714,8 +1739,8 @@
     },
     {
       "path": "package.json",
-      "bytes": 2123,
-      "sha256": "c6c6a5d8797242b0878b8cd56c8c7d84b7f26729b681005d66133e988b2af569"
+      "bytes": 2314,
+      "sha256": "157f50bcaecaf7341b2e643b32068eb636a985bbfff5c9f0a3a6e22361d058af"
     },
     {
       "path": "player-motion.js",
@@ -1866,6 +1891,11 @@
       "path": "tests/build-freshness.test.js",
       "bytes": 2201,
       "sha256": "3b763672704033bb73ad6c16e818de0f3e6c3d247a141dc025cc9ef6b0c3e1cb"
+    },
+    {
+      "path": "tests/campaign-v2.test.js",
+      "bytes": 9076,
+      "sha256": "3c50aff727668e8e75e2524e33c1ffa7527b525b78482f348af9ebaebb196d52"
     },
     {
       "path": "tests/campaign.test.js",
