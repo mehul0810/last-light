@@ -42,6 +42,9 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   }
   onProgress('Laying asphalt and footpaths');
   const asphalt = await groundMaterial('asphalt_02', ['asphalt_02_Diffuse_1k.jpg', 'asphalt_02_nor_gl_1k.jpg', 'asphalt_02_arm_1k.jpg'], [28, 28], 0x9caaa9);
+  // Damp asphalt catches the existing environment light without an expensive
+  // screen-space reflection pass.
+  asphalt.roughness=.72;asphalt.metalness=.04;
   const concrete = await groundMaterial('concrete_floor_02', ['concrete_floor_02_Diffuse_1k.jpg', 'concrete_floor_02_nor_gl_1k.jpg', 'concrete_floor_02_arm_1k.jpg'], [1, 1], 0xa0aaa2);
   const steel = new THREE.MeshStandardMaterial({ color: 0x424b49, roughness: .75, metalness: .68 });
   const fadedPaint = new THREE.MeshStandardMaterial({ color: 0xb3ad92, roughness: .92 });
@@ -199,7 +202,7 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
     }
   }
   onProgress('Assembling Mercer Street');
-  building({name:'Mercer Lab block',kit:'factory',x0:8,x1:26,z0:-50,z1:-38,floors:2,tint:0xb6c0bc});
+  building({name:'Mercer Lab block',kit:'factory',x0:8,x1:26,z0:-50,z1:-38,floors:3,tint:0xb6c0bc});
   building({name:'Mercer apartments',kit:'urban',x0:-29,x1:-8,z0:-31,z1:-10,floors:3,tint:0xc8c5b4});
   building({name:'Northside clinic',kit:'factory',x0:-23,x1:-8,z0:-7,z1:8,floors:2,tint:0xc0c9bc,room:{side:'east',start:-4}});
   building({name:'Mercer market',kit:'factory',x0:8,x1:29,z0:-14,z1:7,floors:2,tint:0xc6b8a4,room:{side:'west',start:-2}});
@@ -222,10 +225,10 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   }
   // Mercer Lab's street-facing research wing is pale institutional cladding,
   // distinct from the older brick workshops. The existing shell supplies collision.
-  const labCladding=new THREE.MeshStandardMaterial({color:0xa4aaa6,roughness:.83,metalness:.08}),labGlass=new THREE.MeshStandardMaterial({color:0x384f57,roughness:.37,metalness:.3});
-  block(7.88,3,-44,.16,6,11.85,labCladding);
-  for(const z of [-48.5,-45.5,-42.5,-39.5])for(const y of [1.7,4.7]){block(7.77,y,z,.05,1.35,2.2,labGlass);block(7.72,y-.52,z,.04,.09,2.25,steel);}
-  for(const z of [-49.8,-46.9,-44,-41.1,-38.2])block(7.72,3,z,.05,6,.08,steel);
+  const labCladding=new THREE.MeshStandardMaterial({color:0xa4aaa6,roughness:.83,metalness:.08}),labGlass=new THREE.MeshStandardMaterial({color:0x384f57,roughness:.37,metalness:.3}),labLitGlass=new THREE.MeshStandardMaterial({color:0x897955,emissive:0x8a6738,emissiveIntensity:.35,roughness:.65});
+  block(7.88,4.5,-44,.16,9,11.85,labCladding);
+  for(const z of [-48.5,-45.5,-42.5,-39.5])for(const y of [1.7,4.7,7.7]){block(7.77,y,z,.05,1.35,2.2,((Math.round((z+48.5)/3)+2*Math.round((y-1.7)/3))%4===0)?labLitGlass:labGlass);block(7.72,y-.52,z,.04,.09,2.25,steel);block(7.70,y,z,.04,1.35,.045,steel);block(7.70,y+.15,z,.04,.045,2.2,steel);}
+  for(const z of [-49.8,-46.9,-44,-41.1,-38.2])block(7.72,4.5,z,.05,9,.08,steel);
   // The lab is sealed, not an interactable door; trim makes the closed entry legible.
   const warningPaint=new THREE.MeshStandardMaterial({color:0xb89e4b,roughness:.88});
   block(7.62,1.38,-44,.16,2.76,2.12,steel);block(7.51,1.4,-44,.06,2.55,.08,labCladding);
@@ -241,6 +244,15 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   sign('SIGNAL NINE','EMERGENCY ASSEMBLY POINT',19.8,2.2,30.82,Math.PI,5.3,.95,'#214842','#d9e1cc');
   sign('EVACUATION →','KEEP THIS ROUTE CLEAR',7.7,1.75,7,-H,2.8,.65,'#a39a73','#202c29');
   sign('QUARANTINE','NO THROUGH ROAD',7.74,3.5,-31,-H,3.5,.8,'#9c8c61','#242a26');
+
+  // Lab roof plant and the yellow containment banner give the outbreak site
+  // the industrial silhouette and warning colors in the approved concept.
+  for(const [x,z,w,d] of [[11,-47,3.1,2.2],[17,-42,3.7,2.6],[22,-47,2.4,2]]){block(x,9.7,z,w,1.4,d,roofMat);block(x,10.45,z,w+.2,.12,d+.2,steel);for(const dx of [-.6,.6])block(x+dx,10.9,z,.34,.9,.34,steel);}
+  const hazardCanvas=document.createElement('canvas');hazardCanvas.width=256;hazardCanvas.height=512;const hazardCtx=hazardCanvas.getContext('2d');hazardCtx.fillStyle='#b49a4d';hazardCtx.fillRect(0,0,256,512);hazardCtx.strokeStyle='#504b35';hazardCtx.lineWidth=8;hazardCtx.strokeRect(5,5,246,502);hazardCtx.fillStyle='#222b28';hazardCtx.textAlign='center';hazardCtx.font='bold 190px sans-serif';hazardCtx.fillText('☣',128,285);hazardCtx.font='bold 25px sans-serif';hazardCtx.fillText('CONTAINMENT',128,385,220);const hazardTex=new THREE.CanvasTexture(hazardCanvas);hazardTex.colorSpace=THREE.SRGBColorSpace;const hazardBanner=new THREE.Mesh(new THREE.PlaneGeometry(1.3,2.6),new THREE.MeshStandardMaterial({map:hazardTex,roughness:.94,side:THREE.DoubleSide}));hazardBanner.position.set(7.66,2.15,-39.45);hazardBanner.rotation.y=-H;root.add(hazardBanner);
+  for(const z of [-48,-41]){block(7.57,4.9,z,.18,.14,.75,warm);block(7.48,4.68,z,.12,.25,.14,steel);}
+
+  const puddleGeometry=new THREE.CircleGeometry(1,18),puddleMaterial=new THREE.MeshStandardMaterial({color:0x819298,roughness:.19,metalness:.25,transparent:true,opacity:.34,depthWrite:false}),puddleMesh=new THREE.InstancedMesh(puddleGeometry,puddleMaterial,12),puddleRotation=new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI/2,0,0));
+  for(let i=0;i<12;i++){const x=(i%2?-1:1)*(1.3+(i%4)),z=-30+i*4.8;puddleMesh.setMatrixAt(i,new THREE.Matrix4().compose(new THREE.Vector3(x,.018,z),puddleRotation,new THREE.Vector3(.55+(i%3)*.2,1+(i%4)*.24,1)));}puddleMesh.instanceMatrix.needsUpdate=true;puddleMesh.receiveShadow=true;root.add(puddleMesh);
 
   // Fire escapes are assembled as actual platforms and rails against the apartment facade.
   for(const z of [-24,-15]) for(const y of [3.9,6.9]) {

@@ -1,0 +1,7 @@
+# Map and sound review, 4 November 2026
+
+These low-quality Chromium screenshots show the local candidate, not the published Site or the approved reference images. A test-only hook selected each map and started a wave; the lab image also rotates the camera and hides the HUD. The dawn image includes the final sky-dome treatment. No screenshot demonstrates an organic full campaign or visual parity with the concept paintings.
+
+After Start, a separate Chromium run connected the game's master Web Audio gain to a `MediaStreamDestination`, recorded each synthesized effect with MediaRecorder, decoded the captured stream and measured these approximate RMS values over 0.78 seconds: rifle 0.00893, Hound warning 0.00350, zombie 0.00141 and footsteps 0.00043. A muted rifle captured effectively zero (about 2e-34). The browser had a running AudioContext and no page errors; there was no autoplay override. This establishes a generated digital signal, not audible speaker output, mobile Safari behavior or subjective mix quality. Earlier same-session captures before the zombie/footstep gain change measured approximately 0.00040 and 0.00025 respectively; noise generation and codec timing vary between captures.
+
+Routing and wave tests use the Node integration fixture with injected damage; they are not a normal-speed human playthrough. The available Chromium uses SwiftShader and an earlier eight-second sample averaged approximately 0.5 FPS. The approved zombie-lineup reference remains inaccessible in this executor.

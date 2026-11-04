@@ -2,10 +2,11 @@
 // are authored together; all positions use the same bounded navigation grid.
 export function createChapterMaps(T,{root,colliders,asphalt,concrete,steel,timber,assets}){
  const cube=new T.BoxGeometry(1,1,1),palette={wall:concrete,steel,timber,roof:new T.MeshStandardMaterial({color:0x303a3d,roughness:.93}),warm:new T.MeshStandardMaterial({color:0xc7a876,emissive:0x9e6c31,emissiveIntensity:.35}),red:new T.MeshStandardMaterial({color:0x74392a,roughness:.9}),hazard:new T.MeshStandardMaterial({color:0x9d8138,roughness:1}),mark:new T.MeshStandardMaterial({color:0x9d9b81,roughness:1}),distant:new T.MeshStandardMaterial({color:0x33444a,roughness:1}),road:asphalt};
+ const crateCanvas=document.createElement('canvas');crateCanvas.width=128;crateCanvas.height=128;const crateCtx=crateCanvas.getContext('2d');crateCtx.fillStyle='#8a735c';crateCtx.fillRect(0,0,128,128);crateCtx.strokeStyle='#51463c';crateCtx.lineWidth=3;crateCtx.strokeRect(3,3,122,122);for(let y=24;y<128;y+=25){crateCtx.beginPath();crateCtx.moveTo(0,y);crateCtx.lineTo(128,y);crateCtx.stroke();}crateCtx.lineWidth=6;crateCtx.beginPath();crateCtx.moveTo(8,7);crateCtx.lineTo(120,121);crateCtx.moveTo(120,7);crateCtx.lineTo(8,121);crateCtx.stroke();const crateTex=new T.CanvasTexture(crateCanvas);crateTex.colorSpace=T.SRGBColorSpace;palette.crate=new T.MeshStandardMaterial({map:crateTex,roughness:.97});
  const maps=[];
  function make(index){
   const group=new T.Group();group.name=index===1?'Containment / Motor Works map':'Dawn / River Gate map';root.add(group);
-  const buckets=new Map(),prefabs=new Map(),own=[],doors=[],shelters=[],fires=[];let time=0;
+  const buckets=new Map(),prefabs=new Map(),own=[],doors=[],shelters=[],fires=[],smoke=[];let time=0;
   function box(x,y,z,w,h,d,mat='wall',solid=false,name='map cover'){
    let b=buckets.get(mat);if(!b){b=[];buckets.set(mat,b);}b.push(new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion(),new T.Vector3(w,h,d)));
    if(solid){const c={minX:x-w/2,maxX:x+w/2,minZ:z-d/2,maxZ:z+d/2,minY:y-h/2,maxY:y+h/2,name,mapIndex:index,disabled:true};colliders.push(c);own.push(c);}
@@ -39,10 +40,22 @@ export function createChapterMaps(T,{root,colliders,asphalt,concrete,steel,timbe
    box(x-side*2.5,.55,z+2.5,1.6,1.1,.65,'timber',true,name+' counter');
    shelters.push({name,door,capacity:4,direction:dir,hatch:{x:face,z:start+5.27},minX:Math.min(inner,face)+.25,maxX:Math.max(inner,face)-.25,minZ:start+.25,maxZ:start+7.75,approach:{x:face-dir*1.2,y:0,z:start+3},entry:{x:face+dir*1.15,y:0,z:start+3},hide:{x:face+dir*3,y:0,z:start+5.8}});
   }
-  function sign(title,subtitle,z){
-   const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=256;const ctx=canvas.getContext('2d');ctx.fillStyle='#273034';ctx.fillRect(0,0,1024,256);ctx.strokeStyle='#cfaa6d';ctx.lineWidth=8;ctx.strokeRect(8,8,1008,240);ctx.fillStyle='#eae3ca';ctx.textAlign='center';ctx.font='bold 72px sans-serif';ctx.fillText(title,512,105,960);ctx.font='30px sans-serif';ctx.fillStyle='#c5b78e';ctx.fillText(subtitle,512,177,960);const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;const mesh=new T.Mesh(new T.PlaneGeometry(7,1.75),new T.MeshStandardMaterial({map:tex,roughness:.8,side:T.DoubleSide}));mesh.position.set(0,4.8,z);mesh.rotation.y=Math.PI;group.add(mesh);for(const x of [-3.6,3.6])box(x,2.9,z,.12,5.8,.12,'steel');
+  function facadeSign(title,subtitle,x,y,z,yaw){
+   const canvas=document.createElement('canvas');canvas.width=512;canvas.height=128;const ctx=canvas.getContext('2d');ctx.fillStyle='#292e2c';ctx.fillRect(0,0,512,128);ctx.strokeStyle='#ae9770';ctx.lineWidth=4;ctx.strokeRect(3,3,506,122);ctx.textAlign='center';ctx.fillStyle='#ddd6be';ctx.font='bold 42px sans-serif';ctx.fillText(title,256,53,480);ctx.font='19px sans-serif';ctx.fillStyle='#b7a97e';ctx.fillText(subtitle,256,97,480);const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;const panel=new T.Mesh(new T.PlaneGeometry(4,.95),new T.MeshStandardMaterial({map:tex,roughness:.9,side:T.DoubleSide}));panel.position.set(x,y,z);panel.rotation.y=yaw;group.add(panel);
   }
+  function mountainLine(z,color,phase){
+   const shape=new T.Shape();shape.moveTo(-145,-3);for(let x=-145;x<=145;x+=10){const height=19+6*Math.sin(x*.037+phase)+3*Math.sin(x*.081-phase);shape.lineTo(x,height);}shape.lineTo(145,-3);shape.closePath();const mesh=new T.Mesh(new T.ShapeGeometry(shape),new T.MeshBasicMaterial({color,side:T.DoubleSide,fog:false}));mesh.position.z=z;group.add(mesh);
+  }
+  // The concepts place both districts against a wooded river valley. These
+  // layers are distant silhouettes, never gameplay collision or a backdrop of
+  // the approved artwork itself.
+  mountainLine(139,index===1?0x344653:0x78858c,.4);mountainLine(132,index===1?0x293d49:0x65757c,2.1);
+  if(index===2){const sky=document.createElement('canvas');sky.width=256;sky.height=256;const ctx=sky.getContext('2d'),gradient=ctx.createLinearGradient(0,0,0,256);gradient.addColorStop(0,'#465a70');gradient.addColorStop(.36,'#768796');gradient.addColorStop(.50,'#d6ada2');gradient.addColorStop(.68,'#87949a');gradient.addColorStop(1,'#465a66');ctx.fillStyle=gradient;ctx.fillRect(0,0,256,256);const map=new T.CanvasTexture(sky);map.colorSpace=T.SRGBColorSpace;const dawn=new T.Mesh(new T.SphereGeometry(100,32,16),new T.MeshBasicMaterial({map,side:T.BackSide,fog:false,toneMapped:false,depthWrite:false,depthTest:false}));dawn.position.set(0,0,-9);dawn.renderOrder=-100;group.add(dawn);}
   box(0,-.07,-9,67,.1,81,'road');
+  // Shared glossy patches give the street a wet, broken-up surface without
+  // screen-space reflections or collision changes.
+  const puddleGeom=new T.CircleGeometry(1,18),puddleMat=new T.MeshStandardMaterial({color:0x819298,roughness:.19,metalness:.25,transparent:true,opacity:.34,depthWrite:false}),puddles=new T.InstancedMesh(puddleGeom,puddleMat,12),puddleRot=new T.Quaternion().setFromEuler(new T.Euler(-Math.PI/2,0,0));
+  for(let i=0;i<12;i++){const x=(i%2?-1:1)*(1.7+(i%4)),z=-38+i*5.5;puddles.setMatrixAt(i,new T.Matrix4().compose(new T.Vector3(x,.015,z),puddleRot,new T.Vector3(.55+(i%3)*.22,1.1+(i%4)*.22,1)));}puddles.instanceMatrix.needsUpdate=true;puddles.receiveShadow=true;group.add(puddles);
   // Road markings, pavement, wall boundaries and low street fixtures make the
   // silhouettes and routes readable without blocking the central approach.
   for(let z=-44;z<24;z+=6)box(0,.002,z,.12,.025,2.5,'mark');
@@ -53,6 +66,8 @@ export function createChapterMaps(T,{root,colliders,asphalt,concrete,steel,timbe
   for(const [x,z] of [[-6,-28],[6,-5],[-6,16]]){box(x,3,z,.12,6,.12,'steel',true,'street lamp');box(x+.5,5.95,z,1,.1,.12,'steel');box(x+1,5.87,z,.35,.1,.3,'warm');}
   const fireCanvas=document.createElement('canvas');fireCanvas.width=64;fireCanvas.height=128;const fireCtx=fireCanvas.getContext('2d'),gradient=fireCtx.createRadialGradient(32,92,2,32,76,54);gradient.addColorStop(0,'#fff4c6');gradient.addColorStop(.22,'#ffc45b');gradient.addColorStop(.52,'#e7661ab0');gradient.addColorStop(1,'#cf371000');fireCtx.fillStyle=gradient;fireCtx.fillRect(0,0,64,128);const fireTex=new T.CanvasTexture(fireCanvas);fireTex.colorSpace=T.SRGBColorSpace;const fireMaterial=new T.SpriteMaterial({map:fireTex,color:0xffc07b,transparent:true,depthWrite:false,blending:T.AdditiveBlending});
   function barrel(x,z){box(x,.42,z,.5,.84,.5,'steel',true,'burn barrel');const flame=new T.Sprite(fireMaterial);flame.position.set(x,1.13,z);flame.scale.set(.72,1.35,1);group.add(flame);const light=new T.PointLight(0xffa153,13,10,2);light.position.set(x,1.2,z);group.add(light);fires.push({flame,light,phase:x+z});}
+  const smokeCanvas=document.createElement('canvas');smokeCanvas.width=128;smokeCanvas.height=256;const smokeCtx=smokeCanvas.getContext('2d');for(const [x,y,r,a] of [[54,210,39,.22],[67,165,48,.19],[50,116,49,.15],[72,67,48,.10]]){const grad=smokeCtx.createRadialGradient(x,y,2,x,y,r);grad.addColorStop(0,`rgba(24,29,30,${a})`);grad.addColorStop(1,'rgba(24,29,30,0)');smokeCtx.fillStyle=grad;smokeCtx.fillRect(x-r,y-r,r*2,r*2);}const smokeTex=new T.CanvasTexture(smokeCanvas);const smokeMat=new T.SpriteMaterial({map:smokeTex,transparent:true,depthWrite:false,opacity:.72});
+  function plume(x,z){const sprite=new T.Sprite(smokeMat);sprite.position.set(x,8,z);sprite.scale.set(8,17,1);group.add(sprite);smoke.push({sprite,phase:x+z});}
   function wreck(x,z){
    box(x,.52,z,1.8,.55,3.8,'steel',true,'wrecked vehicle');box(x,1.05,z-.12,1.55,.65,1.75,'roof');box(x,1.12,z+.78,1.4,.42,.08,'distant');
    box(x,.82,z+1.84,1.4,.13,.08,'mark');box(x,.82,z-1.84,1.4,.13,.08,'red');
@@ -65,21 +80,25 @@ export function createChapterMaps(T,{root,colliders,asphalt,concrete,steel,timbe
    for(let i=0;i<count;i++){const x=-(count-1)*spacing/2+i*spacing,h=7+(i*7%13),z=z0+(i%3)*4;box(x,h/2,z,spacing*.82,h,7,'distant');box(x,h+.12,z,spacing*.88,.24,7.3,'roof');if(i%3===0)box(x+1,h+.85,z,1.1,1.7,1.1,'distant');for(let row=0;row<2;row++)for(let col=-1;col<=1;col++)if((i+row+col)%3===0)box(x+col*1.4,2.2+row*2.5,z-3.53,.45,.55,.04,'warm');}
   }
   for(const [x,z] of [[-5.7,-18],[5.7,13]])barrel(x,z);
+  for(const [x,z,stack] of [[-6.8,-22,2],[6.8,-10,1],[-6.8,11,1],[6.8,22,2]]){for(let y=0;y<stack;y++)box(x,.48+y*.96,z,.96,.96,.96,'crate',true,'supply crate');}
   for(const [x,z,side] of [[-25,-25,1],[25,-25,-1],[-25,15,1],[25,15,-1]])shelter(x,z,side,(index===1?'Containment shelter ':'Gate shelter ')+(doors.length+1));
   if(index===1){
    // A factory compound, perimeter gates and offset workshop lanes.
-   sign('CONTAINMENT','MOTOR WORKS / QUARANTINE PERIMETER',-12);
    // A real checkpoint has a clear center lane, cover and collision on both flanks.
    for(const x of [-6.1,6.1]){box(x,1.1,-12,3.4,2.2,.8,'wall',true,'checkpoint barrier');box(x,2.5,-12,.24,5,.24,'steel',true,'checkpoint pillar');for(const dx of [-1,0,1])box(x+dx,1.16,-12.43,.65,.16,.07,'red');}
    for(const x of [-4.1,4.1]){box(x,2.55,-12,.18,5.1,.18,'steel');}box(0,4.25,-12,8.3,.16,.2,'steel');
    building(-13,-42,14,10,9,'south factory');building(14,-42,14,10,6,'loading depot');
    building(-13,-4,12,16,9,'west workshop');building(13,0,12,18,6,'motor works');
    building(-13,28,12,6,6,'north workshop');building(13,28,12,6,9,'east factory');
+   // Broad service shutters and marked lintels are readable at street level;
+   // the underlying factory shells remain solid.
+   for(const [x,z,side] of [[-6.92,-4,1],[6.92,0,-1]]){box(x,1.6,z,.08,3.1,5.2,'roof');for(let y=.35;y<3;y+=.45)box(x+side*.07,y,z,.06,.04,5,'steel');for(const dz of [-2.65,2.65])box(x+side*.09,1.6,z+dz,.1,3.2,.16,'hazard');box(x+side*.09,3.2,z,.10,.16,5.45,'hazard');facadeSign('MOTOR WORKS','SERVICE BAY / QUARANTINED',x+side*.12,4,z,side*Math.PI/2);}
+   plume(-17,24);plume(19,-40);
    // Rooftop ventilation and chimneys give the industrial blocks their own skyline.
    for(const [x,z,h] of [[-16,-44,9],[-10,-5,9],[16,27,9]]){box(x,h+.55,z,2.2,1.1,1.8,'steel');box(x,h+1.6,z,.5,2.2,.5,'roof');box(x,h+2.72,z,.8,.15,.8,'steel');}
    for(const [x,z] of [[-8,-8],[8,2]]){box(x,2.75,z,1.8,.14,4.4,'roof');for(const dz of [-1.9,1.9])box(x+.75,1.4,z+dz,.12,2.8,.12,'steel');box(x,2.85,z,1.9,.08,4.5,'red');}
    for(const x of [-7,7])for(const z of [-31,-13,9,22])box(x,.46,z,2.2,.92,.75,'timber',true,'supply barricade');
-   wreck(-4,14);wreck(4,-30);skyline(11,64,10);
+   wreck(-4,14);wreck(4,-30);plume(-4,14);skyline(11,64,10);
    // Raised watch platforms and wire-topped walls make this a fortified
    // industrial perimeter rather than another residential street.
    for(const x of [-30,30])for(const z of [-45,-5,25]){box(x,2,z,1,4,1,'steel',true,'watch post');box(x,4.15,z,3.2,.3,3.2,'steel');box(x,6.6,z,3.5,.2,3.5,'roof');for(const dx of [-1.35,1.35])for(const dz of [-1.35,1.35])box(x+dx,5.4,z+dz,.12,2.5,.12,'steel');beam([x-1.2,4.2,z-1.4],[x+1.2,6.4,z-1.4],.08);beam([x+1.2,4.2,z-1.4],[x-1.2,6.4,z-1.4],.08);box(x,5.65,z-1.5,.55,.3,.12,'warm');}
@@ -90,9 +109,10 @@ export function createChapterMaps(T,{root,colliders,asphalt,concrete,steel,timbe
    wall(0,31,66,.6,2.4,'northern compound wall');
   }else{
    // A cross-street leading to a river gate, radio tower and broken bridge.
-   sign('SIGNAL NINE','RIVER GATE / HOLD UNTIL DAWN',19);
    building(-14,-40,12,14,9,'south apartments');building(14,-40,12,14,6,'south shops');
    building(-13,-2,14,12,6,'dawn market');building(13,-2,14,12,9,'burned block');
+   facadeSign('RIVER MARKET','SUPPLIES / EVACUATION ROUTE',-5.92,3.7,-2,Math.PI/2);facadeSign('SIGNAL NINE','CIVIL DEFENCE TRANSMITTER',20,3.6,25,Math.PI);
+   plume(18,-3);plume(-18,25);
    // Low storefront awnings and sandbag-like defensive stacks frame the road.
    for(const [x,z] of [[-6,-3],[6,-3]]){box(x,2.65,z,1.5,.13,5.1,'red');box(x,2.48,z,1.5,.08,5.1,'roof');for(const dz of [-2.2,2.2])box(x,1.3,z+dz,.10,2.6,.10,'steel');}
    for(const x of [-5.6,5.6])for(const z of [-27,13])for(let y=0;y<3;y++)for(let dz=-1;dz<=1;dz++)box(x,.18+y*.25,z+dz*.5+(y%2)*.2,.55,.23,.5,'wall');
@@ -110,7 +130,7 @@ export function createChapterMaps(T,{root,colliders,asphalt,concrete,steel,timbe
   }
   for(const [mat,matrices] of buckets){const mesh=new T.InstancedMesh(cube,palette[mat],matrices.length);mesh.name=group.name+' / '+mat;matrices.forEach((m,i)=>mesh.setMatrixAt(i,m));mesh.instanceMatrix.needsUpdate=true;mesh.castShadow=mat!=='road';mesh.receiveShadow=true;mesh.computeBoundingSphere();group.add(mesh);}
   for(const b of prefabs.values()){const mesh=new T.InstancedMesh(b.geometry,b.material,b.matrices.length);mesh.name=group.name+' / facade';b.matrices.forEach((m,i)=>mesh.setMatrixAt(i,m));mesh.instanceMatrix.needsUpdate=true;mesh.castShadow=true;mesh.receiveShadow=true;mesh.computeBoundingSphere();group.add(mesh);}
-  group.visible=false;maps.push({group,colliders:own,doors,shelters,update(dt){time+=dt;for(const f of fires){const flicker=.88+Math.sin(time*11+f.phase)*.09+Math.sin(time*17+f.phase)*.03;f.light.intensity=13*flicker;f.flame.scale.y=1.35*flicker;}}});
+  group.visible=false;maps.push({group,colliders:own,doors,shelters,update(dt){time+=dt;for(const f of fires){const flicker=.88+Math.sin(time*11+f.phase)*.09+Math.sin(time*17+f.phase)*.03;f.light.intensity=13*flicker;f.flame.scale.y=1.35*flicker;}for(const p of smoke)p.sprite.position.x+=Math.sin(time*.35+p.phase)*dt*.035;}});
  }
  make(1);make(2);return maps;
 }

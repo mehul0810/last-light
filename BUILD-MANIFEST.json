@@ -14,8 +14,8 @@
     },
     {
       "path": "ASSET_CREDITS.md",
-      "bytes": 10890,
-      "sha256": "202751a85fc2d9406c97d4c609c05671e6d6a3b63ed003a9ae7ea27b2a8da1df"
+      "bytes": 11235,
+      "sha256": "8b72f6ddae8ebbc04d96be02173825e16609b7db5bfe7528b191aceb9f265e46"
     },
     {
       "path": "CAMPAIGN.md",
@@ -54,8 +54,8 @@
     },
     {
       "path": "LIVE-FEEDBACK.md",
-      "bytes": 10145,
-      "sha256": "f7c7c649a73219467e8384b2f7677a5cf9fe1009a5bff9911992a96565570804"
+      "bytes": 11647,
+      "sha256": "5460af870c57aa92ecbe271e087051d11bc7e8e0d2547351408d47e276831b51"
     },
     {
       "path": "OPENING-MENU.md",
@@ -1269,8 +1269,8 @@
     },
     {
       "path": "chapter-maps.js",
-      "bytes": 14774,
-      "sha256": "83b4c13c3763bf98ce5351688a1c83f93937f8a1e372aedb52ba34713a035ea0"
+      "bytes": 19091,
+      "sha256": "21821bb67b69eb66e4b301b5a6901fa91edb9ae92ec4c79852e1cc201c1f1be3"
     },
     {
       "path": "chapter.js",
@@ -1368,6 +1368,26 @@
       "sha256": "c3ee20d0f6a85f4ba74cc9f1899589d16d74a9a6136d2b363bd7e5494625bc25"
     },
     {
+      "path": "design/verification/2026-11-04-map-pass/README.md",
+      "bytes": 1517,
+      "sha256": "cffb0b5ddc820c8033b6b38e63f9bfa6b72b2a2cfab52a1936ef81558efc9f08"
+    },
+    {
+      "path": "design/verification/2026-11-04-map-pass/containment.webp",
+      "bytes": 31058,
+      "sha256": "267eb76926d9a27a2d85236fd96cf4349560fd7e94767ae029c1cf66451f1a80"
+    },
+    {
+      "path": "design/verification/2026-11-04-map-pass/dawn.webp",
+      "bytes": 28990,
+      "sha256": "f5a0c98453aafca5aaa61530631c4a93a8b27cbbe3c51c286baf2654a4299e3b"
+    },
+    {
+      "path": "design/verification/2026-11-04-map-pass/lab.webp",
+      "bytes": 20016,
+      "sha256": "48d3c97a15070171503ec0eff8e852b3a1474b203a1c6ffe4fec5e96909b889a"
+    },
+    {
       "path": "design/verification/2026-11-04-visual/README.md",
       "bytes": 1209,
       "sha256": "cb7a3211499413488a6621d9df5596db7415e30a86332a430ab4abb4752d304d"
@@ -1459,13 +1479,13 @@
     },
     {
       "path": "environment.js",
-      "bytes": 32594,
-      "sha256": "3bd02ff76dfa7ea004dff8eeb5ab709a61d9dc504f52b3aa13d38e549f2142e7"
+      "bytes": 34994,
+      "sha256": "10a5f9c96954abd4629751bd07478d3741b5ff722e9977db8508f2059b38c361"
     },
     {
       "path": "game.js",
-      "bytes": 97067,
-      "sha256": "3b4932fc9aeff6732a91d9f741615dbe3f58e0b36f4f4ab7b9fdab96612718d9"
+      "bytes": 97065,
+      "sha256": "2f05bb4eba6a7900d343a2e3f12adab319ef588dd27b7c102b1d0c98482d4df4"
     },
     {
       "path": "index.html",
