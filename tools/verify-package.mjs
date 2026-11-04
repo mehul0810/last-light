@@ -19,3 +19,5 @@ console.log('Verified four menu artwork files, 600 KB budget and native opening 
 
 assert.ok((await readFile('assets/zombies/armored/vest.webp')).equals(await readFile('dist/client/play/assets/zombies/armored/vest.webp')),'Armored surface must match source');
 console.log('Verified original armor texture bytes.');
+
+assert.ok((await readFile('assets/zombies/hound/hide.webp')).equals(await readFile('dist/client/play/assets/zombies/hound/hide.webp')),'Hound hide must match source');

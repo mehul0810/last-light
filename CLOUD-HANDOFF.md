@@ -1,6 +1,6 @@
 # Last Light cloud continuation
 
-**Current follow-up:** Site v18 loads but the user reports old-looking maps and enemies, cartoonish Hounds, missing sound and mismatched notifications. The candidate has separate playable map prototypes, audio/HUD changes and a provisional lineup pass. Stalkers now enter gradually from wave two; direct comparison with the approved lineup, detailed map fidelity, normal-speed gameplay, balance and audible output remain unresolved. See LIVE-FEEDBACK.md before continuing. Publication descriptions below are historical unless explicitly marked current.
+**Current follow-up:** Site v18 loads but the user reports old-looking maps and enemies, cartoonish Hounds, missing sound and mismatched notifications. The candidate has separate playable map prototypes, audio/HUD changes and an iterated lineup pass with a generated Hound hide. Stalkers now enter gradually from wave two; direct comparison with the approved lineup, detailed map fidelity, normal-speed gameplay, balance and audible output remain unresolved. See LIVE-FEEDBACK.md before continuing. Publication descriptions below are historical unless explicitly marked current.
 
 Updated 2026-11-04 after the Mac source/art push was reconciled into an isolated cloud checkout. Coordinate a single active implementation owner; fetch and inspect the remote before editing to preserve later work.
 

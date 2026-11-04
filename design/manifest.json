@@ -63,6 +63,13 @@
       "sha256": "a4bd2e514ba9669bb3098e17673374a53c0e663677bc1c7bc14b899985b3eac0",
       "kind": "original generated source",
       "runtimeFile": "assets/zombies/armored/vest.webp"
+    },
+    {
+      "file": "design/source-art/hound/hide-original.png",
+      "bytes": 3479862,
+      "sha256": "121ec0962f86627dddc59d3fc93ea6d181c9d3a3447e57a16886ad1b05ebc645",
+      "kind": "original generated source",
+      "runtimeFile": "assets/zombies/hound/hide.webp"
     }
   ]
 }

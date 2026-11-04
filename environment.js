@@ -344,6 +344,19 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   emergencySign('NORTHSIDE CLINIC','TAKE COVER / LOW HATCH →',-7.7,2.3,-3.9,H);
   emergencySign('MERCER MARKET','NO ENTRY AFTER CURFEW',7.7,2.4,3.6,-H);
   emergencySign('SIGNAL NINE','RIVER GATE / NORTH',22.8,2.3,22.5,-H);
+  // Abandoned evacuation cars provide physical cover and an unmistakable
+  // street-level reminder of the breach. The collision follows the body.
+  const carPaint=new THREE.MeshStandardMaterial({color:0x555e5a,roughness:.88,metalness:.22});
+  const carGlass=new THREE.MeshStandardMaterial({color:0x293a3f,roughness:.42,metalness:.25});
+  const tireGeom=new THREE.CylinderGeometry(.29,.29,.18,14),tireMat=new THREE.MeshStandardMaterial({color:0x242925,roughness:1});
+  for(const [x,z] of [[-4.25,-20],[4.25,13]]){
+    block(x,.52,z,1.7,.56,3.45,carPaint,true,0,'abandoned car');
+    block(x,.96,z-.22,1.46,.52,1.55,carPaint);block(x,1.02,z+.58,1.38,.37,.08,carGlass);
+    block(x,.8,z+1.72,1.3,.16,.05,steel);block(x,.8,z-1.72,1.3,.16,.05,steel);
+    for(const dx of [-.82,.82])for(const dz of [-1.05,1.05]){
+      const wheel=new THREE.Matrix4().compose(new THREE.Vector3(x+dx,.28,z+dz),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),Math.PI/2),new THREE.Vector3(1,1,1));addInstance(tireGeom,tireMat,wheel);
+    }
+  }
   function emergencyFire(x,z){
     const bin=new THREE.Mesh(new THREE.CylinderGeometry(.24,.28,.62,14),steel);bin.position.set(x,.31,z);bin.castShadow=true;root.add(bin);collider(x-.29,x+.29,z-.29,z+.29,0,.65,'burn barrel');
     const c=document.createElement('canvas');c.width=64;c.height=128;const ctx=c.getContext('2d'),g=ctx.createRadialGradient(32,92,2,32,76,54);g.addColorStop(0,'#fff4c6');g.addColorStop(.22,'#ffc45b');g.addColorStop(.52,'#e7661ab0');g.addColorStop(1,'#cf371000');ctx.fillStyle=g;ctx.fillRect(0,0,64,128);
