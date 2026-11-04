@@ -24,3 +24,5 @@ assert.ok((await readFile('assets/zombies/hound/hide.webp')).equals(await readFi
 
 const hound=await readFile('assets/zombies/hound/infected-hound.glb');assert.ok(hound.length<4100000,'Animated Hound asset budget is 4.1 MB');assert.ok(hound.equals(await readFile('dist/client/play/assets/zombies/hound/infected-hound.glb')),'Animated Hound asset must match source');
 console.log('Verified animated Hound bytes and 4.1 MB budget.');
+assert.ok((await readFile('ASSET_CREDITS.md')).equals(await readFile('dist/client/play/ASSET_CREDITS.md')),'Asset credits must match source');
+console.log('Verified packaged asset credits.');

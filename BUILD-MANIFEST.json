@@ -19,8 +19,8 @@
     },
     {
       "path": "ASSET_CREDITS.md",
-      "bytes": 12463,
-      "sha256": "25398d18aae68a45841ee531889622a09dd32038410e5170272e5a9d84132719"
+      "bytes": 12698,
+      "sha256": "c16a49da4b4ccdfc1f074f76a810e04fa0cdc2c6dfec1191cdfc4558a2bc2c29"
     },
     {
       "path": "CAMPAIGN.md",
@@ -39,8 +39,8 @@
     },
     {
       "path": "CLOUD-HANDOFF.md",
-      "bytes": 7193,
-      "sha256": "e786c3546e32046b4ed346d78e2ad44325fbd5149d0770d3d2fe5d83c11c4e13"
+      "bytes": 7876,
+      "sha256": "75a1e3d52b394af6ac0937934ce055e93470e01cb7c15dd326be5c97c1049e4c"
     },
     {
       "path": "DEPENDENCY-REVIEW.md",
@@ -69,8 +69,8 @@
     },
     {
       "path": "PRIVATE-TEST-ASSESSMENT.md",
-      "bytes": 4557,
-      "sha256": "d564a3af6034208680cc3a15d84b077f65c5101f96117e604b5b3f8e421f8b74"
+      "bytes": 6212,
+      "sha256": "f4fdf6c23a4641c98f8c7952965caf83e96c9c9850f107c3d37a3a8451f76204"
     },
     {
       "path": "PROVENANCE.md",
@@ -1309,8 +1309,8 @@
     },
     {
       "path": "combat-hud.js",
-      "bytes": 9059,
-      "sha256": "b99851ab40385076044e52c02f413458a721055d9a05afa0ac2d4f44eb7b209c"
+      "bytes": 9051,
+      "sha256": "10e42de2211553b15e52b90e4a67023237652952d8e19245a81a2afe35d9c2df"
     },
     {
       "path": "db/index.ts",
@@ -1441,6 +1441,41 @@
       "path": "design/verification/2026-11-04-hound-integrated/near.png",
       "bytes": 607505,
       "sha256": "d43cb4d52ca56d26a448035702308cf0fdf38426307cffe5e367cecab51add37"
+    },
+    {
+      "path": "design/verification/2026-11-04-integrated-campaign/README.md",
+      "bytes": 2425,
+      "sha256": "16df9451443a53f1d8764611eb8cf2d4bc5b56d33dd51e5197b1574897de68de"
+    },
+    {
+      "path": "design/verification/2026-11-04-integrated-campaign/chapter-1.png",
+      "bytes": 356453,
+      "sha256": "1db89524af7898cfb001d8886cf9c785433686f3e29017ba51162cc6df52dc65"
+    },
+    {
+      "path": "design/verification/2026-11-04-integrated-campaign/chapter-2.png",
+      "bytes": 340659,
+      "sha256": "c036f38d1ba2d3f37a63f95c4b424a15ba224ecb1f1697ff4cc204cbacf03232"
+    },
+    {
+      "path": "design/verification/2026-11-04-integrated-campaign/chapter-3.png",
+      "bytes": 307006,
+      "sha256": "a60a87a5143cdd5515c033cd5a2df83f0aa18aa2c0ce82a3dcc1a283084c61e4"
+    },
+    {
+      "path": "design/verification/2026-11-04-integrated-campaign/combined-qa.cjs",
+      "bytes": 6188,
+      "sha256": "a3a59bfba9d5c360ab568182bb5371a46ed2ad6a7aafddd5ffb33e0b0dcabe1b"
+    },
+    {
+      "path": "design/verification/2026-11-04-integrated-campaign/lab.png",
+      "bytes": 306139,
+      "sha256": "17228bdc46d168723a5fa429a18b992fd4cae567d8bbe673f2d6efb76d4c1ecf"
+    },
+    {
+      "path": "design/verification/2026-11-04-integrated-campaign/results.json",
+      "bytes": 7812,
+      "sha256": "62af472dfd3a1fe58f6c648c6097686e2049d8b47d778af1cfedb2ac08495b23"
     },
     {
       "path": "design/verification/2026-11-04-map-pass/README.md",
@@ -1599,18 +1634,18 @@
     },
     {
       "path": "environment.js",
-      "bytes": 35970,
-      "sha256": "fc4d9276e157b0288c7cda484c2e49652316421ca76c3390b36a050762b35f77"
+      "bytes": 36102,
+      "sha256": "ca4ec1548975dd70781e268014656c5810feb57edddb57f31d198efb72cc7736"
     },
     {
       "path": "game.js",
-      "bytes": 101314,
-      "sha256": "6bbdeaa5f70e9955f3b02caa116c2bd384a138d83eaa64a7e3408cd9eae7f70a"
+      "bytes": 101339,
+      "sha256": "2ea82d950a9a1d2453199270e9fb2a22908418d4498cc920e4b366f790d26a9e"
     },
     {
       "path": "index.html",
       "bytes": 7149,
-      "sha256": "1495835e430da717802332e5ea30fb6b915066da254362bc3cdfa4cd88ca5194"
+      "sha256": "87e1e11a14eb4b0eaf9e5d901145158f6d625ad2a037e60df10c30efa42b38aa"
     },
     {
       "path": "inventory.js",
@@ -1670,12 +1705,12 @@
     {
       "path": "package-lock.json",
       "bytes": 190662,
-      "sha256": "5801cf1e8f46da22a425a1d9b37d55585c97971ad75698b5ea9ff477c883d1b5"
+      "sha256": "60c4697e43faf6dac3ac0a3fe6bf140db07235a91b0c17fb7c09bc209ebe75c8"
     },
     {
       "path": "package.json",
       "bytes": 2090,
-      "sha256": "cc96aafdb54d33d55d6541217061f0e9154bebcc86358dc3b65229c268ce4eb2"
+      "sha256": "d76c1ca45c8ff5e85781e0210b98f121a4b565f8084546224a948af353ff9a05"
     },
     {
       "path": "player-motion.js",
@@ -1714,8 +1749,8 @@
     },
     {
       "path": "release.json",
-      "bytes": 1124,
-      "sha256": "a034c0337b52469b3ac89a558f1a25ebd9cdb5a4197fa4587cc344d74f053899"
+      "bytes": 1115,
+      "sha256": "6beb111984c8651d57878c23525061f40dae6580eb79aff70df82a2533f2f9bd"
     },
     {
       "path": "run-director.js",
@@ -1799,8 +1834,8 @@
     },
     {
       "path": "style.css",
-      "bytes": 26758,
-      "sha256": "857db79804970f5e9d85559a9d4aafeb72f9f5218e6b9418d3c1bfb87bf2e04a"
+      "bytes": 26872,
+      "sha256": "1956288507ece042046fb2efbe77cfd9293449ea85e65a3c82b0ffd764df343c"
     },
     {
       "path": "survival-features.js",
@@ -1829,8 +1864,8 @@
     },
     {
       "path": "tests/campaign.test.js",
-      "bytes": 6500,
-      "sha256": "f9c501473c83ec83559b152b71d5bf6c928220bc314f7e1d49de5f26adbbd732"
+      "bytes": 6621,
+      "sha256": "43c55e9f622d517d34766da57a5583e27c34afe3f8ff013370e758b3b7946358"
     },
     {
       "path": "tests/chapter-world.test.js",
@@ -1884,13 +1919,13 @@
     },
     {
       "path": "tests/runtime-harness.mjs",
-      "bytes": 7856,
-      "sha256": "0ccb0c221a8193db86dee7ef50acd0597a26ec4dbcff43a8a704b977f3d66d0d"
+      "bytes": 7867,
+      "sha256": "1403010c65c770c7cafb3855bcc694d6b522e821d7d4be997dd4769418fdb0c0"
     },
     {
       "path": "tests/runtime.test.js",
-      "bytes": 9086,
-      "sha256": "490ce18f76ca27f693904462c67081bb2401e0712b5d5d397fbdfd94aa9c3303"
+      "bytes": 9369,
+      "sha256": "15557f5321a85b328ef9437b1c2785048649d12d97ffd0df0e7edd60fad3b18f"
     },
     {
       "path": "tests/scoring.test.js",
@@ -2014,8 +2049,8 @@
     },
     {
       "path": "tools/verify-package.mjs",
-      "bytes": 3543,
-      "sha256": "d10e1baffc2a3ff266f3b3d9742a3ae368a1e8cb5eb0559019c460bc621965ca"
+      "bytes": 3735,
+      "sha256": "af5f01cfeec33c20a95574e34277c21da877b961b6dde5880351168cd2927cda"
     },
     {
       "path": "tsconfig.json",

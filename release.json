@@ -1,9 +1,9 @@
 {
-  "version": "0.15.2-candidate.1",
+  "version": "0.15.3-candidate.1",
   "scoringSeason": "blackwater-wardens-v1",
   "siteProject": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
   "sourceBase": "d86cadd5e2e7cccf7e8bde2449f5d42800c24243",
-  "verification": "Animated CC0 Hound integration with procedural fallback; automated and instrumented browser checks. Normal-speed gameplay and direct approved-lineup comparison remain unverified. Private Site publication pending readiness assessment.",
+  "verification": "Weathered Mercer Lab exterior, initialized weapon framing and animated CC0 Hound with fallback; campaign, digital audio and private-build checks. Direct approved-lineup comparison and normal-speed gameplay remain unverified.",
   "mode": "three-chapter-campaign",
   "chapters": 3,
   "wavesPerChapter": 5,

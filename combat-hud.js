@@ -14,7 +14,7 @@ export class CombatHUD {
  // Campaign strip: three chapter marks and five wave cartridges.
  const cx=w/2,top=small?26:30; text('CHAPTER '+String(s.chapter).padStart(2,'0')+' / '+s.chapterTitle.toUpperCase(),cx,top,small?19:23,white,'center','Bebas');
  for(let ch=0;ch<3;ch++)line(cx-25+ch*20,top+8,cx-13+ch*20,top+8,ch<s.chapter?acid:'#dce7bd35',2);
- const step=small?22:27;for(let i=0;i<5;i++){const x=cx-(step*5-5)/2+i*step;c.fillStyle=['chapter-clear','complete'].includes(s.phase)||i<s.wave-1?acid:i===s.wave-1?'#ebd39d':'#b8c9ad28';c.fillRect(x,top+20,step-5,4);}text('WAVE '+s.wave+' / 5',cx,top+41,10,muted,'center');text(s.phase==='countdown'?'INCOMING':s.alive+' ACTIVE / '+s.inbound+' INBOUND',cx,top+57,small?9:10,acid,'center');
+ const step=small?22:27;for(let i=0;i<5;i++){const x=cx-(step*5-5)/2+i*step;c.fillStyle=['chapter-clear','complete'].includes(s.phase)||i<s.wave-1?acid:i===s.wave-1?'#ebd39d':'#b8c9ad28';c.fillRect(x,top+20,step-5,4);}text('WAVE '+s.wave+' / 5',cx,top+41,10,muted,'center');if(s.phase!=='countdown')text(s.alive+' ACTIVE / '+s.inbound+' INBOUND',cx,top+57,small?9:10,acid,'center');
  // Small skull-like tally, kept away from the pause control.
  const kx=small?w-pad:w-94,ky=small?110:34;text(String(s.kills).padStart(3,'0'),kx,ky,small?28:35,white,'right','Bebas');text('ELIMINATED',kx,ky+13,8,muted,'right');
  if(!small&&!touch){text('BLACKWATER / SIGNAL NINE',pad,31,9,muted);text(s.tactic,pad,52,10,'#d4c39e');}

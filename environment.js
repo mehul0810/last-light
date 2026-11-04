@@ -67,7 +67,7 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   }
   function block(x, y, z, w, h, d, material = concrete, solid = false, yaw = 0, name = 'prop') {
     authoredBlocks.push({x,y,z,w,h,d,yaw,color:material.color.getHex()});
-    if (material === concrete && (w > 2 || d > 2)) {
+    if ((material === concrete || material.userData.worldUV) && (w > 2 || d > 2)) {
       const geo = new THREE.BoxGeometry(w,h,d);
       const pos=geo.attributes.position, nor=geo.attributes.normal, uv=geo.attributes.uv;
       for(let i=0;i<pos.count;i++) {
@@ -225,7 +225,7 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   }
   // Mercer Lab's street-facing research wing is pale institutional cladding,
   // distinct from the older brick workshops. The existing shell supplies collision.
-  const labCladding=new THREE.MeshStandardMaterial({color:0xa4aaa6,roughness:.83,metalness:.08}),labGlass=new THREE.MeshStandardMaterial({color:0x384f57,roughness:.37,metalness:.3}),labLitGlass=new THREE.MeshStandardMaterial({color:0x897955,emissive:0x8a6738,emissiveIntensity:.35,roughness:.65});
+  const labCladding=concrete.clone();labCladding.color.setHex(0xb5bdb5);labCladding.roughness=.9;labCladding.metalness=0;labCladding.normalScale.set(.45,.45);labCladding.userData.worldUV=true;const labGlass=new THREE.MeshStandardMaterial({color:0x384f57,roughness:.37,metalness:.3}),labLitGlass=new THREE.MeshStandardMaterial({color:0x897955,emissive:0x8a6738,emissiveIntensity:.35,roughness:.65});
   // Split the cladding around the sealed entry so the darker door sits back
   // behind the wall plane; the original building shell remains the collider.
   block(7.88,1.4,-47.51,.16,2.8,4.83,labCladding);block(7.88,1.4,-40.49,.16,2.8,4.83,labCladding);block(7.88,5.9,-44,.16,6.2,11.85,labCladding);

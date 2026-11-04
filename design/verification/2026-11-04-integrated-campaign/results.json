@@ -1,0 +1,348 @@
+{
+  "built_hashes": {
+    "game.js": "2ea82d950a9a1d2453199270e9fb2a22908418d4498cc920e4b366f790d26a9e",
+    "environment.js": "ca4ec1548975dd70781e268014656c5810feb57edddb57f31d198efb72cc7736",
+    "combat-hud.js": "10e42de2211553b15e52b90e4a67023237652952d8e19245a81a2afe35d9c2df",
+    "style.css": "1956288507ece042046fb2efbe77cfd9293449ea85e65a3c82b0ffd764df343c"
+  },
+  "chapters": [
+    {
+      "result": [
+        {
+          "round": 1,
+          "seen": {
+            "drifter": 10
+          },
+          "hud": {
+            "wave": "1 ACTIVE   /   9 INBOUND   /   0 CLEARED",
+            "countdown": "",
+            "painted": 40565
+          }
+        },
+        {
+          "round": 2,
+          "seen": {
+            "drifter": 12,
+            "runner": 3,
+            "stalker": 1
+          },
+          "hud": {
+            "wave": "1 ACTIVE   /   15 INBOUND   /   0 CLEARED",
+            "countdown": "",
+            "painted": 40845
+          }
+        },
+        {
+          "round": 3,
+          "seen": {
+            "drifter": 10,
+            "animal": 2,
+            "runner": 6,
+            "stalker": 2
+          },
+          "hud": {
+            "wave": "1 ACTIVE   /   19 INBOUND   /   0 CLEARED",
+            "countdown": "",
+            "painted": 40888
+          }
+        },
+        {
+          "round": 4,
+          "seen": {
+            "drifter": 10,
+            "runner": 4,
+            "brute": 4,
+            "animal": 4,
+            "stalker": 2
+          },
+          "hud": {
+            "wave": "1 ACTIVE   /   23 INBOUND   /   0 CLEARED",
+            "countdown": "",
+            "painted": 40881
+          }
+        },
+        {
+          "round": 5,
+          "seen": {
+            "boss": 1,
+            "drifter": 13,
+            "runner": 9,
+            "brute": 4,
+            "stalker": 3
+          },
+          "hud": {
+            "wave": "1 ACTIVE   /   29 INBOUND   /   0 CLEARED",
+            "countdown": "",
+            "painted": 40937
+          }
+        }
+      ],
+      "mode": "chapter-break",
+      "phase": "chapter-clear",
+      "kills": 100,
+      "completed": 5,
+      "chapter": 0
+    },
+    {
+      "result": [
+        {
+          "round": 6,
+          "seen": {
+            "drifter": 12,
+            "runner": 6,
+            "stalker": 2
+          },
+          "hud": {
+            "wave": "1 ACTIVE   /   19 INBOUND   /   0 CLEARED",
+            "countdown": "",
+            "painted": 40944
+          }
+        },
+        {
+          "round": 7,
+          "seen": {
+            "stalker": 3,
+            "drifter": 10,
+            "runner": 5,
+            "brute": 6
+          },
+          "hud": {
+            "wave": "1 ACTIVE   /   23 INBOUND   /   0 CLEARED",
+            "countdown": "",
+            "painted": 40945
+          }
+        },
+        {
+          "round": 8,
+          "seen": {
+            "drifter": 12,
+            "stalker": 3,
+            "brute": 4,
+            "runner": 5,
+            "animal": 4
+          },
+          "hud": {
+            "wave": "1 ACTIVE   /   27 INBOUND   /   0 CLEARED",
+            "countdown": "",
+            "painted": 40930
+          }
+        },
+        {
+          "round": 9,
+          "seen": {
+            "stalker": 4,
+            "drifter": 10,
+            "runner": 6,
+            "brute": 6,
+            "animal": 6
+          },
+          "hud": {
+            "wave": "1 ACTIVE   /   31 INBOUND   /   0 CLEARED",
+            "countdown": "",
+            "painted": 40926
+          }
+        },
+        {
+          "round": 10,
+          "seen": {
+            "boss": 2,
+            "drifter": 14,
+            "stalker": 4,
+            "runner": 10,
+            "brute": 6
+          },
+          "hud": {
+            "wave": "1 ACTIVE   /   35 INBOUND   /   0 CLEARED",
+            "countdown": "",
+            "painted": 41011
+          }
+        }
+      ],
+      "mode": "chapter-break",
+      "phase": "chapter-clear",
+      "kills": 240,
+      "completed": 10,
+      "chapter": 1
+    },
+    {
+      "result": [
+        {
+          "round": 11,
+          "seen": {
+            "drifter": 10,
+            "runner": 7,
+            "brute": 6,
+            "stalker": 3
+          },
+          "hud": {
+            "wave": "1 ACTIVE   /   25 INBOUND   /   0 CLEARED",
+            "countdown": "",
+            "painted": 40617
+          }
+        },
+        {
+          "round": 12,
+          "seen": {
+            "drifter": 12,
+            "runner": 6,
+            "brute": 8,
+            "stalker": 4
+          },
+          "hud": {
+            "wave": "1 ACTIVE   /   29 INBOUND   /   0 CLEARED",
+            "countdown": "",
+            "painted": 40618
+          }
+        },
+        {
+          "round": 13,
+          "seen": {
+            "animal": 6,
+            "drifter": 10,
+            "brute": 6,
+            "runner": 8,
+            "stalker": 4
+          },
+          "hud": {
+            "wave": "1 ACTIVE   /   33 INBOUND   /   0 CLEARED",
+            "countdown": "",
+            "painted": 40629
+          }
+        },
+        {
+          "round": 14,
+          "seen": {
+            "drifter": 10,
+            "animal": 8,
+            "stalker": 5,
+            "brute": 8,
+            "runner": 7
+          },
+          "hud": {
+            "wave": "1 ACTIVE   /   37 INBOUND   /   0 CLEARED",
+            "countdown": "",
+            "painted": 40603
+          }
+        },
+        {
+          "round": 15,
+          "seen": {
+            "boss": 3,
+            "brute": 8,
+            "drifter": 15,
+            "stalker": 5,
+            "runner": 11
+          },
+          "hud": {
+            "wave": "1 ACTIVE   /   41 INBOUND   /   0 CLEARED",
+            "countdown": "",
+            "painted": 40609
+          }
+        }
+      ],
+      "mode": "victory",
+      "phase": "complete",
+      "kills": 410,
+      "completed": 15,
+      "chapter": 2
+    }
+  ],
+  "transitions": [
+    {
+      "mode": "playing",
+      "chapter": 2,
+      "wave": 1,
+      "phase": "countdown",
+      "environment": {
+        "index": 1,
+        "label": "MERCER MOTOR WORKS / CONTAINMENT"
+      },
+      "health": 100,
+      "kills": 100,
+      "render": {
+        "calls": 175,
+        "triangles": 672966
+      }
+    },
+    {
+      "mode": "playing",
+      "chapter": 3,
+      "wave": 1,
+      "phase": "countdown",
+      "environment": {
+        "index": 2,
+        "label": "SIGNAL NINE / HOLD UNTIL DAWN"
+      },
+      "health": 100,
+      "kills": 240,
+      "render": {
+        "calls": 46,
+        "triangles": 304484
+      }
+    }
+  ],
+  "notices": [
+    {
+      "left": 12,
+      "right": 192,
+      "top": 120,
+      "bottom": 178,
+      "width": 640,
+      "height": 400
+    },
+    {
+      "left": 12,
+      "right": 192,
+      "top": 117,
+      "bottom": 181.78125,
+      "width": 844,
+      "height": 390
+    },
+    {
+      "left": 12,
+      "right": 192,
+      "top": 120,
+      "bottom": 178,
+      "width": 640,
+      "height": 400
+    }
+  ],
+  "audio": [
+    {
+      "type": "rifle",
+      "state": "running",
+      "rms": 0.008594307933116992,
+      "peak": 0.14311757683753967
+    },
+    {
+      "type": "hound-warning",
+      "state": "running",
+      "rms": 0.003488123801556516,
+      "peak": 0.03472932428121567
+    },
+    {
+      "type": "zombie",
+      "state": "running",
+      "rms": 0.0012270570644306754,
+      "peak": 0.010250471532344818
+    },
+    {
+      "type": "foot",
+      "state": "running",
+      "rms": 0.00038025796274087183,
+      "peak": 0.00818881206214428
+    },
+    {
+      "type": "muted",
+      "state": "running",
+      "rms": 2.0342667028827797e-34,
+      "peak": 2.108508094298938e-34
+    }
+  ],
+  "start": {
+    "mode": "playing",
+    "phase": "countdown",
+    "version": "0.15.3-candidate.1"
+  },
+  "page_errors": []
+}
