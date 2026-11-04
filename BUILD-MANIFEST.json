@@ -34,8 +34,8 @@
     },
     {
       "path": "CLOUD-HANDOFF.md",
-      "bytes": 7052,
-      "sha256": "635cc7c4b452bb22453fc39f4884f82cbe7a4623404a74c79893e0e7bb4fb04f"
+      "bytes": 7081,
+      "sha256": "dd8bc9850d8f35ecb37c64a3baccc6c7e06b12a4d68479edbe446abb61fd7516"
     },
     {
       "path": "DEPENDENCY-REVIEW.md",
@@ -54,8 +54,8 @@
     },
     {
       "path": "LIVE-FEEDBACK.md",
-      "bytes": 6935,
-      "sha256": "bd9fed7958ef2407148ca01caf9708763350575c0ff8602c07fee4a4059e6b7f"
+      "bytes": 7893,
+      "sha256": "cab79288e2246126b125863637288ba724617b63f60d13880ebca9ff60df758b"
     },
     {
       "path": "OPENING-MENU.md",
@@ -1259,18 +1259,18 @@
     },
     {
       "path": "chapter-maps.js",
-      "bytes": 12075,
-      "sha256": "bc74d889a068698d81ef64a865e59be53d0ed01d8c7b99b9c0291094a81343d4"
+      "bytes": 13213,
+      "sha256": "d1845db9cec6d2ebc044b64a18c5bebfc594d3a626fe647046b5344250c8bbdb"
     },
     {
       "path": "chapter.js",
-      "bytes": 5560,
-      "sha256": "2a2f76d4a8c5ae5a93de0654cc187e24ecd2c2f38fdfb8a1dcc5eac8157f1411"
+      "bytes": 5694,
+      "sha256": "bb9d01987a9856db9b6acb6600011f6d2ddde0f42c900bdd0c784685cc381c6a"
     },
     {
       "path": "characters.js",
-      "bytes": 13422,
-      "sha256": "dc6dba4823c90f562479874ce9657ff7307978c7e10c24b54d8ffc5185654142"
+      "bytes": 14007,
+      "sha256": "1efa5ebe1daf04c050184478408b7b08a060e23f5defb776a9b1ad13068c6eaf"
     },
     {
       "path": "cinematic-lighting.js",
@@ -1394,8 +1394,8 @@
     },
     {
       "path": "game.js",
-      "bytes": 96758,
-      "sha256": "2fc7444a6989888db4ed7d805e1373a85fcd398714a6cea7c5ad671005acd98e"
+      "bytes": 96844,
+      "sha256": "0f8459ad5b5819b05edab1ea05296e89f5a0d35cc053b215f25e88ab2303f656"
     },
     {
       "path": "index.html",
@@ -1644,8 +1644,8 @@
     },
     {
       "path": "tests/lineup-runtime.test.js",
-      "bytes": 1796,
-      "sha256": "dea52dd81e734fa9af6475e1153cca0c925d25004abe28e2ddb049fccaa1627b"
+      "bytes": 2846,
+      "sha256": "4ec9370d5cbe3e6b991c4a79d789b8ad1448ae3f9a58213351235a366c2e712c"
     },
     {
       "path": "tests/online-panel.test.js",
@@ -1669,8 +1669,8 @@
     },
     {
       "path": "tests/run-director.test.js",
-      "bytes": 3071,
-      "sha256": "0da5b841f02f21843f027410078637bc061ea8ca80ce3d0eb1ebae8bebcb6725"
+      "bytes": 3569,
+      "sha256": "01cf5fcf7d3194c36457006c7bb663ebf952d712c19b67371ce69ac38f50ae7f"
     },
     {
       "path": "tests/runtime-harness.mjs",

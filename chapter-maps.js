@@ -1,7 +1,7 @@
 // Separate playable containment and river-gate districts. Geometry and collision
 // are authored together; all positions use the same bounded navigation grid.
 export function createChapterMaps(T,{root,colliders,asphalt,concrete,steel,timber,assets}){
- const cube=new T.BoxGeometry(1,1,1),palette={wall:concrete,steel,timber,roof:new T.MeshStandardMaterial({color:0x303a3d,roughness:.93}),warm:new T.MeshStandardMaterial({color:0xc7a876,emissive:0x9e6c31,emissiveIntensity:.35}),red:new T.MeshStandardMaterial({color:0x74392a,roughness:.9}),mark:new T.MeshStandardMaterial({color:0x9d9b81,roughness:1}),distant:new T.MeshStandardMaterial({color:0x33444a,roughness:1}),road:asphalt};
+ const cube=new T.BoxGeometry(1,1,1),palette={wall:concrete,steel,timber,roof:new T.MeshStandardMaterial({color:0x303a3d,roughness:.93}),warm:new T.MeshStandardMaterial({color:0xc7a876,emissive:0x9e6c31,emissiveIntensity:.35}),red:new T.MeshStandardMaterial({color:0x74392a,roughness:.9}),hazard:new T.MeshStandardMaterial({color:0x9d8138,roughness:1}),mark:new T.MeshStandardMaterial({color:0x9d9b81,roughness:1}),distant:new T.MeshStandardMaterial({color:0x33444a,roughness:1}),road:asphalt};
  const maps=[];
  function make(index){
   const group=new T.Group();group.name=index===1?'Containment / Motor Works map':'Dawn / River Gate map';root.add(group);
@@ -46,6 +46,8 @@ export function createChapterMaps(T,{root,colliders,asphalt,concrete,steel,timbe
   // Road markings, pavement, wall boundaries and low street fixtures make the
   // silhouettes and routes readable without blocking the central approach.
   for(let z=-44;z<24;z+=6)box(0,.002,z,.12,.025,2.5,'mark');
+  // Faded crosswalks connect the streets and give players an easy landmark.
+  for(const z of [-22,5])for(let x=-5;x<=5;x+=1.25)box(x,.004,z,.65,.025,2.3,'mark');
   for(const x of [-8.3,8.3])box(x,.025,-8,1.8,.08,77,'wall');
   for(const x of [-33,33]){wall(x,-9,.45,80,2.4,'district boundary');for(const z of [-42,-10,21]){box(x,2.3,z,1.3,4.6,1.3,'steel');box(x,4.7,z,2,.18,2,'roof');}}
   for(const [x,z] of [[-6,-28],[6,-5],[-6,16]]){box(x,3,z,.12,6,.12,'steel',true,'street lamp');box(x+.5,5.95,z,1,.1,.12,'steel');box(x+1,5.87,z,.35,.1,.3,'warm');}
@@ -68,9 +70,13 @@ export function createChapterMaps(T,{root,colliders,asphalt,concrete,steel,timbe
    building(-13,28,12,6,6,'north workshop');building(13,28,12,6,9,'east factory');
    for(const x of [-7,7])for(const z of [-31,-13,9,22])box(x,.46,z,2.2,.92,.75,'timber',true,'supply barricade');
    wreck(-4,14);wreck(4,-30);for(let i=0;i<10;i++){const x=-50+i*11,h=8+(i*7%12);box(x,h/2,64+(i%3)*4,8,h,8,'distant');}
-   for(const x of [-30,30])for(const z of [-45,-5,25])box(x,2,z,1,4,1,'steel',true,'watch post');
+   // Raised watch platforms and wire-topped walls make this a fortified
+   // industrial perimeter rather than another residential street.
+   for(const x of [-30,30])for(const z of [-45,-5,25]){box(x,2,z,1,4,1,'steel',true,'watch post');box(x,4.15,z,3.2,.3,3.2,'steel');box(x,6.6,z,3.5,.2,3.5,'roof');for(const dx of [-1.35,1.35])for(const dz of [-1.35,1.35])box(x+dx,5.4,z+dz,.12,2.5,.12,'steel');beam([x-1.2,4.2,z-1.4],[x+1.2,6.4,z-1.4],.08);beam([x+1.2,4.2,z-1.4],[x-1.2,6.4,z-1.4],.08);box(x,5.65,z-1.5,.55,.3,.12,'warm');}
+   for(const x of [-33,33]){for(let z=-48;z<=30;z+=4)box(x,3,z,.12,1.3,.12,'steel');for(const y of [2.65,3,3.35])box(x,y,-9,.05,.05,78,'steel');}
    wall(-18,-49,29,.5,3,'containment fence');wall(18,-49,29,.5,3,'containment fence');
    for(const x of [-3,3])box(x,2,-48.7,.7,4,.7,'steel',true,'compound gate post');
+   for(const x of [-1.5,1.5]){box(x,2,-48.8,2.8,3.7,.18,'hazard');for(const dx of [-1.2,0,1.2])box(x+dx,2,-48.65,.09,3.5,.08,'steel');box(x,3.35,-48.64,2.7,.12,.08,'steel');}box(0,4.1,-48.7,6.8,.3,.4,'steel');
    wall(0,31,66,.6,2.4,'northern compound wall');
   }else{
    // A cross-street leading to a river gate, radio tower and broken bridge.
@@ -82,6 +88,7 @@ export function createChapterMaps(T,{root,colliders,asphalt,concrete,steel,timbe
    for(const x of [-9,9]){box(x,3,28,2,6,2,'wall',true,'river watchtower');box(x,6.1,28,3,.25,3,'roof');}
    for(const x of [10,12])for(const z of [21,23])box(x,7.5,z,.25,15,.25,'red');
    for(let y=3;y<15;y+=2){box(11,y,22,2.2,.12,.12,'red');box(11,y,22,.12,.12,2.2,'red');}
+   for(let y=1;y<14;y+=3){beam([10,y,21],[12,y+3,21],.09);beam([12,y,21],[10,y+3,21],.09);beam([12,y,23],[10,y+3,23],.09);}
    box(11,15.2,22,.6,.6,.6,'warm');
    // River and bridge are visible beyond the navigable gate.
    wreck(-4,-22);wreck(4,-8);for(let i=0;i<12;i++){const x=-58+i*10,h=6+(i*5%14);box(x,h/2,94+(i%3)*5,8,h,8,'distant');}

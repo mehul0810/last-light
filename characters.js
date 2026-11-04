@@ -45,6 +45,9 @@ export function createCharacterFactory(T){
   // Shared vertex-coloured meshes give infected hounds a lean canine profile.
   // One mesh per moving section keeps animated packs bounded in draw calls.
   let infectedParts=null;const furCanvas=document.createElement('canvas');furCanvas.width=furCanvas.height=256;const furContext=furCanvas.getContext('2d'),furPixels=furContext.createImageData(256,256);let furSeed=71213;for(let y=0;y<256;y++)for(let x=0;x<256;x++){furSeed=(Math.imul(furSeed,1664525)+1013904223)>>>0;const grain=((furSeed>>>24)-128)*.17+Math.sin(y*1.4+x*.13)*5,value=Math.max(125,Math.min(230,190+grain)),i=(y*256+x)*4;furPixels.data[i]=value;furPixels.data[i+1]=value;furPixels.data[i+2]=value;furPixels.data[i+3]=255;}furContext.putImageData(furPixels,0,0);const furTexture=new T.CanvasTexture(furCanvas);furTexture.colorSpace=T.SRGBColorSpace;const infectedMaterial=new T.MeshStandardMaterial({color:0xffffff,map:furTexture,vertexColors:true,roughness:.96});
+  // Broken patches and fine streaks remain visible at gameplay distance; they
+  // share one map across the whole pack rather than allocating per animal.
+  furContext.fillStyle='#b77b72';for(const [x,y,rx,ry] of [[42,65,24,38],[159,115,35,22],[232,43,18,28],[83,216,29,15]]){furContext.beginPath();furContext.ellipse(x,y,rx,ry,-.45,0,Math.PI*2);furContext.fill();furContext.strokeStyle='#694640';furContext.lineWidth=2;for(let i=-2;i<=2;i++){furContext.beginPath();furContext.moveTo(x-rx*.7,y+i*5);furContext.lineTo(x+rx*.7,y+i*5-7);furContext.stroke();}}furTexture.needsUpdate=true;
   function infectedDog(index){
     if(!infectedParts){
       const make=(pieces)=>{const parts=pieces.map(({shape='sphere',scale,position,rotation=[0,0,0],color,patch=false})=>{
@@ -54,7 +57,7 @@ export function createCharacterFactory(T){
         for(let i=0;i<pos.count;i++){const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i),noise=Math.sin(x*31+y*17+z*23)*Math.sin(x*13-z*19);c.copy(base);if(patch&&noise>.75)c.lerp(wound,.58);else if(patch&&noise<-.35)c.lerp(dark,.55);colors[i*3]=c.r;colors[i*3+1]=c.g;colors[i*3+2]=c.b;}
         g.setAttribute('color',new T.BufferAttribute(colors,3));return g;});const merged=mergeGeometries(parts);for(const part of parts)part.dispose();merged.computeBoundingSphere();return merged;};
       infectedParts={
-        torso:make([{shape:'body',scale:[.20,.21,.46],position:[0,.60,-.015],color:0x51534b,patch:true}]),
+        torso:make([{shape:'body',scale:[.18,.20,.46],position:[0,.60,-.015],color:0x77776b,patch:true}]),
         head:make([{scale:[.105,.125,.16],position:[0,0,0],color:0x454a44,patch:true},{shape:'cylinder',scale:[.095,.26,.085],position:[0,-.035,.17],rotation:[Math.PI/2,0,0],color:0x474a42,patch:true},{scale:[.08,.035,.11],position:[0,-.085,.16],color:0x302d2a},{scale:[.027,.02,.028],position:[0,-.015,.30],color:0x1c211f},...[-1,1].flatMap(side=>[{shape:'cone',scale:[.055,.18,.065],position:[side*.078,.13,-.04],rotation:[0,0,-side*.18],color:0x373b37},{scale:[.012,.011,.01],position:[side*.084,.015,.10],color:0xbaa47a},{shape:'cone',scale:[.012,.045,.012],position:[side*.05,-.085,.23],rotation:[Math.PI,0,0],color:0xd0c7b0}])]),
         upper:make([{shape:'cylinder',scale:[.065,.24,.06],position:[0,-.12,0],color:0x4a4d46,patch:true}]),
         lower:make([{shape:'cylinder',scale:[.034,.23,.034],position:[0,-.115,0],color:0x454942,patch:true},{scale:[.055,.035,.10],position:[0,-.225,.04],color:0x292e2a}]),
