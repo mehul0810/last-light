@@ -28,3 +28,5 @@ assert.ok((await readFile('ASSET_CREDITS.md')).equals(await readFile('dist/clien
 console.log('Verified packaged asset credits.');
 
 for(const name of ['revolver-view.png','service-view.png','smg-view.png']){const file='assets/weapons/'+name,art=await readFile(file);assert.ok(art.length<1700000,name+' budget is 1.7 MB');assert.ok(art.equals(await readFile('dist/client/play/'+file)),name+' must match source');}
+for(const name of ['pause-metal.png','field-archive.png']){const file='assets/ui/'+name,art=await readFile(file);assert.ok(art.length<3000000,name+' budget is 3 MB');assert.ok(art.equals(await readFile('dist/client/play/'+file)),name+' must match source');}
+console.log('Verified pause panel artwork and 3 MB per-image budget.');

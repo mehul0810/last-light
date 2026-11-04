@@ -76,3 +76,32 @@
 /* Story map cache key: compact, high-contrast field typography. */
 #dialogContent .map-caches{border-left:2px solid #b99253;background:#202924;color:#d8d5c7;font-size:12px;line-height:1.6;padding:8px 10px;margin:9px 0 12px}
 #dialogContent .map-caches b{color:#e4bd7d;letter-spacing:.08em}
+
+/* Reference-inspired pause command case: the actual controls stay as buttons. */
+#dialog.pause-screen{place-items:center;background:#080b0abb;backdrop-filter:blur(5px)}
+#dialog.pause-screen .panel{width:min(1060px,94vw);min-height:min(650px,82dvh);max-height:calc(100dvh - 24px);padding:clamp(24px,4vw,58px);display:grid;grid-template-columns:minmax(240px,.9fr) minmax(260px,1.1fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:'label label' 'title title' 'actions content';column-gap:clamp(24px,3.5vw,58px);align-content:start;border:0;border-radius:14px;background:#141413 url('./assets/ui/pause-metal.png') center/100% 100% no-repeat;box-shadow:0 18px 55px #000e}
+#dialog.pause-screen .panel:before{display:none}
+#dialog.pause-screen #dialogLabel{grid-area:label;color:#d0b183;letter-spacing:.22em}
+#dialog.pause-screen #dialogTitle{grid-area:title;margin:8px 0 24px;font:400 clamp(54px,7vw,96px)/.9 Bebas,Impact,sans-serif;letter-spacing:.025em;color:#f0e9d9;text-shadow:0 3px 8px #000}
+#dialog.pause-screen #dialogActions{grid-area:actions;display:flex;flex-direction:column;gap:10px;margin:0;overflow-y:auto;min-height:0;padding:3px}
+#dialog.pause-screen #dialogActions button{clip-path:none;min-height:52px;flex:none;border:1px solid #a393785c;border-radius:2px;background:#292622d9;color:#ded2be;font:400 clamp(18px,2vw,25px)/1 Bebas,Impact,sans-serif;letter-spacing:.035em}
+#dialog.pause-screen #dialogActions button:first-child{border-color:#e3a83f;color:#15120e;background:#d89a28;box-shadow:0 0 16px #ef9b2740}
+#dialog.pause-screen #dialogActions button:first-child:before{border-color:#291b0b}
+#dialog.pause-screen #dialogContent{grid-area:content;border:0;border-left:1px solid #aa907057;padding:4px 0 12px 26px;overflow:auto}
+#dialog.pause-screen .pause-mission>span{display:inline-block;background:#b19a73;color:#141310;padding:4px 10px;font:600 12px/1 Barlow,sans-serif;letter-spacing:.12em}
+#dialog.pause-screen .pause-mission h3{margin:18px 0 8px;color:#e7d9c1;font:400 clamp(28px,3vw,43px)/1 Bebas,Impact,sans-serif;letter-spacing:.025em}
+#dialog.pause-screen .pause-mission p{font-size:clamp(14px,1.5vw,18px);line-height:1.45;color:#d9d1c3;max-width:440px}
+#dialog.pause-screen .pause-wave{margin-top:22px;padding:14px 0;border-top:1px solid #a7906d55;border-bottom:1px solid #a7906d55;color:#e6b867;font:400 20px/1 Bebas,sans-serif;letter-spacing:.08em}
+#dialog.pause-screen .pause-wave span{color:#b5ac9a;font-size:15px}
+#dialog.pause-screen .pause-mission .pause-note{font-size:12px;color:#b9ad98}
+@media(max-width:700px){#dialog.pause-screen .panel{width:min(590px,96vw);min-height:0;padding:25px;grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:'label' 'title' 'content' 'actions';gap:0}#dialog.pause-screen #dialogTitle{margin:6px 0 15px;font-size:52px}#dialog.pause-screen #dialogContent{border-left:0;border-top:1px solid #aa907057;padding:10px 0}#dialog.pause-screen #dialogActions{display:grid;grid-template-columns:1fr 1fr;max-height:32dvh}#dialog.pause-screen #dialogActions button:first-child{grid-column:1/-1}#dialog.pause-screen #dialogActions button{min-height:42px;font-size:17px}#dialog.pause-screen .pause-mission h3{margin:8px 0;font-size:27px}#dialog.pause-screen .pause-mission p{font-size:13px;margin:6px 0}#dialog.pause-screen .pause-wave{margin-top:9px;padding:8px 0;font-size:16px}}
+@media(max-height:500px) and (orientation:landscape){#dialog.pause-screen .panel{min-height:0;padding:16px 30px;grid-template-columns:1fr 1fr;grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:'label label' 'title title' 'actions content'}#dialog.pause-screen #dialogTitle{font-size:40px;margin:4px 0 8px}#dialog.pause-screen #dialogActions{display:flex;max-height:none;gap:4px}#dialog.pause-screen #dialogActions button{min-height:31px;font-size:15px;padding:5px 24px}#dialog.pause-screen #dialogContent{border:0;border-left:1px solid #aa907057;padding:0 0 0 18px}#dialog.pause-screen .pause-mission p{font-size:12px}#dialog.pause-screen .pause-mission h3{font-size:24px}}
+/* Compact circular map inspired by the reference, while remaining a button. */
+.canvas-hud:not(.touch) .mission-minimap{top:20px;right:20px;width:132px;border:1px solid #cab99d99;border-radius:50%;clip-path:none;padding:0;overflow:hidden;background:#111413bb}
+.canvas-hud:not(.touch) .mission-minimap canvas{border-radius:50%}
+.canvas-hud:not(.touch) .mission-minimap span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:700px){.canvas-hud:not(.touch) .mission-minimap{width:104px;top:14px;right:14px}}
+.canvas-hud:not(.touch) #compass{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.canvas-hud #notice{border-left-color:#d6aa69}.canvas-hud #notice::before{color:#d6aa69}
+#dialog.pause-screen .pause-photo{display:block;width:min(245px,64%);height:112px;object-fit:cover;margin:15px 0 0;padding:6px 6px 17px;background:#b7aa8e;transform:rotate(-3deg);box-shadow:0 3px 14px #0009}
+@media(max-width:700px),(max-height:580px){#dialog.pause-screen .pause-photo{display:none}}

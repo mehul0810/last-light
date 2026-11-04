@@ -6,6 +6,7 @@ export class CombatHUD {
  const arc=(x,y,r,from,to,color,width)=>{c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.arc(x,y,r,from,to);c.stroke();};
  const low=s.health<30,healthX=landscape?185:pad+37,healthY=base-29,healthRatio=Math.max(0,Math.min(1,s.health/s.maxHealth));
  drawControlInstruments(c,s,text,line,arc);
+ if(!touch||h>=w){drawReferenceDesktop(c,s,text,line,arc);return;}
  // Open, offset arcs resemble worn field instrumentation; no rectangular stat cards.
  arc(healthX,healthY,35,Math.PI*.7,Math.PI*2.3,'#161715d9',9);arc(healthX,healthY,35,Math.PI*.7,Math.PI*.7+Math.PI*1.6*healthRatio,low?red:acid,5);arc(healthX,healthY,43,Math.PI*.7,Math.PI*.7+Math.PI*1.6*s.stamina/100,s.exhausted?red:'#c8a979',2);
  text(String(Math.ceil(s.health)),healthX,healthY+12,40,low?red:white,'center','Bebas');text('HP',healthX,healthY+25,9,muted,'center');if(w>=360){text('SURVIVOR',healthX+(small?53:58),base-46,10,muted);text(s.stance,healthX+(small?53:58),base-27,small?9:11,white);text('PACK '+s.pack+'/12',healthX+(small?53:58),base-10,9,muted);line(healthX+55,base+2,healthX+(small?121:151),base+2,'#d6b27855');}else text('PACK '+s.pack+'/12',healthX,base+20,9,muted,'center');
@@ -22,11 +23,30 @@ export class CombatHUD {
  }
 }
 
+// Desktop field HUD based on the supplied combat reference. Keep the native
+// controls and touch layout separate so the interaction hit targets stay intact.
+function drawReferenceDesktop(c,s,text,line,arc){
+ const w=s.width,h=s.height,small=w<700,pad=small?16:32,white='#eee9dd',muted='#c3bbae',amber='#d9ad6d',red='#d34a3b',cx=w/2;
+ const ratio=(a,b)=>Math.max(0,Math.min(1,(Number(a)||0)/(Number(b)||1)));
+ // Current mission on the left; chapter progress stays available without
+ // covering the crosshair or hiding the native accessible objective text.
+ text('HOLD THE LINE',pad+17,small?26:40,small?15:18,white,'left','Bebas');text(w<500?'SURVIVE THE WAVE':'SURVIVE THE INFECTED · '+s.wave+'/5',pad+17,small?42:60,small?10:12,muted);line(pad,small?16:27,pad,small?48:70,amber,2);
+ text('L A S T   L I G H T',cx,small?21:27,small?12:16,white,'center','Georgia');text('WAVE  '+s.wave+' / 5',cx,small?43:53,small?19:24,white,'center','Bebas');
+ const count=Math.max(1,Math.min(12,s.totalChapters||3)),step=count>3?10:20,bar=count>3?6:12,left=cx-(count*step-(step-bar))/2;for(let i=0;i<count;i++)line(left+i*step,88,left+i*step+bar,88,i<s.chapter?amber:'#d6b27835',2);
+ text('CH '+String(s.chapter).padStart(2,'0')+' · '+s.chapterTitle.toUpperCase(),cx,small?65:72,small?9:10,muted,'center');
+ const x=pad,y=s.touch?h-370:h-(small?74:104),width=s.touch?Math.min(125,Math.max(95,w*.30)):Math.min(small?175:260,Math.max(110,w*.23)),health=ratio(s.health,s.maxHealth),stamina=ratio(s.stamina,100);
+ c.fillStyle='#0d1010db';c.fillRect(x,y,width+44,small?60:72);text('HEALTH',x+10,y+15,10,muted);text(Math.ceil(s.health)+' / '+Math.ceil(s.maxHealth),x+width+32,y+15,small?12:14,white,'right','Bebas');c.fillStyle='#401c1a';c.fillRect(x+10,y+21,width,9);c.fillStyle=red;c.fillRect(x+10,y+21,width*health,9);c.strokeStyle='#cfb6a080';c.strokeRect(x+10,y+21,width,9);
+ text('STAMINA',x+10,y+44,10,muted);c.fillStyle='#31302b';c.fillRect(x+10,y+49,width,6);c.fillStyle=s.exhausted?red:'#d3c9b1';c.fillRect(x+10,y+49,width*stamina,6);
+ const ax=w-pad,ay=s.touch?y:h-(small?70:96);c.fillStyle='#0d1010dc';c.fillRect(ax-(small?152:200),ay,small?152:200,small?55:70);text(s.weapon,ax-12,ay+16,small?13:16,muted,'right','Bebas');text(s.ammo,ax-65,ay+(small?47:55),small?36:45,white,'right','Bebas');text('/ '+s.reserve,ax-12,ay+(small?46:54),small?16:20,muted,'right','Bebas');
+ if(s.grenadeEnabled)text('GRENADE  '+(s.grenadeCount??0)+'   ·   H',ax-12,ay+(small?63:82),10,amber,'right','Bebas');
+ if(s.phase==='countdown'){const y=h*(small?.39:.33),n=Math.max(1,Math.ceil(s.countdown));arc(cx,y,43,-Math.PI/2,Math.PI*1.5,'#171713df',7);arc(cx,y,43,-Math.PI/2,-Math.PI/2+Math.PI*2*s.countdown/3,amber,3);text(String(n),cx,y+18,58,white,'center','Bebas');text('WAVE '+s.wave+' INCOMING',cx,y-65,15,amber,'center','Bebas');}
+}
+
 export function hudControlLayout({width:w,height:h,touch=false}){
  const cx=w/2,loadout={x:cx-108,y:h-45,w:216,h:34},throwing={x:cx-100,y:h-95,w:200,h:30},actions={};
  if(touch){const spec=w<360?[['touchFire',46,48,64,'FIRE'],['touchAim',112,48,44,'AIM'],['touchMelee',112,104,44,'KNIFE'],['touchThrow',46,116,44,'THROW'],['touchReload',46,168,44,'LOAD'],['touchJump',112,160,44,'JUMP'],['touchDuck',112,216,44,'DUCK'],['touchPack',46,220,44,'PACK'],['touchBrace',112,268,44,'BRACE'],['touchSwap',46,272,44,'SWAP'],['touchGrenade',160,210,44,'GRENADE']]:[['touchFire',62,88,70,'FIRE'],['touchAim',143,66,48,'AIM'],['touchMelee',143,126,50,'KNIFE'],['touchThrow',62,167,48,'THROW'],['touchReload',115,218,44,'LOAD'],['touchJump',198,66,44,'JUMP'],['touchDuck',198,126,44,'DUCK'],['touchPack',198,186,44,'PACK'],['touchBrace',198,240,44,'BRACE'],['touchSwap',62,238,44,'SWAP'],['touchGrenade',198,294,44,'GRENADE']];for(const[id,right,bottom,size,label]of spec)actions[id]={x:w-right-size/2,y:h-bottom-size/2,w:size,h:size,label};}
 
- return{loadout,throwing,actions,pause:{x:w-60,y:10,w:44,h:44}};
+ return{loadout,throwing,actions,pause:{x:touch?w-60:w-(w<700?165:210),y:10,w:44,h:44}};
 }
 const appliedLayouts=new WeakMap();
 export function applyHUDControlLayout(doc,s){const key=[s.width,s.height,s.touch].join(':'),prior=appliedLayouts.get(doc);if(prior?.key===key)return prior.layout;const layout=hudControlLayout(s),set=(id,r)=>{const e=doc.getElementById(id);if(!e)return;Object.assign(e.style,{position:'absolute',left:r.x+'px',top:r.y+'px',right:'auto',bottom:'auto',width:r.w+'px',height:r.h+'px',transform:'none',minHeight:'0'});};set('pauseButton',layout.pause);if(s.touch){const parent=doc.getElementById('touchActions');if(parent)Object.assign(parent.style,{left:'0',top:'0',right:'auto',bottom:'auto',width:'100%',height:'100%',display:'block',pointerEvents:'none'});for(const[id,r]of Object.entries(layout.actions))set(id,r);}else{set('equipmentSlots',layout.loadout);set('throwControl',layout.throwing);}appliedLayouts.set(doc,{key,layout});return layout;}

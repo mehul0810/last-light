@@ -1,0 +1,7 @@
+# Reference interface candidate 0.16.3
+
+These screenshots were captured from the packaged `/play/` build in local headless Chromium with software WebGL, low quality and reduced motion. Desktop is 1200 × 675 and portrait is 390 × 844 at device scale 1. A browser-only hook selected the active-wave HUD state for the desktop capture; the game package contains no hook. The portrait screenshot was captured during the ordinary countdown.
+
+Real browser interactions started Story, opened pause, entered Settings, returned to pause and resumed without page errors. Separate 640 × 400 landscape and 390 × 844 touch-portrait checks confirmed the Resume button was visible, within the viewport and returned the game to playing. Earlier mobile review found overlap between the objective and wave text; the shortened small-screen objective was captured again in `portrait-hud.png`.
+
+The user references were visually available in the conversation, but their Mac paths were not available to this cloud executor and the prior supported Library transfers failed. As a result, a same-input side-by-side pixel comparison could not be formed. These screenshots support an assessment of the implementation, not a claim of exact reference parity. The game stays first-person; the approved character and environment artwork remains materially more detailed than the gameplay. Normal device performance, full human-speed play and speaker audio remain unverified.

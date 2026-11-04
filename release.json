@@ -1,9 +1,9 @@
 {
-  "version": "0.16.2-candidate.1",
+  "version": "0.16.3-candidate.1",
   "scoringSeason": "blackwater-campaign-v2",
   "siteProject": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
-  "sourceBase": "9f9f07265b046365fbc897ebf8ef6c77fb83df92",
-  "verification": "Automated 60-wave traversal uses injected damage; local browser testing covers real input, a relocated pickup, tactical map and digital audio after user gestures. Reference parity, human-speed balance, device FPS, speaker and mobile audio remain unverified.",
+  "sourceBase": "991b5b40c5f06704e0b87554d421779c04c9d1cc",
+  "verification": "Reference-inspired HUD and pause interface checked in a local software-rendered browser; full-size reference pixels could be viewed in the user message but were not available as local files for a pixel comparison. Normal-speed gameplay, real-device performance, speaker audio and character fidelity remain unverified.",
   "mode": "story-and-classic-survival",
   "chapters": 12,
   "wavesPerChapter": 5,
@@ -32,5 +32,6 @@
   "houndWaves": [
     3,
     4
-  ]
+  ],
+  "interface": "First-person HUD and pause case adapted from user-provided references; art and character fidelity remain unfinished."
 }

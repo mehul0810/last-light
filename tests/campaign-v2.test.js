@@ -107,6 +107,6 @@ test('checkpoint round-trip preserves a usable survivor loadout',async()=>{
 });
 
 test('HUD can draw twelve compact chapter marks without affecting the legacy default',async()=>{
- const {CombatHUD}=await import('../combat-hud.js');function marks(totalChapters){let start;const lines=[],context=new Proxy({moveTo:(x,y)=>{start={x,y};},lineTo:(x,y)=>{if(start?.y===38&&y===38)lines.push([start.x,x]);}},{get:(o,k)=>o[k]||(()=>{}),set:()=>true});const canvas={width:0,height:0,getContext:()=>context};new CombatHUD(canvas).draw({width:900,height:600,ratio:1,touch:false,health:100,maxHealth:100,stamina:100,stance:'WALK',pack:0,weapon:'PISTOL',ammo:'6',ammoValue:6,reserve:24,capacity:6,action:'READY',chapter:1,chapterTitle:'Mercer Lab',totalChapters,wave:1,phase:'active',kills:0,alive:1,inbound:9});return lines;}
+ const {CombatHUD}=await import('../combat-hud.js');function marks(totalChapters){let start;const lines=[],context=new Proxy({moveTo:(x,y)=>{start={x,y};},lineTo:(x,y)=>{if(start?.y===88&&y===88)lines.push([start.x,x]);}},{get:(o,k)=>o[k]||(()=>{}),set:()=>true});const canvas={width:0,height:0,getContext:()=>context};new CombatHUD(canvas).draw({width:900,height:600,ratio:1,touch:false,health:100,maxHealth:100,stamina:100,stance:'WALK',pack:0,weapon:'PISTOL',ammo:'6',ammoValue:6,reserve:24,capacity:6,action:'READY',chapter:1,chapterTitle:'Mercer Lab',totalChapters,wave:1,phase:'active',kills:0,alive:1,inbound:9});return lines;}
  assert.equal(marks(undefined).length,3);assert.equal(marks(12).length,12);
 });

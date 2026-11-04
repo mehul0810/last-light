@@ -1,19 +1,13 @@
-# Opening design QA — browser gate blocked
+# Reference UI review
 
-Source truth: `/Users/mehulgohil/Documents/Codex/2026-10-15/task-3/last-light/output/reference/menu-approved/last-light-opening-scene.png` (1672×941). Viewed actual pixels; SHA-256 is recorded in assets/menu/PROVENANCE.md.
-
-Implementation browser screenshot: unavailable. Existing explicit user pause prohibits automated browser/desktop QA. No browser was opened, clicked or substituted, and no Brave was used.
-
-Permitted evidence: production `paintOpening` Canvas studies at 1672×941, 1280×720, 390×844, 320×568, 320×480, 844×390 and 640×360; separate keyboard-focus and failure/retry states. `output/qa/opening-study/comparison.png` combines the approved source and actual offline production Canvas at equal 1672×941 density 1. It is explicitly labeled as offline, not a browser screenshot. No browser normalization/compositing evidence exists.
-
-Offline observations: stacked distressed serif wordmark, blue-grey city/river/crossing and warm fire accents follow the approved composition; controls are live labels/native buttons over separate unlettered plates. Status/correct candidate version are deliberate additions. Secondary menu icons and the mock volume slider are omitted; sound retains the existing persistent on/off behavior. The foreground figure is a separate non-graphic original sprite rather than the mock's more damaged figure. Short landscape uses two secondary columns; portrait uses a narrower single column. Bounds, 44px targets, error CTA separation and resize state are checked by code tests. Button fitting and short-screen status placement were adjusted before final offline renders.
-
-Required surfaces: title/assets were visually inspected; layout/color/copy were inspected in offline studies. Browser typography/fallback/antialiasing, actual DOM/Canvas alignment, contrast over animation, pointer/keyboard focus, physical touch and GPU frame pacing remain unverified. Native interaction tests use adapters and cannot establish those results. No console/browser primary-interaction check was performed.
-
-The [design-qa skill](skill://Plugin_fa77aec24fc08191bc6e57f377126d76/design-qa/SKILL.md) says: “If browser-rendered evidence is missing, `final result` is `blocked`.” The user's explicit hold takes precedence over its browser-capture steps. Independent implementation/testing is complete within the authorized scope; visual sign-off is not claimed.
+- Source visual truth: the HUD and pause images shown in the user message. The named Mac paths are not accessible in this cloud executor; the supported Library transfers previously failed. No local source pixels are available for a combined side-by-side input.
+- Implementation: `design/verification/2026-11-04-reference-interface/desktop-hud.png` and `desktop-pause.png`; 1200 × 675 CSS and image pixels at device scale 1. The supplied HUD and pause images are 1672 × 941, approximately the same 16:9 aspect ratio. The HUD capture uses a test-only active-wave selection; the pause capture uses the real pause action.
+- Responsive evidence: `portrait-hud.png` and `portrait-pause.png` at 390 × 844, plus a 640 × 400 interaction check. Resume, Settings and return to gameplay worked; no page errors were observed.
+- Comparison history: the initial portrait capture placed objective and wave text too close; the objective was shortened and the final capture no longer overlaps. The pause panel now uses a generated metal plate, legible live mission copy and a decorative field photograph. No combined reference/implementation image could be created.
+- Typography and layout: the local capture uses condensed Bebas for headings and game controls and Barlow for supporting text. The reference uses distressed bold typography and a larger pause panel with three principal actions. Five actions remain to preserve the current game functionality.
+- Colors and imagery: the local HUD uses red health, pale stamina and amber accents. The reference's finished photographic game environment and six-character lineup are not present in the 3D game. The generated metal and photograph are new derivative UI art, not the source reference images.
+- Copy and behavior: mission text and counts reflect the real campaign rather than the illustrative evacuation objective in the reference. The first-person camera and current checkpoint/weapon controls were intentionally preserved.
+- Findings: [P1] The approved realistic environment and enemy lineup remain unmet in gameplay. [P2] Exact HUD and pause spacing, fonts and imagery cannot be judged against the original reference pixels in one comparison input. [P3] The reference's distressed type and map collage remain less detailed than the implementation's readable text and archive photograph.
+- Blocker: the source image files could not be materialized here, so required same-input visual comparison is unavailable. Real-device FPS, full human-speed campaign play and audible speaker output were not verified.
 
 final result: blocked
-
-Chapter/encounter extension: approved chapter pixels were viewed (paths/hashes in CHAPTER-ENVIRONMENTS.md). Production tactical maps and CPU skin/armor poses were inspected. The original oversized box vest was replaced by smaller beveled, textured plates/straps before final inspection. Actual 3D environments, lighting, multi-Warden HUD composition and audible hound warning have no browser-rendered evidence under the continuing hold. This extends the blocked scope without changing the final result.
-
-The final loopback build is HTTP-verified at 0.15.0-candidate.1 and available for the user's own test. No automated browser interaction, console capture or visual screenshot was performed. Accessible HTTP/build/source evidence does not change the browser visual QA result.
