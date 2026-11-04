@@ -36,3 +36,6 @@
 @media(max-width:700px){#notice{left:auto;right:12px;top:51%;width:min(200px,42vw);max-width:none;padding:8px 10px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){#notice{transition:none;transform:none}}
 @media(max-width:700px) and (orientation:portrait){#notice{left:12px;right:auto;top:28%;width:min(160px,35vw)}}
+
+/* Compact desktop belt; its native hit areas match the drawn controls. */
+.canvas-hud:not(.touch) #equipmentSlots{gap:8px}.canvas-hud:not(.touch) #equipmentSlots button{width:48px;min-width:48px;height:34px;min-height:0;padding:0}.canvas-hud:not(.touch) #throwAction{height:30px;min-height:0}

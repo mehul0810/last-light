@@ -226,14 +226,19 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   // Mercer Lab's street-facing research wing is pale institutional cladding,
   // distinct from the older brick workshops. The existing shell supplies collision.
   const labCladding=new THREE.MeshStandardMaterial({color:0xa4aaa6,roughness:.83,metalness:.08}),labGlass=new THREE.MeshStandardMaterial({color:0x384f57,roughness:.37,metalness:.3}),labLitGlass=new THREE.MeshStandardMaterial({color:0x897955,emissive:0x8a6738,emissiveIntensity:.35,roughness:.65});
-  block(7.88,4.5,-44,.16,9,11.85,labCladding);
+  // Split the cladding around the sealed entry so the darker door sits back
+  // behind the wall plane; the original building shell remains the collider.
+  block(7.88,1.4,-47.51,.16,2.8,4.83,labCladding);block(7.88,1.4,-40.49,.16,2.8,4.83,labCladding);block(7.88,5.9,-44,.16,6.2,11.85,labCladding);
   for(const z of [-48.5,-45.5,-42.5,-39.5])for(const y of [1.7,4.7,7.7]){block(7.77,y,z,.05,1.35,2.2,((Math.round((z+48.5)/3)+2*Math.round((y-1.7)/3))%4===0)?labLitGlass:labGlass);block(7.72,y-.52,z,.04,.09,2.25,steel);block(7.70,y,z,.04,1.35,.045,steel);block(7.70,y+.15,z,.04,.045,2.2,steel);}
   for(const z of [-49.8,-46.9,-44,-41.1,-38.2])block(7.72,4.5,z,.05,9,.08,steel);
   // The lab is sealed, not an interactable door; trim makes the closed entry legible.
   const warningPaint=new THREE.MeshStandardMaterial({color:0xb89e4b,roughness:.88});
-  block(7.62,1.38,-44,.16,2.76,2.12,steel);block(7.51,1.4,-44,.06,2.55,.08,labCladding);
-  for(const z of [-45.1,-42.9])block(7.52,1.4,z,.08,2.8,.11,warningPaint);
-  block(7.52,2.8,-44,.08,.12,2.3,warningPaint);
+  block(7.95,1.38,-44,.08,2.76,2.12,steel);block(7.89,1.4,-44,.04,2.55,.07,labCladding);
+  for(const z of [-45.1,-42.9]){block(7.71,1.4,z,.46,2.8,.11,steel);block(7.47,1.4,z,.06,2.8,.11,warningPaint);}
+  block(7.71,2.8,-44,.46,.12,2.3,warningPaint);
+  block(7.05,3.02,-44,1.7,.16,3.2,roofMat);for(const z of [-45.45,-42.55]){block(6.24,1.5,z,.09,3,.09,steel);block(6.65,2.82,z,.9,.08,.08,steel);}
+  const grime=new THREE.MeshStandardMaterial({color:0x4b554f,roughness:1,transparent:true,opacity:.28,depthWrite:false});
+  for(let i=0;i<26;i++){const z=-49.4+(i*2.17%10.8),y=1.0+(i*1.37%7.4);if(z>-45.25&&z<-42.75&&y<3.1)continue;block(7.65,y,z,.025,.25+(i%5)*.21,.035+(i%3)*.03,grime);}
   sign('MERCER LAB','RESEARCH WING / CONTAINMENT',7.68,3.42,-44,-H,6,.95,'#4a5456','#e6dfc9');
   sign('BIOHAZARD','CONTAINMENT LEVEL 4',7.68,4.25,-48.1,-H,2.1,.9,'#b49a4d','#1e2926');
   sign('NORTHSIDE CLINIC','URGENT CARE  •  ENTRANCE',-7.74,3.42,-1,H,5.6,.95,'#d4d7c8','#254d44');
@@ -251,8 +256,8 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   const hazardCanvas=document.createElement('canvas');hazardCanvas.width=256;hazardCanvas.height=512;const hazardCtx=hazardCanvas.getContext('2d');hazardCtx.fillStyle='#b49a4d';hazardCtx.fillRect(0,0,256,512);hazardCtx.strokeStyle='#504b35';hazardCtx.lineWidth=8;hazardCtx.strokeRect(5,5,246,502);hazardCtx.fillStyle='#222b28';hazardCtx.textAlign='center';hazardCtx.font='bold 190px sans-serif';hazardCtx.fillText('☣',128,285);hazardCtx.font='bold 25px sans-serif';hazardCtx.fillText('CONTAINMENT',128,385,220);const hazardTex=new THREE.CanvasTexture(hazardCanvas);hazardTex.colorSpace=THREE.SRGBColorSpace;const hazardBanner=new THREE.Mesh(new THREE.PlaneGeometry(1.3,2.6),new THREE.MeshStandardMaterial({map:hazardTex,roughness:.94,side:THREE.DoubleSide}));hazardBanner.position.set(7.66,2.15,-39.45);hazardBanner.rotation.y=-H;root.add(hazardBanner);
   for(const z of [-48,-41]){block(7.57,4.9,z,.18,.14,.75,warm);block(7.48,4.68,z,.12,.25,.14,steel);}
 
-  const puddleGeometry=new THREE.CircleGeometry(1,18),puddleMaterial=new THREE.MeshStandardMaterial({color:0x819298,roughness:.19,metalness:.25,transparent:true,opacity:.34,depthWrite:false}),puddleMesh=new THREE.InstancedMesh(puddleGeometry,puddleMaterial,12),puddleRotation=new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI/2,0,0));
-  for(let i=0;i<12;i++){const x=(i%2?-1:1)*(1.3+(i%4)),z=-30+i*4.8;puddleMesh.setMatrixAt(i,new THREE.Matrix4().compose(new THREE.Vector3(x,.018,z),puddleRotation,new THREE.Vector3(.55+(i%3)*.2,1+(i%4)*.24,1)));}puddleMesh.instanceMatrix.needsUpdate=true;puddleMesh.receiveShadow=true;root.add(puddleMesh);
+  const puddleGeometry=new THREE.CircleGeometry(1,20),puddlePos=puddleGeometry.attributes.position;for(let i=1;i<puddlePos.count;i++){const k=1+.17*Math.sin(i*2.1)+.09*Math.cos(i*3.3);puddlePos.setXY(i,puddlePos.getX(i)*k,puddlePos.getY(i)*k);}const puddleMaterial=new THREE.MeshStandardMaterial({color:0x819298,roughness:.19,metalness:.25,transparent:true,opacity:.28,depthWrite:false}),puddleMesh=new THREE.InstancedMesh(puddleGeometry,puddleMaterial,6),puddleRotation=new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI/2,0,0));
+  for(const [i,[x,z,sx,sy]] of [[-4.4,-27,.5,1.1],[4.5,-18,.65,.8],[-4.7,-7,.5,1.4],[4.3,4,.65,1],[-4.5,14,.5,.8],[4.5,22,.6,1.2]].entries())puddleMesh.setMatrixAt(i,new THREE.Matrix4().compose(new THREE.Vector3(x,.018,z),puddleRotation,new THREE.Vector3(sx,sy,1)));puddleMesh.instanceMatrix.needsUpdate=true;puddleMesh.receiveShadow=true;root.add(puddleMesh);
 
   // Fire escapes are assembled as actual platforms and rails against the apartment facade.
   for(const z of [-24,-15]) for(const y of [3.9,6.9]) {

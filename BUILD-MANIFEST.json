@@ -14,8 +14,8 @@
     },
     {
       "path": "ASSET_CREDITS.md",
-      "bytes": 11235,
-      "sha256": "8b72f6ddae8ebbc04d96be02173825e16609b7db5bfe7528b191aceb9f265e46"
+      "bytes": 11556,
+      "sha256": "a5a41ccb8c4a017733ac116672a37a09ebc94b628f7d478afa9a1806095d632c"
     },
     {
       "path": "CAMPAIGN.md",
@@ -54,8 +54,8 @@
     },
     {
       "path": "LIVE-FEEDBACK.md",
-      "bytes": 11647,
-      "sha256": "5460af870c57aa92ecbe271e087051d11bc7e8e0d2547351408d47e276831b51"
+      "bytes": 12962,
+      "sha256": "4be7e3aad7956ae2a4c5b7abf20c8a8ff79dff9e7df9cd0b4c94c117138c82a5"
     },
     {
       "path": "OPENING-MENU.md",
@@ -1269,8 +1269,8 @@
     },
     {
       "path": "chapter-maps.js",
-      "bytes": 19091,
-      "sha256": "21821bb67b69eb66e4b301b5a6901fa91edb9ae92ec4c79852e1cc201c1f1be3"
+      "bytes": 23600,
+      "sha256": "5d13970d9a1d762c46310a70eb91beb593e00d4fbc3eb1106ae5ddeb1b839b93"
     },
     {
       "path": "chapter.js",
@@ -1294,8 +1294,8 @@
     },
     {
       "path": "combat-hud.js",
-      "bytes": 9067,
-      "sha256": "7701fda80642630c3017f25566d6d62037e4c8786096555bf5c5da906b71746e"
+      "bytes": 9059,
+      "sha256": "b99851ab40385076044e52c02f413458a721055d9a05afa0ac2d4f44eb7b209c"
     },
     {
       "path": "db/index.ts",
@@ -1386,6 +1386,51 @@
       "path": "design/verification/2026-11-04-map-pass/lab.webp",
       "bytes": 20016,
       "sha256": "48d3c97a15070171503ec0eff8e852b3a1474b203a1c6ffe4fec5e96909b889a"
+    },
+    {
+      "path": "design/verification/2026-11-04-review/README.md",
+      "bytes": 1450,
+      "sha256": "4bc1655fcae6fdeec945d42e3ff6e9a4577f373eeef6107b439e6814d6a66db4"
+    },
+    {
+      "path": "design/verification/2026-11-04-review/after-clean-1.webp",
+      "bytes": 25360,
+      "sha256": "1483f0fec90a0f7bcc178e97bbd8016b1755429842f71d2c060a882440a39a59"
+    },
+    {
+      "path": "design/verification/2026-11-04-review/after-clean-2.webp",
+      "bytes": 17150,
+      "sha256": "200b8258bad5d1346c1b861a40fc2864b1a9d4df0279436a541e6925c1987003"
+    },
+    {
+      "path": "design/verification/2026-11-04-review/after-clean-3.webp",
+      "bytes": 17782,
+      "sha256": "464b624f1796dbd2c1d2dc716d55a026707fc410792bb7b430e76b40366b68ed"
+    },
+    {
+      "path": "design/verification/2026-11-04-review/after-hud-1.webp",
+      "bytes": 36646,
+      "sha256": "7447d9dc722157da81dd56206674c8c84ba108e6e045f195cdebec44273bf55f"
+    },
+    {
+      "path": "design/verification/2026-11-04-review/before-hud-1.webp",
+      "bytes": 36426,
+      "sha256": "4ee6489d8f474038cd6a73f6f1c8e90125a7e05712f951e7dd6fab8f31d0f3d2"
+    },
+    {
+      "path": "design/verification/2026-11-04-review/lab.webp",
+      "bytes": 20108,
+      "sha256": "80b7e52b1ec75f8ad63cce3f63d9e4eb52dec77e050490f145e7e1597463be8e"
+    },
+    {
+      "path": "design/verification/2026-11-04-review/river-overlook.webp",
+      "bytes": 16824,
+      "sha256": "e5a48b4115cfea1c8f2acf4343f8b3a4dcef9d3f97d5dc54a51499853d2ea0b5"
+    },
+    {
+      "path": "design/verification/2026-11-04-review/service-bay.webp",
+      "bytes": 26044,
+      "sha256": "b6bc47ddecac633f4d2c0e540c1876a7b626ed355a8627cd3ee1972feaff2ba1"
     },
     {
       "path": "design/verification/2026-11-04-visual/README.md",
@@ -1479,8 +1524,8 @@
     },
     {
       "path": "environment.js",
-      "bytes": 34994,
-      "sha256": "10a5f9c96954abd4629751bd07478d3741b5ff722e9977db8508f2059b38c361"
+      "bytes": 35970,
+      "sha256": "fc4d9276e157b0288c7cda484c2e49652316421ca76c3390b36a050762b35f77"
     },
     {
       "path": "game.js",
@@ -1679,8 +1724,8 @@
     },
     {
       "path": "style.css",
-      "bytes": 26463,
-      "sha256": "21d43723835b2eeeb9857e75bfac44dc4f374dc2932e3c4ff3955cd3c6417f02"
+      "bytes": 26758,
+      "sha256": "857db79804970f5e9d85559a9d4aafeb72f9f5218e6b9418d3c1bfb87bf2e04a"
     },
     {
       "path": "survival-features.js",
@@ -1714,8 +1759,8 @@
     },
     {
       "path": "tests/chapter-world.test.js",
-      "bytes": 10666,
-      "sha256": "57c65cccfc8160c6d3ff5763ff72a6cb4903b5a09bc82e9d8c212a44fd863e83"
+      "bytes": 11351,
+      "sha256": "d7a606b10e6912523f1aba3e55532528ca04b667e4e5fecad22f82a782b80e01"
     },
     {
       "path": "tests/cinematic.test.js",
@@ -1739,8 +1784,8 @@
     },
     {
       "path": "tests/online-panel.test.js",
-      "bytes": 5084,
-      "sha256": "e9b46e74345485f67f25e70a1f459feac5494b3e0bea6e453eee1a8f1393e75e"
+      "bytes": 5534,
+      "sha256": "9019f5a2e8c84ebeb53a25b0209e6387b4dd3bee2a332be13aea6ae1fd056add"
     },
     {
       "path": "tests/opening-menu.test.js",

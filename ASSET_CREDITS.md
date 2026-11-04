@@ -108,3 +108,5 @@ The Hound geometry, procedural fur and infected markings, and the humanoid garme
 2026-11-04 Hound hide: original built-in-generated infected-fur albedo texture; source image, runtime encoding hashes and prompt are documented in assets/zombies/hound/PROVENANCE.md. The geometry and rig remain project-authored. The generated texture is not the user-approved lineup reference.
 
 Map and audio follow-through: the dawn sky gradient, distant valley silhouettes, factory shutter markings, wet-surface patches, smoke and lab banner are original procedural project assets. They reuse the existing credited facade and surface assets; no generated concept image is used as a world backdrop and no new third-party asset was added.
+
+HUD and environment review pass: the workshop backdrop atlas, window stains, irregular puddle geometry, sun glow, procedural water and tree silhouettes are original project-authored graphics. The workshop backdrop is on a sealed building shell; no reference image or third-party artwork is used as a game-world texture.
