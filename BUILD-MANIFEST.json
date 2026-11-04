@@ -34,8 +34,8 @@
     },
     {
       "path": "CLOUD-HANDOFF.md",
-      "bytes": 7107,
-      "sha256": "3dcf8e08a627aa23909282e5aae9d63de2fce1619e4b68ac6754efd149ec6adb"
+      "bytes": 7193,
+      "sha256": "e786c3546e32046b4ed346d78e2ad44325fbd5149d0770d3d2fe5d83c11c4e13"
     },
     {
       "path": "DEPENDENCY-REVIEW.md",
@@ -54,13 +54,18 @@
     },
     {
       "path": "LIVE-FEEDBACK.md",
-      "bytes": 12962,
-      "sha256": "4be7e3aad7956ae2a4c5b7abf20c8a8ff79dff9e7df9cd0b4c94c117138c82a5"
+      "bytes": 14001,
+      "sha256": "da3e06ea871dc3d2bc4b1b5706f4dbab73d67017ac0ffa3ebed8b7903f3bbc30"
     },
     {
       "path": "OPENING-MENU.md",
       "bytes": 3422,
       "sha256": "f082a681cb125cc77a56094b40a27f9706bd50bcfff28ba7eb35532a49de12c1"
+    },
+    {
+      "path": "PRIVATE-TEST-ASSESSMENT.md",
+      "bytes": 3600,
+      "sha256": "78f3471f0f8afb717fb3bdad76f8f5eb0b40a6c9b92eb5d4e2ec8d627d143091"
     },
     {
       "path": "PROVENANCE.md",
@@ -1389,8 +1394,8 @@
     },
     {
       "path": "design/verification/2026-11-04-review/README.md",
-      "bytes": 1450,
-      "sha256": "4bc1655fcae6fdeec945d42e3ff6e9a4577f373eeef6107b439e6814d6a66db4"
+      "bytes": 1634,
+      "sha256": "34474d2471f3b7a5458d0a579ef3dd7c1446974766702acd8f62a4e3c1f35ca2"
     },
     {
       "path": "design/verification/2026-11-04-review/after-clean-1.webp",
@@ -1529,13 +1534,13 @@
     },
     {
       "path": "game.js",
-      "bytes": 97065,
-      "sha256": "2f05bb4eba6a7900d343a2e3f12adab319ef588dd27b7c102b1d0c98482d4df4"
+      "bytes": 98076,
+      "sha256": "02dcf895eccf92f795311f655c00d858781c7ae5228290574857326c96face9b"
     },
     {
       "path": "index.html",
-      "bytes": 7137,
-      "sha256": "00c0e5fc471ff7380defe0e7a8e4ba19c5d2d112e865d230b537c3923fdadeb6"
+      "bytes": 7149,
+      "sha256": "39a204a7b64210f70f9f6697e0a75283f33cfea88b09c56edafd32bad130f667"
     },
     {
       "path": "inventory.js",
@@ -1734,13 +1739,13 @@
     },
     {
       "path": "survival-sim.js",
-      "bytes": 9189,
-      "sha256": "62f24b438cc17c85ced1dced8a3e8844cdd8e25013b0401da07294bccc809a08"
+      "bytes": 9215,
+      "sha256": "43444b0f6b4076cb0f0fce121bddc9822497db74230296590bbc74c52d8c9f5c"
     },
     {
       "path": "tests/audio-runtime.test.js",
-      "bytes": 1970,
-      "sha256": "1ea627b51ef2577fb41930a9fb35375cb43096fcf261ae78f70e26887b1c6422"
+      "bytes": 2752,
+      "sha256": "fcb40ebfd688daa4c6e795f0489a4d58b4547175dabc6a6e276ebad711666839"
     },
     {
       "path": "tests/boss-runtime.test.js",
@@ -1779,8 +1784,8 @@
     },
     {
       "path": "tests/lineup-runtime.test.js",
-      "bytes": 3037,
-      "sha256": "194c0bf04c58c492f72914376d4793294bb1f71cdb49758f4e2979a1433241ec"
+      "bytes": 6405,
+      "sha256": "e30c206eea386b767cc82c70e149db2b5f89902bb294d51a289573c0d121ec49"
     },
     {
       "path": "tests/online-panel.test.js",
@@ -1814,8 +1819,8 @@
     },
     {
       "path": "tests/runtime.test.js",
-      "bytes": 7439,
-      "sha256": "09c1d904cc1203b19717682a41ade3083ade121bf037799146f15b65f70f952c"
+      "bytes": 9086,
+      "sha256": "490ce18f76ca27f693904462c67081bb2401e0712b5d5d397fbdfd94aa9c3303"
     },
     {
       "path": "tests/scoring.test.js",
@@ -1989,8 +1994,8 @@
     },
     {
       "path": "zombie-presentation.js",
-      "bytes": 23292,
-      "sha256": "8536751b17bfc96a41ee718a910d4d6875400177aad50aa05f748516f61bed81"
+      "bytes": 23261,
+      "sha256": "cdcc8559af69aefa0be8a851856f78c57b9243f986458bd40660ed5a5dad2625"
     }
   ]
 }

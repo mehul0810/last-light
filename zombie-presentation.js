@@ -68,7 +68,7 @@ function poseStalker(e){
  if(!e.stalkerPose){const limb=(upper,lower,end,x,z,phase)=>({joints:[e.visual.getObjectByName(lower),e.visual.getObjectByName(upper)],end:e.visual.getObjectByName(end),x,z,phase});e.stalkerPose={limbs:[limb('upper_armL','forearmL','handL',.35,1.05,1),limb('upper_armR','forearmR','handR',-.35,1.05,-1),limb('thighL','shinL','footL',.25,.05,-1),limb('thighR','shinR','footR',-.25,.05,1)],p:new V(),v:new V(),w:new V(),target:new V(),axis:new V(0,1,0),parent:new Q(),rot:new Q(),inverse:new Q()};}
  const s=e.stalkerPose,stride=e.motionSpeed>.08?Math.sin(e.travelled*5)*.12:0;
  for(const limb of s.limbs){if(!limb.end||limb.joints.some(b=>!b))continue;s.target.set(limb.x,.08,limb.z+stride*limb.phase).applyAxisAngle(s.axis,e.root.rotation.y).add(e.root.position);
-  for(let pass=0;pass<2;pass++)for(const bone of limb.joints){e.root.updateMatrixWorld(true);bone.getWorldPosition(s.p);limb.end.getWorldPosition(s.v);s.v.sub(s.p).normalize();s.w.copy(s.target).sub(s.p).normalize();s.rot.setFromUnitVectors(s.v,s.w);bone.parent.getWorldQuaternion(s.parent);bone.quaternion.premultiply(s.inverse.copy(s.parent).invert().multiply(s.rot).multiply(s.parent));}
+  for(let pass=0;pass<2;pass++)for(const bone of limb.joints){bone.getWorldPosition(s.p);limb.end.getWorldPosition(s.v);s.v.sub(s.p).normalize();s.w.copy(s.target).sub(s.p).normalize();s.rot.setFromUnitVectors(s.v,s.w);bone.parent.getWorldQuaternion(s.parent);bone.quaternion.premultiply(s.inverse.copy(s.parent).invert().multiply(s.rot).multiply(s.parent));}
  }
 }
 export function animateZombiePresentation(e,dt){

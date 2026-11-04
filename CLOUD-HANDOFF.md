@@ -22,7 +22,7 @@ The user now requests that future changes be tested and refined on the assistant
 
 Keep three chapters with five waves each, automatic three-second inter-wave countdowns and an explicit prompt before each next chapter. Wave five has 1/2/3 staggered Wardens; hounds occur in waves three/four at 2/4, 4/6 and 6/8 by chapter. Other shamblers/runners/armored variants fill 410 total enemies. Preserve the permanent knife, weapon/ammunition-only inventory and twelve-unit backpack. Human NPCs, food and cure objectives were deliberately retired by later user feedback; do not restore earlier requirements accidentally.
 
-Retain the layered opening, existing HUD/controls/settings, local device records and existing owner-private board. V quick-slashes, 3 equips the knife, G throws and E recovers blades. WASD moves, Shift runs, X ducks, Space jumps, R reloads, M opens the map, 1/2 select primary/secondary and 4 accesses the stored shotgun. Art remains modest-poly 3D with original cinematic 2D menu layers; no movie-art or photorealism claim.
+Retain the layered opening, existing HUD/controls/settings, local device records and existing owner-private board. V quick-slashes, 3 equips the knife, G throws and E recovers blades. U toggles the desktop HUD cursor while playing; U or a scene click resumes mouse aim. WASD moves, Shift runs, X ducks, Space jumps, R reloads, M opens the map, 1/2 select primary/secondary and 4 accesses the stored shotgun. Art remains modest-poly 3D with original cinematic 2D menu layers; no movie-art or photorealism claim.
 
 ## Verification and bootstrapping
 

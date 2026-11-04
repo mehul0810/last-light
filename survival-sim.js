@@ -59,7 +59,7 @@ export function chooseVictim(world,origin,people,player,forward){
     best=target;score=d;
   }return best;
 }
-export function biteInReach(world,attacker,target,range=1.55){return distance(attacker,target)<range&&Math.abs((attacker.y||0)-(target.y||0))<1.0&&world.visible({x:attacker.x,y:(attacker.y||0)+1.05,z:attacker.z},{x:target.x,y:(target.y||0)+.9,z:target.z});}
+export function biteInReach(world,attacker,target,range=1.55,attackHeight=1.05){return distance(attacker,target)<range&&Math.abs((attacker.y||0)-(target.y||0))<1.0&&world.visible({x:attacker.x,y:(attacker.y||0)+attackHeight,z:attacker.z},{x:target.x,y:(target.y||0)+.9,z:target.z});}
 
 // Civilians commit to an escape route, look back, enter a room and crouch behind cover.
 // Decisions run at 4 Hz; movement and pose remain smooth at the simulation rate.
