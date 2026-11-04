@@ -29,8 +29,13 @@
     },
     {
       "path": "CHAPTER-ENVIRONMENTS.md",
-      "bytes": 8407,
-      "sha256": "7dab34bb06de3261c0b390ef15b99c56aa63e5b2c3693f42e67279d410119db0"
+      "bytes": 8833,
+      "sha256": "3ffbd6f591fe8ba027edfa7a33e9b879a2d3262417807fd72a4876c4abeba49c"
+    },
+    {
+      "path": "CLOUD-HANDOFF.md",
+      "bytes": 5932,
+      "sha256": "3dd47f16d7b5dd7b6ec8d98a1cd7a8df4cf2c4ea83cd8269704971d2eebedaa7"
     },
     {
       "path": "DEPENDENCY-REVIEW.md",
@@ -64,8 +69,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7663,
-      "sha256": "1990b0c7e6626420f86338cd4c124d692d6b639270e9b3c8453c39495eb35956"
+      "bytes": 7963,
+      "sha256": "cf800a1873980212bd2a1f86ea72ca8761fcc276f26f0a2b727a6a04c6896804"
     },
     {
       "path": "REFERENCE-REVIEW.md",
@@ -204,8 +209,8 @@
     },
     {
       "path": "assets/menu/PROVENANCE.md",
-      "bytes": 2369,
-      "sha256": "a7d31e366b4bb235e9bc70a4e9b951b3bc70b2914e93738f8a55a322fa059235"
+      "bytes": 2718,
+      "sha256": "efa2877580492339bb0415e4b4439b113aa2df1219e49d9e555f570ff0a9ec72"
     },
     {
       "path": "assets/menu/city.webp",
@@ -1281,6 +1286,66 @@
       "path": "db/schema.ts",
       "bytes": 786,
       "sha256": "76494e2d8a2f12906ab5f32320d9cb6c8b990e7c50f3c72277975f9d0048eddc"
+    },
+    {
+      "path": "design/README.md",
+      "bytes": 1981,
+      "sha256": "e8e1c5121731fb0aa802e786cc196535c5439e6c559473ba355b43e656ac600d"
+    },
+    {
+      "path": "design/manifest.json",
+      "bytes": 2557,
+      "sha256": "a381d02b68890b0aea38df4e59e8d631797e7922a1e5593143ac5ef2ad570cdd"
+    },
+    {
+      "path": "design/references/chapter-1-breach.png",
+      "bytes": 2879823,
+      "sha256": "455c0776057585e7ac87bba293f73d2dd77d8121c5f72c1ad49a3f4efd76e1dc"
+    },
+    {
+      "path": "design/references/chapter-2-containment.png",
+      "bytes": 3091115,
+      "sha256": "a7fddaa32d7062d5f8aa76a5acfefa83848f268ce2752636059211a943b06e64"
+    },
+    {
+      "path": "design/references/chapter-3-dawn.png",
+      "bytes": 2885516,
+      "sha256": "c163c031a386aa45d13134e13f65affe2d042783d379f1967f95a167ce84580b"
+    },
+    {
+      "path": "design/references/opening-approved.png",
+      "bytes": 2181776,
+      "sha256": "512f0a7e443f25459442ec21056d712e360704f3fa52ef02964e1eaaf2fa02e1"
+    },
+    {
+      "path": "design/source-art/armored/vest-original.png",
+      "bytes": 3560071,
+      "sha256": "a4bd2e514ba9669bb3098e17673374a53c0e663677bc1c7bc14b899985b3eac0"
+    },
+    {
+      "path": "design/source-art/menu/city.png",
+      "bytes": 2244832,
+      "sha256": "d9d3f3fe61377dd2a9b01aad5f85284b701ec82170a09f90b09d9bdd7d749f7c"
+    },
+    {
+      "path": "design/source-art/menu/infected.png",
+      "bytes": 1622682,
+      "sha256": "2fcec0e29c6f29f7ae3c6a6e40451a20f92d8ccecae7538572bf5b5dd9233dd6"
+    },
+    {
+      "path": "design/source-art/menu/plates.png",
+      "bytes": 2495180,
+      "sha256": "e536c021a6024e069f66af5619884fc1e879f58c93676a0d484c62e115b42d58"
+    },
+    {
+      "path": "design/source-art/menu/title.png",
+      "bytes": 1888050,
+      "sha256": "c3ee20d0f6a85f4ba74cc9f1899589d16d74a9a6136d2b363bd7e5494625bc25"
+    },
+    {
+      "path": "design/verification-handoff.json",
+      "bytes": 909,
+      "sha256": "cb4b6ffa52d57c58a3d4a340cfcd7cb737ac73a2c3b8887b1626105f9e02a105"
     },
     {
       "path": "design-qa.md",

@@ -1,0 +1,24 @@
+{
+  "release": "0.15.1-candidate.1",
+  "gameplayCommit": "3879eb36bda116aa6f733267615addae230c42fc",
+  "verificationScope": "Recorded results from the previous Mac repair pass; not rerun or verified on cloud in this handoff",
+  "automatedTests": {
+    "tests": 134,
+    "pass": 134,
+    "fail": 0
+  },
+  "syntax": "passed",
+  "productionBuild": "passed",
+  "packageVerification": "25 source/build files and original menu/armor plus sampled licensed assets passed",
+  "browserQA": "paused; no recovery claim",
+  "publication": "not deployed; last verified owner-private Site v17 serves 0.15.0-candidate.1",
+  "sourceWriteAccess": "no reusable source-write credential available in the repair pass; creating credentials prohibited",
+  "localArtifactsExcluded": [
+    "node_modules",
+    "build outputs",
+    "ephemeral previews",
+    "runtime databases",
+    "secrets",
+    "raw QA downloads and archives"
+  ]
+}

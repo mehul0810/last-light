@@ -1,0 +1,68 @@
+{
+  "scope": "Private Last Light authoring and approved reference images; not runtime assets or browser evidence",
+  "entries": [
+    {
+      "file": "design/references/opening-approved.png",
+      "bytes": 2181776,
+      "sha256": "512f0a7e443f25459442ec21056d712e360704f3fa52ef02964e1eaaf2fa02e1",
+      "kind": "approved concept",
+      "libraryId": "libfile_6ccdf39e734c819197d4b264cec5fee0"
+    },
+    {
+      "file": "design/references/chapter-1-breach.png",
+      "bytes": 2879823,
+      "sha256": "455c0776057585e7ac87bba293f73d2dd77d8121c5f72c1ad49a3f4efd76e1dc",
+      "kind": "approved concept",
+      "libraryId": "libfile_ba82b6ba08448191bde48f9557a8047a"
+    },
+    {
+      "file": "design/references/chapter-2-containment.png",
+      "bytes": 3091115,
+      "sha256": "a7fddaa32d7062d5f8aa76a5acfefa83848f268ce2752636059211a943b06e64",
+      "kind": "approved concept",
+      "libraryId": "libfile_c1bf10f74b908191a6b93e7e01b6e0c8"
+    },
+    {
+      "file": "design/references/chapter-3-dawn.png",
+      "bytes": 2885516,
+      "sha256": "c163c031a386aa45d13134e13f65affe2d042783d379f1967f95a167ce84580b",
+      "kind": "approved concept",
+      "libraryId": "libfile_4776447570208191b221ec674261911a"
+    },
+    {
+      "file": "design/source-art/menu/city.png",
+      "bytes": 2244832,
+      "sha256": "d9d3f3fe61377dd2a9b01aad5f85284b701ec82170a09f90b09d9bdd7d749f7c",
+      "kind": "original generated source",
+      "runtimeFile": "assets/menu/city.webp"
+    },
+    {
+      "file": "design/source-art/menu/infected.png",
+      "bytes": 1622682,
+      "sha256": "2fcec0e29c6f29f7ae3c6a6e40451a20f92d8ccecae7538572bf5b5dd9233dd6",
+      "kind": "original generated source",
+      "runtimeFile": "assets/menu/infected.webp"
+    },
+    {
+      "file": "design/source-art/menu/title.png",
+      "bytes": 1888050,
+      "sha256": "c3ee20d0f6a85f4ba74cc9f1899589d16d74a9a6136d2b363bd7e5494625bc25",
+      "kind": "original generated source",
+      "runtimeFile": "assets/menu/title.webp"
+    },
+    {
+      "file": "design/source-art/menu/plates.png",
+      "bytes": 2495180,
+      "sha256": "e536c021a6024e069f66af5619884fc1e879f58c93676a0d484c62e115b42d58",
+      "kind": "original generated source",
+      "runtimeFile": "assets/menu/plates.webp"
+    },
+    {
+      "file": "design/source-art/armored/vest-original.png",
+      "bytes": 3560071,
+      "sha256": "a4bd2e514ba9669bb3098e17673374a53c0e663677bc1c7bc14b899985b3eac0",
+      "kind": "original generated source",
+      "runtimeFile": "assets/zombies/armored/vest.webp"
+    }
+  ]
+}
