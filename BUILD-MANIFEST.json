@@ -54,8 +54,8 @@
     },
     {
       "path": "LIVE-FEEDBACK.md",
-      "bytes": 4756,
-      "sha256": "2afcc73e721cc56a9698b6007f62245aa76a6486b5fd3e310db61b3013e77b8d"
+      "bytes": 5389,
+      "sha256": "9befe25e5b49c1fb04638a2bd2f5d1aae404de5faea0e303e08c1fb9f28c7bd6"
     },
     {
       "path": "OPENING-MENU.md",
@@ -1259,8 +1259,8 @@
     },
     {
       "path": "chapter-maps.js",
-      "bytes": 10254,
-      "sha256": "a0a94c3da1cdfa1bcd2e7891a0532c77360addff853e5fc3aa4f7c8738f6e8d5"
+      "bytes": 12075,
+      "sha256": "bc74d889a068698d81ef64a865e59be53d0ed01d8c7b99b9c0291094a81343d4"
     },
     {
       "path": "chapter.js",
@@ -1389,8 +1389,8 @@
     },
     {
       "path": "environment.js",
-      "bytes": 30397,
-      "sha256": "48d0955790c620655eebfc1d6560ca404984da70898571ab8146e62708b252ff"
+      "bytes": 31556,
+      "sha256": "a1b64c6b9fa2dece65e73ae05e2777466262fd5ec40fdfa3824f1d6ea864de3b"
     },
     {
       "path": "game.js",

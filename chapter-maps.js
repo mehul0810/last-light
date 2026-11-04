@@ -1,11 +1,11 @@
 // Separate playable containment and river-gate districts. Geometry and collision
 // are authored together; all positions use the same bounded navigation grid.
 export function createChapterMaps(T,{root,colliders,asphalt,concrete,steel,timber,assets}){
- const cube=new T.BoxGeometry(1,1,1),palette={wall:concrete,steel,timber,roof:new T.MeshStandardMaterial({color:0x303a3d,roughness:.93}),warm:new T.MeshStandardMaterial({color:0xc7a876,emissive:0x9e6c31,emissiveIntensity:.35}),red:new T.MeshStandardMaterial({color:0x74392a,roughness:.9}),mark:new T.MeshStandardMaterial({color:0x9d9b81,roughness:1}),road:asphalt};
+ const cube=new T.BoxGeometry(1,1,1),palette={wall:concrete,steel,timber,roof:new T.MeshStandardMaterial({color:0x303a3d,roughness:.93}),warm:new T.MeshStandardMaterial({color:0xc7a876,emissive:0x9e6c31,emissiveIntensity:.35}),red:new T.MeshStandardMaterial({color:0x74392a,roughness:.9}),mark:new T.MeshStandardMaterial({color:0x9d9b81,roughness:1}),distant:new T.MeshStandardMaterial({color:0x33444a,roughness:1}),road:asphalt};
  const maps=[];
  function make(index){
   const group=new T.Group();group.name=index===1?'Containment / Motor Works map':'Dawn / River Gate map';root.add(group);
-  const buckets=new Map(),prefabs=new Map(),own=[],doors=[],shelters=[];
+  const buckets=new Map(),prefabs=new Map(),own=[],doors=[],shelters=[],fires=[];let time=0;
   function box(x,y,z,w,h,d,mat='wall',solid=false,name='map cover'){
    let b=buckets.get(mat);if(!b){b=[];buckets.set(mat,b);}b.push(new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion(),new T.Vector3(w,h,d)));
    if(solid){const c={minX:x-w/2,maxX:x+w/2,minZ:z-d/2,maxZ:z+d/2,minY:y-h/2,maxY:y+h/2,name,mapIndex:index,disabled:true};colliders.push(c);own.push(c);}
@@ -49,7 +49,12 @@ export function createChapterMaps(T,{root,colliders,asphalt,concrete,steel,timbe
   for(const x of [-8.3,8.3])box(x,.025,-8,1.8,.08,77,'wall');
   for(const x of [-33,33]){wall(x,-9,.45,80,2.4,'district boundary');for(const z of [-42,-10,21]){box(x,2.3,z,1.3,4.6,1.3,'steel');box(x,4.7,z,2,.18,2,'roof');}}
   for(const [x,z] of [[-6,-28],[6,-5],[-6,16]]){box(x,3,z,.12,6,.12,'steel',true,'street lamp');box(x+.5,5.95,z,1,.1,.12,'steel');box(x+1,5.87,z,.35,.1,.3,'warm');}
-  function barrel(x,z){box(x,.42,z,.5,.84,.5,'steel',true,'burn barrel');box(x,1,z,.38,.35,.38,'warm');const light=new T.PointLight(0xffa153,13,10,2);light.position.set(x,1.2,z);group.add(light);}
+  const fireCanvas=document.createElement('canvas');fireCanvas.width=64;fireCanvas.height=128;const fireCtx=fireCanvas.getContext('2d'),gradient=fireCtx.createRadialGradient(32,92,2,32,76,54);gradient.addColorStop(0,'#fff4c6');gradient.addColorStop(.22,'#ffc45b');gradient.addColorStop(.52,'#e7661ab0');gradient.addColorStop(1,'#cf371000');fireCtx.fillStyle=gradient;fireCtx.fillRect(0,0,64,128);const fireTex=new T.CanvasTexture(fireCanvas);fireTex.colorSpace=T.SRGBColorSpace;const fireMaterial=new T.SpriteMaterial({map:fireTex,color:0xffc07b,transparent:true,depthWrite:false,blending:T.AdditiveBlending});
+  function barrel(x,z){box(x,.42,z,.5,.84,.5,'steel',true,'burn barrel');const flame=new T.Sprite(fireMaterial);flame.position.set(x,1.13,z);flame.scale.set(.72,1.35,1);group.add(flame);const light=new T.PointLight(0xffa153,13,10,2);light.position.set(x,1.2,z);group.add(light);fires.push({flame,light,phase:x+z});}
+  function wreck(x,z){
+   box(x,.52,z,1.8,.55,3.8,'steel',true,'wrecked vehicle');box(x,1.05,z-.12,1.55,.65,1.75,'roof');box(x,1.12,z+.78,1.4,.42,.08,'distant');
+   const wheels=new T.CylinderGeometry(.31,.31,.19,12),mat=palette.roof;for(const dx of [-.89,.89])for(const dz of [-1.18,1.18]){const wheel=new T.Mesh(wheels,mat);wheel.rotation.z=Math.PI/2;wheel.position.set(x+dx,.3,z+dz);group.add(wheel);}
+  }
   for(const [x,z] of [[-5.7,-18],[5.7,13]])barrel(x,z);
   for(const [x,z,side] of [[-25,-25,1],[25,-25,-1],[-25,15,1],[25,15,-1]])shelter(x,z,side,(index===1?'Containment shelter ':'Gate shelter ')+(doors.length+1));
   if(index===1){
@@ -62,6 +67,7 @@ export function createChapterMaps(T,{root,colliders,asphalt,concrete,steel,timbe
    building(-13,-4,12,16,9,'west workshop');building(13,0,12,18,6,'motor works');
    building(-13,28,12,6,6,'north workshop');building(13,28,12,6,9,'east factory');
    for(const x of [-7,7])for(const z of [-31,-13,9,22])box(x,.46,z,2.2,.92,.75,'timber',true,'supply barricade');
+   wreck(-4,14);wreck(4,-30);for(let i=0;i<10;i++){const x=-50+i*11,h=8+(i*7%12);box(x,h/2,64+(i%3)*4,8,h,8,'distant');}
    for(const x of [-30,30])for(const z of [-45,-5,25])box(x,2,z,1,4,1,'steel',true,'watch post');
    wall(-18,-49,29,.5,3,'containment fence');wall(18,-49,29,.5,3,'containment fence');
    for(const x of [-3,3])box(x,2,-48.7,.7,4,.7,'steel',true,'compound gate post');
@@ -78,11 +84,13 @@ export function createChapterMaps(T,{root,colliders,asphalt,concrete,steel,timbe
    for(let y=3;y<15;y+=2){box(11,y,22,2.2,.12,.12,'red');box(11,y,22,.12,.12,2.2,'red');}
    box(11,15.2,22,.6,.6,.6,'warm');
    // River and bridge are visible beyond the navigable gate.
+   wreck(-4,-22);wreck(4,-8);for(let i=0;i<12;i++){const x=-58+i*10,h=6+(i*5%14);box(x,h/2,94+(i%3)*5,8,h,8,'distant');}
+   const sun=new T.Mesh(new T.CircleGeometry(3.5,32),new T.MeshBasicMaterial({color:0xffc598,fog:false}));sun.position.set(-12,19,100);sun.rotation.y=Math.PI;group.add(sun);
    box(0,-.7,60,110,.15,60,'steel');for(const x of [-4,4])box(x,.3,43,.4,.6,28,'steel');box(0,-.1,43,8,.5,28,'wall');for(const x of [-4,4]){beam([x,.5,30],[x,4.8,30]);beam([x,.5,56],[x,4.8,56]);beam([x,4.8,30],[x,4.8,56]);for(let z=30;z<55;z+=5){beam([x,.5,z],[x,4.8,z+5],.12);beam([x,4.8,z],[x,.5,z+5],.12);}}
   }
   for(const [mat,matrices] of buckets){const mesh=new T.InstancedMesh(cube,palette[mat],matrices.length);mesh.name=group.name+' / '+mat;matrices.forEach((m,i)=>mesh.setMatrixAt(i,m));mesh.instanceMatrix.needsUpdate=true;mesh.castShadow=mat!=='road';mesh.receiveShadow=true;mesh.computeBoundingSphere();group.add(mesh);}
   for(const b of prefabs.values()){const mesh=new T.InstancedMesh(b.geometry,b.material,b.matrices.length);mesh.name=group.name+' / facade';b.matrices.forEach((m,i)=>mesh.setMatrixAt(i,m));mesh.instanceMatrix.needsUpdate=true;mesh.castShadow=true;mesh.receiveShadow=true;mesh.computeBoundingSphere();group.add(mesh);}
-  group.visible=false;maps.push({group,colliders:own,doors,shelters});
+  group.visible=false;maps.push({group,colliders:own,doors,shelters,update(dt){time+=dt;for(const f of fires){const flicker=.88+Math.sin(time*11+f.phase)*.09+Math.sin(time*17+f.phase)*.03;f.light.intensity=13*flicker;f.flame.scale.y=1.35*flicker;}}});
  }
  make(1);make(2);return maps;
 }

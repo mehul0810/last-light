@@ -220,7 +220,19 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
     mesh.position.set(x,y,z);mesh.rotation.y=yaw;root.add(mesh);
     block(x-Math.sin(yaw)*.08,y,z-Math.cos(yaw)*.08,w,h,.09,steel,false,yaw);
   }
-  sign('MERCER LAB','RESEARCH WING / CONTAINMENT',7.74,3.42,-44,-H,6,.95,'#4a5456','#e6dfc9');
+  // Mercer Lab's street-facing research wing is pale institutional cladding,
+  // distinct from the older brick workshops. The existing shell supplies collision.
+  const labCladding=new THREE.MeshStandardMaterial({color:0xa4aaa6,roughness:.83,metalness:.08}),labGlass=new THREE.MeshStandardMaterial({color:0x384f57,roughness:.37,metalness:.3});
+  block(7.88,3,-44,.16,6,11.85,labCladding);
+  for(const z of [-48.5,-45.5,-42.5,-39.5])for(const y of [1.7,4.7]){block(7.77,y,z,.05,1.35,2.2,labGlass);block(7.72,y-.52,z,.04,.09,2.25,steel);}
+  for(const z of [-49.8,-46.9,-44,-41.1,-38.2])block(7.72,3,z,.05,6,.08,steel);
+  // The lab is sealed, not an interactable door; trim makes the closed entry legible.
+  const warningPaint=new THREE.MeshStandardMaterial({color:0xb89e4b,roughness:.88});
+  block(7.62,1.38,-44,.16,2.76,2.12,steel);block(7.51,1.4,-44,.06,2.55,.08,labCladding);
+  for(const z of [-45.1,-42.9])block(7.52,1.4,z,.08,2.8,.11,warningPaint);
+  block(7.52,2.8,-44,.08,.12,2.3,warningPaint);
+  sign('MERCER LAB','RESEARCH WING / CONTAINMENT',7.68,3.42,-44,-H,6,.95,'#4a5456','#e6dfc9');
+  sign('BIOHAZARD','CONTAINMENT LEVEL 4',7.68,4.25,-48.1,-H,2.1,.9,'#b49a4d','#1e2926');
   sign('NORTHSIDE CLINIC','URGENT CARE  •  ENTRANCE',-7.74,3.42,-1,H,5.6,.95,'#d4d7c8','#254d44');
   sign('MERCER MARKET','GROCERIES  /  DELIVERY BAY',7.74,3.42,1,-H,5.6,.95,'#4c392e','#dfd4b5');
   sign('MERCER MOTOR WORKS','SERVICE  •  PARTS  •  REPAIRS',7.73,3.37,-26,-H,5.8,.9);
@@ -355,7 +367,7 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   const oldChapterWorld=createChapterEnvironment(THREE,{root,colliders,barrierSource:assets.barrier,concrete,steel,timber,fires:animatedFires});oldChapterWorld.set(0);
   const atmosphere=createDistrictAtmosphere(THREE,root);
   let ambienceTime=0;
-  function update(dt){oldChapterWorld.update(dt);for(const d of chapterWorld.index?chapterMaps[chapterWorld.index-1].doors:[]){d.angle+=(d.target-d.angle)*Math.min(1,dt*8);d.hinge.rotation.y=d.angle;}atmosphere.update(dt);for(const d of doors){d.angle+=(d.target-d.angle)*Math.min(1,dt*8);d.hinge.rotation.y=d.angle;}ambienceTime+=dt;for(const f of animatedFires){const flicker=.83+Math.sin(ambienceTime*11+f.phase)*.09+Math.sin(ambienceTime*17+f.phase)*.06;f.light.intensity=(f.baseIntensity||16)*flicker;f.sprite.scale.y=1.1*flicker;}}
+  function update(dt){oldChapterWorld.update(dt);if(chapterWorld.index)chapterMaps[chapterWorld.index-1].update(dt);for(const d of chapterWorld.index?chapterMaps[chapterWorld.index-1].doors:[]){d.angle+=(d.target-d.angle)*Math.min(1,dt*8);d.hinge.rotation.y=d.angle;}atmosphere.update(dt);for(const d of doors){d.angle+=(d.target-d.angle)*Math.min(1,dt*8);d.hinge.rotation.y=d.angle;}ambienceTime+=dt;for(const f of animatedFires){const flicker=.83+Math.sin(ambienceTime*11+f.phase)*.09+Math.sin(ambienceTime*17+f.phase)*.06;f.light.intensity=(f.baseIntensity||16)*flicker;f.sprite.scale.y=1.1*flicker;}}
   onProgress('Finishing district geometry');
   let instanceCount=0,triangleCount=0;
   for(const b of batches.values()) {
