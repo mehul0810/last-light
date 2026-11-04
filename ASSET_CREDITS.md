@@ -118,3 +118,5 @@ Wolf base mesh, skeleton and motion: Quaternius, Ultimate Animated Animal Pack, 
 0.15.3 lab pass: the Mercer Lab cladding reuses the already credited Poly Haven Concrete Floor 02 CC0 surface maps, with world-scaled UVs and a separate color/roughness treatment. No new external art or light sources were introduced.
 
 0.15.4 presentation pass: the tapered sedan geometry, wheels, cabin and procedural weathered-paint texture are original project work, shared and instanced across chapter maps. Shambler clothing variants are original painted derivatives of the credited Pixelhouse model and texture and retain its CC BY 3.0 attribution. The dialog styling and windowed control option are original project work.
+
+Expanded-campaign work in progress: `grenade-model.js` is original procedural geometry; it has not been integrated into the playable build.

@@ -19,8 +19,8 @@
     },
     {
       "path": "ASSET_CREDITS.md",
-      "bytes": 13092,
-      "sha256": "36da388f3ea31089eacb474b2490fca571f491f3c01c675e2b740ce97066a594"
+      "bytes": 13233,
+      "sha256": "d2d4d34e49bb505caa2db14efc44b6b8d3a069cdc3c190630bf85e75da0f1242"
     },
     {
       "path": "CAMPAIGN.md",
@@ -39,8 +39,8 @@
     },
     {
       "path": "CLOUD-HANDOFF.md",
-      "bytes": 10145,
-      "sha256": "9c99adc86e5f8446f34066d025817f092b8e201aa1db230b018195f4b4783725"
+      "bytes": 10837,
+      "sha256": "fe587a1d6e6b40ca4babb28be67c61f45ab9ce4ea0fea4f693035171404b2fb1"
     },
     {
       "path": "COMPUTER-USE-TESTING.md",
@@ -1668,9 +1668,24 @@
       "sha256": "8190b081aa61124bb522181ca8535e51b8749f7a95d805c9be7fde1b1f8d5bef"
     },
     {
+      "path": "expanded-map-blockouts.js",
+      "bytes": 5633,
+      "sha256": "cbf0e406a14c5f4302a4a23fea78cab20d9fbd79ca995ceb04fb54d9e2754c94"
+    },
+    {
       "path": "game.js",
       "bytes": 102550,
       "sha256": "2ed85a6d4c8e7f037fe35e57f48bc64d7767e5d7aec3fbeda70dcdc608a4291d"
+    },
+    {
+      "path": "grenade-model.js",
+      "bytes": 957,
+      "sha256": "7c76117e073a0251b27eccc789e162a3de32110373011dfc9f95606361fa9237"
+    },
+    {
+      "path": "grenade-sim.js",
+      "bytes": 2177,
+      "sha256": "5f814468456989d5528a58217c182e2e36640c5be745102ef947feea0c4cb944"
     },
     {
       "path": "index.html",
@@ -1739,8 +1754,8 @@
     },
     {
       "path": "package.json",
-      "bytes": 2314,
-      "sha256": "157f50bcaecaf7341b2e643b32068eb636a985bbfff5c9f0a3a6e22361d058af"
+      "bytes": 2420,
+      "sha256": "0dda00ea47002d278b8be303c8631cca9cc555e82b72ebff5f00f44a1b7b03bf"
     },
     {
       "path": "player-motion.js",
@@ -1913,9 +1928,19 @@
       "sha256": "8ef0c0299e8776e136750e7e821ec3ba731fbadbe65904b72cb4c6bfc12f064e"
     },
     {
+      "path": "tests/expanded-map-blockouts.test.js",
+      "bytes": 1225,
+      "sha256": "e10af203f302ca3a64ffee455b38b2ce61a6547c3686be74d3fb7fd24a07be13"
+    },
+    {
       "path": "tests/feel-runtime.test.js",
       "bytes": 3425,
       "sha256": "ab1860d1dc35f45d2a7fa18b701fbeae759bfdf654aef8dbed76f1360cbbe9aa"
+    },
+    {
+      "path": "tests/grenade-sim.test.js",
+      "bytes": 2400,
+      "sha256": "dee9eaeb74036b909680a7038f91e242fa06e0f1a9113d9b9894620fb8b33da9"
     },
     {
       "path": "tests/leaderboard-data.test.js",
