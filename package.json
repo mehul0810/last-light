@@ -1,6 +1,6 @@
 {
   "name": "last-light",
-  "version": "0.15.1-candidate.1",
+  "version": "0.15.2-candidate.1",
   "private": true,
   "engines": {
     "node": ">=22.13.0"

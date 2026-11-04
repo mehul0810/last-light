@@ -1,9 +1,9 @@
 {
-  "version": "0.15.1-candidate.1",
+  "version": "0.15.2-candidate.1",
   "scoringSeason": "blackwater-wardens-v1",
   "siteProject": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
   "sourceBase": "d86cadd5e2e7cccf7e8bde2449f5d42800c24243",
-  "verification": "Startup scheduler receiver fix and native-menu fallback; automated/offline checks only. Browser QA remains paused. Publication pending existing authorized source-write access; no new credential created.",
+  "verification": "Animated CC0 Hound integration with procedural fallback; automated and instrumented browser checks. Normal-speed gameplay and direct approved-lineup comparison remain unverified. Private Site publication pending readiness assessment.",
   "mode": "three-chapter-campaign",
   "chapters": 3,
   "wavesPerChapter": 5,
@@ -14,7 +14,7 @@
     "privateSite": "existing profiles only, unchanged authorized D1 and audience"
   },
   "opening": "Layered original generated city/character/title/plate artwork with native menu controls and bounded Canvas atmosphere",
-  "environments": "Three evolutions of existing Blackwater with sector arrivals, phased cover, river/crossing/mast, night-to-dawn light",
+  "environments": "Three distinct chapter maps with sector arrivals, cover, river/crossing/mast and night-to-dawn lighting.",
   "wardensPerFinalWave": [
     1,
     2,

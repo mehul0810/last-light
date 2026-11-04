@@ -13,9 +13,14 @@
       "sha256": "ab3f81c9e7f9b4731196b02b815b4e9459c2878da14b2b4207b91ab87386c180"
     },
     {
+      "path": "ASSET-INVESTIGATION.md",
+      "bytes": 3943,
+      "sha256": "00de8480b979a81a29141c1df4c44942c860781d7ed27b02bc8755d74aefb6ee"
+    },
+    {
       "path": "ASSET_CREDITS.md",
-      "bytes": 11556,
-      "sha256": "a5a41ccb8c4a017733ac116672a37a09ebc94b628f7d478afa9a1806095d632c"
+      "bytes": 12463,
+      "sha256": "25398d18aae68a45841ee531889622a09dd32038410e5170272e5a9d84132719"
     },
     {
       "path": "CAMPAIGN.md",
@@ -64,8 +69,8 @@
     },
     {
       "path": "PRIVATE-TEST-ASSESSMENT.md",
-      "bytes": 3600,
-      "sha256": "78f3471f0f8afb717fb3bdad76f8f5eb0b40a6c9b92eb5d4e2ec8d627d143091"
+      "bytes": 4557,
+      "sha256": "d564a3af6034208680cc3a15d84b077f65c5101f96117e604b5b3f8e421f8b74"
     },
     {
       "path": "PROVENANCE.md",
@@ -1219,13 +1224,18 @@
     },
     {
       "path": "assets/zombies/hound/PROVENANCE.md",
-      "bytes": 1245,
-      "sha256": "28db46c4fbf8cde3fc251d1487ae2da0c6f3d42d8b308ff833e44adeb6c40962"
+      "bytes": 1600,
+      "sha256": "24b434ad41a0515585f20b864c1c6ecf5b935703a26bc39bac078dc5f74c7625"
     },
     {
       "path": "assets/zombies/hound/hide.webp",
       "bytes": 70446,
       "sha256": "f3065a88f557b5b384ec7d531b1b89fe515d1b7cb82dbc72ca55a58cf44ea212"
+    },
+    {
+      "path": "assets/zombies/hound/infected-hound.glb",
+      "bytes": 3947496,
+      "sha256": "bfd6fb395969b561090a9b514186a860b93362253ae2636da20ee35c64c1c9b2"
     },
     {
       "path": "assets/zombies/pixelhouse/AUTHOR-NOTICE.txt",
@@ -1318,6 +1328,51 @@
       "sha256": "5e5e7a10fdf824d76972bfc6da8d3e0d787990626781970dd1d747755254a1ec"
     },
     {
+      "path": "design/experiments/2026-11-04-hound/README.md",
+      "bytes": 4658,
+      "sha256": "92295c7b258a3d85cf138069f40010ad1df7403a35cf88dd3320d1380a7d011b"
+    },
+    {
+      "path": "design/experiments/2026-11-04-hound/derive.py",
+      "bytes": 4413,
+      "sha256": "ffeccf226f5b3572b20a65d3fd0471e8b93150792275ca9ee3be3a6087d8a4e4"
+    },
+    {
+      "path": "design/experiments/2026-11-04-hound/hide-source.png",
+      "bytes": 3282150,
+      "sha256": "20bda12d704a278c616d6c6201044088be1f2ad5cda2b5b8f618ef1f977616c8"
+    },
+    {
+      "path": "design/experiments/2026-11-04-hound/hound-prototype.glb",
+      "bytes": 3947496,
+      "sha256": "bfd6fb395969b561090a9b514186a860b93362253ae2636da20ee35c64c1c9b2"
+    },
+    {
+      "path": "design/experiments/2026-11-04-hound/in-scene-injected.png",
+      "bytes": 606426,
+      "sha256": "62caea7a76ea1db70bd76383a07c2e788d50444b26dd79fb7b3c837d97ee2959"
+    },
+    {
+      "path": "design/experiments/2026-11-04-hound/prune.py",
+      "bytes": 1622,
+      "sha256": "fa87075a7628e807299391935991e37b8f7fccae43ccb075c83b3e188186de20"
+    },
+    {
+      "path": "design/experiments/2026-11-04-hound/studio-death.png",
+      "bytes": 175618,
+      "sha256": "242b04974b56533438ae376137013349c7a954cb6f37609d54c9e66a034880ee"
+    },
+    {
+      "path": "design/experiments/2026-11-04-hound/studio-gallop.png",
+      "bytes": 182856,
+      "sha256": "2a3e6bc34645a52dbe74cb106b8dd5d66975e5972b687d7327ea1954c5746e31"
+    },
+    {
+      "path": "design/experiments/2026-11-04-hound/studio-idle.png",
+      "bytes": 188551,
+      "sha256": "50ce58cec4d143db32a23ca90a07c4bf8f039186401f5033c23b243853a96b98"
+    },
+    {
       "path": "design/manifest.json",
       "bytes": 2834,
       "sha256": "994e9e7310a036b46fd2715eb51e99f1d03c6792cde7e079a48144134e40c3e3"
@@ -1371,6 +1426,21 @@
       "path": "design/source-art/menu/title.png",
       "bytes": 1888050,
       "sha256": "c3ee20d0f6a85f4ba74cc9f1899589d16d74a9a6136d2b363bd7e5494625bc25"
+    },
+    {
+      "path": "design/verification/2026-11-04-asset-study/quaternius-wolf-derivative.png",
+      "bytes": 362093,
+      "sha256": "7cd657183b9d2fdb4c0ed619baaab8a1f0f5a39716b5811cf1d2dffa85c100cd"
+    },
+    {
+      "path": "design/verification/2026-11-04-hound-integrated/far.png",
+      "bytes": 606944,
+      "sha256": "fd5948ca4276596c5e6c0163702292aeca487b4ff9a1907c39bd4e65f9cf6d20"
+    },
+    {
+      "path": "design/verification/2026-11-04-hound-integrated/near.png",
+      "bytes": 607505,
+      "sha256": "d43cb4d52ca56d26a448035702308cf0fdf38426307cffe5e367cecab51add37"
     },
     {
       "path": "design/verification/2026-11-04-map-pass/README.md",
@@ -1534,13 +1604,13 @@
     },
     {
       "path": "game.js",
-      "bytes": 98076,
-      "sha256": "02dcf895eccf92f795311f655c00d858781c7ae5228290574857326c96face9b"
+      "bytes": 101314,
+      "sha256": "6bbdeaa5f70e9955f3b02caa116c2bd384a138d83eaa64a7e3408cd9eae7f70a"
     },
     {
       "path": "index.html",
       "bytes": 7149,
-      "sha256": "39a204a7b64210f70f9f6697e0a75283f33cfea88b09c56edafd32bad130f667"
+      "sha256": "1495835e430da717802332e5ea30fb6b915066da254362bc3cdfa4cd88ca5194"
     },
     {
       "path": "inventory.js",
@@ -1600,12 +1670,12 @@
     {
       "path": "package-lock.json",
       "bytes": 190662,
-      "sha256": "15143ab79804bcfeba56b2b4d289976b253d0a322ffe3c34e5c10495c52a0da1"
+      "sha256": "5801cf1e8f46da22a425a1d9b37d55585c97971ad75698b5ea9ff477c883d1b5"
     },
     {
       "path": "package.json",
       "bytes": 2090,
-      "sha256": "e366cfe2b57a9986f374e5a6b4874db2e081f66dcca35e6faabeb56fed8b1924"
+      "sha256": "cc96aafdb54d33d55d6541217061f0e9154bebcc86358dc3b65229c268ce4eb2"
     },
     {
       "path": "player-motion.js",
@@ -1644,8 +1714,8 @@
     },
     {
       "path": "release.json",
-      "bytes": 1105,
-      "sha256": "ae56a9a3e60bfac982639073162b4385bf68cecbea50ea43da405064162925ec"
+      "bytes": 1124,
+      "sha256": "a034c0337b52469b3ac89a558f1a25ebd9cdb5a4197fa4587cc344d74f053899"
     },
     {
       "path": "run-director.js",
@@ -1784,8 +1854,8 @@
     },
     {
       "path": "tests/lineup-runtime.test.js",
-      "bytes": 6405,
-      "sha256": "e30c206eea386b767cc82c70e149db2b5f89902bb294d51a289573c0d121ec49"
+      "bytes": 8566,
+      "sha256": "272e64a3f212fdfa9ec25e108c1236ddfe74e4e7c9bfc836ae77f8ea60913c57"
     },
     {
       "path": "tests/online-panel.test.js",
@@ -1814,8 +1884,8 @@
     },
     {
       "path": "tests/runtime-harness.mjs",
-      "bytes": 7423,
-      "sha256": "228cce61d3294477287c6b376ab86bb8306fbf3adfd7fd244172f5ad259709fc"
+      "bytes": 7856,
+      "sha256": "0ccb0c221a8193db86dee7ef50acd0597a26ec4dbcff43a8a704b977f3d66d0d"
     },
     {
       "path": "tests/runtime.test.js",
@@ -1944,8 +2014,8 @@
     },
     {
       "path": "tools/verify-package.mjs",
-      "bytes": 3193,
-      "sha256": "beed0a6fc4a9215621df6052ff630ed9245f9766017dfb7cbd0e0c53d5e7f3e1"
+      "bytes": 3543,
+      "sha256": "d10e1baffc2a3ff266f3b3d9742a3ae368a1e8cb5eb0559019c460bc621965ca"
     },
     {
       "path": "tsconfig.json",

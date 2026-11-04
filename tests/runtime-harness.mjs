@@ -23,7 +23,7 @@ register('./three-loader.mjs',import.meta.url);
 const {GLTFLoader:RealLoader}=await import('../vendor/GLTFLoader.js');
 const {clone:cloneSkeleton}=await import('../vendor/SkeletonUtils.js');
 const root=new URL('../',import.meta.url),noop=()=>{};
-export async function harness({touch=false,seed=0,preferencesStorage,openingMenuConstructor,AudioContext}={}){
+export async function harness({touch=false,seed=0,preferencesStorage,openingMenuConstructor,AudioContext,missingHound=false,malformedHound=false}={}){
  const manifest=JSON.parse(await readFile(new URL('assets/texture-manifest.json',root),'utf8'));
  const savedResults=[];const listeners={},elements=new Map(),errors=[],warnings=[],assetPaths=new Set();
  const canvasContext=new Proxy({createLinearGradient:()=>({addColorStop:noop}),createRadialGradient:()=>({addColorStop:noop}),createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)})},{get:(o,k)=>k in o?o[k]:noop,set:(o,k,v)=>(o[k]=v,true)});
@@ -31,7 +31,7 @@ export async function harness({touch=false,seed=0,preferencesStorage,openingMenu
  const document={body:element('body'),hidden:false,pointerLockElement:null,getElementById(id){if(!elements.has(id))elements.set(id,element(id));return elements.get(id);},createElement:()=>element(),addEventListener:(type,fn)=>listeners['document:'+type]=fn};
  globalThis.document=document;globalThis.self=globalThis;
  const window={addEventListener:(type,fn)=>listeners[type]=fn,...(AudioContext?{AudioContext}: {})};
- class Loader {async loadAsync(url){const path=new URL(url,root);assetPaths.add(path.pathname);const data=await readFile(path);const loader=new RealLoader();loader.register(()=>({name:'NODE_TEST_TEXTURE_ADAPTER',loadTexture:async()=>new Three.Texture()}));return loader.parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength),new URL('.',path).href);}}
+ class Loader {async loadAsync(url){const path=new URL(url,root);assetPaths.add(path.pathname);if(missingHound&&path.pathname.endsWith('/assets/zombies/hound/infected-hound.glb')){if(missingHound==='hang')return new Promise(()=>{});throw new Error('simulated optional Hound failure');}const data=await readFile(path);const loader=new RealLoader();loader.register(()=>({name:'NODE_TEST_TEXTURE_ADAPTER',loadTexture:async()=>new Three.Texture()}));const gltf=await loader.parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength),new URL('.',path).href);if(malformedHound&&path.pathname.endsWith('/assets/zombies/hound/infected-hound.glb'))gltf.animations=[];return gltf;}}
  class TextureLoader {async loadAsync(url){const original=new URL(url,root);const relative=original.href.slice(root.href.length);const resolved=new URL(manifest.aliases[relative]||relative,root);await access(resolved);assetPaths.add(resolved.pathname);return new Three.Texture();}}
  class WebGLRenderer {constructor(){this.shadowMap={};this.info={render:{calls:0,triangles:0}};}setPixelRatio(){}setSize(){}render(){this.renderCalls=(this.renderCalls||0)+1;}dispose(){}}
  class PMREMGenerator {fromEquirectangular(){return {texture:new Three.Texture(),dispose:noop};}dispose(){}}
@@ -40,11 +40,11 @@ export async function harness({touch=false,seed=0,preferencesStorage,openingMenu
  beginRankedRun:noop,saveRankedRun:async result=>{savedResults.push(result);return {score:0};},setupOnline:()=>noop,preferredTextureTier:()=> 'standard',saveTextureTier:()=>true,configureTextures:()=>({deduplicate:()=>({testAdapter:true}),dispose:noop}),
  window,document,matchMedia:query=>({matches:query==='(pointer:coarse)'&&touch}),innerWidth:1280,innerHeight:720,devicePixelRatio:1,requestAnimationFrame:()=>1,cancelAnimationFrame:noop,location:{reload:noop,search:'?seed='+seed.toString(16)},fetch:async url=>({ok:true,json:async()=>JSON.parse(await readFile(new URL(url,root),'utf8'))}),console:{...console,error:(...args)=>errors.push(args.map(String).join(' ')),warn:(...args)=>warnings.push(args.map(String).join(' '))}};
  let source=await readFile(new URL('game.js',root),'utf8');source=source.replace(/^import .*;\n/gm,'').replaceAll('import.meta.url',JSON.stringify(new URL('game.js',root).href)).replace('\nloadGame();','');
- source+=`\nreturn {loadGame,start,resume,pause,showMap,stageChapterEnvironment,simulate,frame,showSettings,enemyBodyBounds,fire,throwKnife,quickKnife,meleeStrike,updateEnemy,updateProjectiles,operateDoor,braceDoor,updateWaves,nextChapter,updateCombatReadout,updateHUD,hitEnemy,playAnimation,reload,spawnHidden,updateInteraction,supplyDrop,collect,useStored,chooseGun,updateWeapons,finish,
+ source+=`\nreturn {loadGame,loadOptionalHound,start,resume,pause,showMap,stageChapterEnvironment,simulate,frame,showSettings,enemyBodyBounds,headPosition,fire,throwKnife,quickKnife,meleeStrike,updateEnemy,updateProjectiles,operateDoor,braceDoor,updateWaves,nextChapter,updateCombatReadout,updateHUD,hitEnemy,playAnimation,reload,spawnHidden,updateInteraction,supplyDrop,collect,useStored,chooseGun,updateWeapons,finish,
  get(){return {mode,audio,renderer,scene,district,nav,spatialWorld,motor,player,camera,keys,input,enemies,bag,chapter,runPlan,projectiles,interactions,weapons,throwingKnives,health,stamina,kills,simTime,characterFactory,zombieWardrobe,openingMenu,pace,playerMotion,settings};},
  spawn:spawnEnemy,step(n=1){for(let i=0;i<n;i++)simulate(1/60);},
  fixture({position,hp,staminaValue,clearEnemies=false}={}){if(position){player.position.set(...position);camera.position.copy(player.position);camera.position.y+=player.eye;}if(hp!==undefined)health=hp;if(staminaValue!==undefined)stamina=staminaValue;if(clearEnemies){for(const e of enemies){scene.remove(e.root);disposeMixer(e.mixer);}enemies.length=0;}},
  aim(point){camera.lookAt(point);yaw=camera.rotation.y;pitch=camera.rotation.x;},jump,toggleCrouch,diagnostics:window.lastLightDiagnostics,stop:disposeGame};`;
  const api=Function(...Object.keys(imports),source)(...Object.values(imports));await api.loadGame();if(errors.length||api.get().mode!=='menu')throw new Error(errors.join('\n')||'Game did not reach menu');
- return {api,THREE,document,elements,listeners,errors,warnings,assetPaths,savedResults};
+ return {api,THREE,document,elements,listeners,errors,warnings,assetPaths,savedResults,setHoundFailure:value=>{missingHound=value;}};
 }
