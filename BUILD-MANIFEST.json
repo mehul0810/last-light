@@ -34,8 +34,8 @@
     },
     {
       "path": "CLOUD-HANDOFF.md",
-      "bytes": 5932,
-      "sha256": "3dd47f16d7b5dd7b6ec8d98a1cd7a8df4cf2c4ea83cd8269704971d2eebedaa7"
+      "bytes": 6291,
+      "sha256": "e5932d9bb166fc137bb6f37e4f877aa1583077fa33d7f22ac6d17022f4fe9018"
     },
     {
       "path": "DEPENDENCY-REVIEW.md",
@@ -1289,8 +1289,8 @@
     },
     {
       "path": "design/README.md",
-      "bytes": 1981,
-      "sha256": "e8e1c5121731fb0aa802e786cc196535c5439e6c559473ba355b43e656ac600d"
+      "bytes": 2042,
+      "sha256": "9f69896f1f543ad4c3fcb7227ccdfafe89e63675ca9252a6a2e15dfd480afb02"
     },
     {
       "path": "design/manifest.json",

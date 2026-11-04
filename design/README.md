@@ -7,7 +7,7 @@ These private project files preserve the actual approved concepts and original g
 - `source-art/menu/`: four original generated layers used to encode the existing runtime WebPs. Prompts, source hashes and attribution remain in assets/menu/.
 - `source-art/armored/vest-original.png`: original generated armor surface; its prompt/provenance and encoded runtime file remain in assets/zombies/armored/.
 
-View the actual reference pixels before future image-dependent changes. Concepts are not gameplay screenshots, completed 3D models or evidence of photorealistic rendering. The browser-QA pause remains in effect.
+View the actual reference pixels before future image-dependent changes. Concepts are not gameplay screenshots, completed 3D models or evidence of photorealistic rendering. The user has since authorized browser testing; see CLOUD-HANDOFF.md for current verification status.
 
 Normal builds use the tracked WebPs, GLBs, textures and fonts under assets/ and do not need an image generator, Library access or this Mac. `tools/prepare-menu-assets.mjs` accepts `design/source-art/menu` as its source argument if intentional asset re-encoding is later needed; use the existing authorized tooling and keep provenance hashes current. No regeneration or runtime artwork change occurred in this handoff.
 

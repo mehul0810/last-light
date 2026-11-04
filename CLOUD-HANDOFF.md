@@ -1,6 +1,6 @@
 # Last Light cloud continuation
 
-Prepared 2026-11-04 for the user's request to preserve all Last Light work when the Mac is unavailable. This is a source/art handoff, not evidence that a cloud task or environment has already been provisioned. Coordinate a single active implementation owner when moving to cloud; do not start a second writer on the Mac.
+Updated 2026-11-04 after the Mac source/art push was reconciled into an isolated cloud checkout. Coordinate a single active implementation owner; fetch and inspect the remote before editing to preserve later work.
 
 ## Repository and starting point
 
@@ -14,7 +14,7 @@ The Mac source checkout was `/Users/mehulgohil/Documents/Codex/2026-10-15/task-3
 
 **The fix is not deployed.** Last verified live build is owner-private **Site v17 / 0.15.0-candidate.1** at https://last-light-zombie-rpg.mehul-gohil0810.chatgpt.site/play/. Canonical Site source is `7d143573542e831409aabbaa1106028ba41c270e`; its separate Mac checkout is not GitHub main. Project ID: `appgprj_6ac92b328c6c819197ecc4107bfd97cd`. Site v16 remains saved for rollback. DEPLOYMENTS.json and SITE-V17-RECEIPT.md preserve version/deployment/hash evidence.
 
-The previous repair pass could read the Site but had no reusable source-write credential; the current user instruction forbids creating another credential. **Do not create credentials, deploy, publish, roll back, change audience/access, or spend money under this handoff request.** A cloud checkout does not remove that dependency or confer deployment authority. Keep canonical source synchronization and any future publication on the supported Sites workflow, with then-current explicit authority.
+The user now requests that future changes be tested and refined on the assistant’s computer and published to the existing ChatGPT Site before asking for a user test. Preserve its owner-private audience and use the supported Sites workflow. The current source-write credential request still awaits per-action user approval; do not create or expand persistent credentials without that approval. No reusable Site source-write credential was available in this cloud session. Do not merge, force-push, publish a release, change access, or overwrite work from another active checkout.
 
 ## Preserve the game
 
@@ -37,8 +37,8 @@ node tools/verify-package.mjs
 python3 tools/manifest.py --check
 ```
 
-Inspect the chosen cloud environment's instructions and network policy before installation. No cloud environment was tested in this push pass. A clean clone defaults to the portable execution profile; .sites-runtime is intentionally local and ignored. Follow the current environment/Sites skill when a managed profile is required, rather than copying the Mac's settings or installing alternate browser infrastructure. If build inputs change, regenerate BUILD-MANIFEST.json after intentional edits and verify it before commit. Tests use CPU/DOM/audio/network/WebGL adapters; they are not a human playthrough.
+Inspect the chosen cloud environment's instructions and network policy before installation. The isolated cloud checkout passed the 134-test suite, syntax checks, production build, package verification and manifest verification on Node 24. A clean clone defaults to the portable execution profile; .sites-runtime is intentionally local and ignored. Follow the current environment/Sites skill when a managed profile is required, rather than copying the Mac's settings or installing alternate browser infrastructure. If build inputs change, regenerate BUILD-MANIFEST.json after intentional edits and verify it before commit. Tests use CPU/DOM/audio/network/WebGL adapters; they are not a human playthrough.
 
-**Browser/desktop QA remains paused.** Do not use Brave, automate another browser, or infer permission from a new host. Actual browser recovery, WebGL composition, audio audibility, touch, FPS, balance and fresh signed-in score sync remain unverified. No browser is necessary to repeat the independent test/build checks.
+The user has explicitly authorized browser testing, superseding the earlier pause. On 2026-11-04, cloud Chromium loaded the local candidate menu, enabled Start Game, opened the chapter briefing and began the wave-one countdown. Software rendering was too slow for a reliable playthrough; the static test server did not support the online API. Actual hosted recovery, normal-speed gameplay, audio, touch, balance and signed-in score sync remain unverified. Repeat appropriate browser and functional checks for future changes, make necessary fixes, then publish when authorized Site source access is available.
 
 Ignored dependencies, dist/public-play copies, runtime databases, caches, deployment archives, raw QA downloads and process state remain local. They are generated or session-specific and must not be blindly committed. Existing source asset licenses/provenance are in ASSET_CREDITS.md, assets/ and design/. Earlier work-stage notes in other documents may say local-only/v16; current state is governed by STARTUP-FIX.md and this handoff.
