@@ -19,8 +19,8 @@
     },
     {
       "path": "ASSET_CREDITS.md",
-      "bytes": 13576,
-      "sha256": "8f953316a43ef9202b0bd1dac14657b4da52652a89e5f4b32210194b12d146cc"
+      "bytes": 13955,
+      "sha256": "9c624aadb9afa069bc69c4b2b876b9d74c1dbd7ef7d1b69492e4bf5ab65e58f0"
     },
     {
       "path": "CAMPAIGN.md",
@@ -39,8 +39,8 @@
     },
     {
       "path": "CLOUD-HANDOFF.md",
-      "bytes": 12956,
-      "sha256": "cbc4740fa14dc8c3dd908995d6a613a5c0a2bfcb95eb3824abdd9145248e26e5"
+      "bytes": 13992,
+      "sha256": "ffbb8d143328eaefe99929f2c47e7a5140176e3e68f3d463ec3dfef5a00b6855"
     },
     {
       "path": "COMPUTER-USE-TESTING.md",
@@ -120,7 +120,7 @@
     {
       "path": "app/api/campaign-runs/route.ts",
       "bytes": 1129,
-      "sha256": "e3baa423139dfc8affabe78b53611d19c5dc7bd4e22dbc9a46aae6be45facd07"
+      "sha256": "8de6fc42562a2474375f4862032ea854d8aa11dda5960d94e8e686460b19363c"
     },
     {
       "path": "app/api/player/route.ts",
@@ -1319,8 +1319,8 @@
     },
     {
       "path": "campaign-v2-environments.js",
-      "bytes": 874,
-      "sha256": "75c7315bf86bc9fef5045bf623f82f2f0287f056147f23fc7c637a34856674ee"
+      "bytes": 2290,
+      "sha256": "c069c2758b0d7dcc275d9ea28609e189df1f0396dd1f5e7755092a19fa22968d"
     },
     {
       "path": "campaign-v2-leaderboard.js",
@@ -1354,8 +1354,8 @@
     },
     {
       "path": "chapter-environments.js",
-      "bytes": 8136,
-      "sha256": "5ddba9d64464cfc52f593244937f666d34e055882a813daa1cd3ddb8959554a3"
+      "bytes": 8390,
+      "sha256": "b929e6000de319d88b061e4dbbfb75620819741137ce16f95a4675aa900a1adf"
     },
     {
       "path": "chapter-maps.js",
@@ -1658,6 +1658,31 @@
       "sha256": "b6bc47ddecac633f4d2c0e540c1876a7b626ed355a8627cd3ee1972feaff2ba1"
     },
     {
+      "path": "design/verification/2026-11-04-sector-dressing/README.md",
+      "bytes": 2199,
+      "sha256": "27b1328c74eeb478463b84ec26f20feb1fc7bdd1d8d029d17e15fb17a48c522a"
+    },
+    {
+      "path": "design/verification/2026-11-04-sector-dressing/last-light-story-sector-built-10.png",
+      "bytes": 580107,
+      "sha256": "e65c8b5132ca41263505405316ffa6953b9c409ad60d1c8731d1dca4dce50a50"
+    },
+    {
+      "path": "design/verification/2026-11-04-sector-dressing/last-light-story-sector-built-5.png",
+      "bytes": 574223,
+      "sha256": "8c63294123142401627cbeb0641274736090e4177fc4756daee5a35fb55b9f28"
+    },
+    {
+      "path": "design/verification/2026-11-04-sector-dressing/last-light-story-sector-built-8.png",
+      "bytes": 593041,
+      "sha256": "db0bab5db8dcab87208c908211d40d8b1975dce47936f042db2299e3108adbe0"
+    },
+    {
+      "path": "design/verification/2026-11-04-sector-dressing/last-light-story-sector-built-9.png",
+      "bytes": 532274,
+      "sha256": "d19bd011fe26201d133831e557a0b608d57299e79f2a7d0d5b30e4663774898c"
+    },
+    {
       "path": "design/verification/2026-11-04-visual/README.md",
       "bytes": 1209,
       "sha256": "cb7a3211499413488a6621d9df5596db7415e30a86332a430ab4abb4752d304d"
@@ -1759,8 +1784,8 @@
     },
     {
       "path": "expanded-map-blockouts.js",
-      "bytes": 15798,
-      "sha256": "f703ca92bef62a328f48fec58e5a1bc7ef7ceeb645827075e89594266e0183dd"
+      "bytes": 16079,
+      "sha256": "744588eab593b70e4683160559a879b8cd8adbde5ccda12557a5f1372201e0cc"
     },
     {
       "path": "game.js",
@@ -1780,7 +1805,7 @@
     {
       "path": "index.html",
       "bytes": 7276,
-      "sha256": "3f706e59c6ad297495466424b8de7992049ac5dfa9e9b88bcab7927db471b9de"
+      "sha256": "3fc746caa93130e76026963aaaa2b389a328e016e2b2f1d19640a227f3fe3bc5"
     },
     {
       "path": "inventory.js",
@@ -1825,7 +1850,7 @@
     {
       "path": "online.js",
       "bytes": 10115,
-      "sha256": "fad9541d8f91fcc4735d252df5daba767cec379e996385f7fb5dba606c41f60c"
+      "sha256": "50eee76117dbddcb16f19d2f3e2a0cd7ffe8db5141783fc9a0e63bb2fd07fb45"
     },
     {
       "path": "opening-menu.css",
@@ -1840,12 +1865,12 @@
     {
       "path": "package-lock.json",
       "bytes": 190662,
-      "sha256": "a3a54ea115cf065e36c168106e40c7e0e2430db5c3f1441f5e13430b5f2cdb9d"
+      "sha256": "51e6f8781ad56faaa99dde145718eb7ebfcf843cdc2f820c79bacbbdeba0c2f6"
     },
     {
       "path": "package.json",
-      "bytes": 2628,
-      "sha256": "5e7a4c5bd5076b195cc3edf0b7ac38d29b7ab22f5e9299714146bac267c8854d"
+      "bytes": 2663,
+      "sha256": "1470fa33efa4853b530e555505dd1dfa92fad7557ec0f4b9502b8d1e8ee6c5e7"
     },
     {
       "path": "player-motion.js",
@@ -1884,8 +1909,8 @@
     },
     {
       "path": "release.json",
-      "bytes": 1231,
-      "sha256": "c18a4bb70642cf7c46d83217a08547a84caba827b07b0993daa260bbb4d3f30b"
+      "bytes": 1255,
+      "sha256": "5523cd95ce28ddee3ce4b180d232183962660637213740dc522bb8c8d0fbd791"
     },
     {
       "path": "run-director.js",
@@ -1968,6 +1993,11 @@
       "sha256": "df86ebfc27d2f00860036658e933ac0ddd7b5f6879aa5d51218f0863c7e1fb60"
     },
     {
+      "path": "sector-dressing.js",
+      "bytes": 8951,
+      "sha256": "e8361fb45c623eef9c4778aec6450d73da79d37ec7c6bdc76729189175f81a79"
+    },
+    {
       "path": "style.css",
       "bytes": 31379,
       "sha256": "3d2c6d7d7787dac40c701e35d94087fcf847ab60a7cd846cbf7316d2fb6394e4"
@@ -2023,6 +2053,11 @@
       "sha256": "43c55e9f622d517d34766da57a5583e27c34afe3f8ff013370e758b3b7946358"
     },
     {
+      "path": "tests/chapter-lighting.test.js",
+      "bytes": 1310,
+      "sha256": "a59ecd724abbd59c6460302e6f63fa4a5e7c8d5f59a78d16f5ef76d3a5071810"
+    },
+    {
       "path": "tests/chapter-world.test.js",
       "bytes": 11351,
       "sha256": "d7a606b10e6912523f1aba3e55532528ca04b667e4e5fecad22f82a782b80e01"
@@ -2039,8 +2074,8 @@
     },
     {
       "path": "tests/expanded-map-blockouts.test.js",
-      "bytes": 3829,
-      "sha256": "bedfc20cdec2d09f4dc6a594e9fe16dc94e592d1f336ab3425c9e4b4a8931e62"
+      "bytes": 4739,
+      "sha256": "476a2d5594f9c3945f3a950b437d2bda49a9830a0646566e2fc8eba3260f8206"
     },
     {
       "path": "tests/expanded-runtime.test.js",
@@ -2174,8 +2209,8 @@
     },
     {
       "path": "tools/prepare-game.mjs",
-      "bytes": 1120,
-      "sha256": "c54145799307973dfba48b5ecf2432dd972470c8104ed35c313241ec82ea8ad7"
+      "bytes": 1141,
+      "sha256": "fe9a051cc61170fd72ed0187a17c79bbc5f374b8702582449e131caee5de0e85"
     },
     {
       "path": "tools/prepare-menu-assets.mjs",
@@ -2229,8 +2264,8 @@
     },
     {
       "path": "tools/verify-package.mjs",
-      "bytes": 4359,
-      "sha256": "e797beb7cfba45753b20b82343c68ba5a3709248ba2a9a6bfd437a423ca2c3fd"
+      "bytes": 4380,
+      "sha256": "3ca6eb9545836133e8691fea556bf28bc524e5f33add6843e619e889905f1330"
     },
     {
       "path": "tsconfig.json",

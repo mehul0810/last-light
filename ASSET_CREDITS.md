@@ -123,3 +123,5 @@ Story campaign: `grenade-model.js` is original procedural geometry used for gren
 Story campaign: `campaign-v2-weapons.js` contains original simplified procedural service-pistol and SMG geometry. The new sectors reuse already credited CC0 modular facade assets.
 
 Story campaign revolver, service-pistol and SMG first-person views: original AI-generated transparent images created for this project. Their in-world pickup meshes use original procedural geometry.
+
+0.16.1 sector dressing: original procedural station car shells, pipes, generator covers, barriers, pitched roofs, timber siding, silhouettes, tunnel utilities, fire gradients and atmosphere palettes. Existing credited CC0 urban/factory facades and fire escapes are reused; no third-party art was added. These are gameplay props, not reproductions of approved reference artwork.

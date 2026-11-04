@@ -20,3 +20,8 @@ test('each new sector keeps shelter doors solid and low hatches passable to Houn
   map.dispose();
  }material.dispose();
 });
+test('sector dressing uses bounded lights, preserves caller materials and releases its geometry',()=>{
+ const material=new T.MeshBasicMaterial(),root=new T.Group();let materialDisposed=false;material.addEventListener('dispose',()=>materialDisposed=true);
+ for(const sector of EXPANDED_SECTORS){const colliders=[],map=createExpandedMapBlockout(T,{sector,root,materials:{concrete:material,floor:material},colliders});assert.ok(map.diagnostics.lights<=2,sector.id+' dressing light budget');let ownedGeometry;map.group.traverse(o=>{if(o.isInstancedMesh&&o.material!==material&&!ownedGeometry)ownedGeometry=o.geometry;});let disposed=false;ownedGeometry?.addEventListener('dispose',()=>disposed=true);map.update(.016);map.dispose();assert.equal(root.children.length,0);if(ownedGeometry)assert.equal(disposed,true,sector.id+' owned geometry released');assert.equal(materialDisposed,false);}
+ material.dispose();
+});

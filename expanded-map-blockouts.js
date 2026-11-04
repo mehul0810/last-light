@@ -1,6 +1,6 @@
-// Renderable navigation blockouts for the nine new expanded-campaign sectors.
-// They are intentionally not wired into the shipping game: dressing, reference
-// review, shelters, pickups, transitions and playtesting are still required.
+import {createSectorDressing} from './sector-dressing.js';
+// Playable navigation layouts and initial visual dressing for nine expanded sectors.
+// Their visual finish and normal-speed playtesting remain in progress.
 export const EXPANDED_SECTORS=Object.freeze([
  {chapter:2,id:'blackwater-streets',landmark:'collapsed avenue',layout:[[ -15,-33,14,11,8],[15,-27,14,15,7],[-15,-5,12,17,9],[15,4,15,14,6],[-17,23,13,10,6],[17,24,13,10,8]],props:[[ -4,-15,2,1.3,3],[4,9,2,1.3,3]]},
  {chapter:4,id:'silent-district',landmark:'residential courtyard',layout:[[-17,-34,14,12,6],[16,-35,13,11,6],[-19,-6,12,19,6],[18,0,13,14,7],[-15,23,14,9,6],[16,23,12,9,6]],props:[[-4,0,2,1.2,4],[4,-20,2,1.2,4]]},
@@ -17,10 +17,10 @@ export const EXPANDED_BOUNDS=Object.freeze({minX:-33.5,maxX:33.5,minZ:-50.5,maxZ
 export function createExpandedMapBlockout(T,{sector,root,materials,colliders,assets={},abandonedCar=null}){
  if(!EXPANDED_SECTORS.includes(sector))throw new RangeError('Unknown sector');
  const group=new T.Group(),geometry=new T.BoxGeometry(1,1,1),matrices=[],ownedGeometries=[],ownedMaterials=[];group.name='Unfinished blockout / '+sector.landmark;
- const useCars=!!abandonedCar&&['blackwater-streets','silent-district','outskirts','siege'].includes(sector.id);
+ const useCars=!!abandonedCar&&['blackwater-streets','silent-district','outskirts'].includes(sector.id);
  for(const [x,z,w,d,h] of sector.layout)matrices.push({x,z,w,d,h,kind:'structure'});
- for(const [x,z,w,h,d] of sector.props)matrices.push({x,z,w,d:useCars?Math.max(d,3.8):d,h,kind:'cover'});
- const visual=matrices.filter(v=>!useCars||v.kind!=='cover'),mesh=new T.InstancedMesh(geometry,materials.concrete,visual.length),own=[];
+ for(const [x,z,w,h,d] of sector.props)matrices.push({x,z,w,d:useCars?Math.max(d,3.8):d,h:sector.id==='dead-station'?2.4:h,kind:'cover'});
+ const themedCover=['floodline','dead-station','ashfall','signal-nine','siege'].includes(sector.id),visual=matrices.filter(v=>v.kind!=='cover'||(!useCars&&!themedCover)),mesh=new T.InstancedMesh(geometry,materials.concrete,visual.length),own=[];
  visual.forEach((v,i)=>mesh.setMatrixAt(i,new T.Matrix4().compose(new T.Vector3(v.x,v.h/2,v.z),new T.Quaternion(),new T.Vector3(v.w,v.h,v.d))));
  matrices.forEach(v=>{const c={minX:v.x-v.w/2,maxX:v.x+v.w/2,minZ:v.z-v.d/2,maxZ:v.z+v.d/2,minY:0,maxY:v.h,name:sector.id+' '+v.kind,disabled:true};colliders.push(c);own.push(c);});
  if(useCars){const batches=new Map();for(const v of matrices.filter(v=>v.kind==='cover')){const world=new T.Matrix4().compose(new T.Vector3(v.x,0,v.z),new T.Quaternion(),new T.Vector3(1,1,1));for(const part of abandonedCar.parts){const key=part.geometry.uuid+'/'+part.material.uuid;let b=batches.get(key);if(!b){b={geometry:part.geometry,material:part.material,matrices:[]};batches.set(key,b);}b.matrices.push(world.clone().multiply(part.matrix));}}for(const b of batches.values()){const vehicle=new T.InstancedMesh(b.geometry,b.material,b.matrices.length);b.matrices.forEach((m,i)=>vehicle.setMatrixAt(i,m));vehicle.instanceMatrix.needsUpdate=true;vehicle.castShadow=true;vehicle.receiveShadow=true;vehicle.computeBoundingSphere();group.add(vehicle);}}
@@ -43,7 +43,7 @@ export function createExpandedMapBlockout(T,{sector,root,materials,colliders,ass
  // Reuse the project's licensed modular facade geometry when the caller has
  // loaded it. All instances share source geometry/materials; collision stays
  // on the simple authored shells and remains independent of decoration.
- const prefabs=new Map(),kitName=['blackwater-streets','silent-district','outskirts'].includes(sector.id)?'urban':'factory',kit=sector.id==='underground'?null:assets[kitName];
+ const prefabs=new Map(),kitName=['blackwater-streets','silent-district','outskirts'].includes(sector.id)?'urban':'factory',kit=['underground','outskirts'].includes(sector.id)?null:assets[kitName];
  if(kit){
   const pair=kitName==='urban'?'centered_large_02':'centered_large_01',cornice=kitName==='urban'?'cornice_standard_standard_01':'cornice01_standard_standard_01';
   function prefab(name,x,y,z,yaw){const source=kit.getObjectByName(name);if(!source)throw new Error('Missing facade '+kitName+'/'+name);source.updateWorldMatrix(true,true);const inverse=source.matrixWorld.clone().invert(),world=new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),yaw),new T.Vector3(1,1,1));source.traverse(node=>{if(!node.isMesh)return;const key=node.geometry.uuid+'/'+node.material.uuid;let bucket=prefabs.get(key);if(!bucket){bucket={geometry:node.geometry,material:node.material,matrices:[]};prefabs.set(key,bucket);}bucket.matrices.push(world.clone().multiply(inverse).multiply(node.matrixWorld));});}
@@ -82,6 +82,6 @@ export function createExpandedMapBlockout(T,{sector,root,materials,colliders,ass
   const lampGeom=new T.BoxGeometry(.9,.06,.24),lamps=new T.InstancedMesh(lampGeom,warning,7);ownedGeometries.push(lampGeom);
   for(let i=0;i<7;i++)lamps.setMatrixAt(i,new T.Matrix4().makeTranslation(0,4.86,-38+i*9));lamps.instanceMatrix.needsUpdate=true;lamps.computeBoundingSphere();group.add(lamps);for(const z of [-26,7]){const light=new T.PointLight(0xe3b476,8,20,2);light.position.set(0,4.5,z);group.add(light);}
  }
- group.visible=false;root.add(group);
- return {group,colliders:own,doors,shelters,update(){},dispose(){root.remove(group);group.traverse(o=>{if(o.isInstancedMesh)o.dispose();});geometry.dispose();floor.geometry.dispose();for(const g of ownedGeometries)g.dispose();for(const m of ownedMaterials)m.dispose();}};
+ const dressing=createSectorDressing(T,{sector,group,assets,materials});group.visible=false;root.add(group);
+ return {group,colliders:own,doors,shelters,diagnostics:dressing.diagnostics,update(dt){dressing.update(dt);},dispose(){root.remove(group);dressing.dispose();group.traverse(o=>{if(o.isInstancedMesh)o.dispose();});geometry.dispose();floor.geometry.dispose();for(const g of ownedGeometries)g.dispose();for(const m of ownedMaterials)m.dispose();}};
 }
