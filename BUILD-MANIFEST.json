@@ -19,8 +19,8 @@
     },
     {
       "path": "ASSET_CREDITS.md",
-      "bytes": 13233,
-      "sha256": "d2d4d34e49bb505caa2db14efc44b6b8d3a069cdc3c190630bf85e75da0f1242"
+      "bytes": 13548,
+      "sha256": "4d06e5357474df6e538b7741e703a63423cbac72909bdc735789e5833fb39c92"
     },
     {
       "path": "CAMPAIGN.md",
@@ -39,8 +39,8 @@
     },
     {
       "path": "CLOUD-HANDOFF.md",
-      "bytes": 10837,
-      "sha256": "fe587a1d6e6b40ca4babb28be67c61f45ab9ce4ea0fea4f693035171404b2fb1"
+      "bytes": 11912,
+      "sha256": "8df4e3e340995c82ed3f3b2099273bd632b2fbde46a1bb4db6dd83dd7e73abab"
     },
     {
       "path": "COMPUTER-USE-TESTING.md",
@@ -1289,8 +1289,13 @@
     },
     {
       "path": "campaign-v2-checkpoints.js",
-      "bytes": 2921,
-      "sha256": "03ddc15a74fb053a686596d3fb102d1ddc0d30721d7132765ced7b3a0cff0fc3"
+      "bytes": 3317,
+      "sha256": "541f62408540e5ec6e43f7df2fb445dcfeebf68bbd5f8aa9a2c091824b9796a9"
+    },
+    {
+      "path": "campaign-v2-leaderboard.js",
+      "bytes": 2107,
+      "sha256": "5f08adbdbc17dab547a226e6fdc11607ddd78244968be96462ebdb35169ea757"
     },
     {
       "path": "campaign-v2-scoring.js",
@@ -1298,9 +1303,19 @@
       "sha256": "4cb385966f29f0ef1cff46c9a2e39066164771f45903f162dc1bc18989cc1cf9"
     },
     {
+      "path": "campaign-v2-supplies.js",
+      "bytes": 1009,
+      "sha256": "1d66fd62ce1d85ee8263d1a6ecb476e4fc8bbc6e58a228dd76dcf5d25139486b"
+    },
+    {
       "path": "campaign-v2-survivor.js",
       "bytes": 2285,
       "sha256": "f9d886847b22c8a453dc050b1654a8b8c8902b5597fe4f16901385fd48385296"
+    },
+    {
+      "path": "campaign-v2-weapons.js",
+      "bytes": 2434,
+      "sha256": "16eed59e9d7dde358847dbb110cde106f0e3ab0c5dcf6c080bddd20a0926ff1d"
     },
     {
       "path": "campaign-v2.js",
@@ -1339,8 +1354,8 @@
     },
     {
       "path": "combat-hud.js",
-      "bytes": 9051,
-      "sha256": "10e42de2211553b15e52b90e4a67023237652952d8e19245a81a2afe35d9c2df"
+      "bytes": 9282,
+      "sha256": "a30eba2ff0be962275e844519cdf68203cccaff9993c3a6dc0f6dacce79a84f7"
     },
     {
       "path": "db/index.ts",
@@ -1668,9 +1683,14 @@
       "sha256": "8190b081aa61124bb522181ca8535e51b8749f7a95d805c9be7fde1b1f8d5bef"
     },
     {
+      "path": "expanded-chapter-world.js",
+      "bytes": 2430,
+      "sha256": "ef5a9802dd3af4e0b7cf5a720d0977caff875f89d8d0087d520dff8004a7cdae"
+    },
+    {
       "path": "expanded-map-blockouts.js",
-      "bytes": 5633,
-      "sha256": "cbf0e406a14c5f4302a4a23fea78cab20d9fbd79ca995ceb04fb54d9e2754c94"
+      "bytes": 12763,
+      "sha256": "6f0e183c4c00ab7770562c9a91325977872972c1bb0718c463270414970dd9f1"
     },
     {
       "path": "game.js",
@@ -1690,7 +1710,7 @@
     {
       "path": "index.html",
       "bytes": 7149,
-      "sha256": "8525d347461b46820e69b0d690fd241c90175cf9a8e70ff90a5a85d2a730f1c6"
+      "sha256": "a62c2d6d3b11c768fc098244e75be35ba0a1e3fc21a4dad8458ef79f23d83f2c"
     },
     {
       "path": "inventory.js",
@@ -1750,12 +1770,12 @@
     {
       "path": "package-lock.json",
       "bytes": 190662,
-      "sha256": "d1df787b183505f75b6f1c715ecb23225edbe8fc6cada502eac675df6019c6f5"
+      "sha256": "e48a097d883a0db844fd004464e3f3e5385c9243123a3930924aeb1c1c0ab991"
     },
     {
       "path": "package.json",
-      "bytes": 2420,
-      "sha256": "0dda00ea47002d278b8be303c8631cca9cc555e82b72ebff5f00f44a1b7b03bf"
+      "bytes": 2584,
+      "sha256": "e90920fc8eb6500fecc5fba00df19a1565acb47d6a9621d75583864efb3fbc9a"
     },
     {
       "path": "player-motion.js",
@@ -1794,8 +1814,8 @@
     },
     {
       "path": "release.json",
-      "bytes": 1235,
-      "sha256": "6a8483d4ec10a7927c18814b8648643c8b503d98291ec4ecb7d358ac1d1920b0"
+      "bytes": 1214,
+      "sha256": "5172fb9656d611e2432e641b4e159d19a713d128ec50994d4a164314a401fdf2"
     },
     {
       "path": "run-director.js",
@@ -1908,9 +1928,24 @@
       "sha256": "3b763672704033bb73ad6c16e818de0f3e6c3d247a141dc025cc9ef6b0c3e1cb"
     },
     {
+      "path": "tests/campaign-v2-leaderboard.test.js",
+      "bytes": 2104,
+      "sha256": "086a8c03811b5e9bb1939d9113c4e0c8ae28998e3b34b2e63a5e1be542a6d371"
+    },
+    {
+      "path": "tests/campaign-v2-supplies.test.js",
+      "bytes": 1643,
+      "sha256": "e7faf50e16fc2ed4ec9030146404d3bc5af2d14147b10a7aaa4c59076326d302"
+    },
+    {
+      "path": "tests/campaign-v2-weapons.test.js",
+      "bytes": 831,
+      "sha256": "5fd061f372b77cbb08c5406cbcc6341b11d20152b581f3677580154aef1d8f21"
+    },
+    {
       "path": "tests/campaign-v2.test.js",
-      "bytes": 9076,
-      "sha256": "3c50aff727668e8e75e2524e33c1ffa7527b525b78482f348af9ebaebb196d52"
+      "bytes": 10015,
+      "sha256": "6e8b31c27620cfb844e4a84277d6e1c98253a187f5542647b19e68219b9065a6"
     },
     {
       "path": "tests/campaign.test.js",
@@ -1928,9 +1963,14 @@
       "sha256": "8ef0c0299e8776e136750e7e821ec3ba731fbadbe65904b72cb4c6bfc12f064e"
     },
     {
+      "path": "tests/expanded-chapter-world.test.js",
+      "bytes": 2529,
+      "sha256": "46f571259ea02aa3e9fa53c58df83928577d89c6ecd0b48a428a3d2e669ab288"
+    },
+    {
       "path": "tests/expanded-map-blockouts.test.js",
-      "bytes": 1225,
-      "sha256": "e10af203f302ca3a64ffee455b38b2ce61a6547c3686be74d3fb7fd24a07be13"
+      "bytes": 3829,
+      "sha256": "bedfc20cdec2d09f4dc6a594e9fe16dc94e592d1f336ab3425c9e4b4a8931e62"
     },
     {
       "path": "tests/feel-runtime.test.js",

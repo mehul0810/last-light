@@ -12,19 +12,56 @@ export const EXPANDED_SECTORS=Object.freeze([
  {chapter:10,id:'signal-nine',landmark:'transmitter compound',layout:[[-17,-31,12,12,6],[17,-31,12,12,6],[-19,-5,10,15,7],[19,-5,10,15,7],[-15,21,14,10,8],[15,21,14,10,8]],props:[[-4,-21,2,2,2],[4,-8,2,2,2],[-4,8,2,2,2],[4,20,2,2,2]]},
  {chapter:11,id:'siege',landmark:'defensive line',layout:[[-17,-34,12,12,7],[17,-34,12,12,7],[-18,-3,12,15,7],[18,-3,12,15,7],[-15,23,13,9,6],[15,23,13,9,6]],props:[[-4,-26,2,1.3,3],[4,-18,2,1.3,3],[-4,-7,2,1.3,3],[4,5,2,1.3,3],[-4,17,2,1.3,3]]}
 ].map(s=>Object.freeze({...s,layout:Object.freeze(s.layout.map(Object.freeze)),props:Object.freeze(s.props.map(Object.freeze))})));
+export const EXPANDED_SPAWNS=Object.freeze([[0,-40],[0,25],[-6,-34],[6,-25],[-6,-1],[6,18],[-31,-5],[31,-5]].map(([x,z])=>Object.freeze({x,z})));
 export const EXPANDED_BOUNDS=Object.freeze({minX:-33.5,maxX:33.5,minZ:-50.5,maxZ:31.5});
-export function createExpandedMapBlockout(T,{sector,root,materials,colliders}){
+export function createExpandedMapBlockout(T,{sector,root,materials,colliders,assets={}}){
  if(!EXPANDED_SECTORS.includes(sector))throw new RangeError('Unknown sector');
- const group=new T.Group(),geometry=new T.BoxGeometry(1,1,1),matrices=[];group.name='Unfinished blockout / '+sector.landmark;
+ const group=new T.Group(),geometry=new T.BoxGeometry(1,1,1),matrices=[],ownedGeometries=[],ownedMaterials=[];group.name='Unfinished blockout / '+sector.landmark;
  for(const [x,z,w,d,h] of sector.layout)matrices.push({x,z,w,d,h,kind:'structure'});
  for(const [x,z,w,h,d] of sector.props)matrices.push({x,z,w,d,h,kind:'cover'});
  const mesh=new T.InstancedMesh(geometry,materials.concrete,matrices.length),own=[];
  matrices.forEach((v,i)=>{const matrix=new T.Matrix4().compose(new T.Vector3(v.x,v.h/2,v.z),new T.Quaternion(),new T.Vector3(v.w,v.h,v.d));mesh.setMatrixAt(i,matrix);const c={minX:v.x-v.w/2,maxX:v.x+v.w/2,minZ:v.z-v.d/2,maxZ:v.z+v.d/2,minY:0,maxY:v.h,name:sector.id+' '+v.kind,disabled:true};colliders.push(c);own.push(c);});
  mesh.instanceMatrix.needsUpdate=true;mesh.receiveShadow=true;mesh.castShadow=true;mesh.computeBoundingSphere();group.add(mesh);
  const floor=new T.Mesh(new T.BoxGeometry(67,.1,82),materials.floor);floor.position.set(0,-.08,-9);floor.receiveShadow=true;group.add(floor);
+ // Four independent shelters retain the current door and low-hatch contracts.
+ const doors=[],shelters=[],walls=[],doorGeometry=new T.BoxGeometry(.16,2.65,2.95),doorMaterial=new T.MeshStandardMaterial({color:0x5e6259,metalness:.5,roughness:.76});ownedGeometries.push(doorGeometry);ownedMaterials.push(doorMaterial);
+ function shelterBox(x,y,z,w,h,d,name){walls.push(new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion(),new T.Vector3(w,h,d)));const c={minX:x-w/2,maxX:x+w/2,minZ:z-d/2,maxZ:z+d/2,minY:y-h/2,maxY:y+h/2,name,mapIndex:sector.chapter-1,disabled:true};colliders.push(c);own.push(c);}
+ for(const [x,z,side] of [[-29,-20,1],[29,-20,-1],[-29,10,1],[29,sector.id==='underground'?12:10,-1]]){
+  const name=sector.id+' shelter '+(doors.length+1),face=x+side*4,inner=x-side*4,start=z-4,dir=-side;
+  shelterBox(x,1.5,z-4,8,3,.25,name+' side');shelterBox(x,1.5,z+4,8,3,.25,name+' side');shelterBox(inner,1.5,z,.25,3,8,name+' back');
+  shelterBox(face,1.5,start+.725,.28,3,1.45,name+' jamb');shelterBox(face,1.5,start+4.685,.28,3,.27,name+' jamb');shelterBox(face,1.5,start+7.86,.28,3,.28,name+' jamb');shelterBox(face,1.5,start+6.79,.28,3,2.14,name+' wall');shelterBox(face,2.08,start+5.27,.28,1.84,.9,name+' hatch lintel');
+  walls.push(new T.Matrix4().compose(new T.Vector3(x,3.1,z),new T.Quaternion(),new T.Vector3(8.25,.2,8.25)));
+  const hinge=new T.Group();hinge.position.set(face,0,start+1.5);group.add(hinge);const leaf=new T.Mesh(doorGeometry,doorMaterial);leaf.position.set(0,1.325,1.475);leaf.castShadow=true;hinge.add(leaf);
+  const blocker={minX:face-.16,maxX:face+.16,minZ:start+1.5,maxZ:start+4.45,minY:0,maxY:2.65,name:name+' door',door:true,mapIndex:sector.chapter-1,disabled:true};colliders.push(blocker);own.push(blocker);
+  const door={name,hinge,leaf,blocker,open:false,angle:0,target:0,direction:side===1?-1:1,position:{x:face,z:start+3},integrity:3.8,mapIndex:sector.chapter-1};doors.push(door);
+  shelters.push({name,door,capacity:4,direction:dir,hatch:{x:face,z:start+5.27},minX:Math.min(inner,face)+.25,maxX:Math.max(inner,face)-.25,minZ:start+.25,maxZ:start+7.75,approach:{x:face-dir*1.2,y:0,z:start+3},entry:{x:face+dir*1.15,y:0,z:start+3},hide:{x:face+dir*3,y:0,z:start+5.8}});
+ }
+ const shelterMesh=new T.InstancedMesh(geometry,materials.concrete,walls.length);walls.forEach((matrix,i)=>shelterMesh.setMatrixAt(i,matrix));shelterMesh.instanceMatrix.needsUpdate=true;shelterMesh.receiveShadow=true;shelterMesh.castShadow=true;shelterMesh.computeBoundingSphere();group.add(shelterMesh);
+ // Reuse the project's licensed modular facade geometry when the caller has
+ // loaded it. All instances share source geometry/materials; collision stays
+ // on the simple authored shells and remains independent of decoration.
+ const prefabs=new Map(),kitName=['blackwater-streets','silent-district','outskirts'].includes(sector.id)?'urban':'factory',kit=sector.id==='underground'?null:assets[kitName];
+ if(kit){
+  const pair=kitName==='urban'?'centered_large_02':'centered_large_01',cornice=kitName==='urban'?'cornice_standard_standard_01':'cornice01_standard_standard_01';
+  function prefab(name,x,y,z,yaw){const source=kit.getObjectByName(name);if(!source)throw new Error('Missing facade '+kitName+'/'+name);source.updateWorldMatrix(true,true);const inverse=source.matrixWorld.clone().invert(),world=new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),yaw),new T.Vector3(1,1,1));source.traverse(node=>{if(!node.isMesh)return;const key=node.geometry.uuid+'/'+node.material.uuid;let bucket=prefabs.get(key);if(!bucket){bucket={geometry:node.geometry,material:node.material,matrices:[]};prefabs.set(key,bucket);}bucket.matrices.push(world.clone().multiply(inverse).multiply(node.matrixWorld));});}
+  for(const [x,z,w,d,h] of sector.layout){const x0=x-w/2,z0=z-d/2,x1=x+w/2,z1=z+d/2,sides=[{n:Math.floor(w/3),yaw:Math.PI,point:i=>[x0+i*3,z0-.06]},{n:Math.floor(w/3),yaw:0,point:i=>[x0+(i+1)*3,z1+.06]},{n:Math.floor(d/3),yaw:Math.PI/2,point:i=>[x1+.06,z0+i*3]},{n:Math.floor(d/3),yaw:-Math.PI/2,point:i=>[x0-.06,z0+(i+1)*3]}];for(const side of sides)for(let i=0;i<side.n;i++){const [px,pz]=side.point(i);for(let y=0;y<h;y+=3){prefab('wall_window_'+pair,px,y,pz,side.yaw);prefab('window_'+pair,px,y,pz,side.yaw);if(y)prefab(cornice,px,y,pz,side.yaw);}prefab('crown_standard_standard_01',px,h,pz,side.yaw);}}
+  for(const bucket of prefabs.values()){const facade=new T.InstancedMesh(bucket.geometry,bucket.material,bucket.matrices.length);bucket.matrices.forEach((matrix,i)=>facade.setMatrixAt(i,matrix));facade.instanceMatrix.needsUpdate=true;facade.receiveShadow=true;facade.castShadow=true;facade.computeBoundingSphere();group.add(facade);}
+ }
  // Start dressing the underground blockout as a roofed service corridor.
  // The high ceiling and pipe runs are visual; player and enemy routes remain unchanged.
- const ownedGeometries=[],ownedMaterials=[];
+ // Low, non-solid lane details and overhead landmarks distinguish sector
+ // blockouts while leaving navigation and collision authored separately.
+ if(sector.id!=='underground'){
+  const geom=new T.BoxGeometry(1,1,1),steel=new T.MeshStandardMaterial({color:0x424b48,metalness:.45,roughness:.82}),paint=new T.MeshStandardMaterial({color:0x9a967e,roughness:1});ownedGeometries.push(geom);ownedMaterials.push(steel,paint);
+  const details=[],markings=[],add=(list,x,y,z,w,h,d)=>list.push(new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion(),new T.Vector3(w,h,d))),solid=(x,z,w,d,h)=>{const c={minX:x-w/2,maxX:x+w/2,minZ:z-d/2,maxZ:z+d/2,minY:0,maxY:h,name:sector.id+' fixture',disabled:true};colliders.push(c);own.push(c);};
+  for(const x of [-7.5,7.5]){add(details,x,.025,-9,1.6,.05,78);for(const z of [-32,-10,12,25]){add(details,x,3,z,.12,6,.12);solid(x,z,.12,.12,6);add(details,x+(x<0?1:-1)*.45,5.9,z,.9,.12,.12);}}
+  for(let z=-42;z<25;z+=7)add(markings,0,.004,z,.12,.015,2);
+  if(sector.id==='dead-station'){for(const x of [-2.8,2.8])add(details,x,.04,-9,.12,.08,78);for(let z=-43;z<25;z+=2)add(details,0,.025,z,6,.04,.18);for(const x of [-9,9])for(const z of [-32,-8,16]){add(details,x,4,z,.2,8,.2);solid(x,z,.2,.2,8);add(details,x,8,z,4,.16,7);}}
+  if(sector.id==='signal-nine'||sector.id==='siege'){for(const x of [19,22])for(const z of [19,22]){add(details,x,7,z,.25,14,.25);solid(x,z,.25,.25,14);}for(let y=3;y<=13;y+=2){add(details,20.5,y,19,3.2,.1,.1);add(details,20.5,y,22,3.2,.1,.1);add(details,19,y,20.5,.1,.1,3.2);add(details,22,y,20.5,.1,.1,3.2);}}
+  if(sector.id==='ashfall'){for(const [x,z]of [[-19,-32],[19,-3],[-19,20]]){add(details,x,12,z,1.6,8,1.6);add(details,x,16,z,2,.3,2);}}
+  if(sector.id==='floodline'){for(const x of [-11,11])for(const z of [-28,-6,16]){add(details,x,2.4,z,3,.2,3);for(const dx of [-1.3,1.3]){add(details,x+dx,1.2,z,.12,2.4,.12);solid(x+dx,z,.12,.12,2.4);}}}
+  for(const [list,material]of [[details,steel],[markings,paint]]){const batch=new T.InstancedMesh(geom,material,list.length);list.forEach((matrix,i)=>batch.setMatrixAt(i,matrix));batch.instanceMatrix.needsUpdate=true;batch.computeBoundingSphere();batch.receiveShadow=true;group.add(batch);}
+ }
  if(sector.id==='underground'){
   const steel=new T.MeshStandardMaterial({color:0x39423f,metalness:.55,roughness:.78}),warning=new T.MeshStandardMaterial({color:0x9b8050,emissive:0x765021,emissiveIntensity:.28,roughness:.9});ownedMaterials.push(steel,warning);
   const roofGeom=new T.BoxGeometry(67,.4,82),roof=new T.Mesh(roofGeom,materials.concrete);roof.position.set(0,5.2,-9);roof.receiveShadow=true;group.add(roof);ownedGeometries.push(roofGeom);
@@ -36,5 +73,5 @@ export function createExpandedMapBlockout(T,{sector,root,materials,colliders}){
   for(let i=0;i<7;i++)lamps.setMatrixAt(i,new T.Matrix4().makeTranslation(0,4.86,-38+i*9));lamps.instanceMatrix.needsUpdate=true;lamps.computeBoundingSphere();group.add(lamps);
  }
  group.visible=false;root.add(group);
- return {group,colliders:own,doors:[],shelters:[],update(){},dispose(){root.remove(group);geometry.dispose();floor.geometry.dispose();for(const g of ownedGeometries)g.dispose();for(const m of ownedMaterials)m.dispose();}};
+ return {group,colliders:own,doors,shelters,update(){},dispose(){root.remove(group);group.traverse(o=>{if(o.isInstancedMesh)o.dispose();});geometry.dispose();floor.geometry.dispose();for(const g of ownedGeometries)g.dispose();for(const m of ownedMaterials)m.dispose();}};
 }

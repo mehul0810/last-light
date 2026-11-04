@@ -120,3 +120,4 @@ Wolf base mesh, skeleton and motion: Quaternius, Ultimate Animated Animal Pack, 
 0.15.4 presentation pass: the tapered sedan geometry, wheels, cabin and procedural weathered-paint texture are original project work, shared and instanced across chapter maps. Shambler clothing variants are original painted derivatives of the credited Pixelhouse model and texture and retain its CC BY 3.0 attribution. The dialog styling and windowed control option are original project work.
 
 Expanded-campaign work in progress: `grenade-model.js` is original procedural geometry; it has not been integrated into the playable build.
+Expanded-campaign work in progress: `campaign-v2-weapons.js` contains original procedural service-pistol and SMG prototypes; visual review found them too blocky for the requested standard and they are not in the playable build. The new sector prototypes optionally reuse already credited CC0 modular facade assets.

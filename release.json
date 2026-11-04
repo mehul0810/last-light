@@ -1,9 +1,9 @@
 {
-  "version": "0.15.4-candidate.1",
+  "version": "0.15.5-candidate.1",
   "scoringSeason": "blackwater-wardens-v1",
   "siteProject": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
-  "sourceBase": "aca4f1c9d3447642e16e32a94f0d2bffba7343c5",
-  "verification": "Field-style dialogs, optional windowed controls, original instanced cars and varied Shambler clothing; 161 automated tests and local built-browser input checks passed. Approved HUD/modal and lineup comparisons, real Computer Use, normal-speed gameplay and audible output remain unverified. The requested 12-chapter expansion is not implemented.",
+  "sourceBase": "23fcb37b3f36c5e021198787899a9b5ebea13187",
+  "verification": "Amber combat-HUD pass, field-style dialogs, optional windowed controls, original instanced cars and varied Shambler clothing. Approved HUD/modal and lineup comparisons, real Computer Use, normal-speed gameplay and audible output remain unverified. The requested 12-chapter expansion is not implemented in the playable game.",
   "mode": "three-chapter-campaign",
   "chapters": 3,
   "wavesPerChapter": 5,

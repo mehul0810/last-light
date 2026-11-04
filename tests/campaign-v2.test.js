@@ -102,6 +102,11 @@ test('checkpoint round-trip preserves a usable survivor loadout',async()=>{
  campaign.round=9;campaign.completed=10;campaign.rewarded=10;campaign.phase='chapter-clear';
  const kills=ROUNDS_V2.slice(0,10).reduce((s,w)=>s+w.total,0);
  const survivor={health:90,maxHealth:120,stamina:80,level:4,xp:8,skillPoints:2,damageBonus:1.15,staminaBonus:.8,noiseBonus:1,throwingKnives:2,grenades:0,equipped:{primary:null,secondary:'service-pistol',tertiary:'melee'},carried:['pistol'],weapons:[{id:'pistol',ammo:2,reserve:14},{id:'service-pistol',ammo:8,reserve:17}]};
- assert.equal(checkpoints.save(campaign,{kills,seconds:kills,survivor}).ok,true);
- const restored=checkpoints.restore();assert.deepEqual(restored.checkpoint.survivor,survivor);assert.equal(restored.campaign.nextChapter(),true);assert.equal(restored.campaign.current.chapterIndex,2);
+ const run={deviceId:'device-123',startedAt:100000,siteRunId:'site-run-123'};assert.equal(checkpoints.save(campaign,{kills,seconds:kills,survivor,run}).ok,true);
+ const restored=checkpoints.restore();assert.deepEqual(restored.checkpoint.survivor,survivor);assert.deepEqual(restored.checkpoint.run,run);assert.equal(restored.campaign.nextChapter(),true);assert.equal(restored.campaign.current.chapterIndex,2);
+});
+
+test('HUD can draw twelve compact chapter marks without affecting the legacy default',async()=>{
+ const {CombatHUD}=await import('../combat-hud.js');function marks(totalChapters){let start;const lines=[],context=new Proxy({moveTo:(x,y)=>{start={x,y};},lineTo:(x,y)=>{if(start?.y===38&&y===38)lines.push([start.x,x]);}},{get:(o,k)=>o[k]||(()=>{}),set:()=>true});const canvas={width:0,height:0,getContext:()=>context};new CombatHUD(canvas).draw({width:900,height:600,ratio:1,touch:false,health:100,maxHealth:100,stamina:100,stance:'WALK',pack:0,weapon:'PISTOL',ammo:'6',ammoValue:6,reserve:24,capacity:6,action:'READY',chapter:1,chapterTitle:'Mercer Lab',totalChapters,wave:1,phase:'active',kills:0,alive:1,inbound:9});return lines;}
+ assert.equal(marks(undefined).length,3);assert.equal(marks(12).length,12);
 });
