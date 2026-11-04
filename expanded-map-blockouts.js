@@ -14,13 +14,16 @@ export const EXPANDED_SECTORS=Object.freeze([
 ].map(s=>Object.freeze({...s,layout:Object.freeze(s.layout.map(Object.freeze)),props:Object.freeze(s.props.map(Object.freeze))})));
 export const EXPANDED_SPAWNS=Object.freeze([[0,-40],[0,25],[-6,-34],[6,-25],[-6,-1],[6,18],[-31,-5],[31,-5]].map(([x,z])=>Object.freeze({x,z})));
 export const EXPANDED_BOUNDS=Object.freeze({minX:-33.5,maxX:33.5,minZ:-50.5,maxZ:31.5});
-export function createExpandedMapBlockout(T,{sector,root,materials,colliders,assets={}}){
+export function createExpandedMapBlockout(T,{sector,root,materials,colliders,assets={},abandonedCar=null}){
  if(!EXPANDED_SECTORS.includes(sector))throw new RangeError('Unknown sector');
  const group=new T.Group(),geometry=new T.BoxGeometry(1,1,1),matrices=[],ownedGeometries=[],ownedMaterials=[];group.name='Unfinished blockout / '+sector.landmark;
+ const useCars=!!abandonedCar&&['blackwater-streets','silent-district','outskirts','siege'].includes(sector.id);
  for(const [x,z,w,d,h] of sector.layout)matrices.push({x,z,w,d,h,kind:'structure'});
- for(const [x,z,w,h,d] of sector.props)matrices.push({x,z,w,d,h,kind:'cover'});
- const mesh=new T.InstancedMesh(geometry,materials.concrete,matrices.length),own=[];
- matrices.forEach((v,i)=>{const matrix=new T.Matrix4().compose(new T.Vector3(v.x,v.h/2,v.z),new T.Quaternion(),new T.Vector3(v.w,v.h,v.d));mesh.setMatrixAt(i,matrix);const c={minX:v.x-v.w/2,maxX:v.x+v.w/2,minZ:v.z-v.d/2,maxZ:v.z+v.d/2,minY:0,maxY:v.h,name:sector.id+' '+v.kind,disabled:true};colliders.push(c);own.push(c);});
+ for(const [x,z,w,h,d] of sector.props)matrices.push({x,z,w,d:useCars?Math.max(d,3.8):d,h,kind:'cover'});
+ const visual=matrices.filter(v=>!useCars||v.kind!=='cover'),mesh=new T.InstancedMesh(geometry,materials.concrete,visual.length),own=[];
+ visual.forEach((v,i)=>mesh.setMatrixAt(i,new T.Matrix4().compose(new T.Vector3(v.x,v.h/2,v.z),new T.Quaternion(),new T.Vector3(v.w,v.h,v.d))));
+ matrices.forEach(v=>{const c={minX:v.x-v.w/2,maxX:v.x+v.w/2,minZ:v.z-v.d/2,maxZ:v.z+v.d/2,minY:0,maxY:v.h,name:sector.id+' '+v.kind,disabled:true};colliders.push(c);own.push(c);});
+ if(useCars){const batches=new Map();for(const v of matrices.filter(v=>v.kind==='cover')){const world=new T.Matrix4().compose(new T.Vector3(v.x,0,v.z),new T.Quaternion(),new T.Vector3(1,1,1));for(const part of abandonedCar.parts){const key=part.geometry.uuid+'/'+part.material.uuid;let b=batches.get(key);if(!b){b={geometry:part.geometry,material:part.material,matrices:[]};batches.set(key,b);}b.matrices.push(world.clone().multiply(part.matrix));}}for(const b of batches.values()){const vehicle=new T.InstancedMesh(b.geometry,b.material,b.matrices.length);b.matrices.forEach((m,i)=>vehicle.setMatrixAt(i,m));vehicle.instanceMatrix.needsUpdate=true;vehicle.castShadow=true;vehicle.receiveShadow=true;vehicle.computeBoundingSphere();group.add(vehicle);}}
  mesh.instanceMatrix.needsUpdate=true;mesh.receiveShadow=true;mesh.castShadow=true;mesh.computeBoundingSphere();group.add(mesh);
  const floor=new T.Mesh(new T.BoxGeometry(67,.1,82),materials.floor);floor.position.set(0,-.08,-9);floor.receiveShadow=true;group.add(floor);
  // Four independent shelters retain the current door and low-hatch contracts.
@@ -49,6 +52,13 @@ export function createExpandedMapBlockout(T,{sector,root,materials,colliders,ass
  }
  // Start dressing the underground blockout as a roofed service corridor.
  // The high ceiling and pipe runs are visual; player and enemy routes remain unchanged.
+ // Outer retaining walls sit beyond navigation bounds, giving the city edge a visible physical limit.
+ const edgeGeom=new T.BoxGeometry(1,1,1),edges=new T.InstancedMesh(edgeGeom,materials.concrete,3);ownedGeometries.push(edgeGeom);for(const [i,[x,y,z,w,h,d]]of [[-33.7,1.3,-9,.4,2.6,82],[33.7,1.3,-9,.4,2.6,82],[0,1.3,31.75,67,2.6,.4]].entries())edges.setMatrixAt(i,new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion(),new T.Vector3(w,h,d)));edges.instanceMatrix.needsUpdate=true;edges.computeBoundingSphere();edges.receiveShadow=true;group.add(edges);
+ // Small rubble is instanced outside the principal route and adds no new solid cover.
+ const rubbleGeom=new T.DodecahedronGeometry(1,0),rubble=new T.InstancedMesh(rubbleGeom,materials.concrete,96);ownedGeometries.push(rubbleGeom);
+ for(let i=0;i<96;i++){const side=i%2?1:-1,x=side*(6.4+(i*37%31)/10),z=-45+(i*19%70),size=.045+(i*7%9)*.012;rubble.setMatrixAt(i,new T.Matrix4().compose(new T.Vector3(x,size*.5,z),new T.Quaternion().setFromEuler(new T.Euler(0,i*.7,0)),new T.Vector3(size*1.5,size,size*2)));}rubble.instanceMatrix.needsUpdate=true;rubble.computeBoundingSphere();rubble.receiveShadow=true;group.add(rubble);
+ // Boarding over selected windows breaks the repeating facade silhouette.
+ if(kit){const boardGeom=new T.BoxGeometry(1,1,1),boardMat=new T.MeshStandardMaterial({color:0x534b3c,roughness:.98}),boards=[];ownedGeometries.push(boardGeom);ownedMaterials.push(boardMat);for(let i=0;i<sector.layout.length;i++){const [x,z,w,d]=sector.layout[i],face=x<0?x+w/2+.1:x-w/2-.1;for(const dz of [-2,1])boards.push(new T.Matrix4().compose(new T.Vector3(face,1.5,z+dz),new T.Quaternion().setFromEuler(new T.Euler((i%2?1:-1)*.18,0,0)),new T.Vector3(.08,.14,2.1)));}const batch=new T.InstancedMesh(boardGeom,boardMat,boards.length);boards.forEach((m,i)=>batch.setMatrixAt(i,m));batch.instanceMatrix.needsUpdate=true;batch.computeBoundingSphere();batch.castShadow=true;group.add(batch);}
  // Low, non-solid lane details and overhead landmarks distinguish sector
  // blockouts while leaving navigation and collision authored separately.
  if(sector.id!=='underground'){
@@ -70,7 +80,7 @@ export function createExpandedMapBlockout(T,{sector,root,materials,colliders,ass
   const beamGeom=new T.BoxGeometry(1,1,1),beams=new T.InstancedMesh(beamGeom,steel,9);ownedGeometries.push(beamGeom);
   for(let i=0;i<9;i++)beams.setMatrixAt(i,new T.Matrix4().compose(new T.Vector3(0,4.9,-41+i*8),new T.Quaternion(),new T.Vector3(28,.16,.22)));beams.instanceMatrix.needsUpdate=true;beams.computeBoundingSphere();group.add(beams);
   const lampGeom=new T.BoxGeometry(.9,.06,.24),lamps=new T.InstancedMesh(lampGeom,warning,7);ownedGeometries.push(lampGeom);
-  for(let i=0;i<7;i++)lamps.setMatrixAt(i,new T.Matrix4().makeTranslation(0,4.86,-38+i*9));lamps.instanceMatrix.needsUpdate=true;lamps.computeBoundingSphere();group.add(lamps);
+  for(let i=0;i<7;i++)lamps.setMatrixAt(i,new T.Matrix4().makeTranslation(0,4.86,-38+i*9));lamps.instanceMatrix.needsUpdate=true;lamps.computeBoundingSphere();group.add(lamps);for(const z of [-26,7]){const light=new T.PointLight(0xe3b476,8,20,2);light.position.set(0,4.5,z);group.add(light);}
  }
  group.visible=false;root.add(group);
  return {group,colliders:own,doors,shelters,update(){},dispose(){root.remove(group);group.traverse(o=>{if(o.isInstancedMesh)o.dispose();});geometry.dispose();floor.geometry.dispose();for(const g of ownedGeometries)g.dispose();for(const m of ownedMaterials)m.dispose();}};

@@ -13,3 +13,8 @@ test('a failed map setup keeps the current map active and removes its temporary 
  const root=new T.Group(),colliders=[],material=new T.MeshBasicMaterial(),make=()=>{const group=new T.Group(),c={disabled:false};root.add(group);colliders.push(c);return {group,colliders:[c],doors:[],shelters:[]};};const lab=make(),containment=make(),dawn=make();
  const world=createExpandedChapterWorld(T,{root,colliders,materials:{concrete:material,floor:material},existingMaps:{lab,containment,dawn},onMapCreated:()=>{throw Error('setup failed');}});const count=colliders.length;assert.throws(()=>world.set(1),/setup failed/);assert.equal(world.index,0);assert.equal(lab.group.visible,true);assert.equal(lab.colliders[0].disabled,false);assert.equal(colliders.length,count);assert.equal(world.loadedCount,3);material.dispose();
 });
+test('actual district assets enable all expanded sector maps and preserve shelter collision',async()=>{
+ const {harness}=await import('./runtime-harness.mjs'),h=await harness(),a=h.api,d=a.get().district,world=d.enableExpanded();assert.equal(world.index,0);assert.equal(world.current.title,'Mercer Lab');
+ for(let chapter=1;chapter<12;chapter++){assert.equal(world.set(chapter),true);assert.equal(d.chapterWorld.index,chapter);assert.ok(d.shelters.length>=4);assert.ok(d.doors.length>=4);const {spatialWorld}=a.get(),door=d.doors[0];assert.equal(spatialWorld.free(door.position.x,door.position.z,.3,1.78),false,'closed door chapter '+(chapter+1));}
+ assert.equal(world.current.title,'Last Light');a.stop();
+});

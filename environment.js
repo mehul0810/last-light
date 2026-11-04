@@ -1,3 +1,4 @@
+import {createExpandedChapterWorld} from './expanded-chapter-world.js';
 import {createChapterEnvironment,CHAPTER_ENVIRONMENTS} from './chapter-environments.js';
 import {createChapterMaps} from './chapter-maps.js';
 import {createAbandonedCar} from './vehicle-props.js';
@@ -393,7 +394,7 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   const oldChapterWorld=createChapterEnvironment(THREE,{root,colliders,barrierSource:assets.barrier,concrete,steel,timber,fires:animatedFires});oldChapterWorld.set(0);
   const atmosphere=createDistrictAtmosphere(THREE,root);
   let ambienceTime=0;
-  function update(dt){oldChapterWorld.update(dt);if(chapterWorld.index)chapterMaps[chapterWorld.index-1].update(dt);for(const d of chapterWorld.index?chapterMaps[chapterWorld.index-1].doors:[]){d.angle+=(d.target-d.angle)*Math.min(1,dt*8);d.hinge.rotation.y=d.angle;}atmosphere.update(dt);for(const d of doors){d.angle+=(d.target-d.angle)*Math.min(1,dt*8);d.hinge.rotation.y=d.angle;}ambienceTime+=dt;for(const f of animatedFires){const flicker=.83+Math.sin(ambienceTime*11+f.phase)*.09+Math.sin(ambienceTime*17+f.phase)*.06;f.light.intensity=(f.baseIntensity||16)*flicker;f.sprite.scale.y=1.1*flicker;}}
+  function update(dt){oldChapterWorld.update(dt);if(expandedWorld){if(expandedWorld.index!==0)expandedWorld.update(dt);}else if(chapterWorld.index)chapterMaps[chapterWorld.index-1].update(dt);for(const d of expandedWorld?(expandedWorld.index?expandedWorld.map.doors:[]):chapterWorld.index?chapterMaps[chapterWorld.index-1].doors:[]){d.angle+=(d.target-d.angle)*Math.min(1,dt*8);d.hinge.rotation.y=d.angle;}atmosphere.update(dt);for(const d of doors){d.angle+=(d.target-d.angle)*Math.min(1,dt*8);d.hinge.rotation.y=d.angle;}ambienceTime+=dt;for(const f of animatedFires){const flicker=.83+Math.sin(ambienceTime*11+f.phase)*.09+Math.sin(ambienceTime*17+f.phase)*.06;f.light.intensity=(f.baseIntensity||16)*flicker;f.sprite.scale.y=1.1*flicker;}}
   onProgress('Finishing district geometry');
   let instanceCount=0,triangleCount=0;
   for(const b of batches.values()) {
@@ -415,11 +416,19 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
     saved[active]=sets[active].map(c=>!!c.disabled);for(const c of sets[active])c.disabled=true;groups[active].visible=false;
     active=index;sets[active].forEach((c,i)=>{c.disabled=saved[active][i];});groups[active].visible=true;return true;
   }};
+  let expandedWorld=null;
+  function enableExpanded(onMapCreated=()=>{}){
+    if(expandedWorld)return expandedWorld;
+    if(chapterWorld.index!==0)throw new Error('Expanded campaign must start from the lab');
+    for(const d of chapterMaps[0].doors)d.mapIndex=2;for(const d of chapterMaps[1].doors)d.mapIndex=11;
+    for(const c of chapterMaps[0].colliders)c.mapIndex=2;for(const c of chapterMaps[1].colliders)c.mapIndex=11;
+    expandedWorld=createExpandedChapterWorld(THREE,{root,colliders,materials:{concrete,floor:asphalt},assets,abandonedCar,existingMaps:{lab:{group:baseGroup,colliders:baseColliders,doors:baseDoors,shelters:baseShelters,update(){}},containment:chapterMaps[0],dawn:chapterMaps[1]},onMapCreated});return expandedWorld;
+  }
   scene.add(root);
   const bounds={minX:-33.5,maxX:33.5,minZ:-50.5,maxZ:31.5};
   const landmarks={lab:{x:0,z:-43},garage:{x:11,z:-26},northGate:{x:0,z:31},clinic:{x:-11,z:-1},market:{x:11,z:1},radio:{x:20,z:24},extraction:{x:14,z:28},shotgun:{x:11,z:-26},rifle:{x:-11,z:24}};
   const spawnPoints=[{x:0,z:-40},{x:-31,z:-5},{x:31,z:-17},{x:1,z:28},{x:-30,z:12},{x:29,z:15},{x:31,z:9},{x:0,z:19},{x:-5,z:-10}];
-  return {root,get doors(){return chapterWorld.index?chapterMaps[chapterWorld.index-1].doors:baseDoors;},allDoors:[...baseDoors,...chapterMaps.flatMap(m=>m.doors)],get shelters(){return chapterWorld.index?chapterMaps[chapterWorld.index-1].shelters:baseShelters;},get noiseZones(){return chapterWorld.index?[]:noiseZones;},routeGate,routeBlocker,setPressureRound,chapterWorld,colliders,spawnPoints,playerStart:{x:0,z:-36,yaw:Math.PI},landmarks,bounds,lights,update,
+  return {root,get doors(){return expandedWorld?expandedWorld.map.doors:chapterWorld.index?chapterMaps[chapterWorld.index-1].doors:baseDoors;},allDoors:[...baseDoors,...chapterMaps.flatMap(m=>m.doors)],get shelters(){return expandedWorld?expandedWorld.map.shelters:chapterWorld.index?chapterMaps[chapterWorld.index-1].shelters:baseShelters;},get noiseZones(){return (expandedWorld?expandedWorld.index:chapterWorld.index)?[]:noiseZones;},get chapterWorld(){return expandedWorld||chapterWorld;},enableExpanded,routeGate,routeBlocker,setPressureRound,colliders,spawnPoints,playerStart:{x:0,z:-36,yaw:Math.PI},landmarks,bounds,lights,update,
     diagnostics:{chapters:chapterWorld.diagnostics,instanceCount,triangleCount,drawBatches:batches.size,atmosphere:atmosphere.diagnostics,placements,authoredBlocks},
     dispose(){scene.remove(root);}
   };

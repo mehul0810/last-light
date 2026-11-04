@@ -7,7 +7,7 @@ function normalize(value,validateSurvivor){
  if(typeof validateSurvivor!=='function')throw new TypeError('A survivor-state validator is required');
  if(!value||value.campaign!==CAMPAIGN_ID||!uint(value.seed)||!Number.isInteger(value.completed)||value.completed<5||value.completed>=ROUNDS_V2.length||value.completed%5!==0)throw new Error('Invalid checkpoint boundary');
  const kills=ROUNDS_V2.slice(0,value.completed).reduce((sum,wave)=>sum+wave.total,0);
- if(value.kills!==kills||!Number.isFinite(value.seconds)||value.seconds<value.completed*3||value.seconds>86400||value.kills>value.seconds*2+4)throw new Error('Invalid checkpoint progress');
+ if(value.kills!==kills||!Number.isFinite(value.seconds)||value.seconds<value.completed*3||value.seconds>604800||value.kills>value.seconds*2+4)throw new Error('Invalid checkpoint progress');
  let run=null;if(value.run!==null&&value.run!==undefined){const r=value.run,validId=id=>typeof id==='string'&&/^[A-Za-z0-9-]{1,100}$/.test(id);if(!r||!validId(r.deviceId)||!Number.isSafeInteger(r.startedAt)||r.startedAt<0||(r.siteRunId!==null&&!validId(r.siteRunId)))throw new Error('Invalid run identity');run={deviceId:r.deviceId,startedAt:r.startedAt,siteRunId:r.siteRunId};}
  const survivor=validateSurvivor(value.survivor);
  if(!survivor||typeof survivor!=='object'||Array.isArray(survivor))throw new Error('Invalid survivor state');

@@ -1,24 +1,33 @@
 {
-  "version": "0.15.5-candidate.1",
-  "scoringSeason": "blackwater-wardens-v1",
+  "version": "0.16.0-candidate.1",
+  "scoringSeason": "blackwater-campaign-v2",
   "siteProject": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
-  "sourceBase": "23fcb37b3f36c5e021198787899a9b5ebea13187",
-  "verification": "Amber combat-HUD pass, field-style dialogs, optional windowed controls, original instanced cars and varied Shambler clothing. Approved HUD/modal and lineup comparisons, real Computer Use, normal-speed gameplay and audible output remain unverified. The requested 12-chapter expansion is not implemented in the playable game.",
-  "mode": "three-chapter-campaign",
-  "chapters": 3,
+  "sourceBase": "fbfcf5da4fb67152dd8fbf4e3457f1a90654686d",
+  "verification": "Automated runtime traversed all 60 waves and tested chapter checkpoints using injected damage. Browser input verified early Story startup and pistol firing. Approved artwork comparison, real Computer Use, normal-speed gameplay, speaker audio and visual fidelity remain unverified.",
+  "mode": "story-and-classic-survival",
+  "chapters": 12,
   "wavesPerChapter": 5,
-  "totalWaves": 15,
-  "totalInfected": 410,
+  "totalWaves": 60,
+  "totalInfected": 2249,
   "leaderboard": {
-    "device": "last 50 finished runs in browser storage, page-only fallback when blocked",
-    "privateSite": "existing profiles only, unchanged authorized D1 and audience"
+    "story": "separate v2 season; resumed checkpoints are recorded on device only",
+    "classic": "existing v1 device records and private board preserved"
   },
   "opening": "Layered original generated city/character/title/plate artwork with native menu controls and bounded Canvas atmosphere",
-  "environments": "Three distinct chapter maps with sector arrivals, cover, river/crossing/mast and night-to-dawn lighting.",
+  "environments": "Three existing maps plus nine new playable sector layouts; new environments still require visual refinement.",
   "wardensPerFinalWave": [
     1,
     2,
-    3
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
   ],
   "houndWaves": [
     3,

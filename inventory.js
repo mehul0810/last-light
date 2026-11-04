@@ -1,5 +1,8 @@
 export const ITEMS=Object.freeze({
  pistol:{name:'Warden six-shot revolver',weight:2,slot:'secondary',weapon:0},
+ 'service-pistol':{name:'Service pistol',weight:2,slot:'secondary',weapon:4},
+ smg:{name:'Compact SMG',weight:4,slot:'primary',weapon:5},
+ grenade:{name:'Fragmentation grenade',weight:1},
  pump:{name:'Breacher drum shotgun',weight:5,slot:'primary',weapon:1},
  rifle:{name:'Signal-30 carbine',weight:5,slot:'primary',weapon:2},
  melee:{name:'Field knife',weight:2,slot:'tertiary',weapon:3},
