@@ -1,11 +1,14 @@
-// Planned discoveries for the expanded campaign. Call only after the sector's
-// collision has been activated. The active v1 run plan is intentionally unchanged.
+// Story discoveries are placed after the sector collision has been activated.
+// Classic Survival keeps its separate run plan.
 import {ARMORY_V2} from './campaign-v2-armory.js';
 const LOCATIONS=Object.freeze([[-5,5],[5,18],[-5,-30],[5,-30],[-5,-8],[5,-8],[-5,18],[5,5]].map(Object.freeze));
-export function expandedChapterSupplies(chapter,{isFree=()=>true}={}){
- if(!Number.isInteger(chapter)||chapter<1||chapter>12||typeof isFree!=='function')throw new TypeError('Invalid chapter or collision check');
+export function expandedChapterSupplies(chapter,{isFree=()=>true,hasWeapon=null}={}){
+ if(!Number.isInteger(chapter)||chapter<1||chapter>12||typeof isFree!=='function'||(hasWeapon!==null&&typeof hasWeapon!=='function'))throw new TypeError('Invalid chapter or collision check');
  const kinds=[];for(const item of ARMORY_V2)if(item.chapter===chapter&&!['pistol','melee','grenade'].includes(item.id))kinds.push(item.id);
  if(chapter>=5)kinds.push('grenade');kinds.push('ammo');if(chapter%2===0)kinds.push('knives');
  const available=LOCATIONS.filter(([x,z])=>isFree(x,z,.3));if(available.length<kinds.length)throw new Error('No reachable supply locations for this sector');
+ // Give a missed discovery another chance later without replacing core supplies
+ // or granting it automatically. Only one extra weapon appears per sector.
+ if(chapter>=4&&hasWeapon&&available.length>kinds.length){const missed=ARMORY_V2.find(item=>item.chapter>1&&item.chapter<chapter&&['pistol','automatic','shotgun'].includes(item.type)&&!hasWeapon(item.id));if(missed)kinds.push(missed.id);}
  return kinds.map((kind,i)=>({kind,x:available[i][0],z:available[i][1]}));
 }

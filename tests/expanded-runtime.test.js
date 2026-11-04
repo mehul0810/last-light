@@ -43,3 +43,6 @@ test('chapter transition does not carry live projectiles into the next sector',a
 test('missing Story view artwork falls back to the usable 3D weapon',async()=>{
  const h=await harness(),a=h.api,sprite=h.elements.get('serviceView');sprite.naturalWidth=0;a.startExpanded();a.resume();a.step(1);assert.equal(sprite.hidden,true);assert.equal(a.get().weapons[0].model.visible,true);sprite.naturalWidth=1536;a.step(1);assert.equal(sprite.hidden,false);assert.equal(a.get().weapons[0].model.visible,false);a.stop();
 });
+test('Story places an uncollected discovery in a later reachable sector',async()=>{
+ const h=await harness(),a=h.api;a.startExpanded();a.resume();assert.equal(a.stageChapterEnvironment(3,true),true);let g=a.get();const service=g.interactions.find(i=>i.kind==='service-pistol'&&i.mapIndex===3&&!i.done);assert.ok(service,'missed chapter-two service pistol is available in chapter four');assert.ok(g.nav.path(g.player.position,service.position).length);assert.equal(a.collect('service-pistol'),true);assert.equal(a.stageChapterEnvironment(4,true),true);g=a.get();assert.ok(g.interactions.some(i=>i.kind==='rifle'&&i.mapIndex===4&&!i.done),'next missed weapon appears');assert.ok(!g.interactions.some(i=>i.kind==='service-pistol'&&i.mapIndex===4&&!i.done),'carried weapon is not duplicated');a.stop();
+});

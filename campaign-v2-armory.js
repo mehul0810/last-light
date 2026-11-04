@@ -1,5 +1,4 @@
-// Weapon progression specification. These entries are not playable assets yet;
-// the current v1 inventory remains unchanged until models and controls are integrated.
+// Story weapon progression and starting equipment; Classic Survival retains its own loadout.
 export const STARTER_EQUIPMENT=Object.freeze(['pistol','melee']);
 export const ARMORY_V2=Object.freeze([
  {id:'pistol',name:'Warden-6 revolver',type:'pistol',chapter:1,capacity:6,reserve:42,damage:43,automatic:false},

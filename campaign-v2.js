@@ -1,5 +1,4 @@
-// The expanded campaign is authored separately from the live v1 scoring season.
-// It is not activated until its maps, checkpoint flow, equipment and scoring are ready.
+// The playable Story campaign is separate from the Classic v1 scoring season.
 import {Campaign,ROUNDS as LEGACY_ROUNDS} from './chapter.js';
 
 export const CAMPAIGN_ID='blackwater-campaign-v2';

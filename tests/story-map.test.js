@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {MissionMap} from '../survival-features.js';
+test('Story tactical map shows current supplies instead of legacy locations and clears collected markers',()=>{
+ let texts=[],arcs=[];const ctx=new Proxy({fillText:s=>texts.push(s),arc:(x,y,r)=>arcs.push(r)}, {get:(o,k)=>o[k]||(()=>{}),set:(o,k,v)=>(o[k]=v,true)}),canvas={width:520,getContext:()=>ctx};const district={bounds:{minX:-33,maxX:33,minZ:-50,maxZ:32},colliders:[],chapterWorld:{index:5,current:{focus:{x:0,z:20}}},landmarks:{}},chapter={currentChapter:{title:'Floodline'}};let supplies=[{x:-5,z:5,name:'Compact SMG',weapon:true},{x:5,z:18,name:'Mixed ammunition',weapon:false}];const map=new MissionMap(canvas,district,chapter,{story:true,supplies:()=>supplies});map.draw({x:0,z:0},0,true);assert.ok(texts.includes('FLOODLINE'));assert.ok(texts.includes('1'));assert.ok(texts.includes('2'));assert.ok(!texts.includes('MOTOR WORKS'));assert.equal(arcs.filter(r=>r===9).length,2);
+ texts=[];arcs=[];supplies=supplies.slice(1);map.draw({x:0,z:0},0,true);assert.ok(!texts.includes('2'));assert.equal(arcs.filter(r=>r===9).length,1);
+});

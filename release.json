@@ -1,9 +1,9 @@
 {
-  "version": "0.16.1-candidate.1",
+  "version": "0.16.2-candidate.1",
   "scoringSeason": "blackwater-campaign-v2",
   "siteProject": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
-  "sourceBase": "fd2e7b16d5de7cc7db0fe9e929f01562a2f3b6eb",
-  "verification": "Automated campaign traversal uses injected damage. Browser testing and screenshots exercise early Story input and selected sector transitions. Approved HUD/modal and lineup imagery, normal-speed gameplay, human balance and speaker audio remain unverified.",
+  "sourceBase": "9f9f07265b046365fbc897ebf8ef6c77fb83df92",
+  "verification": "Automated 60-wave traversal uses injected damage; local browser testing covers real input, a relocated pickup, tactical map and digital audio after user gestures. Reference parity, human-speed balance, device FPS, speaker and mobile audio remain unverified.",
   "mode": "story-and-classic-survival",
   "chapters": 12,
   "wavesPerChapter": 5,
@@ -14,7 +14,7 @@
     "classic": "existing v1 device records and private board preserved"
   },
   "opening": "Layered original generated city/character/title/plate artwork with native menu controls and bounded Canvas atmosphere",
-  "environments": "Three existing maps and nine playable sectors with initial sector-specific dressing and atmosphere. The new sectors remain visibly simplified and unfinished.",
+  "environments": "Three existing maps and nine playable sectors with initial sector-specific dressing; Dead Station railcars and signage refined. New environments remain visibly simplified and unfinished.",
   "wardensPerFinalWave": [
     1,
     2,

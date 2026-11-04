@@ -36,10 +36,16 @@ export function createSectorDressing(T,{sector,group,assets,materials}){
   for(const x of [-11,11]){tube(steel,x,3,-8,.24,55,'z');for(const z of [-30,-10,10])tube(rust,x,1.6,z,.3,3.2);}
  }
  if(id==='dead-station'){
-  for(const [x,z,w,h,d] of sector.props){box(steel,x,1.25,z,w*.92,2.2,d*.94);box(dark,x,2.35,z,w*.98,.12,d*.98);box(rust,x,.36,z,w*.95,.3,d*.96);
-   for(const side of [-1,1]){for(const dz of [-d*.30,0,d*.30]){box(glass,x+side*w*.47,1.5,z+dz,.04,.75,d*.18);box(paint,x+side*w*.48,.8,z+dz,.04,.08,d*.19);}for(const dz of [-d*.3,d*.3])tube(dark,x+side*w*.4,.26,z+dz,.23,.15,'x');}
+  // Original recessed-window railcars with curved roof profiles, wheels and doors.
+  const profile=new T.Shape();profile.moveTo(-.5,-.5);profile.lineTo(.5,-.5);profile.lineTo(.5,.28);profile.quadraticCurveTo(.5,.5,.32,.5);profile.lineTo(-.32,.5);profile.quadraticCurveTo(-.5,.5,-.5,.28);profile.closePath();
+  const carGeom=new T.ExtrudeGeometry(profile,{depth:1,bevelEnabled:false,curveSegments:4});carGeom.translate(0,0,-.5);ownedGeometries.push(carGeom);const carPaint=mat(0x4d5c58,.55,.72);
+  for(const [x,z,w,h,d] of sector.props){add(carGeom,carPaint,x,1.25,z,w*.92,2.2,d*.94);box(rust,x,.36,z,w*.95,.3,d*.96);
+   for(const side of [-1,1]){for(const dz of [-d*.30,0,d*.30]){box(dark,x+side*w*.47,1.5,z+dz,.045,.9,d*.21);box(glass,x+side*w*.48,1.52,z+dz,.03,.7,d*.17);box(paint,x+side*w*.48,.8,z+dz,.04,.08,d*.19);}for(const dz of [-d*.3,d*.3]){tube(dark,x+side*w*.4,.26,z+dz,.27,.16,'x');tube(steel,x+side*w*.48,.26,z+dz,.1,.04,'x');}}
+   for(const dz of [-d*.47,d*.47]){box(dark,x,1.23,z+dz,1.05,1.8,.05);box(glass,x,1.65,z+dz,.7,.45,.07);box(paint,x,.58,z+dz,1.5,.09,.08);}
   }
   for(const x of [-9,9])for(const z of [-32,-8,16]){box(steel,x,3.55,z,4,.14,7);for(const dz of [-3.1,3.1])box(dark,x,1.75,z+dz,.12,3.5,.12);}
+  // A legible station sign is original canvas art, not a reference image.
+  if(typeof document!=='undefined'){const canvas=document.createElement('canvas');canvas.width=512;canvas.height=128;const ctx=canvas.getContext('2d');if(ctx){ctx.fillStyle='#26312f';ctx.fillRect(0,0,512,128);ctx.strokeStyle='#ad9569';ctx.lineWidth=5;ctx.strokeRect(6,6,500,116);ctx.fillStyle='#dfd1ae';ctx.textAlign='center';ctx.font='bold 50px sans-serif';ctx.fillText('DEAD STATION',256,65);ctx.font='20px sans-serif';ctx.fillText('BLACKWATER TRANSIT',256,96);const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;textures.push(tex);const signMaterial=new T.MeshBasicMaterial({map:tex,side:T.DoubleSide});ownedMaterials.push(signMaterial);const signGeometry=new T.PlaneGeometry(5.8,1.45);ownedGeometries.push(signGeometry);const sign=new T.Mesh(signGeometry,signMaterial);sign.position.set(0,4.05,-17);sign.rotation.y=Math.PI;group.add(sign);}}
  }
  if(id==='ashfall'){
   for(const [x,z] of sector.props){for(const dx of [-.45,.45]){tube(rust,x+dx,.45,z,.35,.9);box(dark,x+dx,.92,z,.55,.08,.55);}flame(x,z);}

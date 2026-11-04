@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as T from '../vendor/three.module.js';import {createServicePistol,createCompactSMG} from '../campaign-v2-weapons.js';import {createMergedPickup} from '../pickup-geometry.js';
+test('procedural gun pickups preserve their shape while reducing draw batches',()=>{
+ for(const create of [createServicePistol,createCompactSMG]){const source=create(T).scene;source.updateMatrixWorld(true);const before=new T.Box3().setFromObject(source),count=source.children.length,result=createMergedPickup(T,source),after=new T.Box3().setFromObject(result.scene);assert.ok(result.scene.children.length<=4);assert.ok(result.scene.children.length<count);for(const axis of ['x','y','z']){assert.ok(Math.abs(before.min[axis]-after.min[axis])<1e-5);assert.ok(Math.abs(before.max[axis]-after.max[axis])<1e-5);}result.owned.forEach(g=>g.dispose());source.traverse(o=>{o.geometry?.dispose();o.material?.dispose();});}
+});

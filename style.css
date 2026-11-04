@@ -73,3 +73,6 @@
 /* Transparent first-person service-pistol artwork remains behind the HUD. */
 #serviceView{position:fixed;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;transform-origin:100% 100%}
 @media(max-aspect-ratio:1/1){#serviceView{inset:auto -20% 0 auto;width:140%;height:auto;object-fit:contain}}
+/* Story map cache key: compact, high-contrast field typography. */
+#dialogContent .map-caches{border-left:2px solid #b99253;background:#202924;color:#d8d5c7;font-size:12px;line-height:1.6;padding:8px 10px;margin:9px 0 12px}
+#dialogContent .map-caches b{color:#e4bd7d;letter-spacing:.08em}

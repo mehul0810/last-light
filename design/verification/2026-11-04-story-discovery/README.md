@@ -1,0 +1,9 @@
+# Story discovery and station pass — 0.16.2
+
+The screenshots are from the packaged build in local headless Chromium using low settings and software WebGL. A browser-only test hook selected the desired chapter; no hook was added to the game. The tactical map screenshot was opened using the M key and shows numbered locations and a readable key, including the service pistol missed in chapter 2 and offered again in chapter 4. With test-only relocation next to that pistol, a real E keypress picked it up, and the map no longer listed it. Closing the map returned the game to the playing state. These tests do not represent a full human-speed playthrough.
+
+The second screenshot shows the revised Dead Station railcar shapes and original transit sign at the wave countdown. On this fixed camera, a run including a catch-up service-pistol pickup measured 69 draw calls before batching its meshes and 55 afterward, both at 303,206 reported triangles. These are isolated software-rendered frame counts, not device FPS or an active-wave performance benchmark. The architecture and railcar materials remain visibly simplified, not the requested realistic visual finish.
+
+After actual menu/start mouse gestures, the browser's AudioContext was running and a microphone-free Web Audio analyser observed a 0.103 peak during an actual pistol click; no autoplay override or manual context resume was used. This establishes a digital signal in this headless browser, not speaker audibility or mobile Safari behavior.
+
+The automated campaign suite traverses all 60 queues with injected damage and checks checkpoint recovery, weapon/grenade interactions, and wave compositions. Direct comparison with the approved HUD/modal and six-enemy lineup remains unavailable because their supported Library transfers failed. Human-speed balance, normal-device performance, real Computer Use and speaker output remain unverified. Site publication is coordinated separately by the parent.

@@ -125,3 +125,5 @@ Story campaign: `campaign-v2-weapons.js` contains original simplified procedural
 Story campaign revolver, service-pistol and SMG first-person views: original AI-generated transparent images created for this project. Their in-world pickup meshes use original procedural geometry.
 
 0.16.1 sector dressing: original procedural station car shells, pipes, generator covers, barriers, pitched roofs, timber siding, silhouettes, tunnel utilities, fire gradients and atmosphere palettes. Existing credited CC0 urban/factory facades and fire escapes are reused; no third-party art was added. These are gameplay props, not reproductions of approved reference artwork.
+
+0.16.2 station pass: original procedural curved railcar bodies, painted details and canvas station sign; no third-party art was added. Procedural gun pickup geometry is merged by material for rendering; source shapes and materials are unchanged.

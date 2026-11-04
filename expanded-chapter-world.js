@@ -1,5 +1,5 @@
-// Internal expanded-campaign map adapter. It does not change the active game.
-// Existing authored maps occupy chapters 1, 3 and 12; new sectors are created
+// Playable Story campaign map adapter. Existing authored maps occupy chapters
+// 1, 3 and 12; other sectors are created
 // on demand and remain isolated until the player enters them.
 import {EXPANDED_SECTORS,createExpandedMapBlockout} from './expanded-map-blockouts.js';
 import {CHAPTERS_V2} from './campaign-v2.js';

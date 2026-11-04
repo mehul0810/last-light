@@ -1,5 +1,5 @@
-// Original procedural prototypes for the expanded armory. The live game does
-// not yet use these models; reload animation and grip fitting remain unfinished.
+// Original procedural Story weapons, used as in-world pickups and 3D fallbacks.
+// Their first-person views use separately generated artwork when available.
 function material(T,color,metalness=.6,roughness=.55){return new T.MeshStandardMaterial({color,metalness,roughness});}
 function chamfered(T,w,h,d){const r=Math.min(w,h)*.14,shape=new T.Shape();shape.moveTo(-w/2+r,-h/2);shape.lineTo(w/2-r,-h/2);shape.lineTo(w/2,-h/2+r);shape.lineTo(w/2,h/2-r);shape.lineTo(w/2-r,h/2);shape.lineTo(-w/2+r,h/2);shape.lineTo(-w/2,h/2-r);shape.lineTo(-w/2,-h/2+r);shape.closePath();const geometry=new T.ExtrudeGeometry(shape,{depth:d,bevelEnabled:false,steps:1});geometry.translate(0,0,-d/2);return geometry;}
 function add(T,root,geometry,mat,x,y,z,rotation={}){const mesh=new T.Mesh(geometry,mat);mesh.position.set(x,y,z);mesh.rotation.set(rotation.x||0,rotation.y||0,rotation.z||0);mesh.castShadow=true;mesh.receiveShadow=true;root.add(mesh);return mesh;}
