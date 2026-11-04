@@ -1,6 +1,6 @@
 // Separate playable containment and river-gate districts. Geometry and collision
 // are authored together; all positions use the same bounded navigation grid.
-export function createChapterMaps(T,{root,colliders,asphalt,concrete,steel,timber,assets}){
+export function createChapterMaps(T,{root,colliders,asphalt,concrete,steel,timber,assets,abandonedCar}){
  const cube=new T.BoxGeometry(1,1,1),palette={wall:concrete,steel,timber,roof:new T.MeshStandardMaterial({color:0x303a3d,roughness:.93}),warm:new T.MeshStandardMaterial({color:0xc7a876,emissive:0x9e6c31,emissiveIntensity:.35}),red:new T.MeshStandardMaterial({color:0x74392a,roughness:.9}),hazard:new T.MeshStandardMaterial({color:0x9d8138,roughness:1}),mark:new T.MeshStandardMaterial({color:0x9d9b81,roughness:1}),distant:new T.MeshStandardMaterial({color:0x33444a,roughness:1}),road:asphalt};
  const crateCanvas=document.createElement('canvas');crateCanvas.width=128;crateCanvas.height=128;const crateCtx=crateCanvas.getContext('2d');crateCtx.fillStyle='#8a735c';crateCtx.fillRect(0,0,128,128);crateCtx.strokeStyle='#51463c';crateCtx.lineWidth=3;crateCtx.strokeRect(3,3,122,122);for(let y=24;y<128;y+=25){crateCtx.beginPath();crateCtx.moveTo(0,y);crateCtx.lineTo(128,y);crateCtx.stroke();}crateCtx.lineWidth=6;crateCtx.beginPath();crateCtx.moveTo(8,7);crateCtx.lineTo(120,121);crateCtx.moveTo(120,7);crateCtx.lineTo(8,121);crateCtx.stroke();const crateTex=new T.CanvasTexture(crateCanvas);crateTex.colorSpace=T.SRGBColorSpace;palette.crate=new T.MeshStandardMaterial({map:crateTex,roughness:.97});
  // A small authored atlas gives the sealed workshop bay a readable, warm
@@ -73,10 +73,9 @@ export function createChapterMaps(T,{root,colliders,asphalt,concrete,steel,timbe
   const smokeCanvas=document.createElement('canvas');smokeCanvas.width=128;smokeCanvas.height=256;const smokeCtx=smokeCanvas.getContext('2d');for(const [x,y,r,a] of [[54,210,39,.22],[67,165,48,.19],[50,116,49,.15],[72,67,48,.10]]){const grad=smokeCtx.createRadialGradient(x,y,2,x,y,r);grad.addColorStop(0,`rgba(24,29,30,${a})`);grad.addColorStop(1,'rgba(24,29,30,0)');smokeCtx.fillStyle=grad;smokeCtx.fillRect(x-r,y-r,r*2,r*2);}const smokeTex=new T.CanvasTexture(smokeCanvas);const smokeMat=new T.SpriteMaterial({map:smokeTex,transparent:true,depthWrite:false,opacity:.72});
   function plume(x,z){const sprite=new T.Sprite(smokeMat);sprite.position.set(x,8,z);sprite.scale.set(8,17,1);group.add(sprite);smoke.push({sprite,phase:x+z});}
   function wreck(x,z){
-   box(x,.52,z,1.8,.55,3.8,'steel',true,'wrecked vehicle');box(x,1.05,z-.12,1.55,.65,1.75,'roof');box(x,1.12,z+.78,1.4,.42,.08,'distant');
-   box(x,.82,z+1.84,1.4,.13,.08,'mark');box(x,.82,z-1.84,1.4,.13,.08,'red');
-   for(const dx of [-.72,.72]){box(x+dx,1.05,z-.12,.08,.55,1.55,'distant');box(x+dx,.78,z, .05,.08,3.5,'steel');}
-   const wheels=new T.CylinderGeometry(.31,.31,.19,12),mat=palette.roof;for(const dx of [-.89,.89])for(const dz of [-1.18,1.18]){const wheel=new T.Mesh(wheels,mat);wheel.rotation.z=Math.PI/2;wheel.position.set(x+dx,.3,z+dz);group.add(wheel);}
+   const c={minX:x-.9,maxX:x+.9,minZ:z-1.9,maxZ:z+1.9,minY:.245,maxY:.795,name:'wrecked vehicle',mapIndex:index,disabled:true};colliders.push(c);own.push(c);
+   const placement=new T.Matrix4().makeTranslation(x,0,z);
+   for(const part of abandonedCar.parts){const key=part.geometry.uuid+'/'+part.material.uuid;let bucket=prefabs.get(key);if(!bucket){bucket={geometry:part.geometry,material:part.material,matrices:[]};prefabs.set(key,bucket);}bucket.matrices.push(placement.clone().multiply(part.matrix));}
   }
   function skyline(count,z0,spacing){
    // Varied roof lines and sparse warm windows add depth beyond the playable

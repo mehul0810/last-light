@@ -1,5 +1,6 @@
 import {createChapterEnvironment,CHAPTER_ENVIRONMENTS} from './chapter-environments.js';
 import {createChapterMaps} from './chapter-maps.js';
+import {createAbandonedCar} from './vehicle-props.js';
 import {createDistrictAtmosphere} from './district-atmosphere.js';
 /* Signal Nine district. Poly Haven CC0 modular architecture, assembled at metre scale.
  * No source contact-sheet offsets are retained. Render geometry and collision are authored together.
@@ -363,16 +364,11 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   emergencySign('SIGNAL NINE','RIVER GATE / NORTH',22.8,2.3,22.5,-H);
   // Abandoned evacuation cars provide physical cover and an unmistakable
   // street-level reminder of the breach. The collision follows the body.
-  const carPaint=new THREE.MeshStandardMaterial({color:0x555e5a,roughness:.88,metalness:.22});
-  const carGlass=new THREE.MeshStandardMaterial({color:0x293a3f,roughness:.42,metalness:.25});
-  const tireGeom=new THREE.CylinderGeometry(.29,.29,.18,14),tireMat=new THREE.MeshStandardMaterial({color:0x242925,roughness:1});
+  const abandonedCar=createAbandonedCar(THREE);
   for(const [x,z] of [[-4.25,-20],[4.25,13]]){
-    block(x,.52,z,1.7,.56,3.45,carPaint,true,0,'abandoned car');
-    block(x,.96,z-.22,1.46,.52,1.55,carPaint);block(x,1.02,z+.58,1.38,.37,.08,carGlass);
-    block(x,.8,z+1.72,1.3,.16,.05,steel);block(x,.8,z-1.72,1.3,.16,.05,steel);
-    for(const dx of [-.82,.82])for(const dz of [-1.05,1.05]){
-      const wheel=new THREE.Matrix4().compose(new THREE.Vector3(x+dx,.28,z+dz),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),Math.PI/2),new THREE.Vector3(1,1,1));addInstance(tireGeom,tireMat,wheel);
-    }
+    collider(x-.85,x+.85,z-1.725,z+1.725,.24,.80,'abandoned car');
+    const placement=new THREE.Matrix4().makeTranslation(x,0,z);
+    for(const part of abandonedCar.parts)addInstance(part.geometry,part.material,placement.clone().multiply(part.matrix));
   }
   function emergencyFire(x,z){
     const bin=new THREE.Mesh(new THREE.CylinderGeometry(.24,.28,.62,14),steel);bin.position.set(x,.31,z);bin.castShadow=true;root.add(bin);collider(x-.29,x+.29,z-.29,z+.29,0,.65,'burn barrel');
@@ -412,7 +408,7 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   // have independent geometry, collision, shelters and navigation routes.
   const baseGroup=new THREE.Group();baseGroup.name='Breach / Mercer Lab map';while(root.children.length)baseGroup.add(root.children[0]);root.add(baseGroup);
   const baseColliders=colliders.slice(),baseDoors=doors.slice(),baseShelters=shelters.slice();for(const d of baseDoors)d.mapIndex=0;
-  const chapterMaps=createChapterMaps(THREE,{root,colliders,asphalt,concrete,steel,timber,assets});
+  const chapterMaps=createChapterMaps(THREE,{root,colliders,asphalt,concrete,steel,timber,assets,abandonedCar});
   const groups=[baseGroup,...chapterMaps.map(m=>m.group)],sets=[baseColliders,...chapterMaps.map(m=>m.colliders)],saved=sets.map((set,i)=>set.map(c=>i===0?!!c.disabled:false));let active=0;
   const chapterWorld={get index(){return active;},get current(){return CHAPTER_ENVIRONMENTS[active];},phases:groups,diagnostics:oldChapterWorld.diagnostics,set(index){
     if(!CHAPTER_ENVIRONMENTS[index])throw new RangeError('Invalid chapter environment');if(index===active)return false;

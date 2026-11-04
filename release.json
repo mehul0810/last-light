@@ -1,9 +1,9 @@
 {
-  "version": "0.15.3-candidate.1",
+  "version": "0.15.4-candidate.1",
   "scoringSeason": "blackwater-wardens-v1",
   "siteProject": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
-  "sourceBase": "d86cadd5e2e7cccf7e8bde2449f5d42800c24243",
-  "verification": "Weathered Mercer Lab exterior, initialized weapon framing and animated CC0 Hound with fallback; campaign, digital audio and private-build checks. Direct approved-lineup comparison and normal-speed gameplay remain unverified.",
+  "sourceBase": "aca4f1c9d3447642e16e32a94f0d2bffba7343c5",
+  "verification": "Field-style dialogs, optional windowed controls, original instanced cars and varied Shambler clothing; 161 automated tests and local built-browser input checks passed. Approved HUD/modal and lineup comparisons, real Computer Use, normal-speed gameplay and audible output remain unverified. The requested 12-chapter expansion is not implemented.",
   "mode": "three-chapter-campaign",
   "chapters": 3,
   "wavesPerChapter": 5,
