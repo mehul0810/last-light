@@ -23,14 +23,14 @@ register('./three-loader.mjs',import.meta.url);
 const {GLTFLoader:RealLoader}=await import('../vendor/GLTFLoader.js');
 const {clone:cloneSkeleton}=await import('../vendor/SkeletonUtils.js');
 const root=new URL('../',import.meta.url),noop=()=>{};
-export async function harness({touch=false,seed=0,preferencesStorage,openingMenuConstructor}={}){
+export async function harness({touch=false,seed=0,preferencesStorage,openingMenuConstructor,AudioContext}={}){
  const manifest=JSON.parse(await readFile(new URL('assets/texture-manifest.json',root),'utf8'));
  const savedResults=[];const listeners={},elements=new Map(),errors=[],warnings=[],assetPaths=new Set();
  const canvasContext=new Proxy({createLinearGradient:()=>({addColorStop:noop}),createRadialGradient:()=>({addColorStop:noop}),createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)})},{get:(o,k)=>k in o?o[k]:noop,set:(o,k,v)=>(o[k]=v,true)});
  function element(id=''){const e={id,hidden:false,disabled:false,textContent:'',innerHTML:'',style:{},children:[],width:220,height:220,value:'',classList:{toggle:noop,add:noop,remove:noop},addEventListener:(type,fn)=>{listeners[id+':'+type]=fn;},setAttribute:noop,getContext:()=>canvasContext,querySelector:()=>element(),append(...args){this.children.push(...args);},replaceChildren(...args){this.children=args;},hasPointerCapture:()=>false,setPointerCapture:noop,getBoundingClientRect:()=>({left:0,top:0,width:100,height:100})};let html='';Object.defineProperty(e,'innerHTML',{get:()=>html,set:v=>{html=String(v);e.children=[];}});Object.defineProperty(e,'firstElementChild',{get:()=>e.children[0]||element()});return e;}
  const document={body:element('body'),hidden:false,pointerLockElement:null,getElementById(id){if(!elements.has(id))elements.set(id,element(id));return elements.get(id);},createElement:()=>element(),addEventListener:(type,fn)=>listeners['document:'+type]=fn};
  globalThis.document=document;globalThis.self=globalThis;
- const window={addEventListener:(type,fn)=>listeners[type]=fn};
+ const window={addEventListener:(type,fn)=>listeners[type]=fn,...(AudioContext?{AudioContext}: {})};
  class Loader {async loadAsync(url){const path=new URL(url,root);assetPaths.add(path.pathname);const data=await readFile(path);const loader=new RealLoader();loader.register(()=>({name:'NODE_TEST_TEXTURE_ADAPTER',loadTexture:async()=>new Three.Texture()}));return loader.parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength),new URL('.',path).href);}}
  class TextureLoader {async loadAsync(url){const original=new URL(url,root);const relative=original.href.slice(root.href.length);const resolved=new URL(manifest.aliases[relative]||relative,root);await access(resolved);assetPaths.add(resolved.pathname);return new Three.Texture();}}
  class WebGLRenderer {constructor(){this.shadowMap={};this.info={render:{calls:0,triangles:0}};}setPixelRatio(){}setSize(){}render(){this.renderCalls=(this.renderCalls||0)+1;}dispose(){}}

@@ -53,6 +53,11 @@
       "sha256": "5be04a4946b13bb9e97ac6fe1478b3985f20de1388d6fb1e2ad81cf57a9a8757"
     },
     {
+      "path": "LIVE-FEEDBACK.md",
+      "bytes": 3319,
+      "sha256": "3c07a5509be1a740502df35cf5ff8c600d1c2f5a6be2555c51e087671c90a7dd"
+    },
+    {
       "path": "OPENING-MENU.md",
       "bytes": 3422,
       "sha256": "f082a681cb125cc77a56094b40a27f9706bd50bcfff28ba7eb35532a49de12c1"
@@ -1384,8 +1389,8 @@
     },
     {
       "path": "game.js",
-      "bytes": 95172,
-      "sha256": "e3808b40f6a7c1df9de20333a19284b1efc6426bb53127304085e4c20371b080"
+      "bytes": 95612,
+      "sha256": "81ae86700c2d00a0a500905a55486f875912870be74b5a3df82aef5147e8cc80"
     },
     {
       "path": "index.html",
@@ -1464,8 +1469,8 @@
     },
     {
       "path": "player-settings.js",
-      "bytes": 922,
-      "sha256": "734be5b3635629f012ecf0272a69fd82084794e73e6ad462e3d3ebb3bcaa6cf2"
+      "bytes": 921,
+      "sha256": "625c5db03905c73c4585a11b8c19ea2c1505d2370eae8ef70729c732b6444c33"
     },
     {
       "path": "postcss.config.mjs",
@@ -1579,8 +1584,8 @@
     },
     {
       "path": "style.css",
-      "bytes": 25459,
-      "sha256": "cf05156b154ea5f8564bc9d6bc8ba2e7bb700abe038c0845d0b64c6d4350ba06"
+      "bytes": 26463,
+      "sha256": "21d43723835b2eeeb9857e75bfac44dc4f374dc2932e3c4ff3955cd3c6417f02"
     },
     {
       "path": "survival-features.js",
@@ -1591,6 +1596,11 @@
       "path": "survival-sim.js",
       "bytes": 9189,
       "sha256": "62f24b438cc17c85ced1dced8a3e8844cdd8e25013b0401da07294bccc809a08"
+    },
+    {
+      "path": "tests/audio-runtime.test.js",
+      "bytes": 1970,
+      "sha256": "1ea627b51ef2577fb41930a9fb35375cb43096fcf261ae78f70e26887b1c6422"
     },
     {
       "path": "tests/boss-runtime.test.js",
@@ -1634,8 +1644,8 @@
     },
     {
       "path": "tests/opening-menu.test.js",
-      "bytes": 10324,
-      "sha256": "9701e7d07b44a54d03bb279bb2f4df4e12dcb073abce62b534f28226fe5b66d8"
+      "bytes": 10443,
+      "sha256": "e599164e71337ae409229f3d7df72b6c77d8afc44fee1a498cf21eeaf3cb8107"
     },
     {
       "path": "tests/player-motion.test.js",
@@ -1654,8 +1664,8 @@
     },
     {
       "path": "tests/runtime-harness.mjs",
-      "bytes": 7373,
-      "sha256": "7362d94051b08c1bdd445eee5e35e78f670162e5a3f79e9fa414683a03d23416"
+      "bytes": 7423,
+      "sha256": "228cce61d3294477287c6b376ab86bb8306fbf3adfd7fd244172f5ad259709fc"
     },
     {
       "path": "tests/runtime.test.js",
