@@ -12,3 +12,5 @@ These are candidates for investigation, not approved replacements. A suitable ro
 ## Delivery status
 
 No asset from this study was integrated, and this research does not establish visual parity or game readiness. The private Site was not changed. See `PRIVATE-TEST-ASSESSMENT.md` for functional evidence and the remaining deployment, real-time, audio and device verification limits.
+
+A follow-up CC0 rig experiment, including a new generated damaged-hide material, reproducible Blender scripts, an isolated GLB, animation checks and an actual in-scene still, is in [`design/experiments/2026-11-04-hound`](design/experiments/2026-11-04-hound/README.md). It is not integrated: the infected look remains too dark to read at the tested distance, and combat and real-time performance remain unverified. The Dire Wolf Lite's full terms remain inaccessible: its download is a free itch.io form and this executor's network policy does not allow that host; the public page alone does not establish its exact modification and browser-delivery terms.
