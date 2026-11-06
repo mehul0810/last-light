@@ -1,3 +1,4 @@
+import {weatherSurface} from './world-surfaces.js';
 // Original, instanced sector landmarks and environmental dressing. Geometry is
 // decorative or stays within existing cover colliders. No extra lights cast shadows.
 export function createSectorDressing(T,{sector,group,assets,materials}){
@@ -69,6 +70,7 @@ export function createSectorDressing(T,{sector,group,assets,materials}){
   // Sparse tree silhouettes outside playable bounds preserve routes and frame the road.
   const canopy=new T.ConeGeometry(1,1,7);ownedGeometries.push(canopy);const foliage=mat(0x35443b,0,.99);for(const side of [-1,1])for(let i=0;i<12;i++){const x=side*(36+(i%3)*2),z=-45+i*7,h=5+(i%4);tube(wood,x,h*.25,z,.16,h*.5);add(canopy,foliage,x,h*.66,z,2.1,h*.8,2.1);}
  }
+ for(const m of [steel,dark,rust,wood,paint,warning])weatherSurface(m,materials.concrete,{colorDetail:true});
  for(const b of batches.values()){const mesh=new T.InstancedMesh(b.geom,b.material,b.matrices.length);b.matrices.forEach((m,i)=>mesh.setMatrixAt(i,m));mesh.instanceMatrix.needsUpdate=true;mesh.castShadow=true;mesh.receiveShadow=true;mesh.computeBoundingSphere();group.add(mesh);}
  return {diagnostics:{batches:batches.size,lights,animated:computedAnimated()},update(dt){time+=dt;for(const a of animated)a.sprite.scale.y=1.65*(.9+.1*Math.sin(time*9+a.phase));},dispose(){for(const g of ownedGeometries)g.dispose();for(const m of ownedMaterials)m.dispose();for(const t of textures)t.dispose();}};
  function computedAnimated(){return animated.length;}

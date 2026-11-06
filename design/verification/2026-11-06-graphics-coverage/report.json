@@ -1,0 +1,415 @@
+{
+  "screens": [
+    {
+      "name": "briefing",
+      "width": 820,
+      "height": 511.3125,
+      "left": 70,
+      "top": 44.34375,
+      "right": 890,
+      "bottom": 555.65625,
+      "viewport": [
+        960,
+        600
+      ],
+      "texture": "url(\"http://127.0.0.1:4180/play/assets/ui/pause-metal.png\")",
+      "borderImage": "none"
+    },
+    {
+      "name": "arsenal",
+      "width": 820,
+      "height": 488.09375,
+      "left": 70,
+      "top": 55.953125,
+      "right": 890,
+      "bottom": 544.046875,
+      "viewport": [
+        960,
+        600
+      ],
+      "texture": "url(\"http://127.0.0.1:4180/play/assets/ui/pause-metal.png\")",
+      "borderImage": "none"
+    },
+    {
+      "name": "records",
+      "width": 820,
+      "height": 572,
+      "left": 70,
+      "top": 14,
+      "right": 890,
+      "bottom": 586,
+      "viewport": [
+        960,
+        600
+      ],
+      "texture": "url(\"http://127.0.0.1:4180/play/assets/ui/pause-metal.png\")",
+      "borderImage": "none"
+    },
+    {
+      "name": "settings",
+      "width": 820,
+      "height": 572,
+      "left": 70,
+      "top": 14,
+      "right": 890,
+      "bottom": 586,
+      "viewport": [
+        960,
+        600
+      ],
+      "texture": "url(\"http://127.0.0.1:4180/play/assets/ui/pause-metal.png\")",
+      "borderImage": "none"
+    },
+    {
+      "name": "credits",
+      "width": 820,
+      "height": 572,
+      "left": 70,
+      "top": 14,
+      "right": 890,
+      "bottom": 586,
+      "viewport": [
+        960,
+        600
+      ],
+      "texture": "url(\"http://127.0.0.1:4180/play/assets/ui/pause-metal.png\")",
+      "borderImage": "none"
+    },
+    {
+      "name": "campaign",
+      "width": 820,
+      "height": 428.359375,
+      "left": 70,
+      "top": 85.8125,
+      "right": 890,
+      "bottom": 514.171875,
+      "viewport": [
+        960,
+        600
+      ],
+      "texture": "url(\"http://127.0.0.1:4180/play/assets/ui/pause-metal.png\")",
+      "borderImage": "none"
+    },
+    {
+      "name": "pause",
+      "width": 902.390625,
+      "height": 564.1875,
+      "left": 33.59375,
+      "top": 17.90625,
+      "right": 935.984375,
+      "bottom": 582.09375,
+      "viewport": [
+        960,
+        600
+      ],
+      "texture": "url(\"http://127.0.0.1:4180/play/assets/ui/pause-metal.png\")",
+      "borderImage": "none"
+    },
+    {
+      "name": "paused-records",
+      "width": 820,
+      "height": 572,
+      "left": 70,
+      "top": 14,
+      "right": 890,
+      "bottom": 586,
+      "viewport": [
+        960,
+        600
+      ],
+      "texture": "url(\"http://127.0.0.1:4180/play/assets/ui/pause-metal.png\")",
+      "borderImage": "none"
+    },
+    {
+      "name": "map",
+      "width": 820,
+      "height": 572,
+      "left": 70,
+      "top": 14,
+      "right": 890,
+      "bottom": 586,
+      "viewport": [
+        960,
+        600
+      ],
+      "texture": "url(\"http://127.0.0.1:4180/play/assets/ui/pause-metal.png\")",
+      "borderImage": "none"
+    },
+    {
+      "name": "paused-settings",
+      "width": 820,
+      "height": 572,
+      "left": 70,
+      "top": 14,
+      "right": 890,
+      "bottom": 586,
+      "viewport": [
+        960,
+        600
+      ],
+      "texture": "url(\"http://127.0.0.1:4180/play/assets/ui/pause-metal.png\")",
+      "borderImage": "none"
+    },
+    {
+      "name": "loadout",
+      "width": 820,
+      "height": 571.46875,
+      "left": 70,
+      "top": 14.265625,
+      "right": 890,
+      "bottom": 585.734375,
+      "viewport": [
+        960,
+        600
+      ],
+      "texture": "url(\"http://127.0.0.1:4180/play/assets/ui/pause-metal.png\")",
+      "borderImage": "none"
+    },
+    {
+      "name": "loadout-intel",
+      "width": 820,
+      "height": 572,
+      "left": 70,
+      "top": 14,
+      "right": 890,
+      "bottom": 586,
+      "viewport": [
+        960,
+        600
+      ],
+      "texture": "url(\"http://127.0.0.1:4180/play/assets/ui/pause-metal.png\")",
+      "borderImage": "none"
+    },
+    {
+      "name": "settings-390",
+      "width": 370,
+      "height": 824,
+      "left": 10,
+      "top": 10,
+      "right": 380,
+      "bottom": 834,
+      "viewport": [
+        390,
+        844
+      ],
+      "texture": "none",
+      "borderImage": "url(\"http://127.0.0.1:4180/play/assets/ui/pause-metal.png\")"
+    },
+    {
+      "name": "loadout-390",
+      "width": 370,
+      "height": 824,
+      "left": 10,
+      "top": 10,
+      "right": 380,
+      "bottom": 834,
+      "viewport": [
+        390,
+        844
+      ],
+      "texture": "none",
+      "borderImage": "url(\"http://127.0.0.1:4180/play/assets/ui/pause-metal.png\")"
+    },
+    {
+      "name": "settings-640",
+      "width": 608,
+      "height": 380,
+      "left": 16,
+      "top": 10,
+      "right": 624,
+      "bottom": 390,
+      "viewport": [
+        640,
+        400
+      ],
+      "texture": "url(\"http://127.0.0.1:4180/play/assets/ui/pause-metal.png\")",
+      "borderImage": "none"
+    },
+    {
+      "name": "loadout-640",
+      "width": 608,
+      "height": 380,
+      "left": 16,
+      "top": 10,
+      "right": 624,
+      "bottom": 390,
+      "viewport": [
+        640,
+        400
+      ],
+      "texture": "url(\"http://127.0.0.1:4180/play/assets/ui/pause-metal.png\")",
+      "borderImage": "none"
+    },
+    {
+      "name": "sector-01"
+    },
+    {
+      "name": "sector-02"
+    },
+    {
+      "name": "sector-03"
+    },
+    {
+      "name": "sector-04"
+    },
+    {
+      "name": "sector-05"
+    },
+    {
+      "name": "sector-06"
+    },
+    {
+      "name": "sector-07"
+    },
+    {
+      "name": "sector-08"
+    },
+    {
+      "name": "sector-09"
+    },
+    {
+      "name": "sector-10"
+    },
+    {
+      "name": "sector-11"
+    },
+    {
+      "name": "sector-12"
+    },
+    {
+      "name": "checkpoint",
+      "width": 820,
+      "height": 572,
+      "left": 70,
+      "top": 14,
+      "right": 890,
+      "bottom": 586,
+      "viewport": [
+        960,
+        600
+      ],
+      "texture": "url(\"http://127.0.0.1:4180/play/assets/ui/pause-metal.png\")",
+      "borderImage": "none"
+    },
+    {
+      "name": "defeat",
+      "width": 820,
+      "height": 444.140625,
+      "left": 70,
+      "top": 77.921875,
+      "right": 890,
+      "bottom": 522.0625,
+      "viewport": [
+        960,
+        600
+      ],
+      "texture": "url(\"http://127.0.0.1:4180/play/assets/ui/pause-metal.png\")",
+      "borderImage": "none"
+    },
+    {
+      "name": "victory",
+      "width": 820,
+      "height": 444.140625,
+      "left": 70,
+      "top": 77.921875,
+      "right": 890,
+      "bottom": 522.0625,
+      "viewport": [
+        960,
+        600
+      ],
+      "texture": "url(\"http://127.0.0.1:4180/play/assets/ui/pause-metal.png\")",
+      "borderImage": "none"
+    },
+    {
+      "name": "graphics-recovery",
+      "width": 820,
+      "height": 295.96875,
+      "left": 70,
+      "top": 152.015625,
+      "right": 890,
+      "bottom": 447.984375,
+      "viewport": [
+        960,
+        600
+      ],
+      "texture": "url(\"http://127.0.0.1:4180/play/assets/ui/pause-metal.png\")",
+      "borderImage": "none"
+    }
+  ],
+  "sectors": [
+    {
+      "chapter": 1,
+      "map": 0,
+      "draws": 50,
+      "triangles": 449986
+    },
+    {
+      "chapter": 2,
+      "map": 1,
+      "draws": 50,
+      "triangles": 364092
+    },
+    {
+      "chapter": 3,
+      "map": 2,
+      "draws": 44,
+      "triangles": 296996
+    },
+    {
+      "chapter": 4,
+      "map": 3,
+      "draws": 53,
+      "triangles": 305445
+    },
+    {
+      "chapter": 5,
+      "map": 4,
+      "draws": 33,
+      "triangles": 6496
+    },
+    {
+      "chapter": 6,
+      "map": 5,
+      "draws": 46,
+      "triangles": 258260
+    },
+    {
+      "chapter": 7,
+      "map": 6,
+      "draws": 40,
+      "triangles": 294362
+    },
+    {
+      "chapter": 8,
+      "map": 7,
+      "draws": 44,
+      "triangles": 411696
+    },
+    {
+      "chapter": 9,
+      "map": 8,
+      "draws": 41,
+      "triangles": 8788
+    },
+    {
+      "chapter": 10,
+      "map": 9,
+      "draws": 44,
+      "triangles": 318040
+    },
+    {
+      "chapter": 11,
+      "map": 10,
+      "draws": 36,
+      "triangles": 338150
+    },
+    {
+      "chapter": 12,
+      "map": 11,
+      "draws": 27,
+      "triangles": 6338
+    }
+  ],
+  "errors": []
+}

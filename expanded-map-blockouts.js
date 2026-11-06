@@ -1,3 +1,4 @@
+import {weatherSurface} from './world-surfaces.js';
 import {createSectorDressing} from './sector-dressing.js';
 // Playable navigation layouts and initial visual dressing for nine expanded sectors.
 // Their visual finish and normal-speed playtesting remain in progress.
@@ -82,6 +83,7 @@ export function createExpandedMapBlockout(T,{sector,root,materials,colliders,ass
   const lampGeom=new T.BoxGeometry(.9,.06,.24),lamps=new T.InstancedMesh(lampGeom,warning,7);ownedGeometries.push(lampGeom);
   for(let i=0;i<7;i++)lamps.setMatrixAt(i,new T.Matrix4().makeTranslation(0,4.86,-38+i*9));lamps.instanceMatrix.needsUpdate=true;lamps.computeBoundingSphere();group.add(lamps);for(const z of [-26,7]){const light=new T.PointLight(0xe3b476,8,20,2);light.position.set(0,4.5,z);group.add(light);}
  }
+ for(const m of ownedMaterials)weatherSurface(m,materials.concrete,{colorDetail:!m.emissive?.getHex()});
  const dressing=createSectorDressing(T,{sector,group,assets,materials});group.visible=false;root.add(group);
  return {group,colliders:own,doors,shelters,diagnostics:dressing.diagnostics,update(dt){dressing.update(dt);},dispose(){root.remove(group);dressing.dispose();group.traverse(o=>{if(o.isInstancedMesh)o.dispose();});geometry.dispose();floor.geometry.dispose();for(const g of ownedGeometries)g.dispose();for(const m of ownedMaterials)m.dispose();}};
 }

@@ -1,7 +1,9 @@
+import {weatherSurface} from './world-surfaces.js';
 // Separate playable containment and river-gate districts. Geometry and collision
 // are authored together; all positions use the same bounded navigation grid.
 export function createChapterMaps(T,{root,colliders,asphalt,concrete,steel,timber,assets,abandonedCar}){
  const cube=new T.BoxGeometry(1,1,1),palette={wall:concrete,steel,timber,roof:new T.MeshStandardMaterial({color:0x303a3d,roughness:.93}),warm:new T.MeshStandardMaterial({color:0xc7a876,emissive:0x9e6c31,emissiveIntensity:.35}),red:new T.MeshStandardMaterial({color:0x74392a,roughness:.9}),hazard:new T.MeshStandardMaterial({color:0x9d8138,roughness:1}),mark:new T.MeshStandardMaterial({color:0x9d9b81,roughness:1}),distant:new T.MeshStandardMaterial({color:0x33444a,roughness:1}),road:asphalt};
+ for(const key of ['roof','red','hazard','mark'])weatherSurface(palette[key],concrete,{colorDetail:true});
  const crateCanvas=document.createElement('canvas');crateCanvas.width=128;crateCanvas.height=128;const crateCtx=crateCanvas.getContext('2d');crateCtx.fillStyle='#8a735c';crateCtx.fillRect(0,0,128,128);crateCtx.strokeStyle='#51463c';crateCtx.lineWidth=3;crateCtx.strokeRect(3,3,122,122);for(let y=24;y<128;y+=25){crateCtx.beginPath();crateCtx.moveTo(0,y);crateCtx.lineTo(128,y);crateCtx.stroke();}crateCtx.lineWidth=6;crateCtx.beginPath();crateCtx.moveTo(8,7);crateCtx.lineTo(120,121);crateCtx.moveTo(120,7);crateCtx.lineTo(8,121);crateCtx.stroke();const crateTex=new T.CanvasTexture(crateCanvas);crateTex.colorSpace=T.SRGBColorSpace;palette.crate=new T.MeshStandardMaterial({map:crateTex,roughness:.97});
  // A small authored atlas gives the sealed workshop bay a readable, warm
  // interior instead of a flat bright rectangle. It is a backdrop on the
@@ -38,7 +40,7 @@ export function createChapterMaps(T,{root,colliders,asphalt,concrete,steel,timbe
    wall(face,start+6.79,.28,2.14,3,name+' wall');box(face,2.08,start+5.27,.28,1.84,.9,'wall',true,name+' hatch lintel');
    box(x,3.1,z,8.25,.2,8.25,'roof');box(x,.02,z,7.8,.04,7.8,'wall');
    const hinge=new T.Group();hinge.position.set(face,0,start+1.5);group.add(hinge);
-   const leaf=new T.Mesh(new T.BoxGeometry(.16,2.65,2.95),new T.MeshStandardMaterial({color:0x5e6259,metalness:.5,roughness:.76}));leaf.position.set(0,1.325,1.475);leaf.castShadow=true;hinge.add(leaf);
+   const leaf=new T.Mesh(new T.BoxGeometry(.16,2.65,2.95),new T.MeshStandardMaterial({color:0x5e6259,metalness:.5,roughness:.76}));weatherSurface(leaf.material,concrete,{colorDetail:true});leaf.position.set(0,1.325,1.475);leaf.castShadow=true;hinge.add(leaf);
    const blocker={minX:face-.16,maxX:face+.16,minZ:start+1.5,maxZ:start+4.45,minY:0,maxY:2.65,name:name+' door',door:true,mapIndex:index,disabled:true};colliders.push(blocker);own.push(blocker);
    const door={name,hinge,leaf,blocker,open:false,angle:0,target:0,direction:side===1?-1:1,position:{x:face,z:start+3},integrity:3.8,mapIndex:index};doors.push(door);
    box(x-side*2.5,.55,z+2.5,1.6,1.1,.65,'timber',true,name+' counter');

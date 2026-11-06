@@ -1,9 +1,9 @@
 {
-  "version": "0.16.3-candidate.1",
+  "version": "0.16.4-candidate.1",
   "scoringSeason": "blackwater-campaign-v2",
   "siteProject": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
-  "sourceBase": "991b5b40c5f06704e0b87554d421779c04c9d1cc",
-  "verification": "Reference-inspired HUD and pause interface checked in a local software-rendered browser; full-size reference pixels could be viewed in the user message but were not available as local files for a pixel comparison. Normal-speed gameplay, real-device performance, speaker audio and character fidelity remain unverified.",
+  "sourceBase": "dfc269ae40e8a85cdbe3f6cc6849ff45c2a2e40c",
+  "verification": "Local Chromium software-rendered browser inspected all twelve chapter maps and desktop/portrait/landscape panels. Automated campaign traversal is not a human playthrough. Detailed environment and character fidelity, hardware FPS and speaker output remain unverified.",
   "mode": "story-and-classic-survival",
   "chapters": 12,
   "wavesPerChapter": 5,
@@ -14,7 +14,7 @@
     "classic": "existing v1 device records and private board preserved"
   },
   "opening": "Layered original generated city/character/title/plate artwork with native menu controls and bounded Canvas atmosphere",
-  "environments": "Three existing maps and nine playable sectors with initial sector-specific dressing; Dead Station railcars and signage refined. New environments remain visibly simplified and unfinished.",
+  "environments": "All twelve maps share metre-scaled PBR surface detail and composed height haze. Existing licensed maps reused without added texture downloads or scene geometry. Sector models remain simplified relative to approved concept art.",
   "wardensPerFinalWave": [
     1,
     2,
@@ -33,5 +33,5 @@
     3,
     4
   ],
-  "interface": "First-person HUD and pause case adapted from user-provided references; art and character fidelity remain unfinished."
+  "interface": "Shared weathered field-case styling for briefing, arsenal, settings, records, map, campaign/checkpoints, results and loadout. Compact expandable control and wave intel. Pause layout restored after Records."
 }

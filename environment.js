@@ -1,3 +1,4 @@
+import {applyWorldSurface,weatherSurface} from './world-surfaces.js';
 import {createExpandedChapterWorld} from './expanded-chapter-world.js';
 import {createChapterEnvironment,CHAPTER_ENVIRONMENTS} from './chapter-environments.js';
 import {createChapterMaps} from './chapter-maps.js';
@@ -53,6 +54,8 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   const roofMat = new THREE.MeshStandardMaterial({ color: 0x343b3c, roughness: .95 });
   const timber = new THREE.MeshStandardMaterial({ color: 0x625347, roughness: .94 });
   const warm = new THREE.MeshStandardMaterial({ color: 0xa89d78, emissive: 0xe8b875, emissiveIntensity: 2 });
+  applyWorldSurface(asphalt,{tileMeters:3});applyWorldSurface(concrete);
+  for(const material of [steel,fadedPaint,roofMat,timber])weatherSurface(material,concrete,{colorDetail:true});
   const unitCube = new THREE.BoxGeometry(1, 1, 1);
   const v = new THREE.Vector3(), q = new THREE.Quaternion(), s = new THREE.Vector3(), matrix = new THREE.Matrix4(), axis = new THREE.Vector3(0, 1, 0);
   function collider(x0, x1, z0, z1, y0 = 0, y1 = 20, name = 'world') {

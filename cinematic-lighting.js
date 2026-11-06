@@ -4,7 +4,9 @@ const patched=new WeakSet();
 export function applyHeightFog(material){
  if(!material||!material.isMeshStandardMaterial||patched.has(material))return;
  material.userData.lastLightHeightFog=true;patched.add(material);
- material.onBeforeCompile=shader=>{
+ const previous=material.onBeforeCompile,previousKey=material.customProgramCacheKey();
+ material.onBeforeCompile=function(shader,renderer){
+  previous.call(this,shader,renderer);
   shader.vertexShader=shader.vertexShader.replace('#include <fog_pars_vertex>','#include <fog_pars_vertex>\n#ifdef USE_FOG\nvarying float vLastLightHeight;\n#endif').replace('#include <fog_vertex>',`#include <fog_vertex>
 #ifdef USE_FOG
  vec4 lastLightWorld = vec4(transformed, 1.0);
@@ -23,5 +25,5 @@ export function applyHeightFog(material){
  gl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor, 1.0 - (1.0 - lastLightFar) * (1.0 - lastLightLow));
 #endif`);
  };
- material.customProgramCacheKey=()=> 'last-light-height-haze-v1';material.needsUpdate=true;
+ material.customProgramCacheKey=()=>previousKey+'|last-light-height-haze-v1';material.needsUpdate=true;
 }

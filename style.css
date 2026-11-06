@@ -105,3 +105,67 @@
 .canvas-hud #notice{border-left-color:#d6aa69}.canvas-hud #notice::before{color:#d6aa69}
 #dialog.pause-screen .pause-photo{display:block;width:min(245px,64%);height:112px;object-fit:cover;margin:15px 0 0;padding:6px 6px 17px;background:#b7aa8e;transform:rotate(-3deg);box-shadow:0 3px 14px #0009}
 @media(max-width:700px),(max-height:580px){#dialog.pause-screen .pause-photo{display:none}}
+
+/* Shared field case: every in-game screen uses the same material and type. */
+:root{--acid:#deb16b;--amber:#deb16b;--paper:#eee4d2;--muted:#c2b69f;--edge:#b59a7045;--panel:#181714f5}
+#dialog:not(.pause-screen),#fieldNotes{place-items:center;padding:clamp(10px,2.5vw,36px);background:#080b0bcc;backdrop-filter:blur(5px)}
+#dialog:not(.pause-screen) .panel,#fieldNotes .notes{width:min(820px,96vw);max-height:calc(100dvh - 28px);border:1px solid #9b815652;border-radius:10px;padding:clamp(24px,3.5vw,44px);background:#181714 url('./assets/ui/pause-metal.png') center/100% 100% no-repeat;box-shadow:0 18px 55px #000d;scrollbar-color:#aa8959 #171713}
+#dialog:not(.pause-screen) .panel:before{display:none}
+#dialog:not(.pause-screen) #dialogLabel,#fieldNotes .eyebrow{color:#d6ad6f;font:600 11px/1.4 Barlow,Arial,sans-serif;letter-spacing:.2em}
+#dialog:not(.pause-screen) #dialogTitle,#fieldNotes h2{color:#eee4d2;font:400 clamp(34px,5vw,62px)/1 Bebas,Impact,sans-serif;letter-spacing:.025em;margin:10px 0 20px;text-transform:uppercase}
+#dialog:not(.pause-screen) #dialogContent{padding:12px 12px 8px;border-top:1px solid #aa907057;background:#0b0c0a85;color:#d9cdb9;scrollbar-color:#aa8959 #171713}
+#dialog:not(.pause-screen) #dialogContent p,#fieldNotes p,#fieldNotes li{color:#d9cdb9;line-height:1.6}
+#dialog:not(.pause-screen) #dialogContent h3,#skillHeading{font:400 25px/1.1 Bebas,Impact,sans-serif;letter-spacing:.06em;color:#e5c28c}
+#dialog:not(.pause-screen) #dialogActions{gap:9px;margin-top:18px}
+#dialog:not(.pause-screen) #dialogActions button,#fieldNotes button,#onlineContent button{clip-path:none;border:1px solid #a3937866;border-radius:2px;background:#292622ed;color:#eee1cb;font:400 20px/1.15 Bebas,Impact,sans-serif;letter-spacing:.045em;min-height:46px;box-shadow:0 3px 9px #0005}
+#dialog:not(.pause-screen) #dialogActions button:first-child,#onlineContent .record-tabs button[aria-pressed=true]{background:#d89a28;color:#19150d;border-color:#f0c56e;box-shadow:0 0 14px #ef9b2729}
+#dialog:not(.pause-screen) #dialogActions button:first-child:before{border-color:#291b0b}
+#dialog button:hover:not(:disabled),#fieldNotes button:hover:not(:disabled){filter:brightness(1.18)}
+#dialog button:focus-visible,#fieldNotes button:focus-visible{outline:2px solid #f4cc83;outline-offset:2px}
+#dialog .setting{gap:14px;border-color:#aa907040;color:#e0d6c5;padding:12px 2px;min-height:52px}
+#dialog input,#dialog select{background:#171813;color:#eee1cb;border-color:#aa907075;accent-color:#daa449;border-radius:2px}
+#dialog input[type=range]{background:transparent}
+#dialog input[type=checkbox]:checked{background:#daa449;border-color:#f0c987;box-shadow:inset 0 0 0 4px #171813}
+#dialog .record-summary,#dialog .record-confirm,#dialog .map-caches{background:#0a0d0b99;border-color:#c09759;color:#e7d7b9}
+#dialog .leaderboard th{color:#e6bc7b;font:400 20px Bebas,Impact,sans-serif;letter-spacing:.07em}
+#dialog .leaderboard td{color:#e3d7c5}#dialog .record-you{background:#cf9c3517}
+#dialog .record-tabs button,#dialog .record-options button{font-size:17px;padding:9px 14px}
+#dialog .record-table-wrap button{font-size:15px;min-height:38px}
+#dialog .debrief-stats{justify-content:space-between;gap:15px;padding:16px 0;margin:8px 0 18px;border-bottom:1px solid #aa907057}
+#dialog .debrief-stats b{color:#ebc183}#dialog .debrief-stats span{color:#ccbea6}
+#dialog #largeMap{border:1px solid #aa907057;background:#121712}
+#fieldNotes .notes{padding-top:34px;overflow-y:auto}
+#fieldNotes h2{padding-right:28px;font-size:clamp(30px,4vw,46px)}
+#fieldNotes #closeNotes{right:18px;top:16px;min-width:44px;font:28px/1 Barlow,sans-serif;padding:4px}
+#fieldNotes .inventory-row{background:#0b0d0b9c;border-color:#aa90703d;padding:12px;gap:8px}
+#fieldNotes .inventory-row>span{color:#e6d9c2;letter-spacing:.03em}
+#fieldNotes .inventory-row button{font-size:16px;min-height:40px;padding:8px 12px}
+#fieldNotes #perks{margin-top:12px;gap:8px}#fieldNotes #perks button{flex:1 1 180px;padding:12px;font-size:17px}
+#fieldNotes .notes-help{font-size:12px;color:#bfb196;margin-bottom:0}
+.field-intel{border:1px solid #aa907050;background:#0b0d0ba6;padding:10px 14px;margin:10px 0 16px}
+.field-intel summary{cursor:pointer;min-height:34px;padding:6px 0;color:#dfb77b;font:400 20px/1.1 Bebas,Impact,sans-serif;letter-spacing:.06em}
+.field-intel summary:focus-visible{outline:2px solid #f4cc83;outline-offset:3px}
+#fieldNotes #missionList{max-height:220px;overflow-y:auto;padding-right:10px;font-size:12px}
+#notice{background:#191b16ee url('./assets/ui/pause-metal.png') center/cover;border-left:2px solid #d6aa69;color:#eee0c8}
+#prompt{background:#191b16ed;color:#eee0c8;border-color:#a58b615e}
+#bossReadout{color:#e9d9bd}#bossPhase{color:#dcb77e}.boss-track{border-color:#b2986d80;background:#241b15d9}
+@media(max-width:700px){
+ #dialog:not(.pause-screen) .panel,#fieldNotes .notes{padding:22px;width:100%;max-height:calc(100dvh - 20px)}
+ #dialog:not(.pause-screen) #dialogTitle{font-size:36px;margin-bottom:12px}
+ #dialog:not(.pause-screen) #dialogContent{padding:8px;font-size:13px}
+ #dialog:not(.pause-screen) #dialogActions button{font-size:18px}
+ #dialog .setting{flex-wrap:wrap}#dialog .setting select{max-width:54%}
+ #fieldNotes .inventory-row>span{min-width:100%}#fieldNotes .inventory-row button{flex:1}
+ #fieldNotes #missionList{max-height:160px}
+}
+@media(max-height:500px){
+ #dialog:not(.pause-screen) .panel,#fieldNotes .notes{padding:16px 24px;max-height:calc(100dvh - 20px)}
+ #dialog:not(.pause-screen) #dialogTitle{font-size:30px;margin:5px 0 10px}
+ #dialog:not(.pause-screen) #dialogActions{margin-top:10px;gap:6px}
+ #dialog:not(.pause-screen) #dialogActions button{min-height:40px;font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){#notice{transition:none}}
+/* Preserve the case's corner hardware when a tall mobile panel changes shape. */
+@media(max-width:700px) and (orientation:portrait){
+ #dialog:not(.pause-screen) .panel,#fieldNotes .notes{background-image:none;border-image: url('./assets/ui/pause-metal.png') 100 fill / 26px / 0 stretch}
+}

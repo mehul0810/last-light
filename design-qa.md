@@ -1,3 +1,7 @@
+## 2026-11-06 consistency follow-up
+
+The 0.16.4 candidate extends the existing pause design across all dialog/loadout paths and applies world-scale surface detail across twelve sectors. Local Chromium captures and navigation checks passed at desktop, portrait and short landscape sizes with no page/graphics errors. See `design/verification/2026-11-06-graphics-coverage/README.md` for the evidence and test limitations. The paused-records return layout and mobile metal-border stretching found during review were corrected and recaptured. This narrower consistency review passes; the broader artwork-fidelity gate below remains blocked/unmet and must not be presented as completed realistic art.
+
 # Reference UI review
 
 - Source visual truth: the HUD and pause images shown in the user message. The named Mac paths are not accessible in this cloud executor; the supported Library transfers previously failed. No local source pixels are available for a combined side-by-side input.
