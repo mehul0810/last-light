@@ -1,0 +1,169 @@
+{
+  "results": [
+    {
+      "name": "960-pistol-hip",
+      "id": "pistol",
+      "ammo": 6,
+      "hidden": false,
+      "transform": "matrix(0.585938, 0, 0, 0.585938, -14.0965, 148.679)",
+      "naturalWidth": 1536
+    },
+    {
+      "name": "960-pistol-aim",
+      "id": "pistol",
+      "ammo": 6,
+      "hidden": false,
+      "transform": "matrix(0.626953, 0, 0, 0.626953, -111.178, 108.923)",
+      "naturalWidth": 1536
+    },
+    {
+      "name": "960-service-pistol-hip",
+      "id": "service-pistol",
+      "ammo": 12,
+      "hidden": false,
+      "transform": "matrix(0.585938, 0, 0, 0.585938, 0.68949, 87.6621)",
+      "naturalWidth": 1536
+    },
+    {
+      "name": "960-service-pistol-aim",
+      "id": "service-pistol",
+      "ammo": 12,
+      "hidden": false,
+      "transform": "matrix(0.626953, 0, 0, 0.626953, -92.0437, 37.3908)",
+      "naturalWidth": 1536
+    },
+    {
+      "name": "960-smg-hip",
+      "id": "smg",
+      "ammo": 24,
+      "hidden": false,
+      "transform": "matrix(0.492188, 0, 0, 0.492188, 81.4372, 141.282)",
+      "naturalWidth": 1536
+    },
+    {
+      "name": "960-smg-aim",
+      "id": "smg",
+      "ammo": 24,
+      "hidden": false,
+      "transform": "matrix(0.526641, 0, 0, 0.526641, -2.08588, 113.987)",
+      "naturalWidth": 1536
+    },
+    {
+      "name": "960-pump-hip",
+      "id": "pump",
+      "ammo": 8,
+      "hidden": true,
+      "transform": "matrix(0.526641, 0, 0, 0.526641, -2.08588, 113.987)",
+      "naturalWidth": 1536
+    },
+    {
+      "name": "960-pump-aim",
+      "id": "pump",
+      "ammo": 8,
+      "hidden": true,
+      "transform": "matrix(0.526641, 0, 0, 0.526641, -2.08588, 113.987)",
+      "naturalWidth": 1536
+    },
+    {
+      "name": "960-rifle-hip",
+      "id": "rifle",
+      "ammo": 30,
+      "hidden": true,
+      "transform": "matrix(0.526641, 0, 0, 0.526641, -2.08588, 113.987)",
+      "naturalWidth": 1536
+    },
+    {
+      "name": "960-rifle-aim",
+      "id": "rifle",
+      "ammo": 30,
+      "hidden": true,
+      "transform": "matrix(0.526641, 0, 0, 0.526641, -2.08588, 113.987)",
+      "naturalWidth": 1536
+    },
+    {
+      "name": "390-pistol-hip",
+      "id": "pistol",
+      "ammo": 6,
+      "hidden": false,
+      "transform": "matrix(0.566767, 0, 0, 0.566767, -282.931, 275.63)",
+      "naturalWidth": 1536
+    },
+    {
+      "name": "390-pistol-aim",
+      "id": "pistol",
+      "ammo": 6,
+      "hidden": false,
+      "transform": "matrix(0.603424, 0, 0, 0.603424, -373.992, 238.094)",
+      "naturalWidth": 1536
+    },
+    {
+      "name": "390-service-pistol-hip",
+      "id": "service-pistol",
+      "ammo": 12,
+      "hidden": false,
+      "transform": "matrix(0.655976, 0, 0, 0.655976, -341.603, 184.281)",
+      "naturalWidth": 1536
+    },
+    {
+      "name": "390-service-pistol-aim",
+      "id": "service-pistol",
+      "ammo": 12,
+      "hidden": false,
+      "transform": "matrix(0.717196, 0, 0, 0.717196, -459.383, 121.591)",
+      "naturalWidth": 1536
+    },
+    {
+      "name": "390-smg-hip",
+      "id": "smg",
+      "ammo": 24,
+      "hidden": false,
+      "transform": "matrix(0.618651, 0, 0, 0.618651, -305.971, 222.501)",
+      "naturalWidth": 1536
+    },
+    {
+      "name": "390-smg-aim",
+      "id": "smg",
+      "ammo": 24,
+      "hidden": false,
+      "transform": "matrix(0.646995, 0, 0, 0.646995, -397.258, 193.478)",
+      "naturalWidth": 1536
+    },
+    {
+      "name": "390-pump-hip",
+      "id": "pump",
+      "ammo": 8,
+      "hidden": true,
+      "transform": "matrix(0.646995, 0, 0, 0.646995, -397.258, 193.478)",
+      "naturalWidth": 1536
+    },
+    {
+      "name": "390-pump-aim",
+      "id": "pump",
+      "ammo": 8,
+      "hidden": true,
+      "transform": "matrix(0.646995, 0, 0, 0.646995, -397.258, 193.478)",
+      "naturalWidth": 1536
+    },
+    {
+      "name": "390-rifle-hip",
+      "id": "rifle",
+      "ammo": 30,
+      "hidden": true,
+      "transform": "matrix(0.646995, 0, 0, 0.646995, -397.258, 193.478)",
+      "naturalWidth": 1536
+    },
+    {
+      "name": "390-rifle-aim",
+      "id": "rifle",
+      "ammo": 30,
+      "hidden": true,
+      "transform": "matrix(0.646995, 0, 0, 0.646995, -397.258, 193.478)",
+      "naturalWidth": 1536
+    }
+  ],
+  "shot": {
+    "before": 30,
+    "after": 29
+  },
+  "errors": []
+}

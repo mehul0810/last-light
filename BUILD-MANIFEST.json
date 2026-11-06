@@ -39,8 +39,8 @@
     },
     {
       "path": "CLOUD-HANDOFF.md",
-      "bytes": 17554,
-      "sha256": "f1a88adf637c840bf8e81eccca7b6599f400d8c45b258841e13f6f95147d532d"
+      "bytes": 18076,
+      "sha256": "2bba16508ce401bf17a8b7e88ccf5e41e12a786230eb5b5d4f2473d275c23145"
     },
     {
       "path": "COMPUTER-USE-TESTING.md",
@@ -125,7 +125,7 @@
     {
       "path": "app/api/campaign-runs/route.ts",
       "bytes": 1129,
-      "sha256": "87212a87b4ee61753b96195b3142b1c4ee68673c67378f8240ca71389408fd26"
+      "sha256": "855ecab9ffb67d50f0a8437941861d55f159cf71bf6d9343e5d8198c3ef105da"
     },
     {
       "path": "app/api/player/route.ts",
@@ -1978,6 +1978,56 @@
       "sha256": "239f2d097c0ac3e1fd6bb8c92b48744b0a136f56d224133ff9a1aea7527ea5b7"
     },
     {
+      "path": "design/verification/2026-11-06-weapon-alignment/390-service-pistol-aim.webp",
+      "bytes": 266592,
+      "sha256": "d4899168776813110ee3c429cf1f194231a1d07c3f58ae5b8db5b3aa5c53c1b2"
+    },
+    {
+      "path": "design/verification/2026-11-06-weapon-alignment/390-smg-hip.webp",
+      "bytes": 254578,
+      "sha256": "adc7ce8c5b70cf5e0aa0435b133fcf643f47c7721a5584820ac421ee635e4af1"
+    },
+    {
+      "path": "design/verification/2026-11-06-weapon-alignment/960-pistol-aim.webp",
+      "bytes": 423042,
+      "sha256": "d5c83f950fd3c7f058e9f99035691a712779045933e560e318816ecca389554b"
+    },
+    {
+      "path": "design/verification/2026-11-06-weapon-alignment/960-pistol-hip.webp",
+      "bytes": 438310,
+      "sha256": "465823d43f775248b89a69f56ff42cfd42dce5042ec86f64b9d62a6e88143bcb"
+    },
+    {
+      "path": "design/verification/2026-11-06-weapon-alignment/960-rifle-aim.webp",
+      "bytes": 411018,
+      "sha256": "e5c834866273ee2ca55485a1bc89925fea9932e753ecc0762072dd1f65adc889"
+    },
+    {
+      "path": "design/verification/2026-11-06-weapon-alignment/960-service-pistol-aim.webp",
+      "bytes": 422624,
+      "sha256": "ba546e87c5a1cf7bf865bbf9f5a732a9824f3fbc8f7fc1510bbb3169bb2d8092"
+    },
+    {
+      "path": "design/verification/2026-11-06-weapon-alignment/960-smg-aim.webp",
+      "bytes": 421888,
+      "sha256": "2bfe3ede3d67b76a68782f7f6263f366f239d8bd8fffa1afc3843f2aa3f6d467"
+    },
+    {
+      "path": "design/verification/2026-11-06-weapon-alignment/README.md",
+      "bytes": 2302,
+      "sha256": "b4d7b2bd4262779d317f75dbd51e38dc4aa0e35b4296324e3919494e68b31fab"
+    },
+    {
+      "path": "design/verification/2026-11-06-weapon-alignment/check.cjs",
+      "bytes": 3201,
+      "sha256": "14927098f4c1d8979239a1d522202f2752549be4d33bc987f356ff106cd9bdbb"
+    },
+    {
+      "path": "design/verification/2026-11-06-weapon-alignment/report.json",
+      "bytes": 4265,
+      "sha256": "6318b531111ea954a12823a4dda877c1613c7026ff980eaf2e6bdf6246f4f3ff"
+    },
+    {
       "path": "design/verification-handoff.json",
       "bytes": 909,
       "sha256": "cb4b6ffa52d57c58a3d4a340cfcd7cb737ac73a2c3b8887b1626105f9e02a105"
@@ -2029,8 +2079,8 @@
     },
     {
       "path": "game.js",
-      "bytes": 118651,
-      "sha256": "32acb71acfcf7a1a1c14a574094f8e34482de6b9c16438a6959aac6f48cb0057"
+      "bytes": 118466,
+      "sha256": "1a80126208e6fa3e3146e1fc1622231ea8ed11bb1c16303b9b3b805b1b566f25"
     },
     {
       "path": "grenade-model.js",
@@ -2045,7 +2095,7 @@
     {
       "path": "index.html",
       "bytes": 7355,
-      "sha256": "c94cb041dd89198fe1412b82891c1b3de466b22592ee9ae9299c14f422654eaa"
+      "sha256": "0860e701b282bebd41940479fa3aa4cc8f09f7c3ba7cc1122677b32e814c39a8"
     },
     {
       "path": "inventory.js",
@@ -2090,7 +2140,7 @@
     {
       "path": "online.js",
       "bytes": 10219,
-      "sha256": "a2f075090b0ba6f0c1193857fb1fa1938f6f7cbc3b55ecccd88370255f57fde1"
+      "sha256": "ccf043b7a199737800739b0a51caeadc748d33de838b1b85e592da77ecd94da1"
     },
     {
       "path": "opening-menu.css",
@@ -2105,12 +2155,12 @@
     {
       "path": "package-lock.json",
       "bytes": 190662,
-      "sha256": "212a8d77cf7ed26452920ac1fed7797a5e348e4c3681f4c4c31dd5b496ee28cd"
+      "sha256": "095a4ffbe44bd8492391c0a1bf392537be29b65cf95f9dc7e722af872c39b5a3"
     },
     {
       "path": "package.json",
-      "bytes": 2732,
-      "sha256": "b444fd9d5e4b29769e6e0b199f79f29fd7b07f82603ca658c0a0508e3fd5eb96"
+      "bytes": 2763,
+      "sha256": "96c4de16bceb667b9eeb2c13d81ce8dc0ea94e809625ce2751da2da0555cc7ee"
     },
     {
       "path": "pickup-geometry.js",
@@ -2154,8 +2204,8 @@
     },
     {
       "path": "release.json",
-      "bytes": 1559,
-      "sha256": "f091abf184602a5a04fb5a1ae47a9c4aeebdf90c75eeddffbf0283e60d27d645"
+      "bytes": 1817,
+      "sha256": "2aab73a31883749a5c1758f1bf631fcd08f8af50d4244ae454b88f2f57362072"
     },
     {
       "path": "run-director.js",
@@ -2244,8 +2294,8 @@
     },
     {
       "path": "style.css",
-      "bytes": 42897,
-      "sha256": "9378a704c08d0a3820b795be19072cb7f26b49544d5c8e2f4d1e7ba43b7a0a5a"
+      "bytes": 42790,
+      "sha256": "8d6baba6eb254a215cf7d41b128cb2b28203c517b7d4e2a7b8be36586fd8e409"
     },
     {
       "path": "survival-features.js",
@@ -2384,8 +2434,8 @@
     },
     {
       "path": "tests/runtime-harness.mjs",
-      "bytes": 9654,
-      "sha256": "2b32f58cbc099589dbecf700aa0a76dc63a2f4ebf23ee4aff278821a8900c59b"
+      "bytes": 9749,
+      "sha256": "933db9c7508c2075ace89f7af2688b8e81437e09d9f7c8ccd5ebeb36e855f17f"
     },
     {
       "path": "tests/runtime.test.js",
@@ -2426,6 +2476,11 @@
       "path": "tests/visual-overhaul.test.js",
       "bytes": 7526,
       "sha256": "8db48f4232d096f23b2a605435b548cf5b869088da4e49bdbd06ae2e96cedf32"
+    },
+    {
+      "path": "tests/weapon-view.test.js",
+      "bytes": 2817,
+      "sha256": "a8f253052cf042ca320ec2d6c686bc45dd7db2ff773f12dfba344748eb960939"
     },
     {
       "path": "tests/world-surfaces.test.js",
@@ -2474,8 +2529,8 @@
     },
     {
       "path": "tools/prepare-game.mjs",
-      "bytes": 1182,
-      "sha256": "a7c86b624135cbdd7aaf4fecd9a9632648ef9ff186043688bd5e6a36b8a1d55e"
+      "bytes": 1199,
+      "sha256": "1b30e7aa851a734d0dafdacf4c4fcafb5a787c5bfb4eb2ce8c824d8daba6c502"
     },
     {
       "path": "tools/prepare-menu-assets.mjs",
@@ -2529,8 +2584,8 @@
     },
     {
       "path": "tools/verify-package.mjs",
-      "bytes": 4751,
-      "sha256": "fc585237d58a7dd764a8744280ce93dbd31199a9faabf6575e95409c6bacebd8"
+      "bytes": 4768,
+      "sha256": "18b25af319e04711ac2f98bf30a0fbe1969bea816d95caba1d6f862ac4f530f8"
     },
     {
       "path": "tsconfig.json",
@@ -2571,6 +2626,11 @@
       "path": "vite.config.ts",
       "bytes": 3115,
       "sha256": "6f6d890794fbe23f3e35cceb327f49d5977432a5aaf715e040a6408932da395b"
+    },
+    {
+      "path": "weapon-view.js",
+      "bytes": 1528,
+      "sha256": "814d5fda9ca5f64f07443de1f5c29049f4213d0850c67a6769b4b03c33a4a793"
     },
     {
       "path": "world-surfaces.js",

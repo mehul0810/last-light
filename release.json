@@ -1,9 +1,9 @@
 {
-  "version": "0.16.4-candidate.1",
+  "version": "0.16.5-candidate.1",
   "scoringSeason": "blackwater-campaign-v2",
   "siteProject": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
-  "sourceBase": "dfc269ae40e8a85cdbe3f6cc6849ff45c2a2e40c",
-  "verification": "Local Chromium software-rendered browser inspected all twelve chapter maps and desktop/portrait/landscape panels. Automated campaign traversal is not a human playthrough. Detailed environment and character fidelity, hardware FPS and speaker output remain unverified.",
+  "sourceBase": "2c6cc44cceee6bca7191e0eb6dd0ad295c4a6648",
+  "verification": "218 automated tests cover campaign/combat, calibrated sight alignment, recoil/reload recovery and missing-art fallback. Local Chromium software-rendered weapon poses reviewed on desktop and portrait. Full human-speed play, hardware FPS and speaker output remain unverified.",
   "mode": "story-and-classic-survival",
   "chapters": 12,
   "wavesPerChapter": 5,
@@ -33,5 +33,6 @@
     3,
     4
   ],
-  "interface": "Shared weathered field-case styling for briefing, arsenal, settings, records, map, campaign/checkpoints, results and loadout. Compact expandable control and wave intel. Pause layout restored after Records."
+  "interface": "Shared weathered field-case styling for briefing, arsenal, settings, records, map, campaign/checkpoints, results and loadout. Compact expandable control and wave intel. Pause layout restored after Records.",
+  "weaponPresentation": "Aspect-preserving firearm artwork calibrated to front/rear sights so its firing direction meets the central crosshair through hip fire, aiming and viewport changes. Existing camera-ray ballistics and cover checks preserved."
 }
