@@ -39,8 +39,8 @@
     },
     {
       "path": "CLOUD-HANDOFF.md",
-      "bytes": 19793,
-      "sha256": "c31148ab598093c01019368cbe5069e54a55dae0677ef80036c244c6843b2d02"
+      "bytes": 19849,
+      "sha256": "70c5d470a8a1e84d7f80f6a8ca84059b10ecbd6cced8ba8a7dc5450a2cf5e2db"
     },
     {
       "path": "COMPUTER-USE-TESTING.md",
@@ -121,6 +121,11 @@
       "path": "SITE-V23-RECEIPT.md",
       "bytes": 2336,
       "sha256": "f46f56ace82253ac7a30c276da7502146417276045e0279c7b6719c09a0bf37c"
+    },
+    {
+      "path": "SITE-V24-RECEIPT.md",
+      "bytes": 2597,
+      "sha256": "d61433f96309a6020abd7410d20940bd3cfe19885b4ab7c8af722001a2e3f9e2"
     },
     {
       "path": "STARTUP-FIX.md",
