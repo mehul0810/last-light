@@ -168,3 +168,8 @@
 @media(max-width:700px) and (orientation:portrait){
  #dialog:not(.pause-screen) .panel,#fieldNotes .notes{background-image:none;border-image: url('./assets/ui/pause-metal.png') 100 fill / 26px / 0 stretch}
 }
+
+/* Weather is a compact field readout; no popup or obstruction of aiming. */
+#weatherReadout{position:absolute;left:32px;top:76px;color:#b2c4c8;font:10px Barlow,sans-serif;letter-spacing:1.4px;text-shadow:0 1px 4px #000;pointer-events:none}
+@media(max-width:600px){#weatherReadout{left:14px;top:66px;font-size:9px;letter-spacing:.8px}}
+@media(max-height:450px){#weatherReadout{top:62px}}

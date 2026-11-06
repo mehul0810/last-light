@@ -1,0 +1,20 @@
+# Dynamic weather — 0.16.7-candidate.1
+
+The requested weather is connected to the actual first-person Story and Classic game. A local, deterministic 210-second front shifts from light rain through storm and clearing; each chapter's identity and run seed vary the atmosphere. Wind inclines world-anchored rain, while clouds drift and fog/key/sky light change gradually. Road impacts add small splashes. Ashfall and dawn have lighter rain, Underground stays dry, and a conservative roof grid includes every real shelter interior. Weather remains visible outside a shelter while its sound is muffled inside.
+
+Storms have one soft 0.85-second cloud-light pulse per front, followed by distant synthesized thunder 2.4 seconds later. This is a lighting flash, not a rendered lightning bolt. A saved Lightning flashes checkbox controls it and defaults off with prefers-reduced-motion. The saved Dynamic weather checkbox disables weather visuals and audio. Existing sound mute applies immediately. All weather uses simulation time, so pauses/backgrounding freeze the front; resume does not replay missed thunder. Weather is cosmetic: no movement, AI, scoring, equipment or checkpoint rules changed.
+
+## Verification
+
+- **230/230 automated tests pass**, including all 60 Story queues, checkpoint/weapon/record behavior, all twelve sector routes, weather continuity, world anchoring while the camera moves, shelter coverage, low/standard/high particle bounds, soft-flash timing, delayed thunder, pause and preference persistence, lighting restoration and disposal.
+- Syntax, production build and package verification pass. 47 runtime source/build files match byte-for-byte, including both new weather modules. Source manifest is checked before commit.
+- Real local Chromium with SwiftShader loaded the game through the normal menu and chapter buttons. Controlled time/camera staging captured drizzle, storm, moving storm, cloud flash, clearing, a shelter, Underground, low quality, disabled weather and portrait view. No page/shader errors. The portrait capture waits for resize before rendering; an earlier blank QA capture was the stopped-render-loop/resize timing, not a gameplay result.
+- Native Escape/Settings/checkbox/Back/Resume inputs verified pause and saved settings. The production bundle contains no test state-mutating API; staging was injected only into the local browser response. Existing public diagnostics remain read-only. API traffic was isolated, with no production records written.
+- Browser OfflineAudioContext rendered real synthesized audio: rain RMS 0.04284, storm 0.04397, shelter 0.00942, mute exactly 0; largest peak 0.15753. This verifies digital signals, not audible speaker output. Existing audio gesture recovery/mute tests pass.
+- Normal-speed GPU/mobile performance, listening on a real speaker and a fresh signed-in hosted playthrough are unverified. Native deployment status is recorded separately in the Site receipt.
+
+## Budget and implementation
+
+At most two additional draw batches, no new lights, reflection passes, texture/audio downloads or external services. Rain capacity is 240/640/1,200 drops for low/standard/high; actual density follows rainfall. Low quality omits the 48-capacity impact batch. Buffers are reused, with about 31 KB of vertex positions plus a bounded roof grid built on chapter entry. Audio uses two reusable sources and a single bounded thunder source in the already gesture-unlocked AudioContext. Muting and pausing stop the weather output; disposal releases nodes and render resources. No new third-party dependency or asset was introduced.
+
+`browser-report.json` records actual states/counts, saved preferences and digital audio measurements. The WebP files are format conversions of browser screenshots, without generated-image edits. `browser-check.cjs` requires the existing Playwright/Chromium tooling and a local `public/` server on 127.0.0.1:4181 after `npm run prepare:game`. Its staged time is not an uninterrupted human playthrough. Run the repository test/build/package commands described in CLOUD-HANDOFF.md for source verification.

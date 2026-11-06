@@ -3,6 +3,7 @@
 <body><canvas id="world" aria-label="Last Light first-person zombie survival game"></canvas><img id="serviceView" alt="" aria-hidden="true" hidden><div id="shade"></div><div id="hurt"></div>
 <main id="hud" hidden><canvas id="hudCanvas" aria-hidden="true"></canvas><span id="countdownStatus" class="screen-reader" role="status" aria-live="polite"></span>
  <section id="objective" aria-label="Current wave"><small class="hud-eyebrow">BLACKWATER / CONTAINMENT</small><span id="chapter">WAVE 1 / 5 · BREACH</span><p id="objectiveText">10 shamblers</p><div id="waveReadout">0 ACTIVE / 10 INBOUND</div><div class="wave-track"><i id="waveProgress"></i></div></section>
+ <div id="weatherReadout" aria-label="Current weather"></div>
  <button id="mapOpen" class="mission-minimap" aria-label="Open district map"><canvas id="miniMap" width="220" height="220"></canvas><span>DISTRICT MAP · M</span></button>
  <div id="compass"><span id="bearing">N</span><i id="targetBearing">◆</i><small id="distance"></small></div><button id="pauseButton" aria-label="Pause">Ⅱ</button>
  <div id="killTally"><span id="killCount">000</span><small>KILLS</small></div><div id="tacticsReadout"></div><div id="bossReadout" hidden><div><strong id="bossName">PATIENT ZERO</strong><span id="bossPhase"></span></div><div class="boss-track"><i id="bossHealth"></i></div><small id="bossHealthText"></small></div>
@@ -34,7 +35,7 @@
 <button id="settingsOpen">SETTINGS</button>
 </nav>
 <div id="loadStatus" role="status" aria-live="polite">Preparing the district…</div><button id="retry" hidden>RETRY LOADING</button>
-<button id="sound" aria-pressed="false">SOUND OFF</button><button id="creditsOpen">CREDITS</button><small id="openingVersion">0.16.6-candidate.1</small>
+<button id="sound" aria-pressed="false">SOUND OFF</button><button id="creditsOpen">CREDITS</button><small id="openingVersion">0.16.7-candidate.1</small>
 </section>
 <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" hidden><div class="panel"><div id="dialogLabel" class="eyebrow">SIGNAL NINE</div><h2 id="dialogTitle"></h2><div id="dialogContent"></div><div id="dialogActions"></div></div></section>
 <section id="fieldNotes" role="dialog" aria-modal="true" aria-labelledby="loadoutTitle" hidden><div class="notes"><button id="closeNotes" aria-label="Close loadout">×</button><div class="eyebrow">FIELD LOADOUT</div><h2 id="loadoutTitle">Weapons. Ammunition. Blades.</h2><details class="field-intel"><summary>CAMPAIGN / WAVE INTEL</summary><ol id="missionList"></ol></details><div id="inventoryFeedback" role="status"></div><div id="inventoryList"></div><h3 id="skillHeading">SURVIVOR · LEVEL 1</h3><div id="perks"></div><p class="notes-help">Tab or Escape returns to combat. The run is paused here.</p></div></section>
