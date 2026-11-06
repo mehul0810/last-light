@@ -20,6 +20,10 @@ export function weatherAt(seconds,id='breach',seed=0){
  const strike=cycle*210+78+(h%12)-offset,age=time-strike;
  const flash=!indoor&&!dry&&!dawn&&age>=0&&age<.85?Math.sin(Math.PI*age/.85)**2:0;
  return {time,rain,wind,windX:Math.cos(angle)*wind,windZ:Math.sin(angle)*wind,
+  // Integrate steady drift plus bounded gust displacement. Multiplying the
+  // current gust/rain strength by elapsed time would accelerate old sessions.
+  driftX:Math.cos(h*.01)*time*1.7-Math.cos(time*.31+h)*.8,
+  driftZ:Math.sin(h*.01)*time*1.7+Math.sin(time*.23+h)*.8,
   flash,thunderAt:!indoor&&!dry&&!dawn?strike+2.4:Infinity,indoor,label:indoor?'UNDERGROUND':rain>.75?'STORM':rain>.38?'RAIN':rain>.10?'LIGHT RAIN':'CLEARING'};
 }
 
@@ -63,9 +67,9 @@ export function createDynamicWeather(T,scene){
    if(enabled){
     const limit=Math.floor((WEATHER_BUDGET[quality]||WEATHER_BUDGET.medium)*s.rain),radius=quality==='low'?13:19;
     for(let i=0;i<limit;i++){
-     const x=camera.position.x+mod(samples[i*3]*radius*2+s.time*s.windX*2.6-camera.position.x+radius,radius*2)-radius;
-     const z=camera.position.z+mod(samples[i*3+1]*radius*2+s.time*s.windZ*2.6-camera.position.z+radius,radius*2)-radius;
-     const y=camera.position.y+mod(samples[i*3+2]*15-s.time*(9+s.rain*5)-camera.position.y+2,15)-2;
+     const x=camera.position.x+mod(samples[i*3]*radius*2+s.driftX-camera.position.x+radius,radius*2)-radius;
+     const z=camera.position.z+mod(samples[i*3+1]*radius*2+s.driftZ-camera.position.z+radius,radius*2)-radius;
+     const y=camera.position.y+mod(samples[i*3+2]*15-s.time*(11+samples[i*3]*2)-camera.position.y+2,15)-2;
      const roof=cover.heightAt(x,z),length=.14+s.rain*.2;
      if(y<Math.max(.07,roof+.1)||Math.hypot(x-camera.position.x,z-camera.position.z)<1.1)continue;
      const k=count++*6;positions[k]=x;positions[k+1]=y;positions[k+2]=z;

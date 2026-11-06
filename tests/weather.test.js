@@ -13,6 +13,7 @@ test('weather fronts vary smoothly, repeat deterministically and keep Undergroun
  assert.deepEqual(weatherAt(87,'breach',42),weatherAt(87,'breach',42));
  assert.ok(weatherAt(70).rain>.9);assert.ok(weatherAt(178).rain<.05);
  for(const p of V2_ENVIRONMENTS)for(let t=0;t<420;t+=.25){const s=weatherAt(t,p.id,42),next=weatherAt(t+.25,p.id,42);assert.ok(s.rain>=0&&s.rain<=1);assert.ok(s.wind>=0&&s.wind<=1);assert.ok(Math.abs(s.rain-next.rain)<.015);if(p.id==='underground')assert.equal(s.rain+s.wind+s.flash,0);}
+ for(const t of [0,120,3600,36000]){const a=weatherAt(t,'breach',42),b=weatherAt(t+.02,'breach',42);assert.ok(Math.hypot(b.driftX-a.driftX,b.driftZ-a.driftZ)<.06,'rain drift stays bounded in long sessions');}
  const start=weatherAt(0).thunderAt-2.4;
  assert.ok(weatherAt(start+.425).flash>.99);assert.equal(weatherAt(start+1).flash,0);
  assert.ok(Math.abs(weatherAt(start+1).thunderAt-weatherAt(start+1).time-1.4)<1e-8);

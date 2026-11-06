@@ -6,7 +6,7 @@ Storms have one soft 0.85-second cloud-light pulse per front, followed by distan
 
 ## Verification
 
-- **230/230 automated tests pass**, including all 60 Story queues, checkpoint/weapon/record behavior, all twelve sector routes, weather continuity, world anchoring while the camera moves, shelter coverage, low/standard/high particle bounds, soft-flash timing, delayed thunder, pause and preference persistence, lighting restoration and disposal.
+- **230/230 automated tests pass**, including all 60 Story queues, checkpoint/weapon/record behavior, all twelve sector routes, weather continuity and bounded drift through ten-hour sessions, world anchoring while the camera moves, shelter coverage, low/standard/high particle bounds, soft-flash timing, delayed thunder, pause and preference persistence, lighting restoration and disposal.
 - Syntax, production build and package verification pass. 47 runtime source/build files match byte-for-byte, including both new weather modules. Source manifest is checked before commit.
 - Real local Chromium with SwiftShader loaded the game through the normal menu and chapter buttons. Controlled time/camera staging captured drizzle, storm, moving storm, cloud flash, clearing, a shelter, Underground, low quality, disabled weather and portrait view. No page/shader errors. The portrait capture waits for resize before rendering; an earlier blank QA capture was the stopped-render-loop/resize timing, not a gameplay result.
 - Native Escape/Settings/checkbox/Back/Resume inputs verified pause and saved settings. The production bundle contains no test state-mutating API; staging was injected only into the local browser response. Existing public diagnostics remain read-only. API traffic was isolated, with no production records written.

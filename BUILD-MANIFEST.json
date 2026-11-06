@@ -2084,13 +2084,13 @@
     },
     {
       "path": "design/verification/2026-11-06-weather/README.md",
-      "bytes": 4106,
-      "sha256": "47c09e205ed5c6fad0352be58bd2307929602dd0095192454d6312bcfafb529e"
+      "bytes": 4150,
+      "sha256": "d3d1c1d9df8356fc17f3afa02a8f1f74a1b779ce38e89514861f3313999a83bb"
     },
     {
       "path": "design/verification/2026-11-06-weather/automated-tests.txt",
-      "bytes": 23127,
-      "sha256": "2d03b91cacddf12cbac638cc73c390524db6fb0cf62d1ee38ef39f65cd8076f3"
+      "bytes": 23099,
+      "sha256": "a7bc067b6e00c4c20e1a9c563642e989538dab0791480da0e576852472ce4084"
     },
     {
       "path": "design/verification/2026-11-06-weather/browser-check.cjs",
@@ -2099,58 +2099,58 @@
     },
     {
       "path": "design/verification/2026-11-06-weather/browser-report.json",
-      "bytes": 4530,
-      "sha256": "8facb24dbedef7a8636114616b28552373995105f04a4c0e97fee48af684d50d"
+      "bytes": 5191,
+      "sha256": "822094a88a38094139e735a3a61079eca020aa2a11344d70a1f39611135c1bd6"
     },
     {
       "path": "design/verification/2026-11-06-weather/clearing.webp",
-      "bytes": 66064,
-      "sha256": "c8d4b35367f47c1a9388d0f9b72f3551c40f07f57753ee96d84ed6c6da733efb"
+      "bytes": 66200,
+      "sha256": "0beead9f9fbb39b70262ad01aabac89dea75ec7eecdd6f8481b7277bd78df9e5"
     },
     {
       "path": "design/verification/2026-11-06-weather/disabled.webp",
-      "bytes": 70720,
-      "sha256": "ba18a4954eebe15d59468cd9a2cef34dccad5aee72de33f03ad11a48182bdb7b"
+      "bytes": 70988,
+      "sha256": "e49547bd767a6480d9b370c3c9f555c164bcdce2228f9be0291afaa9fd3ad284"
     },
     {
       "path": "design/verification/2026-11-06-weather/drizzle.webp",
-      "bytes": 65982,
-      "sha256": "15931f615244c8bcbfff2aa69c44d3f953428947b42923fdbe95456958d7b28a"
+      "bytes": 66040,
+      "sha256": "1abac73c6ca22bdffd2d12304e02c2e78257201b777e902c005dc47205ebd259"
     },
     {
       "path": "design/verification/2026-11-06-weather/lightning.webp",
-      "bytes": 68608,
-      "sha256": "1afea6b420ded3a0be5bf1eb76276b6731706c234925c52aa01347db4efdb830"
+      "bytes": 68918,
+      "sha256": "a9f6ea8ce0d4220187dc7587a8672b11acd833d966e32e0fcebb4b03aeba98a8"
     },
     {
       "path": "design/verification/2026-11-06-weather/low.webp",
-      "bytes": 67304,
-      "sha256": "8f18480d139dc9cd5395580d51c76534aaca1372f7252264e86d380711df67ee"
+      "bytes": 67230,
+      "sha256": "e840be691833d28042347a7749b6ae5f8e4e4d033a175f625e14ef8ca2356dad"
     },
     {
       "path": "design/verification/2026-11-06-weather/portrait.webp",
-      "bytes": 35346,
-      "sha256": "4cf07fb0189791c28818f5997ff2970468cd529521946df28507020d549e8b62"
+      "bytes": 35004,
+      "sha256": "6c081d03020ed1f9f09688f08c91e6d816b68e796ea57b37edaabfa253a53214"
     },
     {
       "path": "design/verification/2026-11-06-weather/shelter.webp",
-      "bytes": 51026,
-      "sha256": "735cbe25e483a13dcd6c2f17fe3a3d549f6f9e86d25bcb4c74a4abd0431bee2e"
+      "bytes": 50794,
+      "sha256": "c875feedf2c4138eaa90569202fdd3ca17d47f2cef15f700008bc45d2fe8a968"
     },
     {
       "path": "design/verification/2026-11-06-weather/storm-motion.webp",
-      "bytes": 65020,
-      "sha256": "8404d1c2723adb849cec7d355c5fffe983e9579760c33ca265c3d5900abb6588"
+      "bytes": 65216,
+      "sha256": "5234483c46585606cdc772de0be21878d352ad4a862e09e14404e02349f0155f"
     },
     {
       "path": "design/verification/2026-11-06-weather/storm.webp",
-      "bytes": 64790,
-      "sha256": "7745fa3912bec7b83ee9ba1e50dad80fd8fc2fef4cee7ab4b4fa8291f5e719f2"
+      "bytes": 65068,
+      "sha256": "aeab8b9b5cc8e0befae25096a948afe7965853f13e66efc6c6b535d34a4032a6"
     },
     {
       "path": "design/verification/2026-11-06-weather/underground.webp",
-      "bytes": 35794,
-      "sha256": "36badbdcff72c605f7bdfca5a8beef111159b1845984288090cfa3ae7838a6ec"
+      "bytes": 35850,
+      "sha256": "2163dee319d1d264adccf3986f0b18a594bf4317180e8cae8d243d03b1aef9bd"
     },
     {
       "path": "design/verification/2026-11-06-world-enemies/README.md",
@@ -2859,8 +2859,8 @@
     },
     {
       "path": "tests/weather.test.js",
-      "bytes": 7762,
-      "sha256": "f6d7b3e09f3dbb5fe190f85ba2635de8fb6df0466716c72b0b8a7b296002ac54"
+      "bytes": 7971,
+      "sha256": "60300b3ca1760fcb8e8a01922ac5b5bd7840346532f1f4b2f290ec36ca4241f2"
     },
     {
       "path": "tests/world-surfaces.test.js",
@@ -3019,8 +3019,8 @@
     },
     {
       "path": "weather.js",
-      "bytes": 7849,
-      "sha256": "839dfc67d6e047225c7813249816ea1c39800a1373068f4835d5dd3bf20cd3c8"
+      "bytes": 8109,
+      "sha256": "b250e4ab522021ea1a5e42c47468a1c1dfe71a5ab56542d66dd6a6d43170a5bc"
     },
     {
       "path": "world-surfaces.js",
