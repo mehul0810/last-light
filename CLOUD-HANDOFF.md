@@ -1,6 +1,6 @@
 ## 2026-11-06 — firearm sight alignment, 0.16.5-candidate.1
 
-Corrected the revolver, service pistol and SMG artwork to point toward the camera crosshair in hip fire and aiming, preserve proportions and crop portrait wrists below the screen. Original 3D weapon fallback, shot ray and cover checks preserved. 218 tests, build/package checks and 20 controlled local browser poses passed. See `design/verification/2026-11-06-weapon-alignment/`. Private publication receipt will record the exact deployed source separately.
+Corrected the revolver, service pistol and SMG artwork to point toward the camera crosshair in hip fire and aiming, preserve proportions and crop portrait wrists below the screen. Original 3D weapon fallback, shot ray and cover checks preserved. 218 tests, build/package checks and 20 controlled local browser poses passed. See `design/verification/2026-11-06-weapon-alignment/`. Published successfully as owner-private Site v22; exact source and deployment evidence are in `SITE-V22-RECEIPT.md`.
 
 **Publication confirmed 2026-11-06:** Private Site **v21 / 0.16.4-candidate.1** deployed successfully from candidate `d8c817193dadf0387583ecf8486d0e274db75a8e`, canonical Site source `7f2c717be48aa7439833535e0181b4d3d80e3dbf`. The native source-only remote-build fallback succeeded despite the absent local Sites helper. See `SITE-V21-RECEIPT.md` for the confirmed route and receipt. Earlier “not published” statements below describe the previous checkpoint, not current deployment. No new persistent credentials or access changes were made.
 
