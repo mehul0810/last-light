@@ -18,7 +18,7 @@ const stories=[
  'Search the dead station for a way to restore the emergency signal.',
  'Survive the ash-covered industrial quarter and carry the signal equipment out.',
  'Reach the outskirts and find the remaining approach to the transmitter.',
- 'Bring Signal Nine back online and call for a way out.',
+ 'Restore exposed relays A, B and C in waves 1–3: face each panel, tap E and stay close for 2.4 seconds. Wave five brings the Signal Warden: use a powered relay within 6.5 m to interrupt its windup or charge, then attack during recovery.',
  'Hold the transmitter against the infected drawn by the broadcast.',
  'Reach the last crossing and hold until the response arrives.'
 ];

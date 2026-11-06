@@ -1,0 +1,215 @@
+{
+  "errors": [],
+  "apiCalls": [],
+  "states": {
+    "linking": {
+      "mode": "playing",
+      "practice": true,
+      "phase": "clear",
+      "round": 0,
+      "powered": 0,
+      "linking": "A",
+      "elapsed": 1.0000000000000013,
+      "health": 100,
+      "position": [
+        -4,
+        0,
+        -23.66
+      ],
+      "ammo": 30,
+      "boss": []
+    },
+    "powered": {
+      "mode": "playing",
+      "practice": true,
+      "phase": "countdown",
+      "round": 1,
+      "powered": 1,
+      "linking": null,
+      "elapsed": 0,
+      "health": 100,
+      "position": [
+        -4,
+        0,
+        -23.66
+      ],
+      "ammo": 30,
+      "boss": []
+    },
+    "allRelays": {
+      "mode": "playing",
+      "practice": true,
+      "phase": "countdown",
+      "round": 3,
+      "powered": 3,
+      "linking": null,
+      "elapsed": 0,
+      "health": 100,
+      "position": [
+        -4,
+        0,
+        5.34
+      ],
+      "ammo": 30,
+      "boss": []
+    },
+    "warden": {
+      "mode": "playing",
+      "practice": true,
+      "phase": "active",
+      "round": 4,
+      "powered": 3,
+      "linking": null,
+      "elapsed": 0,
+      "health": 100,
+      "position": [
+        -4,
+        0,
+        -23.66
+      ],
+      "ammo": 30,
+      "boss": [
+        {
+          "hp": 1000,
+          "phase": "windup",
+          "attack": "slam",
+          "position": [
+            -2,
+            0,
+            -25.16
+          ]
+        }
+      ]
+    },
+    "interrupt": {
+      "mode": "playing",
+      "practice": true,
+      "phase": "active",
+      "round": 4,
+      "powered": 3,
+      "linking": null,
+      "elapsed": 0,
+      "health": 100,
+      "position": [
+        -4,
+        0,
+        -23.66
+      ],
+      "ammo": 30,
+      "boss": [
+        {
+          "hp": 1000,
+          "phase": "recover",
+          "attack": "slam",
+          "position": [
+            -2,
+            0,
+            -25.16
+          ]
+        }
+      ]
+    },
+    "shot": {
+      "mode": "playing",
+      "practice": true,
+      "phase": "active",
+      "round": 4,
+      "powered": 3,
+      "linking": null,
+      "elapsed": 0,
+      "health": 100,
+      "position": [
+        -4,
+        0,
+        -23.66
+      ],
+      "ammo": 29,
+      "boss": [
+        {
+          "hp": 928.37,
+          "phase": "recover",
+          "attack": "slam",
+          "position": [
+            -1.9946940740740742,
+            0,
+            -25.163979444444443
+          ]
+        }
+      ]
+    },
+    "charge": {
+      "mode": "playing",
+      "practice": true,
+      "phase": "active",
+      "round": 4,
+      "powered": 3,
+      "linking": null,
+      "elapsed": 0,
+      "health": 100,
+      "position": [
+        0,
+        0,
+        -38
+      ],
+      "ammo": 29,
+      "boss": [
+        {
+          "hp": 928.37,
+          "phase": "windup",
+          "attack": "charge",
+          "position": [
+            0.002740111660058973,
+            0,
+            -30.002055083745045
+          ]
+        }
+      ]
+    },
+    "dodge": {
+      "mode": "playing",
+      "practice": true,
+      "phase": "active",
+      "round": 4,
+      "powered": 3,
+      "linking": null,
+      "elapsed": 0,
+      "health": 100,
+      "position": [
+        -5.610000000000006,
+        0,
+        -38
+      ],
+      "ammo": 29,
+      "boss": [
+        {
+          "hp": 928.37,
+          "phase": "recover",
+          "attack": "charge",
+          "position": [
+            0.027519385378301533,
+            0,
+            -37.22248916699289
+          ]
+        }
+      ]
+    }
+  },
+  "budget": {
+    "draws": 56,
+    "triangles": 336834
+  },
+  "movement": {
+    "before": [
+      -5.610000000000006,
+      0,
+      -38
+    ],
+    "after": [
+      -6.470000000000007,
+      0,
+      -38
+    ]
+  },
+  "checkpoint": "preserve-test-checkpoint",
+  "resultText": "3 / 3 relays linked · 0 infected eliminated · 0 / 5 waves.\n\nUnranked practice. No campaign checkpoint or leaderboard record was changed.\n\nUse a powered relay when the Signal Warden is within 6.5 m and winding up or charging. Head hits during windup also interrupt. Attack during its exposed recovery."
+}

@@ -1,9 +1,9 @@
 {
-  "version": "0.16.7-candidate.1",
+  "version": "0.16.8-candidate.1",
   "scoringSeason": "blackwater-campaign-v2",
   "siteProject": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
-  "sourceBase": "bde3763baec87ae8e09316ec7d7641dce247ae2a",
-  "verification": "230 automated tests plus syntax/build/package checks. Local Chromium controlled captures cover drizzle, storm, lightning, clearing, shelters, Underground, low quality and portrait; native pause/settings controls and digital Web Audio checks pass. Speaker output and real-device FPS remain unverified. See design/verification/2026-11-06-weather/.",
+  "sourceBase": "92d190927a89c315cebe54baae6473936af34165",
+  "verification": "243 automated tests pass, including all 60 Story queues and 2,249 kills, checkpoint restores before and after Signal Nine, full trial completion, relay gates/cancellation, tactical Warden counters and score isolation. Local Chromium native-input checks exercise three links, pause, relay interrupt, shooting and movement with controlled positions/time. Real-device FPS, speaker output and an uninterrupted human balance playtest remain unverified. See design/verification/2026-11-06-signal/.",
   "mode": "story-and-classic-survival",
   "chapters": 12,
   "wavesPerChapter": 5,
@@ -36,5 +36,8 @@
   "interface": "Shared weathered field-case styling for briefing, arsenal, settings, records, map, campaign/checkpoints, results and loadout. Compact expandable control and wave intel. Pause layout restored after Records.",
   "weaponPresentation": "Aspect-preserving firearm artwork calibrated to front/rear sights so its firing direction meets the central crosshair through hip fire, aiming and viewport changes. Existing camera-ray ballistics and cover checks preserved.",
   "enemies": "Reference-directed cloth and body proportions, tactical armor accessories, forward-looking long-haired Stalker, yellow Warden with asymmetric textured growth and breathing hoses, cooler infected Hound hide. Existing credited animated rigs retained. Not a photorealistic match to the supplied lineup.",
-  "dynamicWeather": "Deterministic 210-second fronts shift through drizzle, rain, storm and clearing. Wind-driven world-anchored rain, road impacts, drifting cloud orientation and changing haze/lighting; one soft cloud-light pulse followed by thunder per storm front. All twelve sectors use appropriate exposure; Underground is dry and shelter roofs block rain and muffle weather audio. Pauses freeze weather. Weather and lightning switches persist, with flashes off by default for reduced motion. Cosmetic only: no score, movement, AI or checkpoint rule changes."
+  "dynamicWeather": "Deterministic 210-second fronts shift through drizzle, rain, storm and clearing. Wind-driven world-anchored rain, road impacts, drifting cloud orientation and changing haze/lighting; one soft cloud-light pulse followed by thunder per storm front. All twelve sectors use appropriate exposure; Underground is dry and shelter roofs block rain and muffle weather audio. Pauses freeze weather. Weather and lightning switches persist, with flashes off by default for reduced motion. Cosmetic only: no score, movement, AI or checkpoint rule changes.",
+  "signalNine": "Three exposed relay links in waves 1\u20133 gate the next wave. The first Warden in chapter 10 has a telegraphed charge/slam, relay and head-hit interrupts, and vulnerable recovery. Original Story wave compositions and staggered chapter-number Wardens remain.",
+  "practice": "Unranked Signal Nine Trial: one chapter, five shorter waves, 34 infected and one tactical Warden. No checkpoint, score, run-session or leaderboard writes.",
+  "scope": "First gameplay milestone only. Weapon trade-offs, shareable challenge codes, tactical weather, remapping/FOV/audio mixer and objectives in the other eleven chapters are not implemented."
 }

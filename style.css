@@ -173,3 +173,6 @@
 #weatherReadout{position:absolute;left:32px;top:76px;color:#b2c4c8;font:10px Barlow,sans-serif;letter-spacing:1.4px;text-shadow:0 1px 4px #000;pointer-events:none}
 @media(max-width:600px){#weatherReadout{left:14px;top:66px;font-size:9px;letter-spacing:.8px}}
 @media(max-height:450px){#weatherReadout{top:62px}}
+
+/* Keep the compact desktop trial HUD clear at narrow window sizes. */
+@media(max-width:600px){.canvas-hud:not(.touch) #bossReadout{top:148px}.canvas-hud:not(.touch) #bossReadout strong{font-size:17px}}
