@@ -13,7 +13,7 @@
  <div id="prompt" hidden><kbd>E</kbd><span></span><i></i></div>
  <section id="status"><div class="vital-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z" fill="currentColor"/></svg><small>VITALS</small></div><span id="health">100</span><small class="max-health">HP</small><div class="health-track"><i id="healthBar"></i></div><div class="stamina-track"><i id="staminaBar"></i></div><p id="staminaReadout">STAMINA 100%</p><p id="supplies">PACK 7/12 · BLADES 3/6 · G THROW</p></section>
  <section id="arsenal" aria-label="Weapon and ammunition"><small class="hud-eyebrow">READY / AMMUNITION</small><span id="weaponName">SIGNAL-30</span><div><b id="ammo">30</b><small id="reserve">/ 90</small></div><p id="weaponStatus">CARBINE / AUTO</p></section>
- <div id="throwControl"><button id="throwAction" aria-label="Throw a knife; keyboard shortcut G"><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M3 20L17 8 25 8 44 2 32 17 20 18 9 23Z" fill="currentColor"/><path d="M17 6L22 20" stroke="#26302e" stroke-width="3"/></svg><kbd>G</kbd><b>THROW KNIFE</b><span id="throwCount">3 / 6</span></button><small id="throwHint">Aim at a target · G throws · E recovers</small></div>
+ <div id="throwControl"><button id="throwAction" aria-label="Throw a knife; keyboard shortcut G"><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M3 20L17 8 25 8 44 2 32 17 20 18 9 23Z" fill="currentColor"/><path d="M17 6L22 20" stroke="#26302e" stroke-width="3"/></svg><kbd>G</kbd><b>THROW KNIFE</b><span id="throwCount">10 / 10</span></button><small id="throwHint">Aim at a target · G throws · E recovers</small></div>
  <div id="knifeControl"><span id="knifeReadout">V QUICK KNIFE · 3 EQUIP</span><div><i id="knifeCooldown"></i></div><small>3 + CLICK SLASH · G THROW · E RECOVER</small></div>
  <nav id="equipmentSlots" aria-label="Equipped weapons">
 <button id="slotRifle" aria-label="Equip carbine, 1" aria-pressed="true"><kbd>1</kbd><svg viewBox="0 0 80 28" aria-hidden="true"><path d="M2 14h13l9-7h23V4h8v5h20v4H50l-4 6H33l-3 7h-6l2-10H16L5 22H2Z"/></svg><span>CARBINE</span></button>
@@ -35,7 +35,7 @@
 <button id="settingsOpen">SETTINGS</button>
 </nav>
 <div id="loadStatus" role="status" aria-live="polite">Preparing the district…</div><button id="retry" hidden>RETRY LOADING</button>
-<button id="sound" aria-pressed="false">SOUND OFF</button><button id="creditsOpen">CREDITS</button><small id="openingVersion">0.16.8-candidate.1</small>
+<button id="sound" aria-pressed="false">SOUND OFF</button><button id="creditsOpen">CREDITS</button><small id="openingVersion">0.16.9-candidate.1</small>
 </section>
 <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" hidden><div class="panel"><div id="dialogLabel" class="eyebrow">SIGNAL NINE</div><h2 id="dialogTitle"></h2><div id="dialogContent"></div><div id="dialogActions"></div></div></section>
 <section id="fieldNotes" role="dialog" aria-modal="true" aria-labelledby="loadoutTitle" hidden><div class="notes"><button id="closeNotes" aria-label="Close loadout">×</button><div class="eyebrow">FIELD LOADOUT</div><h2 id="loadoutTitle">Weapons. Ammunition. Blades.</h2><details class="field-intel"><summary>CAMPAIGN / WAVE INTEL</summary><ol id="missionList"></ol></details><div id="inventoryFeedback" role="status"></div><div id="inventoryList"></div><h3 id="skillHeading">SURVIVOR · LEVEL 1</h3><div id="perks"></div><p class="notes-help">Tab or Escape returns to combat. The run is paused here.</p></div></section>

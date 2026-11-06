@@ -136,3 +136,8 @@ Story campaign revolver, service-pistol and SMG first-person views: original AI-
 0.16.7 dynamic weather: original procedural rain streaks, road impacts, deterministic weather fronts, roof mask and synthesized rain/wind/thunder. Reuses the credited original generated cloud sky from 0.16.6; no new images, downloaded recordings, external services or third-party dependencies. Weather is cosmetic and uses the existing scene lighting and Web Audio context.
 
 0.16.8 Signal Nine: original procedural relay panels, canvas labels and Warden ground telegraphs. No new downloaded assets, libraries or external services. Existing map, weapon and character assets retain their credits above.
+
+
+0.16.9 revolver detail: `revolver.js` contains original procedural six-bore cylinder, moving crane/hammer, cartridge and primer geometry, original steel/walnut Canvas materials, and ammo-driven animation. It replaces the still revolver view in active gameplay; the other credited gun/hand assets remain. This is a simplified real-time model, not a photorealistic reproduction.
+
+0.16.9 command plates: play-fill, gear-fill and box-arrow-right icons from the official Bootstrap Icons project, https://github.com/twbs/icons, under the MIT license. Copyright The Bootstrap Authors. The unchanged license and exact source URLs/SHA-256 hashes are included in `assets/ui/icons/`. Weathered plates reuse the project's original generated pause-case art; no reference image was copied into the game world.

@@ -19,14 +19,14 @@ test('visible firearm sights converge on the central target throughout aiming an
  }
 });
 test('recoil kicks up and reload lowers the view without changing its proportions',()=>{
- const config={width:1280,height:720,aim:1},view=WEAPON_VIEWS.pistol;
- const at=extra=>point(weaponViewLayout('pistol',{...config,...extra}).matrix,view.front);
+ const config={width:1280,height:720,aim:1},view=WEAPON_VIEWS['service-pistol'];
+ const at=extra=>point(weaponViewLayout('service-pistol',{...config,...extra}).matrix,view.front);
  assert.ok(at({recoil:.045})[1]<at({})[1]);assert.ok(at({reload:1})[1]>at({})[1]+100);
  assert.equal(weaponViewLayout('rifle',config),null,'existing animated 3D weapons keep their own presentation');
 });
 test('runtime applies calibrated transforms for all artwork weapons and restores after firing/reloading',async()=>{
  const h=await harness(),a=h.api;a.startExpanded();a.resume();
- for(const [id,index] of [['pistol',0],['service-pistol',4],['smg',5]]){
+ for(const [id,index] of [['service-pistol',4],['smg',5]]){
   if(index)a.collect(id);a.chooseGun(index);a.updateWeapons(1,0,false);a.updateWeapons(1,0,false);
   const g=a.get(),sprite=h.elements.get('serviceView');g.input.aim=true;
   for(let n=0;n<100;n++)a.updateWeapons(.1,0,false);

@@ -1,0 +1,25 @@
+DIALOG 640 [
+  { text: 'RESUME', x: 59, y: 146.65625, bottom: 197.546875 },
+  { text: 'SETTINGS', x: 59, y: 205.546875, bottom: 256.4375 },
+  { text: 'QUIT TO MENU', x: 59, y: 264.4375, bottom: 315.328125 }
+]
+DIALOG 390 [
+  { text: 'RESUME', x: 41, y: 452.796875, bottom: 523.6875 },
+  { text: 'SETTINGS', x: 41, y: 533.6875, bottom: 604.578125 },
+  { text: 'QUIT TO MENU', x: 41, y: 614.578125, bottom: 685.46875 }
+]
+FINAL {
+  state: {
+    mode: 'paused',
+    weapon: 'pistol',
+    ammo: 6,
+    reserve: 42,
+    knives: 10,
+    cylinder: 0,
+    chambers: [ 'live', 'live', 'live', 'live', 'live', 'live' ],
+    phase: 'ready',
+    equipped: { primary: null, secondary: 'pistol', tertiary: 'melee' },
+    stored: []
+  },
+  pointerLock: false
+}

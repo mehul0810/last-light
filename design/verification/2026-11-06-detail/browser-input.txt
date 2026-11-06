@@ -1,0 +1,61 @@
+SHOT {
+  mode: 'playing',
+  weapon: 'pistol',
+  ammo: 5,
+  reserve: 42,
+  knives: 10,
+  cylinder: 0.858366410011317,
+  chambers: [ 'spent', 'live', 'live', 'live', 'live', 'live' ],
+  phase: 'ready',
+  equipped: { primary: null, secondary: 'pistol', tertiary: 'melee' },
+  stored: []
+}
+CACHE {
+  mode: 'playing',
+  weapon: 'rifle',
+  ammo: 30,
+  reserve: 60,
+  knives: 10,
+  cylinder: undefined,
+  chambers: undefined,
+  phase: 'ready',
+  equipped: { primary: 'rifle', secondary: 'pistol', tertiary: 'melee' },
+  stored: []
+}
+THROW {
+  mode: 'playing',
+  weapon: 'rifle',
+  ammo: 30,
+  reserve: 60,
+  knives: 9,
+  cylinder: undefined,
+  chambers: undefined,
+  phase: 'ready',
+  equipped: { primary: 'rifle', secondary: 'pistol', tertiary: 'melee' },
+  stored: []
+}
+DIALOG 640 [
+  { text: 'RESUME', x: 59, y: 173.125, bottom: 247.3125 },
+  { text: 'SETTINGS', x: 324, y: 173.125, bottom: 247.3125 },
+  { text: 'QUIT TO MENU', x: 589, y: 173.125, bottom: 247.3125 }
+]
+DIALOG 390 [
+  { text: 'RESUME', x: 41, y: 452.796875, bottom: 523.6875 },
+  { text: 'SETTINGS', x: 41, y: 533.6875, bottom: 604.578125 },
+  { text: 'QUIT TO MENU', x: 41, y: 614.578125, bottom: 685.46875 }
+]
+FINAL {
+  state: {
+    mode: 'paused',
+    weapon: 'rifle',
+    ammo: 30,
+    reserve: 60,
+    knives: 9,
+    cylinder: undefined,
+    chambers: undefined,
+    phase: 'ready',
+    equipped: { primary: 'rifle', secondary: 'pistol', tertiary: 'melee' },
+    stored: []
+  },
+  pointerLock: false
+}

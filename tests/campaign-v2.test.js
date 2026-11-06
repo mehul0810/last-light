@@ -65,7 +65,7 @@ test('checkpoint storage accepts only cleared chapter boundaries and resumes wit
 test('planned expanded armory starts small and introduces weapons in later chapters',async()=>{
  const {ARMORY_V2,STARTER_EQUIPMENT,discoveredByChapter}=await import('../campaign-v2-armory.js');
  assert.deepEqual(STARTER_EQUIPMENT,['pistol','melee']);
- assert.deepEqual(discoveredByChapter(1).map(w=>w.id).sort(),['melee','pistol']);
+ assert.deepEqual(discoveredByChapter(1).map(w=>w.id).sort(),['melee','pistol','rifle']);
  assert.ok(ARMORY_V2.filter(w=>w.type==='automatic').length>=2);
  assert.ok(ARMORY_V2.filter(w=>w.type==='pistol').length>=2);
  assert.ok(ARMORY_V2.some(w=>w.type==='grenade'&&w.chapter>1));

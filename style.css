@@ -176,3 +176,33 @@
 
 /* Keep the compact desktop trial HUD clear at narrow window sizes. */
 @media(max-width:600px){.canvas-hud:not(.touch) #bossReadout{top:148px}.canvas-hud:not(.touch) #bossReadout strong{font-size:17px}}
+
+/* Physical command plates reuse the approved case's original metal artwork. */
+#dialog:not(.pause-screen) #dialogActions button,#dialog.pause-screen #dialogActions button{isolation:isolate;position:relative;clip-path:none;min-height:62px;padding:17px 22px 17px 58px;border:15px solid transparent;border-image:url('./assets/ui/pause-metal.png') 85 fill / 15px stretch;border-radius:3px;background:#1b1d19;color:#e4d8bd;font:400 22px/1.1 Bebas,Impact,sans-serif;letter-spacing:.035em;text-shadow:0 2px 2px #000;box-shadow:0 4px 8px #0009;text-align:left}
+#dialog:not(.pause-screen) #dialogActions button::before,#dialog.pause-screen #dialogActions button::before{content:'';position:absolute;inset:1px;z-index:-1;transform:none;width:auto;height:auto;border:0;background:transparent;box-shadow:inset 0 0 12px #0008;pointer-events:none}
+#dialog:not(.pause-screen) #dialogActions button:first-child,#dialog.pause-screen #dialogActions button:first-child{background:#352714;color:#20170b;text-shadow:0 1px #e9c88855;border-color:transparent;box-shadow:0 0 12px #d8952740,0 4px 8px #000a}
+#dialog:not(.pause-screen) #dialogActions button:first-child::before,#dialog.pause-screen #dialogActions button:first-child::before{background:#d89927d9;mix-blend-mode:screen;box-shadow:inset 0 0 0 1px #e6bc62,inset 0 0 12px #713d1c}
+#dialogActions button::after{content:'';position:absolute;left:14px;top:50%;width:25px;height:25px;transform:translateY(-50%);background-color:currentColor;mask:url('./assets/ui/icons/play-fill.svg') center/contain no-repeat}
+#dialogActions button[data-action-icon='settings']::after{mask-image:url('./assets/ui/icons/gear-fill.svg')}
+#dialogActions button[data-action-icon='exit']::after{mask-image:url('./assets/ui/icons/box-arrow-right.svg')}
+#dialogActions button:hover{filter:brightness(1.13)}
+#dialogActions button:active{transform:translateY(1px);box-shadow:0 1px 4px #000b}
+#dialogActions button:focus-visible{outline:2px solid #f3d590;outline-offset:3px}
+#dialogActions button:disabled{opacity:.45;filter:grayscale(.6);cursor:not-allowed}
+#dialog.pause-screen #dialogActions{gap:20px;padding:4px;justify-content:center;overflow:visible}
+#dialog.pause-screen #dialogActions button{min-height:94px;font-size:clamp(25px,3.3vw,40px);padding-left:65px}
+#dialog.pause-screen #dialogActions button::after{width:38px;height:38px;left:15px}
+@media(max-width:700px){#dialog:not(.pause-screen) #dialogActions button,#dialog.pause-screen #dialogActions button{min-height:62px;font-size:19px;padding:10px 15px 10px 46px}#dialog.pause-screen #dialogActions{gap:10px;display:flex;max-height:36dvh;overflow:auto}#dialog.pause-screen #dialogActions button::after{width:26px;height:26px;left:9px}}
+@media(max-height:500px){#dialog.pause-screen #dialogActions{gap:8px}#dialog.pause-screen #dialogActions button{min-height:58px;font-size:22px}}
+
+#dialog:not(.pause-screen) #dialogActions button{min-height:58px;padding:8px 12px 8px 42px;border-width:10px;border-image-width:10px;font-size:20px}
+#dialog:not(.pause-screen) #dialogActions button::after{left:8px;width:23px;height:23px}
+@media(max-height:500px){#dialog:not(.pause-screen) #dialogActions button{min-height:44px;padding:4px 8px 4px 34px;font-size:17px;border-width:7px;border-image-width:7px}#dialog:not(.pause-screen) #dialogActions button::after{width:19px;height:19px;left:6px}}
+#dialog.pause-screen #dialogActions{flex-wrap:nowrap;min-width:0}
+@media(max-height:500px) and (orientation:landscape){
+ #dialog.pause-screen #dialogActions{flex-direction:column;max-height:none;overflow-y:auto;overflow-x:hidden;gap:8px}
+ #dialog.pause-screen #dialogActions button{min-height:50px;border-width:8px;border-image-width:8px;padding:7px 8px 7px 44px;font-size:19px}
+ #dialog.pause-screen #dialogActions button::after{width:25px;height:25px;left:9px}
+}
+@media(max-width:700px) and (orientation:portrait){#dialog.pause-screen .panel{background-image:none;border-image:url('./assets/ui/pause-metal.png') 100 fill / 24px / 0 stretch}}
+#fieldNotes .inventory-row button,#fieldNotes #perks button,#onlineContent button{border:8px solid transparent;border-image:url('./assets/ui/pause-metal.png') 85 fill / 8px stretch;background:#1b1d19;color:#e4d8bd;box-shadow:0 3px 6px #0007}

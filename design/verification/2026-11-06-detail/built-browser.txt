@@ -1,0 +1,49 @@
+SHOT {
+  mode: 'playing',
+  weapon: 'pistol',
+  ammo: 5,
+  reserve: 42,
+  knives: 10,
+  cylinder: 1.0471975511965976,
+  chambers: [ 'spent', 'live', 'live', 'live', 'live', 'live' ],
+  phase: 'ready',
+  equipped: { primary: null, secondary: 'pistol', tertiary: 'melee' },
+  stored: []
+}
+CARBINE {
+  mode: 'playing',
+  weapon: 'rifle',
+  ammo: 30,
+  reserve: 60,
+  knives: 10,
+  cylinder: undefined,
+  chambers: undefined,
+  phase: 'ready',
+  equipped: { primary: 'rifle', secondary: 'pistol', tertiary: 'melee' },
+  stored: []
+}
+SERVICE {
+  mode: 'playing',
+  weapon: 'service-pistol',
+  ammo: 12,
+  reserve: 24,
+  knives: 10,
+  cylinder: undefined,
+  chambers: undefined,
+  phase: 'ready',
+  equipped: { primary: 'rifle', secondary: 'service-pistol', tertiary: 'melee' },
+  stored: [ 'pistol' ]
+}
+FINAL {
+  mode: 'playing',
+  weapon: 'pistol',
+  ammo: 6,
+  reserve: 41,
+  knives: 9,
+  cylinder: 1.0471975511965976,
+  chambers: [ 'live', 'live', 'live', 'live', 'live', 'live' ],
+  phase: 'ready',
+  equipped: { primary: 'rifle', secondary: 'pistol', tertiary: 'melee' },
+  stored: [ 'service-pistol' ]
+}
+PASS final built source native actions, bounded pause, no page errors observed

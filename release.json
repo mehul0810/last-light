@@ -1,9 +1,9 @@
 {
-  "version": "0.16.8-candidate.1",
+  "version": "0.16.9-candidate.1",
   "scoringSeason": "blackwater-campaign-v2",
   "siteProject": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
-  "sourceBase": "92d190927a89c315cebe54baae6473936af34165",
-  "verification": "243 automated tests pass, including all 60 Story queues and 2,249 kills, checkpoint restores before and after Signal Nine, full trial completion, relay gates/cancellation, tactical Warden counters and score isolation. Local Chromium native-input checks exercise three links, pause, relay interrupt, shooting and movement with controlled positions/time. Real-device FPS, speaker output and an uninterrupted human balance playtest remain unverified. See design/verification/2026-11-06-signal/.",
+  "sourceBase": "78ef5c15b38806070b3e13870013976f156cdee1",
+  "verification": "251 automated tests pass, including all 60 Story queues, twelve transitions, pickups, checkpoint recovery and score isolation. Local Chromium native clicks/E/G/R/Tab/pause checks use controlled placement and simulation time. Reviewed desktop/landscape/portrait screenshots. See design/verification/2026-11-06-detail/. Hardware FPS, speaker output and an uninterrupted human balance playtest remain unverified.",
   "mode": "story-and-classic-survival",
   "chapters": 12,
   "wavesPerChapter": 5,
@@ -33,11 +33,12 @@
     3,
     4
   ],
-  "interface": "Shared weathered field-case styling for briefing, arsenal, settings, records, map, campaign/checkpoints, results and loadout. Compact expandable control and wave intel. Pause layout restored after Records.",
-  "weaponPresentation": "Aspect-preserving firearm artwork calibrated to front/rear sights so its firing direction meets the central crosshair through hip fire, aiming and viewport changes. Existing camera-ray ballistics and cover checks preserved.",
+  "interface": "Weathered metal command plates, amber primary actions and MIT Bootstrap icons. Pause shows Resume, Settings and Quit to Menu with confirmation. Compact landscape and portrait layouts preserve reachable actions.",
+  "weaponPresentation": "Revolver uses a visible original 3D six-chamber cylinder, hammer, live/spent cartridges, case ejection and swing-out reload driven by ammunition state. Centered aimed sights and a six-round HUD indicator; wave rewards refill reserve ammunition only. Service-pistol/SMG artwork and existing animated long guns remain.",
   "enemies": "Reference-directed cloth and body proportions, tactical armor accessories, forward-looking long-haired Stalker, yellow Warden with asymmetric textured growth and breathing hoses, cooler infected Hound hide. Existing credited animated rigs retained. Not a photorealistic match to the supplied lineup.",
   "dynamicWeather": "Deterministic 210-second fronts shift through drizzle, rain, storm and clearing. Wind-driven world-anchored rain, road impacts, drifting cloud orientation and changing haze/lighting; one soft cloud-light pulse followed by thunder per storm front. All twelve sectors use appropriate exposure; Underground is dry and shelter roofs block rain and muffle weather audio. Pauses freeze weather. Weather and lightning switches persist, with flashes off by default for reduced motion. Cosmetic only: no score, movement, AI or checkpoint rule changes.",
   "signalNine": "Three exposed relay links in waves 1\u20133 gate the next wave. The first Warden in chapter 10 has a telegraphed charge/slam, relay and head-hit interrupts, and vulnerable recovery. Original Story wave compositions and staggered chapter-number Wardens remain.",
   "practice": "Unranked Signal Nine Trial: one chapter, five shorter waves, 34 infected and one tactical Warden. No checkpoint, score, run-session or leaderboard writes.",
-  "scope": "First gameplay milestone only. Weapon trade-offs, shareable challenge codes, tactical weather, remapping/FOV/audio mixer and objectives in the other eleven chapters are not implemented."
+  "scope": "First gameplay milestone only. Weapon trade-offs, shareable challenge codes, tactical weather, remapping/FOV/audio mixer and objectives in the other eleven chapters are not implemented.",
+  "progressionDetail": "Ten starting/recoverable throwing knives. Chapter-one carbine cache opens after wave one; labels and objective text direct the player. New firearms equip immediately and stow the previous weapon atomically. Missed firearms return in chapter order. Story checkpoint recovery restores at least 75% health; regular waves still heal 25. Existing scores and saved checkpoints remain valid."
 }

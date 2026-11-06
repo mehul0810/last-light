@@ -1,13 +1,4 @@
-export function createRevolver(T){
- const root=new T.Group(),steel=new T.MeshStandardMaterial({color:0x4b5357,metalness:.83,roughness:.31}),brass=new T.MeshStandardMaterial({color:0xbaa475,metalness:.7,roughness:.38}),grip=new T.MeshStandardMaterial({color:0x2b211b,roughness:.85});
- const box=(w,h,d,x,y,z,mat)=>{const m=new T.Mesh((()=>{const shape=new T.Shape();shape.moveTo(-w/2,-h/2);shape.lineTo(w/2,-h/2);shape.lineTo(w/2,h/2);shape.lineTo(-w/2,h/2);shape.closePath();const g=new T.ExtrudeGeometry(shape,{depth:d,bevelEnabled:true,bevelSize:Math.min(w,h,d)*.10,bevelThickness:Math.min(w,h,d)*.10,bevelSegments:2,steps:1});g.translate(0,0,-d/2);return g;})(),mat);m.position.set(x,y,z);root.add(m);return m;};
- box(.055,.055,.12,0,.025,.035,steel);const handle=box(.048,.115,.052,0,-.055,.068,grip);handle.rotation.x=-.24;
- const barrel=new T.Mesh(new T.CylinderGeometry(.014,.018,.16,12),steel);barrel.rotation.x=Math.PI/2;barrel.position.set(0,.046,-.105);root.add(barrel);box(.023,.016,.14,0,.069,-.10,steel);box(.012,.025,.016,0,.087,-.168,brass);
- const cylinder=new T.Group();cylinder.name='six-round cylinder';cylinder.position.set(0,.03,.009);root.add(cylinder);const body=new T.Mesh(new T.CylinderGeometry(.036,.036,.063,18),steel);body.rotation.x=Math.PI/2;cylinder.add(body);
- for(let i=0;i<6;i++){const a=i*Math.PI/3,bullet=new T.Mesh(new T.CylinderGeometry(.009,.009,.008,8),brass);bullet.rotation.x=Math.PI/2;bullet.position.set(Math.cos(a)*.023,Math.sin(a)*.023,.036);cylinder.add(bullet);}
- const guard=new T.Mesh(new T.TorusGeometry(.024,.004,5,16),steel);guard.position.set(0,-.025,-.006);guard.rotation.y=Math.PI/2;root.add(guard);box(.014,.027,.02,0,.055,.088,steel);
- return {scene:root,animations:[]};
-}
+export {createDetailedRevolver as createRevolver} from './revolver.js';
 export class MissionMap {
  constructor(canvas,district,chapter,options={}){this.canvas=canvas;this.district=district;this.chapter=chapter;this.options=options||{};}
  draw(player,yaw,large=false){const c=this.canvas,ctx=c.getContext('2d'),size=c.width,b=this.district.bounds,pad=large?30:14,k=(size-pad*2)/Math.max(b.maxX-b.minX,b.maxZ-b.minZ),ox=(size-(b.maxX-b.minX)*k)/2,oy=(size-(b.maxZ-b.minZ)*k)/2;const pt=(x,z)=>[ox+(b.maxX-x)*k,size-oy-(z-b.minZ)*k];ctx.clearRect(0,0,size,size);ctx.fillStyle='#111d21';ctx.fillRect(0,0,size,size);ctx.strokeStyle='#344a50';ctx.lineWidth=1;for(let x=-30;x<=30;x+=10){ctx.beginPath();ctx.moveTo(...pt(x,b.minZ));ctx.lineTo(...pt(x,b.maxZ));ctx.stroke();}for(const box of this.district.colliders){if(box.disabled||box.door||box.minY>1.8)continue;const [x,y]=pt(box.maxX,box.maxZ);ctx.fillStyle='#35444a';ctx.fillRect(x,y,(box.maxX-box.minX)*k,(box.maxZ-box.minZ)*k);}ctx.fillStyle='#7d9397';ctx.font=`${large?15:11}px Arial`;ctx.fillText('N ↑',8,17);

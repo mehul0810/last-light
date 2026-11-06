@@ -1,0 +1,22 @@
+[
+  {
+    "file": "play-fill.svg",
+    "source": "https://raw.githubusercontent.com/twbs/icons/main/icons/play-fill.svg",
+    "sha256": "ae8baa815c8aa11eed60d41beb8e62b9a51cab620d3264707979e118ca576498"
+  },
+  {
+    "file": "gear-fill.svg",
+    "source": "https://raw.githubusercontent.com/twbs/icons/main/icons/gear-fill.svg",
+    "sha256": "dca7ce68ef3e4ff59217393da7c8946ac8be1925d3e4d6adea1d2638fab85db8"
+  },
+  {
+    "file": "box-arrow-right.svg",
+    "source": "https://raw.githubusercontent.com/twbs/icons/main/icons/box-arrow-right.svg",
+    "sha256": "a1ec3378190a414029563bd1326d8de6d3c587326cd506b78d30c5c059cb9107"
+  },
+  {
+    "file": "LICENSE",
+    "source": "https://raw.githubusercontent.com/twbs/icons/main/LICENSE",
+    "sha256": "0fb3e11bd57e896c5a512afd64864d28a37de45d19835016c87ca1ad19ead969"
+  }
+]

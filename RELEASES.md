@@ -1,5 +1,13 @@
 # Last Light releases
 
+## 0.16.9-candidate.1 — command plates, weapon discovery and revolver mechanics
+
+The user reported mismatched modal buttons, being stuck with a revolver, too few knives and shots that did not visibly consume a round. All dialog command buttons now use worn metal plates; pause has three clear actions and a quit confirmation, tested at 960×600, 640×400 and 390×844. The carbine cache opens after the first wave in Mercer Lab, missed weapons return in chapter order, and discovery equips the new gun while retaining the previous one in the backpack. The throwing belt starts at and holds ten blades. Chapter checkpoints recover at least 75% health.
+
+A still revolver image had covered the animated model. The active view is now an original six-chamber 3D model with cartridge/primer state, cylinder rotation, hammer movement, case ejection and a swing-out reload. Each shot immediately changes ammo 6→5 and the chamber indicator. Wave-clear rewards add reserve rounds without silently reloading the cylinder. Reload cancellation and partial-reserve reloads cannot invent ammunition. This model is simplified real-time art, not the photorealistic still image.
+
+251 automated tests, syntax, production build and package checks pass. Existing 12 chapters, 60 queues, score isolation and checkpoint recovery are covered. Browser review uses native input with controlled placement/time; normal-speed human balance, hardware FPS and audible output remain unverified. Evidence: `design/verification/2026-11-06-detail/`. Private publication receipt will identify the exact source and saved Site version; no public release or access change is requested.
+
 Every published gameplay change receives a new package/release.json version, a Git release tag, changelog entry, and a saved ChatGPT Site version. Existing Site versions are retained for rollback. Site project and owner-private audience are preserved.
 
 ## 0.15.1-candidate.1 — startup repair (not deployed)

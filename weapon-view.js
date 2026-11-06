@@ -1,7 +1,6 @@
 // Sight anchors measured in the original transparent 1536 x 1024 artwork.
 // The front/rear sight line, not the image bounds, must point at the camera ray.
 export const WEAPON_VIEWS = Object.freeze({
- pistol: {file:'revolver-view.png',front:[952,309],rear:[1117,386],size:1},
  'service-pistol': {file:'service-view.png',front:[921,424],rear:[1038,494],size:1},
  smg: {file:'smg-view.png',front:[925,356],rear:[1224,443],size:.84},
 });
