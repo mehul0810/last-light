@@ -1,0 +1,107 @@
+{
+  "reports": [
+    {
+      "name": "chapter-1-street",
+      "map": 0,
+      "draws": 172,
+      "triangles": 662009
+    },
+    {
+      "name": "chapter-2-street",
+      "map": 1,
+      "draws": 65,
+      "triangles": 372072
+    },
+    {
+      "name": "chapter-3-street",
+      "map": 2,
+      "draws": 60,
+      "triangles": 305138
+    },
+    {
+      "name": "chapter-4-street",
+      "map": 3,
+      "draws": 68,
+      "triangles": 313165
+    },
+    {
+      "name": "chapter-5-street",
+      "map": 4,
+      "draws": 41,
+      "triangles": 10312
+    },
+    {
+      "name": "chapter-6-street",
+      "map": 5,
+      "draws": 58,
+      "triangles": 263944
+    },
+    {
+      "name": "chapter-7-street",
+      "map": 6,
+      "draws": 52,
+      "triangles": 299910
+    },
+    {
+      "name": "chapter-8-street",
+      "map": 7,
+      "draws": 56,
+      "triangles": 418576
+    },
+    {
+      "name": "chapter-9-street",
+      "map": 8,
+      "draws": 54,
+      "triangles": 13040
+    },
+    {
+      "name": "chapter-10-street",
+      "map": 9,
+      "draws": 56,
+      "triangles": 324160
+    },
+    {
+      "name": "chapter-11-street",
+      "map": 10,
+      "draws": 48,
+      "triangles": 344270
+    },
+    {
+      "name": "chapter-12-street",
+      "map": 11,
+      "draws": 82,
+      "triangles": 226528
+    },
+    {
+      "name": "chapter-1-detail",
+      "map": 0,
+      "draws": 105,
+      "triangles": 531724
+    },
+    {
+      "name": "chapter-2-detail",
+      "map": 1,
+      "draws": 47,
+      "triangles": 371052
+    },
+    {
+      "name": "chapter-3-detail",
+      "map": 2,
+      "draws": 48,
+      "triangles": 299614
+    },
+    {
+      "name": "chapter-4-detail",
+      "map": 3,
+      "draws": 47,
+      "triangles": 310980
+    },
+    {
+      "name": "chapter-12-detail",
+      "map": 11,
+      "draws": 53,
+      "triangles": 224910
+    }
+  ],
+  "errors": []
+}

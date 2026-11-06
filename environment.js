@@ -1,3 +1,4 @@
+import {createArchitectureDetail} from './architectural-detail.js';
 import {applyWorldSurface,weatherSurface} from './world-surfaces.js';
 import {createExpandedChapterWorld} from './expanded-chapter-world.js';
 import {createChapterEnvironment,CHAPTER_ENVIRONMENTS} from './chapter-environments.js';
@@ -10,7 +11,7 @@ import {createDistrictAtmosphere} from './district-atmosphere.js';
  */
 export async function buildDistrict({ THREE, scene, loader, onProgress = () => {} }) {
   const root = new THREE.Group(); root.name = 'Signal Nine / Mercer district';
-  const shelters = [], doors = [], colliders = [], lights = [], batches = new Map(), placements = [], authoredBlocks = [];
+  const shelters = [], doors = [], colliders = [], lights = [], batches = new Map(), placements = [], authoredBlocks = [], architectureBuildings = [];
   const base = 'assets/environment/';
   const assets = {};
   const paths = {
@@ -129,6 +130,7 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   const H = Math.PI / 2;
   function building({ name, kit, x0, x1, z0, z1, floors = 2, tint = 0xffffff, room = null }) {
     const h = floors * 3, color = new THREE.Color(tint);
+    architectureBuildings.push({x:(x0+x1)/2,z:(z0+z1)/2,w:x1-x0,d:z1-z0,h,openings:room?[{minZ:room.start,maxZ:room.start+6}]:[]});
     const cornice = kit === 'urban' ? 'cornice_standard_standard_01' : 'cornice01_standard_standard_01';
     const winTypes = kit === 'urban' ? ['centered_large_02','centered_double_03'] : ['centered_large_01','centered_medium_01'];
     const sideDefs = [
@@ -410,6 +412,7 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   }
   // Keep the original district as chapter one; two separately authored worlds
   // have independent geometry, collision, shelters and navigation routes.
+  const architecture=createArchitectureDetail(THREE,{group:root,buildings:architectureBuildings,concrete,theme:'lab'});
   const baseGroup=new THREE.Group();baseGroup.name='Breach / Mercer Lab map';while(root.children.length)baseGroup.add(root.children[0]);root.add(baseGroup);
   const baseColliders=colliders.slice(),baseDoors=doors.slice(),baseShelters=shelters.slice();for(const d of baseDoors)d.mapIndex=0;
   const chapterMaps=createChapterMaps(THREE,{root,colliders,asphalt,concrete,steel,timber,assets,abandonedCar});
@@ -432,7 +435,7 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   const landmarks={lab:{x:0,z:-43},garage:{x:11,z:-26},northGate:{x:0,z:31},clinic:{x:-11,z:-1},market:{x:11,z:1},radio:{x:20,z:24},extraction:{x:14,z:28},shotgun:{x:11,z:-26},rifle:{x:-11,z:24}};
   const spawnPoints=[{x:0,z:-40},{x:-31,z:-5},{x:31,z:-17},{x:1,z:28},{x:-30,z:12},{x:29,z:15},{x:31,z:9},{x:0,z:19},{x:-5,z:-10}];
   return {root,get doors(){return expandedWorld?expandedWorld.map.doors:chapterWorld.index?chapterMaps[chapterWorld.index-1].doors:baseDoors;},allDoors:[...baseDoors,...chapterMaps.flatMap(m=>m.doors)],get shelters(){return expandedWorld?expandedWorld.map.shelters:chapterWorld.index?chapterMaps[chapterWorld.index-1].shelters:baseShelters;},get noiseZones(){return (expandedWorld?expandedWorld.index:chapterWorld.index)?[]:noiseZones;},get chapterWorld(){return expandedWorld||chapterWorld;},enableExpanded,routeGate,routeBlocker,setPressureRound,colliders,spawnPoints,playerStart:{x:0,z:-36,yaw:Math.PI},landmarks,bounds,lights,update,
-    diagnostics:{chapters:chapterWorld.diagnostics,instanceCount,triangleCount,drawBatches:batches.size,atmosphere:atmosphere.diagnostics,placements,authoredBlocks},
+    diagnostics:{chapters:chapterWorld.diagnostics,instanceCount,triangleCount,drawBatches:batches.size,atmosphere:atmosphere.diagnostics,placements,authoredBlocks,architecture:architecture.diagnostics},
     dispose(){scene.remove(root);}
   };
 }

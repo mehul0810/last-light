@@ -1,0 +1,11 @@
+{
+  "created": "2026-11-06",
+  "creator": "Original built-in image generation for Last Light",
+  "source": "design/source-art/sky/storm-dusk-original.png",
+  "sourceSHA256": "6e290fefcaf63be49b5fd6795612c7232330bdae1bc7459bbe9f6c47c38605ab",
+  "runtime": "assets/sky/storm-dusk.webp",
+  "runtimeSHA256": "21a61d65e592926521461406bc0cc722cda52c9437dd28e56c3a15377c9974e0",
+  "runtimeBytes": 50660,
+  "transformation": "PNG to WebP encoding, original dimensions retained; no external artwork copied.",
+  "prompt": "A game-ready seamless horizontal equirectangular sky panorama, wide 2:1 aspect ratio. SKY ONLY, no land, buildings, mountains, objects, text or people. Photographic realistic heavy layered storm clouds at late dusk, charcoal slate blue overhead, subtle cool gray cloud illumination, a restrained muted warm amber break low on the horizon. Keep the horizon at the vertical midpoint, with an unobtrusive dark gray-blue lower hemisphere. Soft layered volumetric-looking clouds and delicate wisps, serious cinematic survival-horror atmosphere. Natural photographic cloud detail rather than painterly strokes. Avoid a hard sun disk, lightning, lens flare, overexposure or strong black patches. Match the left and right edges seamlessly for a surrounding 360 degree sky. A usable diffuse background for a 3D urban game, not a poster or scene concept."
+}

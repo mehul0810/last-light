@@ -19,8 +19,8 @@
     },
     {
       "path": "ASSET_CREDITS.md",
-      "bytes": 14608,
-      "sha256": "c42b078b4309530571d1f42949538c57368e58c6959da1a95054f6b68ee37c28"
+      "bytes": 15731,
+      "sha256": "e916110a2a6630fae846570f64cb1bc61d34f659f690095540b4b384d7b1e09d"
     },
     {
       "path": "CAMPAIGN.md",
@@ -39,8 +39,8 @@
     },
     {
       "path": "CLOUD-HANDOFF.md",
-      "bytes": 18115,
-      "sha256": "ec41bd5ede022d26f24e9aeed5e250a8669779c67311fd155c2fd83bff5f56c0"
+      "bytes": 18931,
+      "sha256": "2c689aa92dc3e6b84097ef8c9f394bdc9b03d13513ea1fe0a931ad39fcb7f2b0"
     },
     {
       "path": "COMPUTER-USE-TESTING.md",
@@ -130,7 +130,7 @@
     {
       "path": "app/api/campaign-runs/route.ts",
       "bytes": 1129,
-      "sha256": "855ecab9ffb67d50f0a8437941861d55f159cf71bf6d9343e5d8198c3ef105da"
+      "sha256": "f2840bee1cef3e6afe6c3151628bc584851856c070daecac8291a3810090fa35"
     },
     {
       "path": "app/api/player/route.ts",
@@ -161,6 +161,11 @@
       "path": "app/page.tsx",
       "bytes": 104,
       "sha256": "3ab344c63628dfe9a024c262de836abd30e58770d6cef2be01e269a5c66a59c7"
+    },
+    {
+      "path": "architectural-detail.js",
+      "bytes": 8928,
+      "sha256": "a0f3a67d1838de95ab696aefd2d09d913402135abb208a41d1a0a667ca6186a7"
     },
     {
       "path": "assets/environment/CREDITS.txt",
@@ -281,6 +286,16 @@
       "path": "assets/menu/title.webp",
       "bytes": 178226,
       "sha256": "17f7f9d0b8b9a554fd412405623681ad90c898023395b1010e26570de0b482a0"
+    },
+    {
+      "path": "assets/sky/PROVENANCE.md",
+      "bytes": 400,
+      "sha256": "15075df6bb6080e2e1874880c2f2386fd0817acfb097f70c76ad1468d6e9b6d9"
+    },
+    {
+      "path": "assets/sky/storm-dusk.webp",
+      "bytes": 50660,
+      "sha256": "21a61d65e592926521461406bc0cc722cda52c9437dd28e56c3a15377c9974e0"
     },
     {
       "path": "assets/texture-manifest.json",
@@ -1303,6 +1318,16 @@
       "sha256": "570a04d574b0d8e57ec8c9a3311b5f1ba782ba2d8a27909a646f5703de12d2ea"
     },
     {
+      "path": "assets/zombies/surfaces/PROVENANCE.md",
+      "bytes": 426,
+      "sha256": "0157ca2744d6f60570daa01172d3457f4355b348ef0230085bfa04c8e9eccebc"
+    },
+    {
+      "path": "assets/zombies/surfaces/scarred-skin.webp",
+      "bytes": 370776,
+      "sha256": "2fe571003fa431b8842122e96495b48be1327d53ae0a6823bd609fa9fac39e5d"
+    },
+    {
       "path": "assets/zombies/thin-zombie.glb",
       "bytes": 886964,
       "sha256": "c32657809b4a8b694ac3c00fef1d739e43ef1b2bfa7f8c9839f058b7d133b722"
@@ -1379,13 +1404,13 @@
     },
     {
       "path": "chapter-environments.js",
-      "bytes": 8390,
-      "sha256": "b929e6000de319d88b061e4dbbfb75620819741137ce16f95a4675aa900a1adf"
+      "bytes": 8568,
+      "sha256": "cf7ac869ea78c8670779958c3094fa1b97765501b6468ce5d44ad32ff7b78c15"
     },
     {
       "path": "chapter-maps.js",
-      "bytes": 23763,
-      "sha256": "e51e0ad12760ed381791936bca7841797619d45ce30ea5d240029f3d5e9d1f33"
+      "bytes": 23468,
+      "sha256": "007006bfa413c7c66d7674708f171a74b205c5d8da08c886224afae789c0fccf"
     },
     {
       "path": "chapter.js",
@@ -1508,6 +1533,16 @@
       "sha256": "121ec0962f86627dddc59d3fc93ea6d181c9d3a3447e57a16886ad1b05ebc645"
     },
     {
+      "path": "design/source-art/infected/provenance.json",
+      "bytes": 1343,
+      "sha256": "c75ca7c04cdbc2e14b2fa33097207b2225e17ade0f0d0007c323961fbe81a50a"
+    },
+    {
+      "path": "design/source-art/infected/scarred-skin-original.png",
+      "bytes": 3223275,
+      "sha256": "f3b21557394c6ae8bd85fbbf0e531254cb9d9df5623c4104bd80a3d367bedb4a"
+    },
+    {
       "path": "design/source-art/menu/city.png",
       "bytes": 2244832,
       "sha256": "d9d3f3fe61377dd2a9b01aad5f85284b701ec82170a09f90b09d9bdd7d749f7c"
@@ -1526,6 +1561,16 @@
       "path": "design/source-art/menu/title.png",
       "bytes": 1888050,
       "sha256": "c3ee20d0f6a85f4ba74cc9f1899589d16d74a9a6136d2b363bd7e5494625bc25"
+    },
+    {
+      "path": "design/source-art/sky/provenance.json",
+      "bytes": 1361,
+      "sha256": "c0cda44106b86e9de4f737b690b1032b1bf0b0459826f2f3a5b862b257028790"
+    },
+    {
+      "path": "design/source-art/sky/storm-dusk-original.png",
+      "bytes": 1539173,
+      "sha256": "6e290fefcaf63be49b5fd6795612c7232330bdae1bc7459bbe9f6c47c38605ab"
     },
     {
       "path": "design/verification/2026-11-04-asset-study/quaternius-wolf-derivative.png",
@@ -2033,6 +2078,241 @@
       "sha256": "6318b531111ea954a12823a4dda877c1613c7026ff980eaf2e6bdf6246f4f3ff"
     },
     {
+      "path": "design/verification/2026-11-06-world-enemies/README.md",
+      "bytes": 4639,
+      "sha256": "c65fb61e0bdd992fb26accf8b17c1a54a4f271a961b0ff9dc8cc18c04eb679dc"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/animal-far.webp",
+      "bytes": 58262,
+      "sha256": "10feb9aac5f115af7f1f88ffb3dcaf817c5d09e0edbd0d92e7df9da4cf555ba0"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/animal-near.webp",
+      "bytes": 58290,
+      "sha256": "10354a2e581c5b309f5ffb2a311b9d0b334d9263d1bc8a08bf4fe1d75e890298"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/automated-tests.txt",
+      "bytes": 22356,
+      "sha256": "3e101e167ae1ff30752ea984e16a279ba04d9a2859afe3854eda0d37c592c3d4"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/boss-far.webp",
+      "bytes": 60280,
+      "sha256": "19e6a940511841e614bca19acc5fd04881f70a890ea8ac950a4d4317844b9e22"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/boss-near.webp",
+      "bytes": 61382,
+      "sha256": "da097ce3db4ffdfe95a04be5b2327ae8f1f27b245b91de1751b9944d6abb7191"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/brute-far.webp",
+      "bytes": 58508,
+      "sha256": "a4f745aaa401ae68961d265846086e77a8dd6e142392ad52bd308e219c4ebdb4"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/brute-near.webp",
+      "bytes": 58586,
+      "sha256": "7004795188bbdca0bb74ec5516d1c15e5bd770e8da9a0e9c88dcef268e3baf26"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/car-check.cjs",
+      "bytes": 2331,
+      "sha256": "db27a68c92ad9b56e70b26249541fdd00dbfadd01b1ed9a44746aae40fc05cd0"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/car-report.json",
+      "bytes": 146,
+      "sha256": "5f9a03f23921e788f33792d5b886bd23343790e4b44baa21bc97357375ed5548"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/chapter-1-detail.webp",
+      "bytes": 53752,
+      "sha256": "0c6ae84caedfedd83dea0f546556ed362b4d5f74d942cdf5daa438b73810fa61"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/chapter-1-street.webp",
+      "bytes": 72398,
+      "sha256": "d85bd526b40269f8cd72410a7210ef12d06edc6147ec5ed84113f0813a89369f"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/chapter-10-street.webp",
+      "bytes": 52462,
+      "sha256": "a6d671b0bc8c72e9482bc20de5bb0f85c6dc01c48d773f9e8de7bdceb4381409"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/chapter-11-street.webp",
+      "bytes": 48218,
+      "sha256": "0191aaa544b6ccbda88024790d33b53bf03ceba377e0833f6aa0b519d273401d"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/chapter-12-detail.webp",
+      "bytes": 43012,
+      "sha256": "b6792dfde07ab30e9818f9c877bcff4672c2ceac6f202d04a23d622fb6fb8eab"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/chapter-12-street.webp",
+      "bytes": 46266,
+      "sha256": "010fdcab306ff5d833a3b3d4339264de6a788b1ef7392f195a00922e997492d4"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/chapter-2-detail.webp",
+      "bytes": 42772,
+      "sha256": "9b70e82d6f240417e8ca9eb2829e70a4068ba51533f61afffbfc7c63449a52d0"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/chapter-2-street.webp",
+      "bytes": 44604,
+      "sha256": "6112b370768b45684960c22e2f15490de589c8943045f33448fb78fbd41877b0"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/chapter-3-detail.webp",
+      "bytes": 61362,
+      "sha256": "c3883e3732af81b5687a455f42daf16d6d3eb1cb6f12496db4f9cc446a8e4b89"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/chapter-3-street.webp",
+      "bytes": 37866,
+      "sha256": "89ed37339cbaec4874d3b3b750d9ef14d57be3e927d8276cbbabba2bac66549c"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/chapter-4-detail.webp",
+      "bytes": 37898,
+      "sha256": "c1acfcb6578ea8d8e99469c192402c79f38eb2748dd88137b855110d427b7601"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/chapter-4-street.webp",
+      "bytes": 35902,
+      "sha256": "1062d00f04339d932019dea074a6acd7adb901dbe6ef90667e052d6ef5131ccb"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/chapter-5-street.webp",
+      "bytes": 29406,
+      "sha256": "6f7b431065296457b5c0aeccd23b25d2c7099cc425ab25098e3010bace861af2"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/chapter-6-street.webp",
+      "bytes": 38924,
+      "sha256": "e74c4a186ab129ebe5bca7462d0398d0778f3ace10495c9486cbf807b9a6f61e"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/chapter-7-street.webp",
+      "bytes": 42454,
+      "sha256": "127c99082ccecc44db6deb0bc5668343405dd2f20bfa308cfbb13cfd7a387476"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/chapter-8-street.webp",
+      "bytes": 49158,
+      "sha256": "45ad9f80cd9e75cb1b83862aca179af176d782a6551f0ea3fad40d3a25905374"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/chapter-9-street.webp",
+      "bytes": 39162,
+      "sha256": "ab3be0a913e47d66f9d9f6b4e0ff577d98831e92eeeeedc3760e95184851b82c"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/drifter-far.webp",
+      "bytes": 58580,
+      "sha256": "c664d5e33c438a845ba45fbb90677a692c596cb34fc6fcba5cbf753c1b531aad"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/drifter-near.webp",
+      "bytes": 58754,
+      "sha256": "986d9ab5803798a3c3544f68f36b2a6f9834414de266ad8031d2850de70d572e"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/encounter-check.cjs",
+      "bytes": 3394,
+      "sha256": "99eaf1e62d30681578736cc07d2969c769325fee3a299a9679444a2d8249c03b"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/encounter-report.json",
+      "bytes": 2123,
+      "sha256": "8fc1d742e1fb12d25f67ea989c288d00cc91ea38a8786fbfec8fb2291e702f3a"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/runner-far.webp",
+      "bytes": 58254,
+      "sha256": "70a23d73e07f770aca6cd44d97a80254530dafcecf6a3fc349363fe64ccd1c8d"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/runner-near.webp",
+      "bytes": 58388,
+      "sha256": "99914e76e59094935cc952e1be91b69b81d49f8a76d281e0976e2747ce0090bf"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/stalker-far.webp",
+      "bytes": 57944,
+      "sha256": "20e6fb07c780c088dcbc9dc4e422b3353b3cf0ee593fa7f1ce37a3cbe5e1089d"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/stalker-near.webp",
+      "bytes": 58240,
+      "sha256": "b4b9802557b00386e784b3d5f331db051dd32b25305bb9f259ba5d15542f15c8"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/studio-animal.webp",
+      "bytes": 6026,
+      "sha256": "93acf978c828869111c563901c07b12c4000a12cd789573961223a97086ce38f"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/studio-boss.webp",
+      "bytes": 15578,
+      "sha256": "7efbdb1b608b41a36e3e6ef7deb456469fd24f556ecc28a52575ba9eba0b6083"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/studio-brute.webp",
+      "bytes": 11134,
+      "sha256": "4583d2a1f07aaf724209bcfc067c8bbe2db579d1a9164c41d70c731341cc022d"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/studio-check.cjs",
+      "bytes": 3531,
+      "sha256": "282219333b682dbd6209e941ac3631107aa3c8aef4ab25f4d5a843ae86944190"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/studio-drifter.webp",
+      "bytes": 9244,
+      "sha256": "44ad29f10cae549244a75539e26e4ead3c78da3bef27dcc37436d2ac1189c563"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/studio-lineup.webp",
+      "bytes": 9748,
+      "sha256": "a255c4644b1fd71d2251c310cde99bc4a061aac91da7185b651bfc21bca7572f"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/studio-report.json",
+      "bytes": 2605,
+      "sha256": "5c741bc1bcd9625511d5117fd6d3669a201f47da13d73bb78ffbfbafb5c19ff1"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/studio-runner.webp",
+      "bytes": 8266,
+      "sha256": "8f08c57275653bc7c9f71cc4706febaa30443c2d9d24ac31ba62a9200c6deaaa"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/studio-stalker.webp",
+      "bytes": 8244,
+      "sha256": "8f44806124d2867341db0a112d8ebef217c45367efb4d6233550f7a0807bd49d"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/vehicle-in-world.webp",
+      "bytes": 59238,
+      "sha256": "7368a36b6c7e94efe20d50b116afc754b4a92be6761d788efdd01a97f294c9df"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/world-check.cjs",
+      "bytes": 2482,
+      "sha256": "1cbe6c9d573285dd0ff35d43517788fa8014650636047468cbfbbbfc5ad7db57"
+    },
+    {
+      "path": "design/verification/2026-11-06-world-enemies/world-report.json",
+      "bytes": 1880,
+      "sha256": "19016dc6dd57601541571509bffcde6710ead67c778b7bdf92f74c9e9440b5cd"
+    },
+    {
       "path": "design/verification-handoff.json",
       "bytes": 909,
       "sha256": "cb4b6ffa52d57c58a3d4a340cfcd7cb737ac73a2c3b8887b1626105f9e02a105"
@@ -2069,8 +2349,8 @@
     },
     {
       "path": "environment.js",
-      "bytes": 37017,
-      "sha256": "e4fa5d6b739e34cdc8081d3b63b424bf0fe60538b029237bf0c3a0d83e8d8301"
+      "bytes": 37403,
+      "sha256": "62b8efd49d6f0ab0a403d5707e819ca4a71f480bfe28aa6f04ac525cec9a7019"
     },
     {
       "path": "expanded-chapter-world.js",
@@ -2079,13 +2359,13 @@
     },
     {
       "path": "expanded-map-blockouts.js",
-      "bytes": 16236,
-      "sha256": "0aaaafef0d491154569f662942d6fd9698dc4a9211e982426c44fe1544830de3"
+      "bytes": 16545,
+      "sha256": "e10e3af1efbd69cd3f8516835ce64359496f2f77d0c0ef8f3d514baccf153f6e"
     },
     {
       "path": "game.js",
-      "bytes": 118466,
-      "sha256": "1a80126208e6fa3e3146e1fc1622231ea8ed11bb1c16303b9b3b805b1b566f25"
+      "bytes": 119026,
+      "sha256": "19405413eadac9a7cfb6dd33c46fed17366fd3330c90c84261126380774d7755"
     },
     {
       "path": "grenade-model.js",
@@ -2100,7 +2380,12 @@
     {
       "path": "index.html",
       "bytes": 7355,
-      "sha256": "0860e701b282bebd41940479fa3aa4cc8f09f7c3ba7cc1122677b32e814c39a8"
+      "sha256": "c4052bdd052afc8b698e5a03280e7ffcfaa75ac7ef61ca63dfd15e7e4a04997d"
+    },
+    {
+      "path": "infected-materials.js",
+      "bytes": 2084,
+      "sha256": "844aadf087ab2bd83bcfbc7effe3924e44d345a1818431f8ad7e7ab47aa99d5a"
     },
     {
       "path": "inventory.js",
@@ -2145,7 +2430,7 @@
     {
       "path": "online.js",
       "bytes": 10219,
-      "sha256": "ccf043b7a199737800739b0a51caeadc748d33de838b1b85e592da77ecd94da1"
+      "sha256": "a8aa4ad047b66cba5c5290de7a0461fc4164c5dab255b1244b7e2054cf74adde"
     },
     {
       "path": "opening-menu.css",
@@ -2160,12 +2445,12 @@
     {
       "path": "package-lock.json",
       "bytes": 190662,
-      "sha256": "095a4ffbe44bd8492391c0a1bf392537be29b65cf95f9dc7e722af872c39b5a3"
+      "sha256": "181be714af8874ae138fde6564311a520eccf7f04275c8e0e7857fc4bd5ff4d0"
     },
     {
       "path": "package.json",
-      "bytes": 2763,
-      "sha256": "96c4de16bceb667b9eeb2c13d81ce8dc0ea94e809625ce2751da2da0555cc7ee"
+      "bytes": 2841,
+      "sha256": "09a501cf9eb27d98a727360fcbb2139a09166fef3870be2a2b2992d418f0a465"
     },
     {
       "path": "pickup-geometry.js",
@@ -2209,8 +2494,8 @@
     },
     {
       "path": "release.json",
-      "bytes": 1817,
-      "sha256": "2aab73a31883749a5c1758f1bf631fcd08f8af50d4244ae454b88f2f57362072"
+      "bytes": 2397,
+      "sha256": "c1085ad2dbd48d383eff392e6e7fb50bddd1ff3674023680c6c7100f8214e11f"
     },
     {
       "path": "run-director.js",
@@ -2313,14 +2598,19 @@
       "sha256": "43444b0f6b4076cb0f0fce121bddc9822497db74230296590bbc74c52d8c9f5c"
     },
     {
+      "path": "tests/architectural-detail.test.js",
+      "bytes": 2618,
+      "sha256": "810e200cb785d7f59a0b477b6359d8da06e38c4dd31faa568cc27c6fa1feabec"
+    },
+    {
       "path": "tests/audio-runtime.test.js",
       "bytes": 3680,
       "sha256": "e7dc37c684bbad5bdccedf269a2f9e7391ab39cabb396c5ae50d84bbd70ba3af"
     },
     {
       "path": "tests/boss-runtime.test.js",
-      "bytes": 5401,
-      "sha256": "d14f9c26ee9594ded31bc2777b428092400ac4cd83ca78932e5f551f75ef7130"
+      "bytes": 5451,
+      "sha256": "de36fff4b71227ca59d36953b4476c845ab420b602a6ab5e925eab95acd13835"
     },
     {
       "path": "tests/build-freshness.test.js",
@@ -2359,8 +2649,8 @@
     },
     {
       "path": "tests/chapter-world.test.js",
-      "bytes": 11351,
-      "sha256": "d7a606b10e6912523f1aba3e55532528ca04b667e4e5fecad22f82a782b80e01"
+      "bytes": 11408,
+      "sha256": "1e3944d4e7d1f490596c3b5d7163fa25f845118f2732ed2bc9f685bf87726554"
     },
     {
       "path": "tests/cinematic.test.js",
@@ -2474,13 +2764,18 @@
     },
     {
       "path": "tests/vehicle.test.js",
-      "bytes": 1637,
-      "sha256": "3c767f31feb5b49240c5fff1066991ce282224949bfc4a9246968686aef91ba6"
+      "bytes": 2443,
+      "sha256": "614baa3b60f65d72372102aafb0e574b0dcb3cd20faa4d79a4ca24b32e815006"
     },
     {
       "path": "tests/visual-overhaul.test.js",
       "bytes": 7526,
       "sha256": "8db48f4232d096f23b2a605435b548cf5b869088da4e49bdbd06ae2e96cedf32"
+    },
+    {
+      "path": "tests/visual-refresh.test.js",
+      "bytes": 1988,
+      "sha256": "630304e685dbff08cabd1ac1669264cbdc89a5e206dacc00fd554b86ac3ffd44"
     },
     {
       "path": "tests/weapon-view.test.js",
@@ -2534,8 +2829,8 @@
     },
     {
       "path": "tools/prepare-game.mjs",
-      "bytes": 1199,
-      "sha256": "1b30e7aa851a734d0dafdacf4c4fcafb5a787c5bfb4eb2ce8c824d8daba6c502"
+      "bytes": 1249,
+      "sha256": "e41c3ab01db476d3fc39fb05fb850f1a280201859048d4fa26a3e1bc95cabab4"
     },
     {
       "path": "tools/prepare-menu-assets.mjs",
@@ -2589,8 +2884,8 @@
     },
     {
       "path": "tools/verify-package.mjs",
-      "bytes": 4768,
-      "sha256": "18b25af319e04711ac2f98bf30a0fbe1969bea816d95caba1d6f862ac4f530f8"
+      "bytes": 5217,
+      "sha256": "f7f90e162e9bd96b793ac0cddd3fe77791de2cfe3cb7293d4c17e81423b5f13f"
     },
     {
       "path": "tsconfig.json",
@@ -2599,8 +2894,8 @@
     },
     {
       "path": "vehicle-props.js",
-      "bytes": 4284,
-      "sha256": "0e7b3360f6356185906fba87ce85fc7beb841472f764e36fe438c1d60f6a20bb"
+      "bytes": 9554,
+      "sha256": "6f4a1873e638e084269a79e783922d1d8343185c710ae6c6bea68290bffdcb16"
     },
     {
       "path": "vendor/BufferGeometryUtils.js",
@@ -2654,8 +2949,8 @@
     },
     {
       "path": "zombie-presentation.js",
-      "bytes": 23638,
-      "sha256": "e672537f6118e7393f6ede5689ffe2909c9bbbe711aa614f7b372c39c79b5003"
+      "bytes": 26703,
+      "sha256": "edd0cbbce87b51227e28047ea004a778cb78e8788fc91b31c69ba401aafede81"
     }
   ]
 }

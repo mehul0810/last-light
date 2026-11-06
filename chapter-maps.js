@@ -1,3 +1,4 @@
+import {createArchitectureDetail} from './architectural-detail.js';
 import {weatherSurface} from './world-surfaces.js';
 // Separate playable containment and river-gate districts. Geometry and collision
 // are authored together; all positions use the same bounded navigation grid.
@@ -12,7 +13,7 @@ export function createChapterMaps(T,{root,colliders,asphalt,concrete,steel,timbe
  const maps=[];
  function make(index){
   const group=new T.Group();group.name=index===1?'Containment / Motor Works map':'Dawn / River Gate map';root.add(group);
-  const buckets=new Map(),prefabs=new Map(),own=[],doors=[],shelters=[],fires=[],smoke=[];let time=0;
+  const buckets=new Map(),prefabs=new Map(),own=[],doors=[],shelters=[],fires=[],smoke=[],architectureBuildings=[];let time=0;
   function box(x,y,z,w,h,d,mat='wall',solid=false,name='map cover'){
    let b=buckets.get(mat);if(!b){b=[];buckets.set(mat,b);}b.push(new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion(),new T.Vector3(w,h,d)));
    if(solid){const c={minX:x-w/2,maxX:x+w/2,minZ:z-d/2,maxZ:z+d/2,minY:y-h/2,maxY:y+h/2,name,mapIndex:index,disabled:true};colliders.push(c);own.push(c);}
@@ -24,6 +25,7 @@ export function createChapterMaps(T,{root,colliders,asphalt,concrete,steel,timbe
    source.traverse(mesh=>{if(!mesh.isMesh)return;const key=mesh.geometry.uuid+'/'+mesh.material.uuid;let b=prefabs.get(key);if(!b){b={geometry:mesh.geometry,material:mesh.material,matrices:[]};prefabs.set(key,b);}b.matrices.push(world.clone().multiply(inv).multiply(mesh.matrixWorld));});
   }
   function building(x,z,w,d,h,name){
+   architectureBuildings.push({x,z,w,d,h});
    // A solid collision shell is faced with the same licensed brick and urban
    // architecture used in the original district; authored layouts are new.
    box(x,h/2,z,w,h,d,'wall',true,name);box(x,h+.1,z,w+.25,.22,d+.25,'roof');
@@ -56,7 +58,8 @@ export function createChapterMaps(T,{root,colliders,asphalt,concrete,steel,timbe
   // layers are distant silhouettes, never gameplay collision or a backdrop of
   // the approved artwork itself.
   mountainLine(139,index===1?0x344653:0x78858c,.4);mountainLine(132,index===1?0x293d49:0x65757c,2.1);
-  if(index===2){const sky=document.createElement('canvas');sky.width=256;sky.height=256;const ctx=sky.getContext('2d'),gradient=ctx.createLinearGradient(0,0,0,256);gradient.addColorStop(0,'#465a70');gradient.addColorStop(.36,'#768796');gradient.addColorStop(.50,'#d6ada2');gradient.addColorStop(.68,'#87949a');gradient.addColorStop(1,'#465a66');ctx.fillStyle=gradient;ctx.fillRect(0,0,256,256);const map=new T.CanvasTexture(sky);map.colorSpace=T.SRGBColorSpace;const dawn=new T.Mesh(new T.SphereGeometry(100,32,16),new T.MeshBasicMaterial({map,side:T.BackSide,fog:false,toneMapped:false,depthWrite:false,depthTest:false}));dawn.position.set(0,0,-9);dawn.renderOrder=-100;group.add(dawn);}
+  // All outdoor maps use the shared cloud sky; the former flat dawn dome hid it.
+
   box(0,-.07,-9,67,.1,81,'road');
   // Shared glossy patches give the street a wet, broken-up surface without
   // screen-space reflections or collision changes.
@@ -139,7 +142,8 @@ export function createChapterMaps(T,{root,colliders,asphalt,concrete,steel,timbe
   }
   for(const [mat,matrices] of buckets){const mesh=new T.InstancedMesh(cube,palette[mat],matrices.length);mesh.name=group.name+' / '+mat;matrices.forEach((m,i)=>mesh.setMatrixAt(i,m));mesh.instanceMatrix.needsUpdate=true;mesh.castShadow=mat!=='road';mesh.receiveShadow=true;mesh.computeBoundingSphere();group.add(mesh);}
   for(const b of prefabs.values()){const mesh=new T.InstancedMesh(b.geometry,b.material,b.matrices.length);mesh.name=group.name+' / facade';b.matrices.forEach((m,i)=>mesh.setMatrixAt(i,m));mesh.instanceMatrix.needsUpdate=true;mesh.castShadow=true;mesh.receiveShadow=true;mesh.computeBoundingSphere();group.add(mesh);}
-  group.visible=false;maps.push({group,colliders:own,doors,shelters,update(dt){time+=dt;for(const f of fires){const flicker=.88+Math.sin(time*11+f.phase)*.09+Math.sin(time*17+f.phase)*.03;f.light.intensity=13*flicker;f.flame.scale.y=1.35*flicker;}for(const p of smoke)p.sprite.position.x+=Math.sin(time*.35+p.phase)*dt*.035;}});
+  const architecture=createArchitectureDetail(T,{group,buildings:architectureBuildings,concrete,theme:index===1?'containment':'dawn'});
+  group.visible=false;maps.push({group,colliders:own,doors,shelters,architecture:architecture.diagnostics,update(dt){time+=dt;for(const f of fires){const flicker=.88+Math.sin(time*11+f.phase)*.09+Math.sin(time*17+f.phase)*.03;f.light.intensity=13*flicker;f.flame.scale.y=1.35*flicker;}for(const p of smoke)p.sprite.position.x+=Math.sin(time*.35+p.phase)*dt*.035;}});
  }
  make(1);make(2);return maps;
 }

@@ -1,9 +1,9 @@
 {
-  "version": "0.16.5-candidate.1",
+  "version": "0.16.6-candidate.1",
   "scoringSeason": "blackwater-campaign-v2",
   "siteProject": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
-  "sourceBase": "2c6cc44cceee6bca7191e0eb6dd0ad295c4a6648",
-  "verification": "218 automated tests cover campaign/combat, calibrated sight alignment, recoil/reload recovery and missing-art fallback. Local Chromium software-rendered weapon poses reviewed on desktop and portrait. Full human-speed play, hardware FPS and speaker output remain unverified.",
+  "sourceBase": "f0379bb04963fa8271206f17b04edaadf593062a",
+  "verification": "223 automated tests pass, plus syntax/build/package checks. Local Chromium renders cover all 12 sectors, all 6 enemy types near/far, and real click-to-fire/right-button aim with no page errors. Controlled rendering/simulation is not a human playthrough. Hardware FPS, speaker output and a fresh signed-in live session remain unverified. See design/verification/2026-11-06-world-enemies/.",
   "mode": "story-and-classic-survival",
   "chapters": 12,
   "wavesPerChapter": 5,
@@ -14,7 +14,7 @@
     "classic": "existing v1 device records and private board preserved"
   },
   "opening": "Layered original generated city/character/title/plate artwork with native menu controls and bounded Canvas atmosphere",
-  "environments": "All twelve maps share metre-scaled PBR surface detail and composed height haze. Existing licensed maps reused without added texture downloads or scene geometry. Sector models remain simplified relative to approved concept art.",
+  "environments": "All twelve maps use original shared architectural detail: varied glazing/repairs, roof plant, downpipes, runoff and flush drains; shaped sedan bodies, wheel arches and inset windows; an original cloud sky with chapter palettes and stronger directional lighting. Existing paths and collision preserved. Geometry and scene density remain simplified relative to the approved art.",
   "wardensPerFinalWave": [
     1,
     2,
@@ -34,5 +34,6 @@
     4
   ],
   "interface": "Shared weathered field-case styling for briefing, arsenal, settings, records, map, campaign/checkpoints, results and loadout. Compact expandable control and wave intel. Pause layout restored after Records.",
-  "weaponPresentation": "Aspect-preserving firearm artwork calibrated to front/rear sights so its firing direction meets the central crosshair through hip fire, aiming and viewport changes. Existing camera-ray ballistics and cover checks preserved."
+  "weaponPresentation": "Aspect-preserving firearm artwork calibrated to front/rear sights so its firing direction meets the central crosshair through hip fire, aiming and viewport changes. Existing camera-ray ballistics and cover checks preserved.",
+  "enemies": "Reference-directed cloth and body proportions, tactical armor accessories, forward-looking long-haired Stalker, yellow Warden with asymmetric textured growth and breathing hoses, cooler infected Hound hide. Existing credited animated rigs retained. Not a photorealistic match to the supplied lineup."
 }

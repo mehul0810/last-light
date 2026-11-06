@@ -1,0 +1,11 @@
+{
+  "reports": [
+    {
+      "name": "vehicle-in-world",
+      "map": 0,
+      "draws": 136,
+      "triangles": 651424
+    }
+  ],
+  "errors": []
+}

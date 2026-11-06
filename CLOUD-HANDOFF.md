@@ -1,3 +1,7 @@
+## 2026-11-06 — environment and enemy detail, 0.16.6-candidate.1
+
+Current work improves all twelve sectors with shared architectural services, windows/repairs, weathering and drains; new sedan profiles, wheel cutouts and separate glass; original generated cloud/skin materials; and all six enemy presentations toward the supplied lineup. The user supplied the reference pixels directly in this conversation, so no Library transfer was necessary. Existing geometry remains simplified and is not a photorealistic match. See `design/verification/2026-11-06-world-enemies/` for actual renders, bounded rendering costs and verification limitations. The previous firearm alignment fix, campaign/checkpoints, wave rules and scores are preserved. Publication status is recorded in a separate Site receipt when confirmed.
+
 ## 2026-11-06 — firearm sight alignment, 0.16.5-candidate.1
 
 Corrected the revolver, service pistol and SMG artwork to point toward the camera crosshair in hip fire and aiming, preserve proportions and crop portrait wrists below the screen. Original 3D weapon fallback, shot ray and cover checks preserved. 218 tests, build/package checks and 20 controlled local browser poses passed. See `design/verification/2026-11-06-weapon-alignment/`. Published successfully as owner-private Site v22; exact source and deployment evidence are in `SITE-V22-RECEIPT.md`.

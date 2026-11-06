@@ -1,0 +1,11 @@
+{
+  "created": "2026-11-06",
+  "creator": "Original built-in image generation for Last Light",
+  "source": "design/source-art/infected/scarred-skin-original.png",
+  "sourceSHA256": "f3b21557394c6ae8bd85fbbf0e531254cb9d9df5623c4104bd80a3d367bedb4a",
+  "runtime": "assets/zombies/surfaces/scarred-skin.webp",
+  "runtimeSHA256": "2fe571003fa431b8842122e96495b48be1327d53ae0a6823bd609fa9fac39e5d",
+  "runtimeBytes": 370776,
+  "transformation": "PNG to WebP encoding, original dimensions retained; no external artwork copied.",
+  "prompt": "Create a square, seamless, tileable photorealistic albedo material texture for a survival-horror creature's scarred infected skin. Flat orthographic material swatch, no creature, face, limbs, silhouette, text or lighting baked into the surface. Muted gray-olive and dusty mauve necrotic skin with irregular raised scar tissue, creases, subtle thin dark branching veins, mottled bruising and patches of dry fibrous skin. A believable weathered biological surface, not stone, marble, fur, plastic or fabric. Fine pores and microtexture. Low saturation, medium value so detail remains readable in dark game lighting. No flowing blood, no open wounds, no organs. Diffuse even neutral lighting and seamless edges on all four sides. This will be UV-mapped onto an original 3D zombie shoulder and exposed skin."
+}

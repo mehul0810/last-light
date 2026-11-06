@@ -1,0 +1,151 @@
+{
+  "captures": [
+    {
+      "type": "drifter",
+      "far": false,
+      "health": 105,
+      "position": [
+        0,
+        0,
+        -27
+      ],
+      "draws": 89
+    },
+    {
+      "type": "drifter",
+      "far": true,
+      "health": 105,
+      "position": [
+        0,
+        0,
+        -35
+      ],
+      "draws": 89
+    },
+    {
+      "type": "runner",
+      "far": false,
+      "health": 80,
+      "position": [
+        0,
+        0,
+        -27
+      ],
+      "draws": 89
+    },
+    {
+      "type": "runner",
+      "far": true,
+      "health": 80,
+      "position": [
+        0,
+        0,
+        -35
+      ],
+      "draws": 89
+    },
+    {
+      "type": "brute",
+      "far": false,
+      "health": 245,
+      "position": [
+        0,
+        0,
+        -27
+      ],
+      "draws": 93
+    },
+    {
+      "type": "brute",
+      "far": true,
+      "health": 245,
+      "position": [
+        0,
+        0,
+        -35
+      ],
+      "draws": 93
+    },
+    {
+      "type": "stalker",
+      "far": false,
+      "health": 85,
+      "position": [
+        0,
+        0,
+        -27
+      ],
+      "draws": 90
+    },
+    {
+      "type": "stalker",
+      "far": true,
+      "health": 85,
+      "position": [
+        0,
+        0,
+        -35
+      ],
+      "draws": 90
+    },
+    {
+      "type": "animal",
+      "far": false,
+      "health": 65,
+      "position": [
+        0,
+        0,
+        -27
+      ],
+      "draws": 90
+    },
+    {
+      "type": "animal",
+      "far": true,
+      "health": 65,
+      "position": [
+        0,
+        0,
+        -35
+      ],
+      "draws": 90
+    },
+    {
+      "type": "boss",
+      "far": false,
+      "health": 1000,
+      "position": [
+        0,
+        0,
+        -27
+      ],
+      "draws": 94
+    },
+    {
+      "type": "boss",
+      "far": true,
+      "health": 1000,
+      "position": [
+        0,
+        0,
+        -35
+      ],
+      "draws": 94
+    }
+  ],
+  "errors": [],
+  "input": {
+    "before": {
+      "ammo": 6,
+      "aim": false
+    },
+    "after": {
+      "ammo": 5,
+      "aim": false
+    },
+    "aim": {
+      "ammo": 5,
+      "aim": true
+    }
+  }
+}
