@@ -1,3 +1,4 @@
+import {createSignalCompound} from './signal-nine-visuals.js';
 import {createArchitectureDetail} from './architectural-detail.js';
 import {weatherSurface} from './world-surfaces.js';
 import {createSectorDressing} from './sector-dressing.js';
@@ -86,6 +87,6 @@ export function createExpandedMapBlockout(T,{sector,root,materials,colliders,ass
  }
  for(const m of ownedMaterials)weatherSurface(m,materials.concrete,{colorDetail:!m.emissive?.getHex()});
  const architecture=createArchitectureDetail(T,{group,buildings:sector.layout.map(([x,z,w,d,h])=>({x,z,w,d,h})),concrete:materials.concrete,theme:sector.id});
- const dressing=createSectorDressing(T,{sector,group,assets,materials});dressing.diagnostics.architecture=architecture.diagnostics;group.visible=false;root.add(group);
- return {group,colliders:own,doors,shelters,diagnostics:dressing.diagnostics,update(dt){dressing.update(dt);},dispose(){root.remove(group);architecture.dispose();dressing.dispose();group.traverse(o=>{if(o.isInstancedMesh)o.dispose();});geometry.dispose();floor.geometry.dispose();for(const g of ownedGeometries)g.dispose();for(const m of ownedMaterials)m.dispose();}};
+ const dressing=createSectorDressing(T,{sector,group,assets,materials});const signalArt=sector.id==='signal-nine'?createSignalCompound(T,{group,sector}):null;if(signalArt){dressing.diagnostics.signal=signalArt.diagnostics;dressing.diagnostics.lights+=signalArt.diagnostics.lights;}dressing.diagnostics.architecture=architecture.diagnostics;group.visible=false;root.add(group);
+ return {group,colliders:own,doors,shelters,diagnostics:dressing.diagnostics,update(dt){dressing.update(dt);},dispose(){root.remove(group);signalArt?.dispose();architecture.dispose();dressing.dispose();group.traverse(o=>{if(o.isInstancedMesh)o.dispose();});geometry.dispose();floor.geometry.dispose();for(const g of ownedGeometries)g.dispose();for(const m of ownedMaterials)m.dispose();}};
 }

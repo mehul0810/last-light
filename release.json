@@ -1,9 +1,9 @@
 {
-  "version": "0.16.9-candidate.1",
+  "version": "0.16.10-candidate.1",
   "scoringSeason": "blackwater-campaign-v2",
   "siteProject": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
-  "sourceBase": "78ef5c15b38806070b3e13870013976f156cdee1",
-  "verification": "251 automated tests pass, including all 60 Story queues, twelve transitions, pickups, checkpoint recovery and score isolation. Local Chromium native clicks/E/G/R/Tab/pause checks use controlled placement and simulation time. Reviewed desktop/landscape/portrait screenshots. See design/verification/2026-11-06-detail/. Hardware FPS, speaker output and an uninterrupted human balance playtest remain unverified.",
+  "sourceBase": "0689b1f0d8d1066b5fea5bc9df623eb198b8ed0d",
+  "verification": "254 automated tests pass, including all 60 Story queues, twelve transitions, pickups, checkpoint recovery, score isolation, Signal relay states and chapter-local shader ownership. Packaged Chromium checks use native clicks/E/escape/WASD with controlled placement and simulation time; see design/verification/2026-11-06-signal-visual/. Hardware FPS, speaker output and uninterrupted human balance remain unverified.",
   "mode": "story-and-classic-survival",
   "chapters": 12,
   "wavesPerChapter": 5,
@@ -40,5 +40,6 @@
   "signalNine": "Three exposed relay links in waves 1\u20133 gate the next wave. The first Warden in chapter 10 has a telegraphed charge/slam, relay and head-hit interrupts, and vulnerable recovery. Original Story wave compositions and staggered chapter-number Wardens remain.",
   "practice": "Unranked Signal Nine Trial: one chapter, five shorter waves, 34 infected and one tactical Warden. No checkpoint, score, run-session or leaderboard writes.",
   "scope": "First gameplay milestone only. Weapon trade-offs, shareable challenge codes, tactical weather, remapping/FOV/audio mixer and objectives in the other eleven chapters are not implemented.",
-  "progressionDetail": "Ten starting/recoverable throwing knives. Chapter-one carbine cache opens after wave one; labels and objective text direct the player. New firearms equip immediately and stow the previous weapon atomically. Missed firearms return in chapter order. Story checkpoint recovery restores at least 75% health; regular waves still heal 25. Existing scores and saved checkpoints remain valid."
+  "progressionDetail": "Ten starting/recoverable throwing knives. Chapter-one carbine cache opens after wave one; labels and objective text direct the player. New firearms equip immediately and stow the previous weapon atomically. Missed firearms return in chapter order. Story checkpoint recovery restores at least 75% health; regular waves still heal 25. Existing scores and saved checkpoints remain valid.",
+  "signalNineVisuals": "Rainy dusk: cool blue-gray locally cloned finishes, weathered steel equipment bays and generators, braced masts, overhead cables, restrained amber work lights, drainage-edge wet patches and labeled mechanical relay state. Same layout, collisions, enemy and objective rules; weather/lightning/brightness controls retained. Focused original art pass, not photorealistic or a verified pixel match to the concept."
 }

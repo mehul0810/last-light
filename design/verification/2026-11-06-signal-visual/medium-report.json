@@ -1,0 +1,9 @@
+{
+  "quality": "medium",
+  "errors": [],
+  "apiCalls": [],
+  "budget": {
+    "draws": 85,
+    "triangles": 344250
+  }
+}

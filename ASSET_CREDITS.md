@@ -141,3 +141,7 @@ Story campaign revolver, service-pistol and SMG first-person views: original AI-
 0.16.9 revolver detail: `revolver.js` contains original procedural six-bore cylinder, moving crane/hammer, cartridge and primer geometry, original steel/walnut Canvas materials, and ammo-driven animation. It replaces the still revolver view in active gameplay; the other credited gun/hand assets remain. This is a simplified real-time model, not a photorealistic reproduction.
 
 0.16.9 command plates: play-fill, gear-fill and box-arrow-right icons from the official Bootstrap Icons project, https://github.com/twbs/icons, under the MIT license. Copyright The Bootstrap Authors. The unchanged license and exact source URLs/SHA-256 hashes are included in `assets/ui/icons/`. Weathered plates reuse the project's original generated pause-case art; no reference image was copied into the game world.
+
+## 0.16.10 Signal Nine original environment and relay work
+
+Steel bay cladding, generator housings and vents, mast braces, dish, overhead cable spans, drainage wet patches, work-light geometry, relay panel housings/labels/switches and the deterministic scratched-steel Canvas surface are original Last Light procedural work. Existing credited facade and road maps are reused with chapter-local finish and sky adjustments. No new third-party art, models, fonts or audio were downloaded. These are simplified playable assets, not reproductions of a photorealistic concept.

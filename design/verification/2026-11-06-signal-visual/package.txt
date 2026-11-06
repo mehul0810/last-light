@@ -1,0 +1,8 @@
+Verified 50 source/build byte matches and all new HUD/touch controls.
+Verified four menu artwork files, 600 KB budget and native opening controls.
+Verified original armor texture bytes.
+Verified animated Hound bytes and 4.1 MB budget.
+Verified packaged asset credits.
+Verified pause panel artwork and 3 MB per-image budget.
+Verified infected surface and storm sky assets under 475 KB combined budget.
+Verified official MIT icon assets and license.

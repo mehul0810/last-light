@@ -11,7 +11,7 @@ const ATMOSPHERES=Object.freeze({
  6:{fog:0x34414b,key:0xa9becb,sky:0x9badb8,ground:0x3d3e39,stops:['#151f30','#344656','#626d73','#83817a','#45565b','#25343a']},
  7:{fog:0x594b45,key:0xd7ad91,sky:0xc0a497,ground:0x4c403a,stops:['#2b3036','#60554f','#9a7765','#bf8a69','#6a5a50','#3d3b39']},
  8:{fog:0x68777a,key:0xe1d1bb,sky:0xb8c9c9,ground:0x514d41,stops:['#344755','#72848a','#b1aaa0','#d2b4a1','#778780','#47595c']},
- 9:{fog:0x303f4f,key:0xa8c0d1,sky:0x94aec2,ground:0x383b37,stops:['#101d30','#2b4057','#566c78','#797c77','#3e5159','#21343d']},
+ 9:{fog:0x536776,near:25,far:108,key:0xb8d0e4,keyPower:1.7,sky:0xadbdc9,skyPower:.95,ground:0x42515a,cloudSaturation:.20,stops:['#152336','#354c61','#637a8a','#82929a','#465d6c','#293e50']},
  10:{fog:0x766e64,key:0xf0c7a4,sky:0xc8c5bb,ground:0x595044,stops:['#3b4853','#7e8582','#bca99a','#e0b68f','#857f70','#515e5d']}
 });
 // Each location has its own world; these lighting presets supply only atmosphere.

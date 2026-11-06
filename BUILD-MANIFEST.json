@@ -19,8 +19,8 @@
     },
     {
       "path": "ASSET_CREDITS.md",
-      "bytes": 17131,
-      "sha256": "6108475e2e3ff3afbd6bfe016cd73458aed7bd3da1a69fdabbd73956cbb7040c"
+      "bytes": 17703,
+      "sha256": "ab380fcc55789f06cf5c84460ea3bb4bc95ecedb85e853d08978bcb910592bed"
     },
     {
       "path": "CAMPAIGN.md",
@@ -39,8 +39,8 @@
     },
     {
       "path": "CLOUD-HANDOFF.md",
-      "bytes": 22172,
-      "sha256": "0751c361ab8543d1be2207ae4d3ddbf3426c29eba06eeb2ac3bc0eeccbeef364"
+      "bytes": 22995,
+      "sha256": "1cc9bbc319ee67b280f9f964c2f9f545d0a4c0b52e7652c1ca3b241f5abe3b22"
     },
     {
       "path": "COMPUTER-USE-TESTING.md",
@@ -99,8 +99,8 @@
     },
     {
       "path": "RELEASES.md",
-      "bytes": 15166,
-      "sha256": "2730a15df7d7285292570977958c1c417303a517a9c529c91956bf6ca3d7d580"
+      "bytes": 16584,
+      "sha256": "977c641c7851f5f233ed94934bc11f969c167e9bccc6947ce0a3f3ae2a8eb510"
     },
     {
       "path": "SITE-V17-RECEIPT.md",
@@ -149,8 +149,8 @@
     },
     {
       "path": "app/api/campaign-runs/route.ts",
-      "bytes": 1129,
-      "sha256": "c9e6cc93ca81938e77d7623a590f2c3ab13e1521ab11bfe2a6bba019fc1207de"
+      "bytes": 1130,
+      "sha256": "fadd6e3a860f9f3d8f9ea19dd6b4e529942f210c9666ef0e20f007395b7a4a40"
     },
     {
       "path": "app/api/player/route.ts",
@@ -1414,8 +1414,8 @@
     },
     {
       "path": "campaign-v2-environments.js",
-      "bytes": 2290,
-      "sha256": "c069c2758b0d7dcc275d9ea28609e189df1f0396dd1f5e7755092a19fa22968d"
+      "bytes": 2352,
+      "sha256": "6042be8bdf2aa82b7b4f9321c3a345d783391cdf7c07f78c4742587ec9c4ab22"
     },
     {
       "path": "campaign-v2-leaderboard.js",
@@ -1449,8 +1449,8 @@
     },
     {
       "path": "chapter-environments.js",
-      "bytes": 8568,
-      "sha256": "cf7ac869ea78c8670779958c3094fa1b97765501b6468ce5d44ad32ff7b78c15"
+      "bytes": 8646,
+      "sha256": "dc5b17da82ad5e53c5193c189142e557bce4823ea7aab68d7c7fc75e8f32f0d1"
     },
     {
       "path": "chapter-maps.js",
@@ -2238,6 +2238,96 @@
       "sha256": "6090a87602941ac6b9ae2532f379a592efeb6faa66f245dc21999ee35c5e30ae"
     },
     {
+      "path": "design/verification/2026-11-06-signal-visual/README.md",
+      "bytes": 5610,
+      "sha256": "1184db4b37f62b2d7171a7afedf3b3c19b04a1709d7ad4ec444a74d2661e3795"
+    },
+    {
+      "path": "design/verification/2026-11-06-signal-visual/browser-check.cjs",
+      "bytes": 9406,
+      "sha256": "a70ade20c93b4645506a67697ccec52ef7a095ca862d438922d6ac62e9d6a016"
+    },
+    {
+      "path": "design/verification/2026-11-06-signal-visual/browser-report.json",
+      "bytes": 4882,
+      "sha256": "38378f34b7486c19b296d8e36e1bb08053e22bed47a0dcde96adc88e8799253f"
+    },
+    {
+      "path": "design/verification/2026-11-06-signal-visual/charge-tell.png",
+      "bytes": 663648,
+      "sha256": "fca92971bf69f8cd0699a605be22f828fd0e27f1dfa9844f286115e2f7b42045"
+    },
+    {
+      "path": "design/verification/2026-11-06-signal-visual/linking.png",
+      "bytes": 654993,
+      "sha256": "6584e6c19ad97ce51d3bde3df4633e756993743de64c358f834818f96c1112c0"
+    },
+    {
+      "path": "design/verification/2026-11-06-signal-visual/medium-check.cjs",
+      "bytes": 4924,
+      "sha256": "b303fdb0e037fce28a673a2e2cfa93096b442bace7a7e720a982bd7658fd487d"
+    },
+    {
+      "path": "design/verification/2026-11-06-signal-visual/medium-overview.png",
+      "bytes": 653875,
+      "sha256": "b085af1c379a451ddff979651640073c35689f26ce90274e12b167a32ca60449"
+    },
+    {
+      "path": "design/verification/2026-11-06-signal-visual/medium-relay.png",
+      "bytes": 639795,
+      "sha256": "426273fc5ba5e7ee07e8108763a027d8fcf605e817dd176ae7e91f7f8604dd1d"
+    },
+    {
+      "path": "design/verification/2026-11-06-signal-visual/medium-report.json",
+      "bytes": 119,
+      "sha256": "b97d187da8b10737310985a91a03cd4c8cd9bb4bb5b1ff29576b9b6c07b14305"
+    },
+    {
+      "path": "design/verification/2026-11-06-signal-visual/overview.png",
+      "bytes": 654840,
+      "sha256": "3c0f74945f453806623d734c4fa42c14a5e5bb1d08a5c2dce63bfe32e6298dcb"
+    },
+    {
+      "path": "design/verification/2026-11-06-signal-visual/package.txt",
+      "bytes": 448,
+      "sha256": "2c602c839f0f81f3a4f4bb2e83c663faa41d951443c52eb7100602dd42c8ad7b"
+    },
+    {
+      "path": "design/verification/2026-11-06-signal-visual/portrait.png",
+      "bytes": 362347,
+      "sha256": "6d24509baa2454404f7ca8bb18d9baadc35cded14ef308e20dfdb12af195948a"
+    },
+    {
+      "path": "design/verification/2026-11-06-signal-visual/relay-interrupt.png",
+      "bytes": 669862,
+      "sha256": "40b33efaea33281de2d7fe27cf0111595eee4df332115b5e911601fef0de4de7"
+    },
+    {
+      "path": "design/verification/2026-11-06-signal-visual/relay.png",
+      "bytes": 652253,
+      "sha256": "013045e16d0ec8b45adcdccaf6bbc27a5b9bc44a8f3014ceca28d36ab368a259"
+    },
+    {
+      "path": "design/verification/2026-11-06-signal-visual/slam-tell.png",
+      "bytes": 670331,
+      "sha256": "27d270e57469b4222c6226cf4ac57f80e7f0c75d73453e6fe4414c2ab35c4df5"
+    },
+    {
+      "path": "design/verification/2026-11-06-signal-visual/syntax.txt",
+      "bytes": 1872,
+      "sha256": "90d64b60a2dade11d0b3a18fdfc7724853855e57f9da0308604a31b0c3527ea9"
+    },
+    {
+      "path": "design/verification/2026-11-06-signal-visual/tests.txt",
+      "bytes": 25659,
+      "sha256": "be0a19de5c90e4e125d2074532009fe8900409c13674dc2ee821b430ca5dc779"
+    },
+    {
+      "path": "design/verification/2026-11-06-signal-visual/weather-off.png",
+      "bytes": 674430,
+      "sha256": "7b95cdab46a4b7fb11d90165fbf97e064cb67d457733e121fb7a4de64453a652"
+    },
+    {
       "path": "design/verification/2026-11-06-weapon-alignment/390-service-pistol-aim.webp",
       "bytes": 266592,
       "sha256": "d4899168776813110ee3c429cf1f194231a1d07c3f58ae5b8db5b3aa5c53c1b2"
@@ -2639,13 +2729,13 @@
     },
     {
       "path": "expanded-map-blockouts.js",
-      "bytes": 16545,
-      "sha256": "e10e3af1efbd69cd3f8516835ce64359496f2f77d0c0ef8f3d514baccf153f6e"
+      "bytes": 16838,
+      "sha256": "2a90c794bebf1d86c176513dc53f570853bcbad3f63a9240db7afd938564e59f"
     },
     {
       "path": "game.js",
-      "bytes": 132919,
-      "sha256": "8568629a207d4c426f75c132256b2c7359fb5881d352d33cf6ff2b9754aa4dbd"
+      "bytes": 133117,
+      "sha256": "fae27786909386a032b28466422657edd9e2ed0acd7291a4e1e7b9b2d6ce53e0"
     },
     {
       "path": "grenade-model.js",
@@ -2659,8 +2749,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 7419,
-      "sha256": "8330972d08ab210e0e43e9a261c8ba5d65370bbd9d3af066bc0ddcc2a61d4c6e"
+      "bytes": 7420,
+      "sha256": "2a6973a3f0412c177e42fac73af174b29e9ebd0094508a1c544dd54d9707b2e2"
     },
     {
       "path": "infected-materials.js",
@@ -2709,8 +2799,8 @@
     },
     {
       "path": "online.js",
-      "bytes": 10219,
-      "sha256": "50d0ffd089e7aae02b0a4c1ee9e6b8313fbf6707d58b6d1258d548a5093c352e"
+      "bytes": 10220,
+      "sha256": "f0ce40321e6a42881ed026c2da4b4158661d0a7165937c68c94fea12cca38d1d"
     },
     {
       "path": "opening-menu.css",
@@ -2724,13 +2814,13 @@
     },
     {
       "path": "package-lock.json",
-      "bytes": 190662,
-      "sha256": "fbd4ed3a096ef7c95d04a62372f4ee77b5c3e3367067f9d72b0f2d3352fd6e00"
+      "bytes": 190664,
+      "sha256": "fbaa36823a22d0cae210874cae016ee8382d44c33955780155998994c6e459ce"
     },
     {
       "path": "package.json",
-      "bytes": 2960,
-      "sha256": "a15b58d0f3e1a290475de3fca00d8b194477137e6f76d5c80c4d389b2599f377"
+      "bytes": 3000,
+      "sha256": "a4024af22d536dd436c0fa0b45b6a1cc4030b796298e2b0c36ea190d5ee161e6"
     },
     {
       "path": "pickup-geometry.js",
@@ -2774,8 +2864,8 @@
     },
     {
       "path": "release.json",
-      "bytes": 4145,
-      "sha256": "52fc7ba46e71da9e5ff40683cb28052e35881bb87e1c74fa5b50854c22c92c84"
+      "bytes": 4587,
+      "sha256": "e261e422155f26cf01247c078eac82d1017d2e0736ee162c753b669dba36f2c9"
     },
     {
       "path": "revolver.js",
@@ -2868,9 +2958,14 @@
       "sha256": "61d425588781a81b18873139bd8d68a568fc9b1cdd878b22371e58eca4765308"
     },
     {
+      "path": "signal-nine-visuals.js",
+      "bytes": 10752,
+      "sha256": "bb6c0ee466ad75e23595694ec080fe8d6fd160008867bcf17f90440ef731810b"
+    },
+    {
       "path": "signal-nine.js",
-      "bytes": 6372,
-      "sha256": "d735a8e992cfef64cafb61ef33334a93edc5b873000448578dc5eb68176e0bc3"
+      "bytes": 5320,
+      "sha256": "bc4866a7e416934ee84d9eab27cd31ddf33da4dcd4d635ea9e6b252cc966fd46"
     },
     {
       "path": "style.css",
@@ -3029,8 +3124,8 @@
     },
     {
       "path": "tests/runtime-harness.mjs",
-      "bytes": 10331,
-      "sha256": "4f746797a69f4fb8188879febde8ff536b5d93d9fcfdf835b959652edcf83c31"
+      "bytes": 10365,
+      "sha256": "132ea41d00cb2fec547aff55adcaaec80fd5d915fbdb36f8957dfe4f0585251b"
     },
     {
       "path": "tests/runtime.test.js",
@@ -3051,6 +3146,11 @@
       "path": "tests/signal-runtime.test.js",
       "bytes": 5871,
       "sha256": "e69b5d597c278c44be411123f503d5e341bd7b865449df52279df1b760938323"
+    },
+    {
+      "path": "tests/signal-visuals.test.js",
+      "bytes": 4236,
+      "sha256": "d0b62f8781506dfd34777429ed6e3ee7842f54e84bb15aa912c39aeb6e49e7ba"
     },
     {
       "path": "tests/simulation.test.js",
@@ -3144,8 +3244,8 @@
     },
     {
       "path": "tools/prepare-game.mjs",
-      "bytes": 1312,
-      "sha256": "88998d3683376eb4b6222868c08a7150c81fd01303a67c7f3705744e69bc98e5"
+      "bytes": 1337,
+      "sha256": "ce5f2d177d7ac806933ef4b513482010313e6ab8ca017c489945ff0b1f78b922"
     },
     {
       "path": "tools/prepare-menu-assets.mjs",
@@ -3199,8 +3299,8 @@
     },
     {
       "path": "tools/verify-package.mjs",
-      "bytes": 5600,
-      "sha256": "a4ef61f4fc492418088390ccab4ad1ec9aac1b21681dd88af35d8791ab0971a2"
+      "bytes": 5625,
+      "sha256": "4e8181ab711526f56950378becb03d8de37c26b302f3bd2f3d7f5ed8319c9c1d"
     },
     {
       "path": "tsconfig.json",
@@ -3254,8 +3354,8 @@
     },
     {
       "path": "weather.js",
-      "bytes": 8109,
-      "sha256": "b250e4ab522021ea1a5e42c47468a1c1dfe71a5ab56542d66dd6a6d43170a5bc"
+      "bytes": 8145,
+      "sha256": "7c89c80765eef45071e397cd01b7bdbd5c94915e751293d42cec81bc6ed594ed"
     },
     {
       "path": "world-surfaces.js",

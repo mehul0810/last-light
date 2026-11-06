@@ -1,5 +1,13 @@
 # Last Light releases
 
+## 0.16.10-candidate.1 — Signal Nine rainy-dusk compound
+
+Signal Nine now uses cool blue-gray locally cloned materials, weathered steel equipment bays, vented generator cover, braced transmitter masts and overhead cable spans. Two shadow-free amber work lights and shallow drainage-edge wet patches support the rainy-dusk direction. Existing map collisions and paths are unchanged. The three relay panels now have readable WAIT / READY / LINKING / ONLINE / RECHARGING labels, progress tracks and physical switch positions, so their state does not depend on color.
+
+Rain remains present through Signal Nine's cosmetic front cycle; weather-off, lightning-off, reduced-motion defaults and scene brightness remain effective. Story chapter 10 and the unranked Signal Nine Trial share the visual pass. v26's ten knives, early weapon discovery, fairer checkpoint recovery and animated revolver are retained. Original procedural additions reuse the credited environment textures; no new external assets or dependencies.
+
+This is a focused environment and relay pass. Geometry, character fidelity and animation still differ from the supplied artwork. The newly selected concept's image bytes were not exposed by the conversation reader; the implementation follows the confirmed direction A brief, not a direct pixel comparison. See `design/verification/2026-11-06-signal-visual/` for exact checks, captures and limitations.
+
 ## 0.16.9-candidate.1 — command plates, weapon discovery and revolver mechanics
 
 The user reported mismatched modal buttons, being stuck with a revolver, too few knives and shots that did not visibly consume a round. All dialog command buttons now use worn metal plates; pause has three clear actions and a quit confirmation, tested at 960×600, 640×400 and 390×844. The carbine cache opens after the first wave in Mercer Lab, missed weapons return in chapter order, and discovery equips the new gun while retaining the previous one in the backpack. The throwing belt starts at and holds ten blades. Chapter checkpoints recover at least 75% health.

@@ -14,7 +14,7 @@ export function weatherAt(seconds,id='breach',seed=0){
  let i=0;while(i<FRONTS.length-2&&phase>=FRONTS[i+1][0])i++;
  const [a,r0]=FRONTS[i],[b,r1]=FRONTS[i+1],strength=mix(r0,r1,smooth((phase-a)/(b-a)));
  const indoor=id==='underground',dry=id==='ashfall',dawn=id==='dawn';
- const rain=indoor?0:strength*(dry?.3:dawn?.55:1),gust=(Math.sin(time*.19+h)*.5+.5);
+ const rain=indoor?0:id==='signal-nine'?.32+strength*.68:strength*(dry?.3:dawn?.55:1),gust=(Math.sin(time*.19+h)*.5+.5);
  const wind=indoor?0:.18+strength*.58+gust*.14,angle=h*.01+Math.sin(time*.009)*.45;
  // One soft cloud-light pulse, then distant thunder, per 210-second front.
  const strike=cycle*210+78+(h%12)-offset,age=time-strike;
