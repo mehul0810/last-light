@@ -153,6 +153,11 @@
       "sha256": "d01947405d6c5a16efc6fbbea232ef2bf2d92726d2d8ba560ea361a3867bf1b0"
     },
     {
+      "path": "STORY-MAP-AUDIT.md",
+      "bytes": 3950,
+      "sha256": "25bb7ccbaa38aa56331ab202e42bc6d64de6cdec951e5cdb1f6fb24907592be9"
+    },
+    {
       "path": "app/api/campaign-player/route.ts",
       "bytes": 663,
       "sha256": "c4ff97b3cc1e26858164cd35a896b68866fd8963db6f5ab8e23abd9c254008b4"
@@ -184,8 +189,8 @@
     },
     {
       "path": "app/layout.tsx",
-      "bytes": 520,
-      "sha256": "fcc59c63108d6169fc3371c36b6df4fcbb526d0075ab14c79eb67b5bcb8dd1f4"
+      "bytes": 548,
+      "sha256": "90a12a09cc47a38f75e3f645aea72a4c7da30c171a4009ae83a7e76399232a16"
     },
     {
       "path": "app/page.tsx",
@@ -2744,8 +2749,8 @@
     },
     {
       "path": "game.js",
-      "bytes": 133142,
-      "sha256": "13e2c193ece24e078146fa40a485b0bd285c293f565b4118c5a963319d8f4604"
+      "bytes": 132823,
+      "sha256": "0f2f3e6a4138daaa63e555524b4a7bf1f9410744c723b7620ccda6d9ac8ed45e"
     },
     {
       "path": "grenade-model.js",
@@ -2759,8 +2764,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 7420,
-      "sha256": "2a6973a3f0412c177e42fac73af174b29e9ebd0094508a1c544dd54d9707b2e2"
+      "bytes": 7418,
+      "sha256": "79bce8a5c82dab55423eb9fd900857e447aab25c4ef8b0fb793470643c927121"
     },
     {
       "path": "infected-materials.js",
@@ -3064,8 +3069,8 @@
     },
     {
       "path": "tests/expanded-runtime.test.js",
-      "bytes": 12903,
-      "sha256": "446b2997531189b1f76fa7624fa42ed84c3af32e2a2071306fd82b3a596e71ac"
+      "bytes": 13072,
+      "sha256": "025224c49ea36ffb4b3dcef8a8f2c5a2932447e049c9d93512d672e326610391"
     },
     {
       "path": "tests/feel-runtime.test.js",
@@ -3134,8 +3139,8 @@
     },
     {
       "path": "tests/runtime-harness.mjs",
-      "bytes": 10365,
-      "sha256": "132ea41d00cb2fec547aff55adcaaec80fd5d915fbdb36f8957dfe4f0585251b"
+      "bytes": 10515,
+      "sha256": "ca570a57b3650cbf25b02b95a508606d7d8b30a4c3fcf8f0d8d002b04e8ce205"
     },
     {
       "path": "tests/runtime.test.js",
@@ -3154,8 +3159,8 @@
     },
     {
       "path": "tests/signal-runtime.test.js",
-      "bytes": 5871,
-      "sha256": "e69b5d597c278c44be411123f503d5e341bd7b865449df52279df1b760938323"
+      "bytes": 5873,
+      "sha256": "0f93dfe03400b25e8de0e03cdf0ba4890b21a882a1ec5815b7cf0a17673dde05"
     },
     {
       "path": "tests/signal-visuals.test.js",
@@ -3166,6 +3171,11 @@
       "path": "tests/simulation.test.js",
       "bytes": 2400,
       "sha256": "b6185f35317d272c81b4bd82b81b1b20cb151bfc979134d7760e962e5a97ec96"
+    },
+    {
+      "path": "tests/story-entry.test.js",
+      "bytes": 2560,
+      "sha256": "7e577317e5074a1867019ca6a812d19150dfbcc3213cbab1389b7c4b4cfca7a9"
     },
     {
       "path": "tests/story-map.test.js",
