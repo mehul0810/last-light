@@ -1,5 +1,5 @@
 import {createArchitectureDetail} from './architectural-detail.js';
-import {applyWorldSurface,weatherSurface} from './world-surfaces.js';
+import {applyWorldSurface,weatherSurface,createRainFilm} from './world-surfaces.js';
 import {createExpandedChapterWorld} from './expanded-chapter-world.js';
 import {createChapterEnvironment,CHAPTER_ENVIRONMENTS} from './chapter-environments.js';
 import {createChapterMaps} from './chapter-maps.js';
@@ -55,7 +55,11 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   const roofMat = new THREE.MeshStandardMaterial({ color: 0x343b3c, roughness: .95 });
   const timber = new THREE.MeshStandardMaterial({ color: 0x625347, roughness: .94 });
   const warm = new THREE.MeshStandardMaterial({ color: 0xa89d78, emissive: 0xe8b875, emissiveIntensity: 2 });
-  applyWorldSurface(asphalt,{tileMeters:3});applyWorldSurface(concrete);
+  const apron=concrete.clone(); // outdoors only; do not wet the sheltered room material
+  const rainFilm=createRainFilm(THREE);
+  rainFilm.apply(applyWorldSurface(asphalt,{tileMeters:3}));
+  applyWorldSurface(concrete);
+  rainFilm.apply(applyWorldSurface(apron,{tileMeters:2.6}));
   for(const material of [steel,fadedPaint,roofMat,timber])weatherSurface(material,concrete,{colorDetail:true});
   const unitCube = new THREE.BoxGeometry(1, 1, 1);
   const v = new THREE.Vector3(), q = new THREE.Quaternion(), s = new THREE.Vector3(), matrix = new THREE.Matrix4(), axis = new THREE.Vector3(0, 1, 0);
@@ -117,7 +121,7 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
     const geo=new THREE.PlaneGeometry(w,d); if(mat===concrete){const uv=geo.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*w/2,uv.getY(i)*d/2);} const mesh = new THREE.Mesh(geo, mat); mesh.rotation.x = -Math.PI / 2; mesh.position.set(x, y, z); mesh.receiveShadow = true; root.add(mesh); return mesh;
   }
   floor(0, -8, 84, 100, asphalt, -.025);
-  floor(0,-42,12,27,concrete,-.018);
+  floor(0,-42,12,27,apron,-.018);
   // Flush, traversable paving with a low visual curb; no fictitious collision across entrances.
   for (const [x, z, w, d] of [[-6.5,-12,3,42],[6.5,-12,3,42],[-19,8,22,2],[19,8,22,2],[0,17,64,2],[19,25,26,14],[-31.5,-1,5,62]]) {
     block(x, .015, z, w, .09, d, concrete);
@@ -232,7 +236,7 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   }
   // Mercer Lab's street-facing research wing is pale institutional cladding,
   // distinct from the older brick workshops. The existing shell supplies collision.
-  const labCladding=concrete.clone();labCladding.color.setHex(0xb5bdb5);labCladding.roughness=.9;labCladding.metalness=0;labCladding.normalScale.set(.45,.45);labCladding.userData.worldUV=true;const labGlass=new THREE.MeshStandardMaterial({color:0x384f57,roughness:.37,metalness:.3}),labLitGlass=new THREE.MeshStandardMaterial({color:0x897955,emissive:0x8a6738,emissiveIntensity:.35,roughness:.65});
+  const labCladding=concrete.clone();labCladding.color.setHex(0xb5bdb5);labCladding.roughness=.9;labCladding.metalness=0;labCladding.normalScale.set(.45,.45);labCladding.userData.worldUV=true;const labGlass=new THREE.MeshStandardMaterial({color:0x384f57,roughness:.37,metalness:.3}),labLitGlass=new THREE.MeshStandardMaterial({color:0x897955,emissive:0xbc884b,emissiveIntensity:.82,roughness:.65});
   // Split the cladding around the sealed entry so the darker door sits back
   // behind the wall plane; the original building shell remains the collider.
   block(7.88,1.4,-47.51,.16,2.8,4.83,labCladding);block(7.88,1.4,-40.49,.16,2.8,4.83,labCladding);block(7.88,5.9,-44,.16,6.2,11.85,labCladding);
@@ -263,8 +267,7 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   const hazardCanvas=document.createElement('canvas');hazardCanvas.width=256;hazardCanvas.height=512;const hazardCtx=hazardCanvas.getContext('2d');hazardCtx.fillStyle='#b49a4d';hazardCtx.fillRect(0,0,256,512);hazardCtx.strokeStyle='#504b35';hazardCtx.lineWidth=8;hazardCtx.strokeRect(5,5,246,502);hazardCtx.fillStyle='#222b28';hazardCtx.textAlign='center';hazardCtx.font='bold 190px sans-serif';hazardCtx.fillText('☣',128,285);hazardCtx.font='bold 25px sans-serif';hazardCtx.fillText('CONTAINMENT',128,385,220);const hazardTex=new THREE.CanvasTexture(hazardCanvas);hazardTex.colorSpace=THREE.SRGBColorSpace;const hazardBanner=new THREE.Mesh(new THREE.PlaneGeometry(1.3,2.6),new THREE.MeshStandardMaterial({map:hazardTex,roughness:.94,side:THREE.DoubleSide}));hazardBanner.position.set(7.66,2.15,-39.45);hazardBanner.rotation.y=-H;root.add(hazardBanner);
   for(const z of [-48,-41]){block(7.57,4.9,z,.18,.14,.75,warm);block(7.48,4.68,z,.12,.25,.14,steel);}
 
-  const puddleGeometry=new THREE.CircleGeometry(1,20),puddlePos=puddleGeometry.attributes.position;for(let i=1;i<puddlePos.count;i++){const k=1+.17*Math.sin(i*2.1)+.09*Math.cos(i*3.3);puddlePos.setXY(i,puddlePos.getX(i)*k,puddlePos.getY(i)*k);}const puddleMaterial=new THREE.MeshStandardMaterial({color:0x819298,roughness:.19,metalness:.25,transparent:true,opacity:.28,depthWrite:false}),puddleMesh=new THREE.InstancedMesh(puddleGeometry,puddleMaterial,6),puddleRotation=new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI/2,0,0));
-  for(const [i,[x,z,sx,sy]] of [[-4.4,-27,.5,1.1],[4.5,-18,.65,.8],[-4.7,-7,.5,1.4],[4.3,4,.65,1],[-4.5,14,.5,.8],[4.5,22,.6,1.2]].entries())puddleMesh.setMatrixAt(i,new THREE.Matrix4().compose(new THREE.Vector3(x,.018,z),puddleRotation,new THREE.Vector3(sx,sy,1)));puddleMesh.instanceMatrix.needsUpdate=true;puddleMesh.receiveShadow=true;root.add(puddleMesh);
+
 
   // Fire escapes are assembled as actual platforms and rails against the apartment facade.
   for(const z of [-24,-15]) for(const y of [3.9,6.9]) {
@@ -434,8 +437,8 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   const bounds={minX:-33.5,maxX:33.5,minZ:-50.5,maxZ:31.5};
   const landmarks={lab:{x:0,z:-43},garage:{x:11,z:-26},northGate:{x:0,z:31},clinic:{x:-11,z:-1},market:{x:11,z:1},radio:{x:20,z:24},extraction:{x:14,z:28},shotgun:{x:11,z:-26},rifle:{x:-11,z:24}};
   const spawnPoints=[{x:0,z:-40},{x:-31,z:-5},{x:31,z:-17},{x:1,z:28},{x:-30,z:12},{x:29,z:15},{x:31,z:9},{x:0,z:19},{x:-5,z:-10}];
-  return {root,get doors(){return expandedWorld?expandedWorld.map.doors:chapterWorld.index?chapterMaps[chapterWorld.index-1].doors:baseDoors;},allDoors:[...baseDoors,...chapterMaps.flatMap(m=>m.doors)],get shelters(){return expandedWorld?expandedWorld.map.shelters:chapterWorld.index?chapterMaps[chapterWorld.index-1].shelters:baseShelters;},get noiseZones(){return (expandedWorld?expandedWorld.index:chapterWorld.index)?[]:noiseZones;},get chapterWorld(){return expandedWorld||chapterWorld;},enableExpanded,routeGate,routeBlocker,setPressureRound,colliders,spawnPoints,playerStart:{x:0,z:-36,yaw:Math.PI},landmarks,bounds,lights,update,
+  return {root,get doors(){return expandedWorld?expandedWorld.map.doors:chapterWorld.index?chapterMaps[chapterWorld.index-1].doors:baseDoors;},allDoors:[...baseDoors,...chapterMaps.flatMap(m=>m.doors)],get shelters(){return expandedWorld?expandedWorld.map.shelters:chapterWorld.index?chapterMaps[chapterWorld.index-1].shelters:baseShelters;},get noiseZones(){return (expandedWorld?expandedWorld.index:chapterWorld.index)?[]:noiseZones;},get chapterWorld(){return expandedWorld||chapterWorld;},enableExpanded,routeGate,routeBlocker,setPressureRound,colliders,spawnPoints,playerStart:{x:0,z:-36,yaw:Math.PI},landmarks,bounds,lights,update,updateRainFilm(weather,quality){rainFilm.update(expandedWorld?.current.id==='dead-station'?{indoor:true}:weather,quality);},
     diagnostics:{chapters:chapterWorld.diagnostics,instanceCount,triangleCount,drawBatches:batches.size,atmosphere:atmosphere.diagnostics,placements,authoredBlocks,architecture:architecture.diagnostics},
-    dispose(){scene.remove(root);}
+    dispose(){scene.remove(root);rainFilm.dispose();}
   };
 }

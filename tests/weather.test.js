@@ -31,12 +31,12 @@ test('weather renderer respects particle budgets, shelter roofs, flash control a
  weather.setChapter(profile,{bounds,colliders:[],shelters:[]});const first=scene.getObjectByName('Wind-driven rain').geometry.attributes.position.array;
  for(const quality of ['low','medium','high']){const s=weather.update(70,camera,{quality});assert.ok(s.particles>0&&s.particles<=WEATHER_BUDGET[quality]);assert.equal(scene.getObjectByName('Wind-driven rain').geometry.attributes.position.array,first);assert.ok(first.every(Number.isFinite));if(quality==='low')assert.equal(s.splashes,0);}
  const points=()=>{const n=weather.state.particles,a=scene.getObjectByName('Wind-driven rain').geometry.attributes.position.array;return new Set(Array.from({length:n},(_,i)=>[a[i*6],a[i*6+1],a[i*6+2]].map(x=>x.toFixed(4)).join(',')));};
- weather.update(70,camera);const before=points();camera.position.x+=.5;weather.update(70,camera);const after=points();assert.ok([...before].filter(p=>after.has(p)).length>before.size*.9,'rain is world anchored while the camera moves');camera.position.x=0;
+ weather.update(70,camera);const before=points();assert.equal(scene.environmentRotation.y,scene.backgroundRotation.y);assert.notEqual(scene.environmentRotation.y,0);camera.position.x+=.5;weather.update(70,camera);const after=points();assert.ok([...before].filter(p=>after.has(p)).length>before.size*.9,'rain is world anchored while the camera moves');camera.position.x=0;
  const strike=weatherAt(0).thunderAt-2.4;assert.ok(weather.update(strike+.425,camera).flash>.99);assert.equal(weather.update(strike+.425,camera,{lightning:false}).flash,0);
  const shelter={minX:-4,maxX:4,minZ:-4,maxZ:4};weather.setChapter(profile,{bounds,colliders:[],shelters:[shelter]});const s=weather.update(70,camera);assert.equal(s.sheltered,true);assert.equal(s.flash,0);
  const positions=scene.getObjectByName('Wind-driven rain').geometry.attributes.position.array;
  for(let i=0;i<s.particles*6;i+=6)if(Math.abs(positions[i])<4&&Math.abs(positions[i+2])<4)assert.ok(positions[i+1]>3.2);
- const off=weather.update(70,camera,{weather:false});assert.equal(off.particles+off.splashes+off.rain+off.wind+off.flash,0);assert.equal(scene.fog.far,profile.far);assert.equal(scene.environmentIntensity,.72);assert.equal(scene.children.find(o=>o.isDirectionalLight).intensity,profile.keyPower);
+ const off=weather.update(70,camera,{weather:false});assert.equal(off.particles+off.splashes+off.rain+off.wind+off.flash,0);assert.equal(scene.fog.far,profile.far);assert.equal(scene.environmentIntensity,.72);assert.equal(scene.environmentRotation.y,0);assert.equal(scene.children.find(o=>o.isDirectionalLight).intensity,profile.keyPower);
  weather.dispose();weather.dispose();assert.equal(scene.getObjectByName('Dynamic weather'),undefined);
 });
 

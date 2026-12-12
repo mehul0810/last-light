@@ -1,15 +1,7 @@
-// Original, deterministic street accents. Five instanced batches, no added lights,
+// Original, deterministic street accents. Four instanced batches, no added lights,
 // render targets, downloads or per-frame geometry allocation.
 export function createDistrictAtmosphere(THREE,root){
   const matrix=new THREE.Matrix4(),position=new THREE.Vector3(),rotation=new THREE.Quaternion(),scale=new THREE.Vector3(),up=new THREE.Vector3(0,1,0);
-  const puddleGeometry=new THREE.CircleGeometry(1,9);puddleGeometry.rotateX(-Math.PI/2);
-  const puddleMaterial=new THREE.MeshStandardMaterial({color:0x34505b,roughness:.22,metalness:.32,envMapIntensity:1.25,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
-  const puddles=new THREE.InstancedMesh(puddleGeometry,puddleMaterial,24);puddles.name='Rain-darkened street patches';puddles.receiveShadow=true;
-  for(let i=0;i<24;i++){
-    rotation.setFromAxisAngle(up,i*1.71);position.set((i%2?1:-1)*(2.6+(i%3)*.46),-.019,-25+Math.floor(i/2)*4.3);scale.set(.45+(i%4)*.17,1,.24+(i%3)*.13);
-    puddles.setMatrixAt(i,matrix.compose(position,rotation,scale));
-  }
-  puddles.instanceMatrix.needsUpdate=true;puddles.computeBoundingSphere();root.add(puddles);
   const positions=[[-5.35,-28],[5.35,-11],[-5.35,6],[5.35,14],[12.5,27.8],[15.5,27.8]];
   const bodyGeometry=new THREE.CylinderGeometry(.095,.14,.16,8),bodyMaterial=new THREE.MeshStandardMaterial({color:0x455655,roughness:.73,metalness:.5});
   const lensGeometry=new THREE.CylinderGeometry(.074,.074,.05,8),lensMaterial=new THREE.MeshStandardMaterial({color:0xf5bc67,emissive:0xff9b38,emissiveIntensity:1.35,roughness:.4});
@@ -26,6 +18,6 @@ export function createDistrictAtmosphere(THREE,root){
   const paperGeometry=new THREE.BufferGeometry();paperGeometry.setAttribute('position',new THREE.Float32BufferAttribute([-.11,0,-.08,.11,.003,-.08,.10,.022,.08,-.10,.005,.08],3));paperGeometry.setIndex([0,2,1,0,3,2]);paperGeometry.computeVertexNormals();const paperMaterial=new THREE.MeshStandardMaterial({color:0xa4a38a,roughness:1,side:THREE.DoubleSide}),papers=new THREE.InstancedMesh(paperGeometry,paperMaterial,20);papers.name='Original scattered notices';papers.receiveShadow=true;
   for(let i=0;i<20;i++){position.set((i%2?-1:1)*(3.3+(i%4)*.26),.014,-33+(i*11%58));rotation.setFromAxisAngle(up,i*2.17);scale.set(1+(i%3)*.2,1,1);papers.setMatrixAt(i,matrix.compose(position,rotation,scale));}papers.instanceMatrix.needsUpdate=true;papers.computeBoundingSphere();root.add(papers);
   let time=0;
-  const triangles=(puddleGeometry.index.count*24+(bodyGeometry.index.count+lensGeometry.index.count)*positions.length)/3;
-  return {diagnostics:{batches:5,triangles:triangles+64*8+20*2,puddles:24,markers:positions.length,weeds:64,papers:20,addedLights:0},update(dt){time+=dt;lensMaterial.emissiveIntensity=1.35+Math.sin(time*1.6)*.2;}};
+  const triangles=((bodyGeometry.index.count+lensGeometry.index.count)*positions.length)/3;
+  return {diagnostics:{batches:4,triangles:triangles+64*8+20*2,markers:positions.length,weeds:64,papers:20,addedLights:0},update(dt){time+=dt;lensMaterial.emissiveIntensity=1.35+Math.sin(time*1.6)*.2;}};
 }

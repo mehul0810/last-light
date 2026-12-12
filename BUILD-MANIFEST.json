@@ -58,6 +58,11 @@
       "sha256": "ca05395d6a6c6bd2241d2d6027b80d0fa4b176765e83e3994a0d1c52037ee4a3"
     },
     {
+      "path": "GRAPHICS-RAIN-FILM.md",
+      "bytes": 1494,
+      "sha256": "07fbea636508331f179027908d95ab17fc7f02c75027ab0f15ea6c93cc26cefc"
+    },
+    {
       "path": "LEADERBOARD.md",
       "bytes": 6581,
       "sha256": "5be04a4946b13bb9e97ac6fe1478b3985f20de1388d6fb1e2ad81cf57a9a8757"
@@ -2699,8 +2704,8 @@
     },
     {
       "path": "district-atmosphere.js",
-      "bytes": 4529,
-      "sha256": "37bce9de265fda753b4ea0d9785a92069f37fa2f5069a8a469212fa30d4b868a"
+      "bytes": 3723,
+      "sha256": "a6f57a5e51408b8325255f90cf5f14ba218ebe5531203839acf005c7ba669f7d"
     },
     {
       "path": "drizzle/0000_concerned_living_mummy.sql",
@@ -2724,8 +2729,8 @@
     },
     {
       "path": "environment.js",
-      "bytes": 37403,
-      "sha256": "62b8efd49d6f0ab0a403d5707e819ca4a71f480bfe28aa6f04ac525cec9a7019"
+      "bytes": 36866,
+      "sha256": "90b446c0a296d849f206bb939986d8508197312f15a344a54ecdd9aa17398a4a"
     },
     {
       "path": "expanded-chapter-world.js",
@@ -2739,8 +2744,8 @@
     },
     {
       "path": "game.js",
-      "bytes": 133117,
-      "sha256": "fae27786909386a032b28466422657edd9e2ed0acd7291a4e1e7b9b2d6ce53e0"
+      "bytes": 133142,
+      "sha256": "13e2c193ece24e078146fa40a485b0bd285c293f565b4118c5a963319d8f4604"
     },
     {
       "path": "grenade-model.js",
@@ -3064,8 +3069,8 @@
     },
     {
       "path": "tests/feel-runtime.test.js",
-      "bytes": 3425,
-      "sha256": "ab1860d1dc35f45d2a7fa18b701fbeae759bfdf654aef8dbed76f1360cbbe9aa"
+      "bytes": 3310,
+      "sha256": "f2432fef8ad02d41321e02ba3a387b9fb62fccaa87909a931a0dd9c91114bd5f"
     },
     {
       "path": "tests/grenade-sim.test.js",
@@ -3199,13 +3204,13 @@
     },
     {
       "path": "tests/weather.test.js",
-      "bytes": 7971,
-      "sha256": "60300b3ca1760fcb8e8a01922ac5b5bd7840346532f1f4b2f290ec36ca4241f2"
+      "bytes": 8131,
+      "sha256": "cee525eac4ede1520a7bc3e93a0b9b895edcb07e4149efbc81cf4010b2dc0fc7"
     },
     {
       "path": "tests/world-surfaces.test.js",
-      "bytes": 2486,
-      "sha256": "86ec1e43487f5f32b44b1feb982c05925ce0bb86e00d2472df76dd9fb0680553"
+      "bytes": 5912,
+      "sha256": "125a261bbba445e02b6ef8e6ade6cfb1b2e2e22ec0bb4dbdf0ba54548d698f45"
     },
     {
       "path": "tests/zombie-ai.test.js",
@@ -3359,13 +3364,13 @@
     },
     {
       "path": "weather.js",
-      "bytes": 8145,
-      "sha256": "7c89c80765eef45071e397cd01b7bdbd5c94915e751293d42cec81bc6ed594ed"
+      "bytes": 8279,
+      "sha256": "daeb2faecd72646b960a54fcd4913943270ad625967aa4acf9d939b08bb7e1fb"
     },
     {
       "path": "world-surfaces.js",
-      "bytes": 2441,
-      "sha256": "b315a7d3bd2a70eaf6923d54b77052affe70158e94cc32b41e3f05f467394744"
+      "bytes": 6099,
+      "sha256": "b18c7036440e2f8f01117e19156a28b69b8c5c3ca0d7267883d806859d925e2b"
     },
     {
       "path": "zombie-ai.js",

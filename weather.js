@@ -54,7 +54,7 @@ export function createDynamicWeather(T,scene){
  const key=scene.children.find(o=>o.isDirectionalLight),sky=scene.children.find(o=>o.isHemisphereLight),fogColor=new T.Color();
  let profile=null,cover=null,seed=0,lastTime=0,closed=false,state={...weatherAt(0),rain:0,wind:0,flash:0,sheltered:false,thunder:false,particles:0};
  const base={background:scene.backgroundIntensity??1,environment:scene.environmentIntensity??1};
- function restore(){if(!profile)return;if(scene.fog){scene.fog.near=profile.near;scene.fog.far=profile.far;scene.fog.color.setHex(profile.fog);}if(key)key.intensity=profile.keyPower;if(sky)sky.intensity=profile.skyPower;scene.backgroundIntensity=base.background;scene.environmentIntensity=base.environment;if(scene.backgroundRotation)scene.backgroundRotation.y=0;}
+ function restore(){if(!profile)return;if(scene.fog){scene.fog.near=profile.near;scene.fog.far=profile.far;scene.fog.color.setHex(profile.fog);}if(key)key.intensity=profile.keyPower;if(sky)sky.intensity=profile.skyPower;scene.backgroundIntensity=base.background;scene.environmentIntensity=base.environment;if(scene.backgroundRotation)scene.backgroundRotation.y=0;if(scene.environmentRotation)scene.environmentRotation.y=0;}
  return {
   get state(){return state;},
   setChapter(p,{bounds,colliders,shelters,runSeed=0,time=0}){profile=p;seed=runSeed;lastTime=time;cover=createRainCover(bounds,colliders,shelters);restore();},
@@ -88,6 +88,7 @@ export function createDynamicWeather(T,scene){
     scene.backgroundIntensity=base.background*(1-amount*.20)+flash*.25;
     scene.environmentIntensity=base.environment*(1-amount*.12);
     if(scene.backgroundRotation)scene.backgroundRotation.y=s.time*.0012;
+    if(scene.environmentRotation)scene.environmentRotation.y=s.time*.0012;
    }else restore();
    geometry.setDrawRange(0,count*2);geometry.attributes.position.needsUpdate=true;material.opacity=.18+s.rain*.19;
    splashGeometry.setDrawRange(0,splashCount*4);splashGeometry.attributes.position.needsUpdate=true;
