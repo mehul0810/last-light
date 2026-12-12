@@ -1,5 +1,7 @@
 # Story map audit and rollout
 
+**Scope:** the map inventory below was measured on the separate canonical Sites v30 candidate, not this older GitHub runtime. The Story-only entry was ported here independently; the authored route overhaul is not in this checkout.
+
 A stage is a Story chapter. Each chapter still runs its existing five waves,
 and passing its existing gate opens the next chapter. The change does not
 reinterpret waves as separate maps, remove stored records, or add a new score

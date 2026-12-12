@@ -154,8 +154,8 @@
     },
     {
       "path": "STORY-MAP-AUDIT.md",
-      "bytes": 3950,
-      "sha256": "25bb7ccbaa38aa56331ab202e42bc6d64de6cdec951e5cdb1f6fb24907592be9"
+      "bytes": 4182,
+      "sha256": "9a1791147e46a6d57dc3b268c5781706e5f3235e25228f301f1a71086b628e9c"
     },
     {
       "path": "app/api/campaign-player/route.ts",
