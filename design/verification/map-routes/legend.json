@@ -1,0 +1,20 @@
+{
+  "type": "collision-only comparison; same scale and palette; roofs omitted; doors shown open",
+  "maps": {
+    "A": {
+      "id": "underground",
+      "topology": "branching-tunnels",
+      "colliders": 69
+    },
+    "B": {
+      "id": "dead-station",
+      "topology": "parallel-platforms",
+      "colliders": 46
+    },
+    "C": {
+      "id": "signal-nine",
+      "topology": "transmitter-ring",
+      "colliders": 47
+    }
+  }
+}

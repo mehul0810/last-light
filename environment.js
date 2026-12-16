@@ -38,6 +38,19 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
     });
   }));
   const tloader = new THREE.TextureLoader();
+  // Optional station surface: preserve a playable build if a texture fails.
+  const stationMaterial = Promise.allSettled(['diff','nor_gl','arm','enamel'].map(name=>
+    tloader.loadAsync(new URL(base+'metal_plate/'+name+'.webp',import.meta.url).href)
+  )).then(results=>{
+    if(results.some(result=>result.status==='rejected')){
+      for(const result of results)if(result.status==='fulfilled')result.value.dispose();
+      return null;
+    }
+    const [map,normalMap,arm,enamel]=results.map(result=>result.value);
+    for(const texture of [map,normalMap,arm,enamel]){texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.anisotropy=4;}
+    map.colorSpace=enamel.colorSpace=THREE.SRGBColorSpace;
+    return {tread:{map,normalMap,roughnessMap:arm,metalnessMap:arm,aoMap:arm},enamel};
+  });
   async function groundMaterial(folder, names, repeats, color = 0xffffff) {
     const [map, normalMap, arm] = await Promise.all(names.map(p => tloader.loadAsync(new URL(base + folder + '/' + p, import.meta.url).href)));
     for (const t of [map, normalMap, arm]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...repeats); t.anisotropy = 8; }
@@ -50,6 +63,7 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   // screen-space reflection pass.
   asphalt.roughness=.72;asphalt.metalness=.04;
   const concrete = await groundMaterial('concrete_floor_02', ['concrete_floor_02_Diffuse_1k.jpg', 'concrete_floor_02_nor_gl_1k.jpg', 'concrete_floor_02_arm_1k.jpg'], [1, 1], 0xa0aaa2);
+  assets.stationMetal=await stationMaterial;
   const steel = new THREE.MeshStandardMaterial({ color: 0x424b49, roughness: .75, metalness: .68 });
   const fadedPaint = new THREE.MeshStandardMaterial({ color: 0xb3ad92, roughness: .92 });
   const roofMat = new THREE.MeshStandardMaterial({ color: 0x343b3c, roughness: .95 });
@@ -356,6 +370,25 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   block(-4,1.3,-46,.22,2.6,7,steel,true,0,'lab west wall');
   block(4,1.3,-46,.22,2.6,7,steel,true,0,'lab east wall');
   block(0,2.6,-46,8,.3,7,steel,false);
+  // Recessed lighting, steel lintel and cladding follow the original checkpoint.
+  block(0,2.68,-42.43,8.44,.40,.28,labCladding);
+  block(0,2.91,-42.43,8.54,.08,.34,fadedPaint);
+  block(0,2.45,-42.38,8.44,.07,.30,roofMat);
+  for (const side of [-1,1]) {
+    const x=side*4;
+    block(x,1.3,-42.46,.34,2.58,.29,labCladding);
+    block(x,.52,-42.45,.42,.52,.36,roofMat);
+    for (const y of [.85,1.08,1.31,1.54]) block(x,y,-42.30,.32,.09,.04,fadedPaint);
+    block(side*2.45,2.63,-42.27,2.36,.21,.09,roofMat);
+    block(side*2.45,2.63,-42.21,2.16,.095,.05,warm);
+    for (let z=-43;z>-49.5;z-=1.45) {
+      block(side*3.86,1.32,z,.085,2.34,.085,labCladding);
+      block(side*2,2.4,z,3.8,.08,.085,labCladding);
+      block(side*3.54,.31,z,.1,.025,1.1,fadedPaint);
+    }
+    for(const z of [-44,-47]) block(side*2,2.34,z,1.6,.045,.15,warm);
+  }
+  for(const x of [-.78,.78]) block(x,2.48,-42.10,.055,.58,.055,steel);
   emergencySign('MERCER LAB','BIOHAZARD / OUTBREAK',0,2.1,-42,0);
 
   // Original outbreak wayfinding and warm emergency fires. Existing licensed facade
@@ -402,15 +435,33 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   const oldChapterWorld=createChapterEnvironment(THREE,{root,colliders,barrierSource:assets.barrier,concrete,steel,timber,fires:animatedFires});oldChapterWorld.set(0);
   const atmosphere=createDistrictAtmosphere(THREE,root);
   let ambienceTime=0;
-  function update(dt){oldChapterWorld.update(dt);if(expandedWorld){if(expandedWorld.index!==0)expandedWorld.update(dt);}else if(chapterWorld.index)chapterMaps[chapterWorld.index-1].update(dt);for(const d of expandedWorld?(expandedWorld.index?expandedWorld.map.doors:[]):chapterWorld.index?chapterMaps[chapterWorld.index-1].doors:[]){d.angle+=(d.target-d.angle)*Math.min(1,dt*8);d.hinge.rotation.y=d.angle;}atmosphere.update(dt);for(const d of doors){d.angle+=(d.target-d.angle)*Math.min(1,dt*8);d.hinge.rotation.y=d.angle;}ambienceTime+=dt;for(const f of animatedFires){const flicker=.83+Math.sin(ambienceTime*11+f.phase)*.09+Math.sin(ambienceTime*17+f.phase)*.06;f.light.intensity=(f.baseIntensity||16)*flicker;f.sprite.scale.y=1.1*flicker;}}
+  function update(dt){oldChapterWorld.update(dt);if(expandedWorld){if(expandedWorld.index!==0)expandedWorld.update(dt);}else if(chapterWorld.index)chapterMaps[chapterWorld.index-1].update(dt);for(const d of expandedWorld?(expandedWorld.index?expandedWorld.map.doors:[]):chapterWorld.index?chapterMaps[chapterWorld.index-1].doors:[]){d.angle+=(d.target-d.angle)*Math.min(1,dt*8);d.hinge.rotation.y=d.angle;}if(!baseGroup.visible)return;atmosphere.update(dt);for(const d of doors){d.angle+=(d.target-d.angle)*Math.min(1,dt*8);d.hinge.rotation.y=d.angle;}ambienceTime+=dt;for(const f of animatedFires){const flicker=.83+Math.sin(ambienceTime*11+f.phase)*.09+Math.sin(ambienceTime*17+f.phase)*.06;f.light.intensity=(f.baseIntensity||16)*flicker;f.sprite.scale.y=1.1*flicker;}}
   onProgress('Finishing district geometry');
   let instanceCount=0,triangleCount=0;
-  for(const b of batches.values()) {
+  // Keep tiny props in one draw. Split expensive city-wide batches into
+  // street cells so camera and shadow frusta independently discard whole blocks.
+  let drawBatches=0;
+  function* cells(batch){
+    const g=batch.geometry, vertices=g.index?.count??g.attributes.position.count;
+    if(vertices*batch.matrices.length<54000 || batch.matrices.length<5){yield batch;return;}
+    g.computeBoundingBox();
+    const center=g.boundingBox.getCenter(new THREE.Vector3()), point=center.clone(), grid=new Map();
+    batch.matrices.forEach((matrix,i)=>{
+      point.copy(center).applyMatrix4(matrix);
+      const id=Math.floor(point.x/22)+','+Math.floor(point.z/18);
+      if(!grid.has(id))grid.set(id,{...batch,matrices:[],colors:[]});
+      const cell=grid.get(id);
+      cell.matrices.push(matrix);cell.colors.push(batch.colors[i]);
+    });
+    yield* grid.values();
+  }
+  for(const batch of batches.values()) for(const b of cells(batch)) {
+    drawBatches++;
     const mesh=new THREE.InstancedMesh(b.geometry,b.material,b.matrices.length);
     mesh.name='District / '+(b.material.name||'authored street detail');
     b.matrices.forEach((m,i)=>{mesh.setMatrixAt(i,m);if(b.colors.some(Boolean))mesh.setColorAt(i,b.colors[i]||new THREE.Color(0xffffff));});
     mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;
-    mesh.castShadow=b.shadow;mesh.receiveShadow=true;mesh.computeBoundingSphere();root.add(mesh);
+    mesh.castShadow=b.shadow;mesh.receiveShadow=true;mesh.computeBoundingSphere();mesh.matrixAutoUpdate=false;root.add(mesh);
     instanceCount+=b.matrices.length;triangleCount+=(b.geometry.index?b.geometry.index.count:b.geometry.attributes.position.count)/3*b.matrices.length;
   }
   // Keep the original district as chapter one; two separately authored worlds
@@ -438,7 +489,7 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   const landmarks={lab:{x:0,z:-43},garage:{x:11,z:-26},northGate:{x:0,z:31},clinic:{x:-11,z:-1},market:{x:11,z:1},radio:{x:20,z:24},extraction:{x:14,z:28},shotgun:{x:11,z:-26},rifle:{x:-11,z:24}};
   const spawnPoints=[{x:0,z:-40},{x:-31,z:-5},{x:31,z:-17},{x:1,z:28},{x:-30,z:12},{x:29,z:15},{x:31,z:9},{x:0,z:19},{x:-5,z:-10}];
   return {root,get doors(){return expandedWorld?expandedWorld.map.doors:chapterWorld.index?chapterMaps[chapterWorld.index-1].doors:baseDoors;},allDoors:[...baseDoors,...chapterMaps.flatMap(m=>m.doors)],get shelters(){return expandedWorld?expandedWorld.map.shelters:chapterWorld.index?chapterMaps[chapterWorld.index-1].shelters:baseShelters;},get noiseZones(){return (expandedWorld?expandedWorld.index:chapterWorld.index)?[]:noiseZones;},get chapterWorld(){return expandedWorld||chapterWorld;},enableExpanded,routeGate,routeBlocker,setPressureRound,colliders,spawnPoints,playerStart:{x:0,z:-36,yaw:Math.PI},landmarks,bounds,lights,update,updateRainFilm(weather,quality){rainFilm.update(expandedWorld?.current.id==='dead-station'?{indoor:true}:weather,quality);},
-    diagnostics:{chapters:chapterWorld.diagnostics,instanceCount,triangleCount,drawBatches:batches.size,atmosphere:atmosphere.diagnostics,placements,authoredBlocks,architecture:architecture.diagnostics},
-    dispose(){scene.remove(root);rainFilm.dispose();}
+    diagnostics:{chapters:chapterWorld.diagnostics,instanceCount,triangleCount,drawBatches,atmosphere:atmosphere.diagnostics,placements,authoredBlocks,architecture:architecture.diagnostics},
+    dispose(){scene.remove(root);rainFilm.dispose();if(assets.stationMetal)for(const texture of new Set([assets.stationMetal.enamel,...Object.values(assets.stationMetal.tread)]))texture.dispose();}
   };
 }

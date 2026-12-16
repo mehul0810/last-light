@@ -33,14 +33,20 @@ function drawReferenceDesktop(c,s,text,line,arc){
  // covering the crosshair or hiding the native accessible objective text.
  const missionY=small&&s.missionTitle?110:small?26:40;
  text(s.missionTitle||'HOLD THE LINE',pad+17,missionY,small?15:18,white,'left','Bebas');text(s.missionText||(w<500?'SURVIVE THE WAVE':'SURVIVE THE INFECTED · '+s.wave+'/5'),pad+17,missionY+(small?16:20),small?10:12,muted);line(pad,missionY-14,pad,missionY+25,amber,2);
+ if(s.fieldProgress!=null){
+   const y=missionY+(small?55:31),x=pad+17,width=small?138:192;
+   line(x,y,x+width,y,'#201f1e',4);
+   line(x,y,x+width*ratio(s.fieldProgress,1),y,amber,3);
+ }
  text('L A S T   L I G H T',cx,small?21:27,small?12:16,white,'center','Georgia');text('WAVE  '+s.wave+' / 5',cx,small?43:53,small?19:24,white,'center','Bebas');
  const count=Math.max(1,Math.min(12,s.totalChapters||3)),step=count>3?10:20,bar=count>3?6:12,left=cx-(count*step-(step-bar))/2;for(let i=0;i<count;i++)line(left+i*step,88,left+i*step+bar,88,i<s.chapter?amber:'#d6b27835',2);
  text('CH '+String(s.chapter).padStart(2,'0')+' · '+s.chapterTitle.toUpperCase(),cx,small?65:72,small?9:10,muted,'center');
- const x=pad,y=s.touch?h-370:h-(w<600?180:small?74:104),width=s.touch?Math.min(125,Math.max(95,w*.30)):Math.min(small?175:260,Math.max(110,w*.23)),health=ratio(s.health,s.maxHealth),stamina=ratio(s.stamina,100);
- c.fillStyle='#0d1010db';c.fillRect(x,y,width+44,small?60:72);text('HEALTH',x+10,y+15,10,muted);text(Math.ceil(s.health)+' / '+Math.ceil(s.maxHealth),x+width+32,y+15,small?12:14,white,'right','Bebas');c.fillStyle='#401c1a';c.fillRect(x+10,y+21,width,9);c.fillStyle=red;c.fillRect(x+10,y+21,width*health,9);c.strokeStyle='#cfb6a080';c.strokeRect(x+10,y+21,width,9);
- text('STAMINA',x+10,y+44,10,muted);c.fillStyle='#31302b';c.fillRect(x+10,y+49,width,6);c.fillStyle=s.exhausted?red:'#d3c9b1';c.fillRect(x+10,y+49,width*stamina,6);
+ const x=pad,y=s.touch?h-370:h-(w<600?180:small?74:104),width=s.touch?Math.min(125,Math.max(68,w-2*pad-152-44-10)):Math.min(small?175:260,Math.max(110,w*.23)),health=ratio(s.health,s.maxHealth),stamina=ratio(s.stamina,100);
+ c.fillStyle='#0d1010db';c.fillRect(x,y,width+44,small?60:72);text(health<=.30?'LOW HEALTH':'HEALTH',x+10,y+15,10,health<=.30?'#ffad9d':muted);text(Math.ceil(s.health)+' / '+Math.ceil(s.maxHealth),x+width+32,y+15,small?12:14,white,'right','Bebas');c.fillStyle='#401c1a';c.fillRect(x+10,y+21,width,9);c.fillStyle=red;c.fillRect(x+10,y+21,width*health,9);c.strokeStyle='#cfb6a080';c.strokeRect(x+10,y+21,width,9);
+ text(s.exhausted?'EXHAUSTED':'STAMINA',x+10,y+44,10,s.exhausted?'#ffad9d':muted);c.fillStyle='#31302b';c.fillRect(x+10,y+49,width,6);c.fillStyle=s.exhausted?red:'#d3c9b1';c.fillRect(x+10,y+49,width*stamina,6);
  const ax=w-pad,ay=s.touch?y:h-(w<600?177:small?70:96);c.fillStyle='#0d1010dc';c.fillRect(ax-(small?152:200),ay,small?152:200,small?55:70);text(s.weapon,ax-12,ay+16,small?13:16,muted,'right','Bebas');text(s.ammo,ax-65,ay+(small?47:55),small?36:45,white,'right','Bebas');text('/ '+s.reserve,ax-12,ay+(small?46:54),small?16:20,muted,'right','Bebas');
  if(s.revolverChambers){const x=ax-(small?128:164),y=ay+40;arc(x,y,19,0,Math.PI*2,'#a39277',1);s.revolverChambers.forEach((state,i)=>{const a=i*Math.PI/3+(s.revolverAngle||0)-Math.PI/2,px=x+Math.cos(a)*12,py=y+Math.sin(a)*12;c.fillStyle=state==='live'?amber:state==='spent'?'#53392d':'#181b1a';c.beginPath();c.arc(px,py,3.5,0,Math.PI*2);c.fill();});}
+ if(s.profile && s.profile!=='Standard')text(s.profile.toUpperCase(),ax-(small?144:190),ay+16,10,amber,'left','Bebas');
  if(s.grenadeEnabled)text('GRENADE  '+(s.grenadeCount??0)+'   ·   H',ax-12,ay+(small?63:82),10,amber,'right','Bebas');
  if(s.phase==='countdown'){const y=h*(small?.39:.33),n=Math.max(1,Math.ceil(s.countdown));arc(cx,y,43,-Math.PI/2,Math.PI*1.5,'#171713df',7);arc(cx,y,43,-Math.PI/2,-Math.PI/2+Math.PI*2*s.countdown/3,amber,3);text(String(n),cx,y+18,58,white,'center','Bebas');text('WAVE '+s.wave+' INCOMING',cx,y-65,15,amber,'center','Bebas');}
 }

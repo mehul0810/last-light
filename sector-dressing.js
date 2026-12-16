@@ -27,36 +27,28 @@ export function createSectorDressing(T,{sector,group,assets,materials}){
   // conduits and utility cabinets on existing building shells, away from routes.
   box(materials.concrete,0,3.85,31.77,67,2.5,.35);
   for(const x of [-33.7,33.7])box(materials.concrete,x,3.85,-9,.35,2.5,82);
-  for(const [x,z,w,d,h] of sector.layout){const face=x<0?x+w/2+.09:x-w/2-.09,dir=x<0?1:-1;box(steel,face,1.35,z,.12,2.4,2.8);box(dark,face+dir*.07,1.35,z,.04,1.9,2.4);for(const dz of [-.7,0,.7])box(paint,face+dir*.1,1.6,z+dz,.04,.08,.4);tube(rust,face+dir*.12,3.5,z,.09,Math.min(d*.85,8),'z');}
+  for(const [x,z,w,d,h] of (sector.architectureLayout||sector.layout)){const face=x<0?x+w/2+.09:x-w/2-.09,dir=x<0?1:-1;box(steel,face,1.35,z,.12,2.4,2.8);box(dark,face+dir*.07,1.35,z,.04,1.9,2.4);for(const dz of [-.7,0,.7])box(paint,face+dir*.1,1.6,z+dz,.04,.08,.4);tube(rust,face+dir*.12,3.5,z,.09,Math.min(d*.85,8),'z');}
   for(const x of [-15,15])for(const z of [-38,-16,6,25]){box(steel,x,4.88,z,1.8,.12,.18);box(lamp,x,4.78,z,1.2,.05,.12);}
  }
  if(id==='floodline'){
   for(const [x,z,w,h,d] of sector.props){for(const y of [.37,1.05])for(const dx of [-.47,.47]){tube(rust,x+dx,y,z,.31,d*.88,'z');tube(steel,x+dx,y,z-d*.44,.34,.09,'z');tube(steel,x+dx,y,z+d*.44,.34,.09,'z');}}
-  const water=mat(0x405a5c,.22,.27);water.transparent=true;water.opacity=.7;water.depthWrite=false;
-  for(const x of [-5.8,5.8])for(const [z,d] of [[-30,12],[-10,13],[12,14]])box(water,x,.012,z,1.3,.018,d);
+  if(!sector.basins){
+   const water=mat(0x405a5c,.22,.27);water.transparent=true;water.opacity=.7;water.depthWrite=false;
+   for(const x of [-5.8,5.8])for(const [z,d] of [[-30,12],[-10,13],[12,14]])box(water,x,.012,z,1.3,.018,d);
+  }
   for(const x of [-11,11]){tube(steel,x,3,-8,.24,55,'z');for(const z of [-30,-10,10])tube(rust,x,1.6,z,.3,3.2);}
  }
  if(id==='dead-station'){
-  // Original recessed-window railcars with curved roof profiles, wheels and doors.
-  const profile=new T.Shape();profile.moveTo(-.5,-.5);profile.lineTo(.5,-.5);profile.lineTo(.5,.28);profile.quadraticCurveTo(.5,.5,.32,.5);profile.lineTo(-.32,.5);profile.quadraticCurveTo(-.5,.5,-.5,.28);profile.closePath();
-  const carGeom=new T.ExtrudeGeometry(profile,{depth:1,bevelEnabled:false,curveSegments:4});carGeom.translate(0,0,-.5);ownedGeometries.push(carGeom);const carPaint=mat(0x4d5c58,.55,.72);
-  for(const [x,z,w,h,d] of sector.props){add(carGeom,carPaint,x,1.25,z,w*.92,2.2,d*.94);box(rust,x,.36,z,w*.95,.3,d*.96);
-   for(const side of [-1,1]){for(const dz of [-d*.30,0,d*.30]){box(dark,x+side*w*.47,1.5,z+dz,.045,.9,d*.21);box(glass,x+side*w*.48,1.52,z+dz,.03,.7,d*.17);box(paint,x+side*w*.48,.8,z+dz,.04,.08,d*.19);}for(const dz of [-d*.3,d*.3]){tube(dark,x+side*w*.4,.26,z+dz,.27,.16,'x');tube(steel,x+side*w*.48,.26,z+dz,.1,.04,'x');}}
-   for(const dz of [-d*.47,d*.47]){box(dark,x,1.23,z+dz,1.05,1.8,.05);box(glass,x,1.65,z+dz,.7,.45,.07);box(paint,x,.58,z+dz,1.5,.09,.08);}
-  }
-  for(const x of [-9,9])for(const z of [-32,-8,16]){box(steel,x,3.55,z,4,.14,7);for(const dz of [-3.1,3.1])box(dark,x,1.75,z+dz,.12,3.5,.12);}
   // A legible station sign is original canvas art, not a reference image.
   if(typeof document!=='undefined'){const canvas=document.createElement('canvas');canvas.width=512;canvas.height=128;const ctx=canvas.getContext('2d');if(ctx){ctx.fillStyle='#26312f';ctx.fillRect(0,0,512,128);ctx.strokeStyle='#ad9569';ctx.lineWidth=5;ctx.strokeRect(6,6,500,116);ctx.fillStyle='#dfd1ae';ctx.textAlign='center';ctx.font='bold 50px sans-serif';ctx.fillText('DEAD STATION',256,65);ctx.font='20px sans-serif';ctx.fillText('BLACKWATER TRANSIT',256,96);const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;textures.push(tex);const signMaterial=new T.MeshBasicMaterial({map:tex,side:T.DoubleSide});ownedMaterials.push(signMaterial);const signGeometry=new T.PlaneGeometry(5.8,1.45);ownedGeometries.push(signGeometry);const sign=new T.Mesh(signGeometry,signMaterial);sign.position.set(0,4.05,-17);sign.rotation.y=Math.PI;group.add(sign);}}
  }
  if(id==='ashfall'){
   for(const [x,z] of sector.props){for(const dx of [-.45,.45]){tube(rust,x+dx,.45,z,.35,.9);box(dark,x+dx,.92,z,.55,.08,.55);}flame(x,z);}
-  light(-4,1.3,-23,12,12);light(4,1.3,-3,12,12);
+  for(const [x,z] of sector.props.slice(0,2))light(x,1.3,z,12,12);
  }
  if(id==='signal-nine'){
   for(const [x,z] of sector.props){box(steel,x,.8,z,1.65,1.5,1.65);box(dark,x,1.58,z,1.75,.12,1.75);for(const dz of [-.5,0,.5])box(paint,x+1.0,.8,z+dz,.04,.65,.08);}
-  // Visible radio-mast silhouette beyond the central lane; structure is above head height.
-  for(const [x,z]of [[-12,20],[-9,20],[-12,23],[-9,23]])box(rust,x,13,z,.19,10,.19);
-  for(let y=9;y<18;y+=2){box(rust,-10.5,y,20,3.1,.1,.1);box(rust,-10.5,y,23,3.1,.1,.1);box(rust,-12,y,21.5,.1,.1,3.1);box(rust,-9,y,21.5,.1,.1,3.1);}box(lamp,-10.5,18.15,21.5,.35,.3,.35);
+
  }
  if(id==='siege'){
   for(const [x,z,w,h,d] of sector.props){box(materials.concrete,x,.34,z,w*.9,.68,d*.9);box(materials.concrete,x,.85,z,w*.55,.34,d*.84);for(const side of [-1,1])for(const dz of [-.9,0,.9])box(warning,x+side*w*.47,.45,z+dz,.03,.12,.55);}

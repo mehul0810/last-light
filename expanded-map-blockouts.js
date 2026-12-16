@@ -1,3 +1,6 @@
+import {createDeadStationArt} from './dead-station-art.js';
+import {ROUTE_LAYOUTS} from './chapter-route-layouts.js';
+import {createRouteLandmarks} from './route-landmarks.js';
 import {createSignalCompound} from './signal-nine-visuals.js';
 import {createArchitectureDetail} from './architectural-detail.js';
 import {weatherSurface} from './world-surfaces.js';
@@ -14,14 +17,15 @@ export const EXPANDED_SECTORS=Object.freeze([
  {chapter:9,id:'outskirts',landmark:'rural evacuation road',layout:[[-20,-31,10,10,5],[19,-28,11,10,5],[-19,-5,10,11,5],[19,1,11,10,5],[-18,23,12,9,5],[18,23,12,9,5]],props:[[-4,-9,2,1.4,4],[4,11,2,1.4,4]]},
  {chapter:10,id:'signal-nine',landmark:'transmitter compound',layout:[[-17,-31,12,12,6],[17,-31,12,12,6],[-19,-5,10,15,7],[19,-5,10,15,7],[-15,21,14,10,8],[15,21,14,10,8]],props:[[-4,-21,2,2,2],[4,-8,2,2,2],[-4,8,2,2,2],[4,20,2,2,2]]},
  {chapter:11,id:'siege',landmark:'defensive line',layout:[[-17,-34,12,12,7],[17,-34,12,12,7],[-18,-3,12,15,7],[18,-3,12,15,7],[-15,23,13,9,6],[15,23,13,9,6]],props:[[-4,-26,2,1.3,3],[4,-18,2,1.3,3],[-4,-7,2,1.3,3],[4,5,2,1.3,3],[-4,17,2,1.3,3]]}
-].map(s=>Object.freeze({...s,layout:Object.freeze(s.layout.map(Object.freeze)),props:Object.freeze(s.props.map(Object.freeze))})));
+].map(s=>({...s,...ROUTE_LAYOUTS[s.id]})).map(s=>Object.freeze({...s,layout:Object.freeze(s.layout.map(Object.freeze)),props:Object.freeze(s.props.map(Object.freeze))})));
 export const EXPANDED_SPAWNS=Object.freeze([[0,-40],[0,25],[-6,-34],[6,-25],[-6,-1],[6,18],[-31,-5],[31,-5]].map(([x,z])=>Object.freeze({x,z})));
 export const EXPANDED_BOUNDS=Object.freeze({minX:-33.5,maxX:33.5,minZ:-50.5,maxZ:31.5});
 export function createExpandedMapBlockout(T,{sector,root,materials,colliders,assets={},abandonedCar=null}){
  if(!EXPANDED_SECTORS.includes(sector))throw new RangeError('Unknown sector');
- const group=new T.Group(),geometry=new T.BoxGeometry(1,1,1),matrices=[],ownedGeometries=[],ownedMaterials=[];group.name='Unfinished blockout / '+sector.landmark;
+ const group=new T.Group(),geometry=new T.BoxGeometry(1,1,1),matrices=[],ownedGeometries=[],ownedMaterials=[];group.name=(sector.topology?'Authored routes / ':'Unfinished blockout / ')+sector.landmark;
  const useCars=!!abandonedCar&&['blackwater-streets','silent-district','outskirts'].includes(sector.id);
  for(const [x,z,w,d,h] of sector.layout)matrices.push({x,z,w,d,h,kind:'structure'});
+ for(const [x,z,w,d,h] of sector.defenses||[])matrices.push({x,z,w,d,h,kind:'defense'});
  for(const [x,z,w,h,d] of sector.props)matrices.push({x,z,w,d:useCars?Math.max(d,3.8):d,h:sector.id==='dead-station'?2.4:h,kind:'cover'});
  const themedCover=['floodline','dead-station','ashfall','signal-nine','siege'].includes(sector.id),visual=matrices.filter(v=>v.kind!=='cover'||(!useCars&&!themedCover)),mesh=new T.InstancedMesh(geometry,materials.concrete,visual.length),own=[];
  visual.forEach((v,i)=>mesh.setMatrixAt(i,new T.Matrix4().compose(new T.Vector3(v.x,v.h/2,v.z),new T.Quaternion(),new T.Vector3(v.w,v.h,v.d))));
@@ -64,7 +68,7 @@ export function createExpandedMapBlockout(T,{sector,root,materials,colliders,ass
  if(kit){const boardGeom=new T.BoxGeometry(1,1,1),boardMat=new T.MeshStandardMaterial({color:0x534b3c,roughness:.98}),boards=[];ownedGeometries.push(boardGeom);ownedMaterials.push(boardMat);for(let i=0;i<sector.layout.length;i++){const [x,z,w,d]=sector.layout[i],face=x<0?x+w/2+.1:x-w/2-.1;for(const dz of [-2,1])boards.push(new T.Matrix4().compose(new T.Vector3(face,1.5,z+dz),new T.Quaternion().setFromEuler(new T.Euler((i%2?1:-1)*.18,0,0)),new T.Vector3(.08,.14,2.1)));}const batch=new T.InstancedMesh(boardGeom,boardMat,boards.length);boards.forEach((m,i)=>batch.setMatrixAt(i,m));batch.instanceMatrix.needsUpdate=true;batch.computeBoundingSphere();batch.castShadow=true;group.add(batch);}
  // Low, non-solid lane details and overhead landmarks distinguish sector
  // blockouts while leaving navigation and collision authored separately.
- if(sector.id!=='underground'){
+ if(!sector.topology&&sector.id!=='underground'){
   const geom=new T.BoxGeometry(1,1,1),steel=new T.MeshStandardMaterial({color:0x424b48,metalness:.45,roughness:.82}),paint=new T.MeshStandardMaterial({color:0x9a967e,roughness:1});ownedGeometries.push(geom);ownedMaterials.push(steel,paint);
   const details=[],markings=[],add=(list,x,y,z,w,h,d)=>list.push(new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion(),new T.Vector3(w,h,d))),solid=(x,z,w,d,h)=>{const c={minX:x-w/2,maxX:x+w/2,minZ:z-d/2,maxZ:z+d/2,minY:0,maxY:h,name:sector.id+' fixture',disabled:true};colliders.push(c);own.push(c);};
   for(const x of [-7.5,7.5]){add(details,x,.025,-9,1.6,.05,78);for(const z of [-32,-10,12,25]){add(details,x,3,z,.12,6,.12);solid(x,z,.12,.12,6);add(details,x+(x<0?1:-1)*.45,5.9,z,.9,.12,.12);}}
@@ -78,15 +82,39 @@ export function createExpandedMapBlockout(T,{sector,root,materials,colliders,ass
  if(sector.id==='underground'){
   const steel=new T.MeshStandardMaterial({color:0x39423f,metalness:.55,roughness:.78}),warning=new T.MeshStandardMaterial({color:0x9b8050,emissive:0x765021,emissiveIntensity:.28,roughness:.9});ownedMaterials.push(steel,warning);
   const roofGeom=new T.BoxGeometry(67,.4,82),roof=new T.Mesh(roofGeom,materials.concrete);roof.position.set(0,5.2,-9);roof.receiveShadow=true;group.add(roof);ownedGeometries.push(roofGeom);
-  const pipeGeom=new T.CylinderGeometry(.12,.12,77,8),pipes=new T.InstancedMesh(pipeGeom,steel,4);ownedGeometries.push(pipeGeom);
-  [-9,-7,7,9].forEach((x,i)=>pipes.setMatrixAt(i,new T.Matrix4().compose(new T.Vector3(x,4.75,-9),new T.Quaternion().setFromEuler(new T.Euler(Math.PI/2,0,0)),new T.Vector3(1,1,1))));pipes.instanceMatrix.needsUpdate=true;pipes.computeBoundingSphere();group.add(pipes);
-  const beamGeom=new T.BoxGeometry(1,1,1),beams=new T.InstancedMesh(beamGeom,steel,9);ownedGeometries.push(beamGeom);
-  for(let i=0;i<9;i++)beams.setMatrixAt(i,new T.Matrix4().compose(new T.Vector3(0,4.9,-41+i*8),new T.Quaternion(),new T.Vector3(28,.16,.22)));beams.instanceMatrix.needsUpdate=true;beams.computeBoundingSphere();group.add(beams);
-  const lampGeom=new T.BoxGeometry(.9,.06,.24),lamps=new T.InstancedMesh(lampGeom,warning,7);ownedGeometries.push(lampGeom);
-  for(let i=0;i<7;i++)lamps.setMatrixAt(i,new T.Matrix4().makeTranslation(0,4.86,-38+i*9));lamps.instanceMatrix.needsUpdate=true;lamps.computeBoundingSphere();group.add(lamps);for(const z of [-26,7]){const light=new T.PointLight(0xe3b476,8,20,2);light.position.set(0,4.5,z);group.add(light);}
+  for(const [x,z] of [[-17,-26],[17,6]]){const light=new T.PointLight(0xe3b476,8,20,2);light.position.set(x,4.5,z);group.add(light);}
  }
  for(const m of ownedMaterials)weatherSurface(m,materials.concrete,{colorDetail:!m.emissive?.getHex()});
- const architecture=createArchitectureDetail(T,{group,buildings:sector.layout.map(([x,z,w,d,h])=>({x,z,w,d,h})),concrete:materials.concrete,theme:sector.id});
- const dressing=createSectorDressing(T,{sector,group,assets,materials});const signalArt=sector.id==='signal-nine'?createSignalCompound(T,{group,sector}):null;if(signalArt){dressing.diagnostics.signal=signalArt.diagnostics;dressing.diagnostics.lights+=signalArt.diagnostics.lights;}dressing.diagnostics.architecture=architecture.diagnostics;group.visible=false;root.add(group);
- return {group,colliders:own,doors,shelters,diagnostics:dressing.diagnostics,update(dt){dressing.update(dt);},dispose(){root.remove(group);signalArt?.dispose();architecture.dispose();dressing.dispose();group.traverse(o=>{if(o.isInstancedMesh)o.dispose();});geometry.dispose();floor.geometry.dispose();for(const g of ownedGeometries)g.dispose();for(const m of ownedMaterials)m.dispose();}};
+ // Floodline's pools are visible obstacles, not decorative paint. Use the
+ // same four perimeters for standing collision, rail rows and water extent.
+ if(sector.basins?.length){
+  const water=new T.MeshStandardMaterial({color:0x293e36,roughness:.24,metalness:0});
+  const rails=new T.MeshStandardMaterial({color:0x82928a,roughness:.57,metalness:.28});
+  weatherSurface(rails,materials.concrete);
+  ownedMaterials.push(water,rails);
+  const surface=[],concreteEdges=[],steelEdges=[];
+  const add=(list,x,y,z,w,h,d)=>list.push(new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion(),new T.Vector3(w,h,d)));
+  for(const [x,z,w,d] of sector.basins){
+   const c={minX:x-w/2,maxX:x+w/2,minZ:z-d/2,maxZ:z+d/2,minY:0,maxY:1.34,
+    name:'Floodline fenced settling basin',mapIndex:sector.chapter-1,disabled:true,skyOpen:true};
+   colliders.push(c);own.push(c);
+   add(surface,x,-.009,z,w,.02,d);
+   for(const [ex,ez,ew,ed] of [[x-w/2,z,.16,d],[x+w/2,z,.16,d],[x,z-d/2,w,.16],[x,z+d/2,w,.16]]){
+    add(concreteEdges,ex,.16,ez,ew,.30,ed);
+    for(const y of [.81,1.31])add(steelEdges,ex,y,ez,ew,.055,ed);
+    const alongX=ew>ed,length=alongX?ew:ed,count=Math.max(2,Math.ceil(length/3));
+    for(let i=0;i<=count;i++){const a=(i/count-.5)*length;add(steelEdges,ex+(alongX?a:0),.76,ez+(alongX?0:a),.10,1.18,.10);}
+   }
+  }
+  for(const [list,mat,name] of [[surface,water,'Floodline shallow water'],[concreteEdges,materials.concrete,'Floodline retaining edges'],[steelEdges,rails,'Floodline service rails']]){
+   const batch=new T.InstancedMesh(geometry,mat,list.length);
+   batch.name=name;list.forEach((m,i)=>batch.setMatrixAt(i,m));batch.instanceMatrix.needsUpdate=true;
+   batch.computeBoundingSphere();batch.receiveShadow=true;batch.castShadow=mat!==water;group.add(batch);
+  }
+ }
+ const stationArt=sector.id==='dead-station'?createDeadStationArt(T,{group,sector,materials,metal:assets.stationMetal}):null;
+ const routeArt=sector.topology&&!stationArt?createRouteLandmarks(T,{group,sector}):null;
+ const architecture=createArchitectureDetail(T,{group,buildings:(sector.architectureLayout||sector.layout).map(([x,z,w,d,h])=>({x,z,w,d,h})),concrete:materials.concrete,theme:sector.id});
+ const dressing=createSectorDressing(T,{sector,group,assets,materials});const signalArt=sector.id==='signal-nine'?createSignalCompound(T,{group,sector}):null;if(signalArt){dressing.diagnostics.signal=signalArt.diagnostics;dressing.diagnostics.lights+=signalArt.diagnostics.lights;}if(stationArt)dressing.diagnostics.station=stationArt.diagnostics;dressing.diagnostics.architecture=architecture.diagnostics;group.visible=false;root.add(group);
+ return {group,colliders:own,doors,shelters,diagnostics:dressing.diagnostics,update(dt){dressing.update(dt);},dispose(){root.remove(group);routeArt?.dispose();stationArt?.dispose();signalArt?.dispose();architecture.dispose();dressing.dispose();group.traverse(o=>{if(o.isInstancedMesh)o.dispose();});geometry.dispose();floor.geometry.dispose();for(const g of ownedGeometries)g.dispose();for(const m of ownedMaterials)m.dispose();}};
 }

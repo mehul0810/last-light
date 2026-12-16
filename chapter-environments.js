@@ -6,6 +6,7 @@ export const CHAPTER_ENVIRONMENTS=Object.freeze([
 ].map(p=>Object.freeze({...p,arrival:Object.freeze(p.arrival),focus:Object.freeze(p.focus),spawns:Object.freeze(p.spawns.map(Object.freeze))})));
 
 export function applyChapterLighting(scene,skyTexture,index,profiles=CHAPTER_ENVIRONMENTS){const p=profiles[index];if(!p)throw new RangeError('Invalid chapter environment');scene.fog.color.setHex(p.fog);scene.fog.near=p.near;scene.fog.far=p.far;const key=scene.children.find(o=>o.isDirectionalLight),sky=scene.children.find(o=>o.isHemisphereLight);if(key){key.color.setHex(p.key);key.intensity=p.keyPower;key.position.set(...(p.id==='dawn'?[-12,22,44]:[-28,25,-22]));}if(sky){sky.color.setHex(p.sky);sky.groundColor.setHex(p.ground);sky.intensity=p.skyPower;}const canvas=skyTexture?.image,ctx=canvas?.getContext?.('2d');if(ctx){const g=ctx.createLinearGradient(0,0,0,canvas.height);[0,.32,.49,.54,.65,1].forEach((stop,i)=>g.addColorStop(stop,p.stops[i]));ctx.fillStyle=g;ctx.fillRect(0,0,canvas.width,canvas.height);if(skyTexture.userData?.cloudImage){ctx.save();if(p.cloudSaturation!==undefined)ctx.filter='saturate('+p.cloudSaturation+')';ctx.globalAlpha=p.id==='dawn'?.42:.68;ctx.drawImage(skyTexture.userData.cloudImage,0,0,canvas.width,canvas.height);ctx.restore();}
+ paintBlackwater(ctx,canvas,skyTexture.userData?.horizon,p,index);
  // Three.js caches equirectangular background cubemaps by texture identity.
  // Invalidate that cache when the source canvas changes so the next render
  // actually displays the selected chapter sky. The texture will re-upload.
@@ -42,4 +43,37 @@ export function createChapterEnvironment(T,{root,colliders,barrierSource,concret
  for(const b of buckets.values()){const mesh=new T.InstancedMesh(cube,b.mat,b.matrices.length);mesh.name='Original chapter infrastructure';b.matrices.forEach((m,i)=>mesh.setMatrixAt(i,m));mesh.instanceMatrix.needsUpdate=true;mesh.receiveShadow=true;mesh.castShadow=false;mesh.computeBoundingSphere();b.group.add(mesh);drawBatches++;triangles+=b.matrices.length*12;}
  let active=0,time=0;const diagnostics={drawBatches,triangles,phaseBarriers:phaseColliders.length,riverOutsideBoundary:true,addedLights:0};
  return{phases,diagnostics,get current(){return CHAPTER_ENVIRONMENTS[active];},get index(){return active;},set(index){if(!CHAPTER_ENVIRONMENTS[index])throw new RangeError('Invalid chapter environment');const changed=index!==active;active=index;phases.forEach((g,i)=>g.visible=i===index);for(const c of phaseColliders)c.disabled=c.chapterPhase!==index;for(const f of fires)f.baseIntensity=16*CHAPTER_ENVIRONMENTS[index].fire;waterMat.color.setHex(index===2?0x78919c:index===1?0x203b52:0x304d61);return changed;},update(dt){time+=dt;beaconMaterial.emissiveIntensity=1.8+Math.pow(Math.max(0,Math.sin(time*1.5)),8)*2;waterMat.roughness=.29+Math.sin(time*.45)*.025;}};
+}
+
+// Composite once per chapter. Reflections sample the same panorama as the sky.
+function paintBlackwater(ctx,canvas,image,profile,index){
+ if(!image || profile.id==='underground' || profile.id==='dawn')return;
+ const width=canvas.width,height=canvas.height;
+ const band=document.createElement('canvas');
+ band.width=width;
+ band.height=Math.round(height*.31);
+ const layer=band.getContext('2d');
+ if(!layer)return;
+ const span=width/2;
+ layer.drawImage(image,0,0,span,band.height);
+ layer.save();
+ layer.translate(width,0);
+ layer.scale(-1,1);
+ layer.drawImage(image,0,0,span,band.height);
+ layer.restore();
+ const mist=layer.createLinearGradient(0,0,0,band.height);
+ mist.addColorStop(0,'transparent');
+ mist.addColorStop(.31,'black');
+ mist.addColorStop(.8,'black');
+ mist.addColorStop(1,'transparent');
+ layer.globalCompositeOperation='destination-in';
+ layer.fillStyle=mist;
+ layer.fillRect(0,0,width,band.height);
+ ctx.save();
+ ctx.globalAlpha=profile.id==='outskirts'?.48:.89;
+ const shift=Math.round(width*(.12+index*.137)%width);
+ const top=Math.round(height*.5-band.height*.85);
+ ctx.drawImage(band,shift,top);
+ ctx.drawImage(band,shift-width,top);
+ ctx.restore();
 }

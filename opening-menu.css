@@ -31,3 +31,9 @@
 @media(prefers-reduced-motion:reduce){#menu *{transition:none!important;animation:none!important}}
 
 @media(max-height:559px) and (max-aspect-ratio:1/1){#menu #openingTitle{left:22px;top:10px;width:150px;height:97px}#menu button{left:22px;width:calc(100vw - 44px);height:44px;font-size:18px}#menu #deploy{top:117px;height:44px;font-size:25px}#menu #loadStatus{left:25px;top:166px;width:calc(100vw - 50px)}#menu #briefingOpen{top:181px}#menu #arsenalOpen{top:233px}#menu #profilesOpen{top:285px}#menu #settingsOpen{top:337px}#menu #retry{left:160px;top:110px;width:138px;font-size:12px}}
+
+/* Match the canvas readiness cue when the illustrated menu is unavailable. */
+#menu:not(.opening-canvas) #deploy:enabled::before {
+ content:'';position:absolute;left:7px;top:25%;height:50%;width:3px;background:#d3a05a;
+}
+#menu:not(.opening-canvas) #loadStatus {font-size:12px;color:#d2dadd}

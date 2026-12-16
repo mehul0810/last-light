@@ -206,3 +206,54 @@
 }
 @media(max-width:700px) and (orientation:portrait){#dialog.pause-screen .panel{background-image:none;border-image:url('./assets/ui/pause-metal.png') 100 fill / 24px / 0 stretch}}
 #fieldNotes .inventory-row button,#fieldNotes #perks button,#onlineContent button{border:8px solid transparent;border-image:url('./assets/ui/pause-metal.png') 85 fill / 8px stretch;background:#1b1d19;color:#e4d8bd;box-shadow:0 3px 6px #0007}
+
+/* Treat the metal case as one instrument: a labelled header, readable inset
+   and a distinct command rail. Pause keeps its bespoke photographic layout. */
+#dialog:not(.pause-screen) #dialogLabel {
+ display:flex;align-items:center;gap:9px;color:#f0c482;letter-spacing:.16em;
+}
+#dialog:not(.pause-screen) #dialogLabel::before {
+ content:'';flex:0 0 19px;height:3px;background:currentColor;
+}
+#dialog:not(.pause-screen) #dialogContent {
+ line-height:1.5;background-color:#0a0e0ee6;overscroll-behavior:contain;
+}
+#dialog:not(.pause-screen) #dialogActions {
+ border-top:1px solid #ad895b70;padding-top:10px;
+}
+@media(max-width:480px) and (orientation:portrait) {
+ #dialog:not(.pause-screen) #dialogActions {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;
+ }
+ #dialog:not(.pause-screen) #dialogActions button {
+  min-width:0;width:100%;font-size:17px;overflow-wrap:anywhere;
+ }
+ #dialog:not(.pause-screen) #dialogActions button:only-child,
+ #dialog:not(.pause-screen) #dialogActions button:first-child:nth-last-child(odd) {grid-column:1/-1}
+}
+
+#dialog .field-kits dl {
+  display:grid; grid-template-columns:auto 1fr; gap:6px 14px;
+  padding:12px 0; color:#d6d6ce; line-height:1.3;
+}
+.field-kits dt,.kit-row small {color:#edc080;letter-spacing:1px;text-transform:uppercase}
+.field-kits dd {margin:0}
+#dialog .kit-row {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:10px; padding:7px 0; border-top:1px solid #ddc8a247;
+}
+.kit-row b {font:400 21px/1.1 Bebas, sans-serif;color:#eee9dd}
+.kit-row small {display:block;font:600 11px Barlow,sans-serif}
+#dialog .kit-row select {
+  width:clamp(100px,28%,150px); min-height:44px; padding:0 8px;
+  font:600 15px Barlow,sans-serif; color:#f6d59b; background:#131a1c;
+  border:1px solid #ac9167; border-radius:0;
+}
+#dialog #kit-feedback {font-size:14px;color:#ecd1a0}
+
+/* Keep contextual actions above the movement stick, clear of the right-hand action grid. */
+.touch #prompt{display:none}
+.touch #interactTouch:not([hidden]){left:10px;bottom:162px;transform:none;z-index:2}
+.touch #touchUse{width:138px;min-height:50px;padding:8px 4px;touch-action:none;background:linear-gradient(#382b1c,#141617);border:1px solid #d99d50;color:#ffe6ba;box-shadow:inset 3px 0 #edb162,0 3px 10px #0008;font-size:12px;letter-spacing:1px}
+@media(min-width:600px) and (orientation:landscape){.touch #interactTouch:not([hidden]){left:50%;bottom:23%;transform:translateX(-50%)}}
+@media(max-width:380px){.touch #touchUse{width:120px}}

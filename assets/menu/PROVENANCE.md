@@ -1,3 +1,7 @@
+# Evacuation opening · 0.20
+
+Original OpenAI-generated illustration of a radio operator overlooking an evacuation bridge in Blackwater, converted to WebP at quality 81. The current city.webp replaces the previous waterfront. The original title remains. The earlier plates and infected layer are retained for fallback or archival use. See manifest.json for digests.
+
 # Opening artwork provenance
 
 Approved source: `last-light-opening-scene.png`, supplied by the user in Downloads and viewed on this Mac before implementation. Readable working copy: `output/reference/menu-approved/last-light-opening-scene.png` (1672×941, 2,181,776 bytes). SHA-256: `512f0a7e443f25459442ec21056d712e360704f3fa52ef02964e1eaaf2fa02e1`. Library identity: `libfile_6ccdf39e734c819197d4b264cec5fee0`, generated-image reference version 0. The earlier transfer blocker was resolved by this user-provided local file.

@@ -36,7 +36,7 @@ export function createRainCover(bounds,colliders=[],shelters=[]){
   const z0=clamp(Math.floor((box.minZ-bounds.minZ)/step),0,d-1),z1=clamp(Math.floor((box.maxZ-bounds.minZ)/step),0,d-1);
   for(let z=z0;z<=z1;z++)for(let x=x0;x<=x1;x++){const k=z*w+x;heights[k]=Math.max(heights[k],height);}
  }
- for(const c of colliders)if(!c.disabled&&!c.door&&c.maxY>.3)fill(c,c.maxY);
+ for(const c of colliders)if(!c.disabled&&!c.door&&!c.skyOpen&&c.maxY>.3)fill(c,c.maxY);
  for(const s of shelters)fill(s,3.2);
  return {heightAt(x,z){const ix=Math.floor((x-bounds.minX)/step),iz=Math.floor((z-bounds.minZ)/step);return ix<0||iz<0||ix>=w||iz>=d?0:heights[iz*w+ix];},cells:heights.length};
 }
@@ -65,7 +65,7 @@ export function createDynamicWeather(T,scene){
    const thunder=enabled&&s.thunderAt>lastTime&&s.thunderAt<=s.time&&s.time-lastTime<2;
    lastTime=s.time;let count=0,splashCount=0;
    if(enabled){
-    const limit=Math.floor((WEATHER_BUDGET[quality]||WEATHER_BUDGET.medium)*s.rain),radius=quality==='low'?13:19;
+    const limit=Math.floor((WEATHER_BUDGET[quality==='ultra'?'high':quality]||WEATHER_BUDGET.medium)*s.rain),radius=quality==='low'?13:19;
     for(let i=0;i<limit;i++){
      const x=camera.position.x+mod(samples[i*3]*radius*2+s.driftX-camera.position.x+radius,radius*2)-radius;
      const z=camera.position.z+mod(samples[i*3+1]*radius*2+s.driftZ-camera.position.z+radius,radius*2)-radius;
@@ -87,7 +87,7 @@ export function createDynamicWeather(T,scene){
     if(sky)sky.intensity=profile.skyPower*(1-amount*.10)+flash*.18;
     scene.backgroundIntensity=base.background*(1-amount*.20)+flash*.25;
     scene.environmentIntensity=base.environment*(1-amount*.12);
-    if(scene.backgroundRotation)scene.backgroundRotation.y=s.time*.0012;
+    if(scene.backgroundRotation)scene.backgroundRotation.y=scene.background?.userData?.horizon?0:s.time*.0012;
     if(scene.environmentRotation)scene.environmentRotation.y=s.time*.0012;
    }else restore();
    geometry.setDrawRange(0,count*2);geometry.attributes.position.needsUpdate=true;material.opacity=.18+s.rain*.19;

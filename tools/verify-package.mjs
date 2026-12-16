@@ -1,6 +1,6 @@
 import {readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
-const files=['index.html','style.css','opening-menu.css','opening-menu.js','game.js','revolver.js','signal-nine.js','signal-nine-visuals.js','weather.js','weather-audio.js','weapon-view.js','environment.js','expanded-chapter-world.js','expanded-map-blockouts.js','sector-dressing.js','architectural-detail.js','world-surfaces.js','pickup-geometry.js','campaign-v2.js','campaign-v2-environments.js','campaign-v2-scoring.js','campaign-v2-weapons.js','campaign-v2-armory.js','campaign-v2-supplies.js','campaign-v2-checkpoints.js','campaign-v2-survivor.js','grenade-model.js','grenade-sim.js','vehicle-props.js','characters.js','survival-sim.js','run-director.js','zombie-combat.js','zombie-ai.js','zombie-presentation.js','infected-materials.js','player-motion.js','district-atmosphere.js','cinematic-lighting.js','combat-hud.js','inventory.js','chapter.js','chapter-environments.js','chapter-maps.js','survival-features.js','online.js','run-records.js','player-settings.js','scoring.js','release.json'];
+const files=['index.html','style.css','opening-menu.css','opening-menu.js','game.js','revolver.js','signal-nine.js','chapter-route-layouts.js','route-landmarks.js','dead-station-art.js','signal-nine-visuals.js','weather.js','weather-audio.js','weapon-view.js','environment.js','expanded-chapter-world.js','expanded-map-blockouts.js','sector-dressing.js','architectural-detail.js','world-surfaces.js','pickup-geometry.js','campaign-v2.js','campaign-v2-environments.js','campaign-v2-scoring.js','campaign-v2-weapons.js','campaign-v2-armory.js','campaign-v2-supplies.js','campaign-v2-checkpoints.js','campaign-v2-survivor.js','grenade-model.js','grenade-sim.js','vehicle-props.js','characters.js','survival-sim.js','run-director.js','zombie-combat.js','zombie-ai.js','zombie-presentation.js','infected-materials.js','player-motion.js','district-atmosphere.js','cinematic-lighting.js','combat-hud.js','inventory.js','chapter.js','chapter-environments.js','chapter-maps.js','survival-features.js','online.js','run-records.js','player-settings.js','scoring.js','release.json'];
 for(const path of files){const source=await readFile(path),built=await readFile('dist/client/play/'+path);assert.ok(source.equals(built),path+' in the deployment must match source');}
 const html=await readFile('dist/client/play/index.html','utf8');for(const id of ['touchJump','touchMelee','touchThrow','touchGrenade','touchDuck','touchFire','throwAction','throwCount','throwHint','killCount','tacticsReadout','bossReadout','bossHealth','bossPhase','waveReadout','waveProgress','knifeReadout','knifeCooldown','stanceReadout','staminaReadout','enemyReadout','enemyReadoutLabel','enemyHealthFill','combatFeedback','damageDirection'])assert.ok(html.includes('id="'+id+'"'));
 console.log('Verified '+files.length+' source/build byte matches and all new HUD/touch controls.');
@@ -36,3 +36,12 @@ console.log('Verified infected surface and storm sky assets under 475 KB combine
 
 for(const name of ['play-fill.svg','gear-fill.svg','box-arrow-right.svg','LICENSE','provenance.json']){const file='assets/ui/icons/'+name;assert.ok((await readFile(file)).equals(await readFile('dist/client/play/'+file)),file+' exact icon/license bytes');}
 console.log('Verified official MIT icon assets and license.');
+
+let stationBytes=0;
+for(const file of ['diff','nor_gl','arm','enamel']){
+ const path='assets/environment/metal_plate/'+file+'.webp',source=await readFile(path);
+ assert.ok(source.equals(await readFile('dist/client/play/'+path)),path+' must match the shipped asset');
+ stationBytes+=source.length;
+}
+assert.ok(stationBytes<380000,'Dead Station incremental material budget is 380 KB');
+console.log('Verified four Dead Station maps and their 380 KB combined budget.');

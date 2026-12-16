@@ -2,9 +2,8 @@ import {Campaign} from './chapter.js';
 
 // One chapter prototype. State is local to this chapter; checkpoints remain at
 // chapter boundaries. No score, storage or network access belongs in this module.
-export const RELAYS=Object.freeze([
- {id:'A',x:-4,z:-22.16,wave:0}, {id:'B',x:4,z:-9.16,wave:1}, {id:'C',x:-4,z:6.84,wave:2}
-].map(Object.freeze));
+export {SIGNAL_RELAY_LOCATIONS as RELAYS} from './chapter-route-layouts.js';
+import {SIGNAL_RELAY_LOCATIONS as RELAYS} from './chapter-route-layouts.js';
 export const LINK_SECONDS=2.4;
 export class SignalMission {
  constructor(){this.relays=RELAYS.map(r=>({...r,powered:false,cooldown:0}));this.linking=null;this.elapsed=0;this.cancelReason='';}

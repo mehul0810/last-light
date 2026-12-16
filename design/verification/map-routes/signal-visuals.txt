@@ -1,0 +1,11 @@
+✔ Signal-local finishes retain textures and compile with a single fog declaration (16.987806ms)
+✔ relay presentation distinguishes waiting, ready, progress, online and cooldown without color alone (757.343222ms)
+✔ rainy-dusk Signal trial retains accessibility toggles, routes, scores and the v26 loadout (708.797414ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1754.840277

@@ -15,3 +15,24 @@ test('FBX-to-glTF conversion flips V exactly once for glTF flipY=false image ori
 test('stored shotgun is selectable through its native hotbar button',async()=>{const h=await harness(),a=h.api,g=a.get();a.start();a.resume();assert.equal(h.elements.get('slotShotgun').disabled,false);h.elements.get('slotShotgun').onclick();a.updateWeapons(.4,0,false);a.updateHUD(true);assert.equal(g.bag.equipped.primary,'pump');assert.equal(h.elements.get('weaponName').textContent,'BREACHER-30');assert.ok(g.bag.items.some(i=>i.kind==='rifle'));a.stop();});
 test('settings handlers persist values and render quality is applied on the next boot',async()=>{const values=new Map(),storage={getItem:k=>values.get(k)||null,setItem:(k,v)=>values.set(k,v)};let h=await harness({preferencesStorage:storage});h.api.showSettings();for(const[id,value,event]of[['brightness','1.35','oninput'],['sensitivity','1.7','oninput'],['quality','low','onchange']])h.elements.get(id)[event]({target:{value}});h.elements.get('invert').onchange({target:{checked:true}});h.api.stop();h=await harness({preferencesStorage:storage});const g=h.api.get();assert.equal(g.settings.brightness,1.35);assert.equal(g.settings.sensitivity,1.7);assert.equal(g.settings.invert,true);assert.equal(g.settings.quality,'low');assert.equal(g.renderer.shadowMap.enabled,false);h.api.stop();});
 test('tactical map opened from the pause menu returns to the paused controls instead of a frozen blank view',async()=>{const h=await harness(),a=h.api;a.start();a.resume();a.pause();assert.equal(a.get().mode,'paused');a.showMap();assert.ok(h.elements.get('dialogTitle').textContent.includes('escape'));h.elements.get('dialogActions').children[0].onclick();assert.equal(a.get().mode,'paused');assert.equal(h.elements.get('dialog').hidden,false);assert.equal(h.elements.get('dialogTitle').textContent,'PAUSED');a.stop();});
+
+test('all six first-person finishes have finite object-space paint and edge coordinates',async()=>{
+ const h=await harness(),a=h.api;
+ try{
+   const items=a.get().weapons;
+   assert.equal(items.length,6);
+   for(const w of items){
+     let meshes=0;
+     w.gunModel.traverse(m=>{
+       if(!m.isMesh)return;
+       meshes++;
+       for(const name of ['llLivery','llBevel']){
+         const values=m.geometry.getAttribute(name);
+         assert.equal(values.count,m.geometry.attributes.position.count,w.id);
+         assert.ok(values.array.every(Number.isFinite),w.id);
+       }
+     });
+     assert.ok(meshes>0);
+   }
+ }finally{a.stop();}
+});

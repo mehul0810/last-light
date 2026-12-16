@@ -145,3 +145,11 @@ Story campaign revolver, service-pistol and SMG first-person views: original AI-
 ## 0.16.10 Signal Nine original environment and relay work
 
 Steel bay cladding, generator housings and vents, mast braces, dish, overhead cable spans, drainage wet patches, work-light geometry, relay panel housings/labels/switches and the deterministic scratched-steel Canvas surface are original Last Light procedural work. Existing credited facade and road maps are reused with chapter-local finish and sky adjustments. No new third-party art, models, fonts or audio were downloaded. These are simplified playable assets, not reproductions of a photorealistic concept.
+
+0.16.12 Dead Station: [Metal Plate](https://polyhaven.com/a/metal_plate), Rob Tuytel / Poly Haven, CC0. The diffuse, OpenGL normal and packed ambient occlusion/roughness/metallic maps are derived from the publisher’s 1K originals, resized to 768 px, and encoded as WebP for the steel crossovers. Railcar meshes, brushed enamel, and the light atlas are original.
+
+## Blackwater skyline
+
+Original generated industrial panorama for Last Light, delivered as assets/sky/blackwater.jpg. The game combines this distant backdrop with the existing chapter skies and real-time geometry.
+
+Mercer Lab B-04 uses an original generated isolation wing facade, mapped onto the emergency block with game-authored rooftop details and lighting.

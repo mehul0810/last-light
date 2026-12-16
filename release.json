@@ -1,10 +1,10 @@
 {
-  "version": "0.16.10-candidate.1",
+  "version": "0.20.0-candidate.1",
   "scoringSeason": "blackwater-campaign-v2",
   "siteProject": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
-  "sourceBase": "0689b1f0d8d1066b5fea5bc9df623eb198b8ed0d",
-  "verification": "254 automated tests pass, including all 60 Story queues, twelve transitions, pickups, checkpoint recovery, score isolation, Signal relay states and chapter-local shader ownership. Packaged Chromium checks use native clicks/E/escape/WASD with controlled placement and simulation time; see design/verification/2026-11-06-signal-visual/. Hardware FPS, speaker output and uninterrupted human balance remain unverified.",
-  "mode": "story-and-classic-survival",
+  "sourceBase": "ff905eba8afa199a9663a6536c86dd1d627f95aa",
+  "verification": "Automated and playable verification is recorded separately. Visual changes are not a claim of photorealism or full-device performance.",
+  "mode": "story-only",
   "chapters": 12,
   "wavesPerChapter": 5,
   "totalWaves": 60,
@@ -14,7 +14,7 @@
     "classic": "existing v1 device records and private board preserved"
   },
   "opening": "Layered original generated city/character/title/plate artwork with native menu controls and bounded Canvas atmosphere",
-  "environments": "All twelve maps use original shared architectural detail: varied glazing/repairs, roof plant, downpipes, runoff and flush drains; shaped sedan bodies, wheel arches and inset windows; an original cloud sky with chapter palettes and stronger directional lighting. Existing paths and collision preserved. Geometry and scene density remain simplified relative to the approved art.",
+  "environments": "Twelve chapter maps with distinct routes and landmarks. Six formerly similar layouts now have authored routing; the Dead Station visual pass is retained.",
   "wardensPerFinalWave": [
     1,
     2,
@@ -37,9 +37,10 @@
   "weaponPresentation": "Revolver uses a visible original 3D six-chamber cylinder, hammer, live/spent cartridges, case ejection and swing-out reload driven by ammunition state. Centered aimed sights and a six-round HUD indicator; wave rewards refill reserve ammunition only. Service-pistol/SMG artwork and existing animated long guns remain.",
   "enemies": "Reference-directed cloth and body proportions, tactical armor accessories, forward-looking long-haired Stalker, yellow Warden with asymmetric textured growth and breathing hoses, cooler infected Hound hide. Existing credited animated rigs retained. Not a photorealistic match to the supplied lineup.",
   "dynamicWeather": "Deterministic 210-second fronts shift through drizzle, rain, storm and clearing. Wind-driven world-anchored rain, road impacts, drifting cloud orientation and changing haze/lighting; one soft cloud-light pulse followed by thunder per storm front. All twelve sectors use appropriate exposure; Underground is dry and shelter roofs block rain and muffle weather audio. Pauses freeze weather. Weather and lightning switches persist, with flashes off by default for reduced motion. Cosmetic only: no score, movement, AI or checkpoint rule changes.",
-  "signalNine": "Three exposed relay links in waves 1\u20133 gate the next wave. The first Warden in chapter 10 has a telegraphed charge/slam, relay and head-hit interrupts, and vulnerable recovery. Original Story wave compositions and staggered chapter-number Wardens remain.",
-  "practice": "Unranked Signal Nine Trial: one chapter, five shorter waves, 34 infected and one tactical Warden. No checkpoint, score, run-session or leaderboard writes.",
-  "scope": "First gameplay milestone only. Weapon trade-offs, shareable challenge codes, tactical weather, remapping/FOV/audio mixer and objectives in the other eleven chapters are not implemented.",
+  "signalNine": "Three exposed relay links in waves 1–3 gate the next wave. The first Warden in chapter 10 has a telegraphed charge/slam, relay and head-hit interrupts, and vulnerable recovery. Original Story wave compositions and staggered chapter-number Wardens remain.",
+  "scope": "Convoy SOS caches in eleven sectors, three Signal Nine relays, four selectable profiles per firearm, atmospheric city panorama, pooled impact streaks and adaptive 3D resolution.",
   "progressionDetail": "Ten starting/recoverable throwing knives. Chapter-one carbine cache opens after wave one; labels and objective text direct the player. New firearms equip immediately and stow the previous weapon atomically. Missed firearms return in chapter order. Story checkpoint recovery restores at least 75% health; regular waves still heal 25. Existing scores and saved checkpoints remain valid.",
-  "signalNineVisuals": "Rainy dusk: cool blue-gray locally cloned finishes, weathered steel equipment bays and generators, braced masts, overhead cables, restrained amber work lights, drainage-edge wet patches and labeled mechanical relay state. Same layout, collisions, enemy and objective rules; weather/lightning/brightness controls retained. Focused original art pass, not photorealistic or a verified pixel match to the concept."
+  "signalNineVisuals": "Rainy dusk: cool blue-gray locally cloned finishes, weathered steel equipment bays and generators, braced masts, overhead cables, restrained amber work lights, drainage-edge wet patches and labeled mechanical relay state. The transmitter is now central with three separated relay yards. Enemy and objective rules are unchanged; weather/lightning/brightness controls retained. Focused original art pass, not photorealistic or a verified pixel match to the concept.",
+  "deadStationArt": "Chapter 7: original rolling stock, weathered concrete and steel, baked warm and cool crossover lighting, an automatic High-only headlamp, and a more pronounced shambler stride and attack anticipation. Layout, damage timing, scoring, checkpoint and other maps unchanged.",
+  "routeRedesign": "Story-only entry, with redesigned Blackwater Streets, Silent District, Floodline, Ashfall, Outskirts and Siege. Existing chapter numbers, wave progression, checkpoint format and records are preserved."
 }

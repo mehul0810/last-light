@@ -1,5 +1,5 @@
 // Original Signal Nine art. Decoration follows existing building/cover shells;
-// collision, relays, saves and scores are owned by the unchanged gameplay code.
+// Authored route data owns collision and relay positions; this layer follows it.
 import {createMergedPickup} from './pickup-geometry.js';
 import {applyWorldSurface} from './world-surfaces.js';
 
@@ -34,14 +34,14 @@ export function createSignalCompound(T,{group,sector}){
  for(const [x,z,w,h,d] of sector.props){
   box(dark,x,.15,z,w*.94,.3,d*.94);box(steel,x,1.02,z,w*.96,1.7,d*.96);box(edge,x,1.96,z,w,.08,d);
   for(const side of [-1,1]){box(dark,x+side*(w/2+.005),1.1,z,.035,1.1,d*.75);for(let y=.7;y<1.6;y+=.12)box(steel,x+side*(w/2+.03),y,z,.04,.045,d*.7);box(edge,x+side*w*.37,1.94,z,.08,.15,.6);}
-  for(const dx of [-w*.4,w*.4])for(const dz of [-d*.4,d*.4])place(cylinder,rust,x+dx,1.99,z+dz,.055,.025,.055);
+  for(const sign of [-1,1])place(cylinder,rust,x+sign*w*.4,1.99,z+sign*d*.4,.055,.025,.055);
  }
  // Braced masts and a dish give the horizon a distinct radio-station silhouette.
- for(const [cx,cz,start,end,spread]of [[20.5,20.5,2,14,1.5],[-10.5,21.5,8,18,1.5]]){
+ for(const [cx,cz,start,end,spread]of [[0,-6,8,24,1.5]]){
   for(let y=start;y<end-1;y+=2)for(const side of [-1,1]){beam(edge,[cx-spread,y,cz+side*spread],[cx+spread,y+2,cz+side*spread]);beam(edge,[cx+side*spread,y,cz-spread],[cx+side*spread,y+2,cz+spread]);}
   box(steel,cx,end+.6,cz,.11,1.2,.11);box(bulb,cx,end+1.23,cz,.15,.12,.15);
  }
- const dishGeometry=new T.LatheGeometry([new T.Vector2(0,0),new T.Vector2(.25,.03),new T.Vector2(.6,.16),new T.Vector2(1,.45)],20);geometry.push(dishGeometry);const dishMaterial=material(0x9dabb0,.6,.48,{side:T.DoubleSide});place(dishGeometry,dishMaterial,19,12.5,19,1.3,1.3,1.3,new T.Quaternion().setFromEuler(new T.Euler(-Math.PI/2,.25,0)));beam(dark,[19,12.5,19],[19,12.5,17.7],.07);
+ const dishGeometry=new T.LatheGeometry([new T.Vector2(0,0),new T.Vector2(.25,.03),new T.Vector2(.6,.16),new T.Vector2(1,.45)],20);geometry.push(dishGeometry);const dishMaterial=material(0x9dabb0,.6,.48,{side:T.DoubleSide});place(dishGeometry,dishMaterial,0,19,-6,1.3,1.3,1.3,new T.Quaternion().setFromEuler(new T.Euler(-Math.PI/2,.25,0)));beam(dark,[0,19,-6],[0,19,-7.3],.07);
  // Thin surface raceways and overhead spans never become new cover/colliders.
  for(const [x,z]of sector.props){const side=x<0?-1:1;box(dark,(x+side*10.5)/2,.025,z,.01+Math.abs(side*10.5-x),.04,.16);for(const dz of [-.07,.07])box(edge,(x+side*10.5)/2,.047,z+dz,Math.abs(side*10.5-x),.02,.018);}
  for(const z of [-25,1])for(const dz of [0,.18]){for(let i=0;i<12;i++){const x=-10.9+i*21.8/12,x2=x+21.8/12,y=6.2-.8*Math.sin(i/12*Math.PI),y2=6.2-.8*Math.sin((i+1)/12*Math.PI);beam(dark,[x,y,z+dz],[x2,y2,z+dz],.027);}}
@@ -49,8 +49,8 @@ export function createSignalCompound(T,{group,sector}){
  // screen-space reflection pass, depth layer or change to movement friction.
  const shape=new T.Shape();for(let i=0;i<12;i++){const a=i/12*Math.PI*2,r=.78+(i*7%5)*.045;const x=Math.cos(a)*r,y=Math.sin(a)*r;i?shape.lineTo(x,y):shape.moveTo(x,y);}shape.closePath();const patch=new T.ShapeGeometry(shape);geometry.push(patch);const water=material(0x172c36,.12,.25);for(const [i,[x,z]] of [[-6,-28],[5,-16],[-6,-2],[6,13],[-8,23]].entries())place(patch,water,x,.014,z,1.1+i*.08,2.3+i*.16,1,new T.Quaternion().setFromEuler(new T.Euler(-Math.PI/2,0,i*.7)));
  // Restrained local work light: two shadow-free fixtures illuminate the first
- // relay approach, without changing the global accessibility brightness setting.
- for(const [x,z]of [[-7.5,-32],[7.5,-10]]){box(dark,x,5.82,z,.65,.18,.42);box(bulb,x,5.71,z,.48,.035,.30);const light=new T.PointLight(0xffc180,7,13,2);light.position.set(x,5.5,z);root.add(light);}
+ // relay yards from the solid core walls, without changing accessibility brightness.
+ for(const [x,z]of [[-8.1,-15],[8.1,-1]]){box(dark,x,5.82,z,.65,.18,.42);box(bulb,x,5.71,z,.48,.035,.30);const light=new T.PointLight(0xffc180,7,13,2);light.position.set(x,5.5,z);root.add(light);}
  for(const b of batches.values()){const mesh=new T.InstancedMesh(b.g,b.m,b.matrices.length);b.matrices.forEach((m,i)=>mesh.setMatrixAt(i,m));mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();mesh.castShadow=b.m!==water&&b.m!==bulb;mesh.receiveShadow=true;root.add(mesh);}
  group.add(root);return {diagnostics:{batches:batches.size,instances:[...batches.values()].reduce((n,b)=>n+b.matrices.length,0),lights:2,localFinishes:replacements.size},dispose(){root.removeFromParent();root.traverse(o=>{if(o.isInstancedMesh)o.dispose();});for(const g of geometry)g.dispose();for(const m of materials)m.dispose();for(const t of textures)t.dispose();}};
 }

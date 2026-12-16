@@ -1,0 +1,7 @@
+Supported Sites preview: http://127.0.0.1:4173/play/
+Observed 2026-11-07 via cua_repl cloud browser.
+THREE.WebGLRenderer: A WebGL context could not be created.
+Reason: GL_VENDOR = Disabled, GL_RENDERER = Disabled, Sandboxed = yes.
+ErrorMessage = BindToCurrentSequence failed.
+Game correctly displayed: Unable to load: Error creating WebGL context. Use Retry Loading.
+Preview stopped after diagnosis. No new browser-rendered game screenshots or device performance claims.
