@@ -1,8 +1,8 @@
 {
-  "version": "0.20.0-candidate.1",
+  "version": "1.0.0",
   "scoringSeason": "blackwater-campaign-v2",
   "siteProject": "appgprj_6ac92b328c6c819197ecc4107bfd97cd",
-  "sourceBase": "ff905eba8afa199a9663a6536c86dd1d627f95aa",
+  "sourceBase": "c42952f73d162a1831556b8b59c15bc28601d4c3",
   "verification": "Automated and playable verification is recorded separately. Visual changes are not a claim of photorealism or full-device performance.",
   "mode": "story-only",
   "chapters": 12,

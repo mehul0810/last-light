@@ -8,15 +8,22 @@ function gradeInfected(material){
  if(!material?.isMeshStandardMaterial||material.userData.llPortrait)return;
  const previous=material.onBeforeCompile,key=material.customProgramCacheKey();
  material.userData.llPortrait=true;
- material.customProgramCacheKey=()=>key+'|ll-portrait-v1';
+ material.customProgramCacheKey=()=>key+'|ll-portrait-v2';
  material.onBeforeCompile=function(shader,renderer){
    previous.call(this,shader,renderer);
    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
-    float skyKey=max(0.,dot(normal,vec3(-.46,.59,.66)));
+    // Illuminate against a fixed world bearing so turning the camera
+    // does not rotate the key light across faces.
+    vec3 llFacing = (vec4(normal,0.0) * viewMatrix).xyz;
+    float skyKey = max(0.,dot(llFacing,vec3(-.64,.58,-.50)));
+    float llWarmth = smoothstep(.005,.14,diffuseColor.r-diffuseColor.b);
+    float llWrap = max(0.,.42-dot(llFacing,vec3(-.64,.58,-.50)));
+    float llNear = 1.-smoothstep(6.,25.,length(vViewPosition));
     float edge=1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.);
-    vec3 rim=mix(vec3(.15,.24,.31),vec3(.43,.19,.08),smoothstep(-.1,.6,normal.x));
-    outgoingLight+=diffuseColor.rgb*(vec3(.21,.235,.25)+skyKey*vec3(.64,.72,.82))
-       +rim*edge*edge*(.13+.48*max(normal.y,0.));
+    vec3 rim=mix(vec3(.15,.24,.31),vec3(.43,.19,.08),smoothstep(-.1,.6,llFacing.x));
+    outgoingLight+=diffuseColor.rgb*(vec3(.16,.19,.23)+skyKey*vec3(.56,.65,.75))
+       +rim*edge*edge*(.09+.37*max(llFacing.y,0.))
+       +vec3(.092,.028,.014)*llWarmth*llWrap*edge*llNear;
     #include <opaque_fragment>`);
  };
  material.needsUpdate=true;
@@ -53,7 +60,7 @@ export function createZombieWardrobe(T,scene,releaseGeometry=g=>g.dispose(),{arm
    for(let i=0;i<indices.count;i+=3){const a=indices.getX(i),b=indices.getX(i+1),c=indices.getX(i+2);let fill=null,alpha=.76;
     const torso=average(a,b,c,/spine|ribs/i),arms=average(a,b,c,/upper_arm|shoulder/i),legs=average(a,b,c,/thigh|shin/i),shin=average(a,b,c,/shin/i),z=(positions.getZ(a)+positions.getZ(b)+positions.getZ(c))/3;
     if(type==='boss'&&(torso+arms>.58||legs>.58)){fill=fabric('hazmat');alpha=.68;}
-    else if(type==='drifter'&&torso+arms>.58){fill=look===2?fabric('pants'):plaid;alpha=look===2?.78:.82;}
+    else if(type==='drifter'&&torso+arms>.58){fill=look===2?fabric('denim'):look===1?fabric('workwear'):plaid;alpha=look===2?.83:.82;}
     else if((type==='runner'||type==='stalker')&&arms>.5){fill=fabric('skin');alpha=.86;}
     else if(type==='runner'&&torso>.58){fill=fabric('tank');alpha=.78;}
     else if(type==='stalker'&&torso>.58){fill=fabric('plaid');alpha=.65;}

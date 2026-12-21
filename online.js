@@ -1,6 +1,6 @@
 import{V2_SEASON,validateV2Result}from'./campaign-v2-scoring.js';
 import{createRunRecords}from'./run-records.js';
-const VERSION='0.20.0-candidate.1';
+const VERSION='1.0.0';
 export function createAPI(fetcher=(...args)=>fetch(...args),timeoutMs=8000){return async(path,method='GET',body,{signal}={})=>{const controller=new AbortController(),abort=()=>controller.abort();signal?.addEventListener('abort',abort,{once:true});if(signal?.aborted)controller.abort();const timeout=setTimeout(abort,timeoutMs);try{const response=await fetcher(path,{method,credentials:'same-origin',signal:controller.signal,headers:body?{'Content-Type':'application/json'}:{},...(body?{body:JSON.stringify(body)}:{})});let data;try{data=await response.json();}catch{throw new Error('Private Site service returned an unreadable response.');}if(!response.ok)throw Object.assign(new Error(data.error||'Private Site service unavailable.'),{status:response.status});return data;}catch(e){if(e.name==='AbortError')throw new Error(signal?.aborted?'Request cancelled.':'Private Site request timed out. Device records are unaffected.');throw e;}finally{clearTimeout(timeout);signal?.removeEventListener('abort',abort);}};}
 const api=createAPI();export const runRecords=createRunRecords({request:api,version:VERSION});
 export const expandedRunRecords=createRunRecords({request:api,version:VERSION,season:V2_SEASON,validate:validateV2Result,runPath:'/api/campaign-runs',storedElapsed:604800});

@@ -79,7 +79,9 @@ export function rainfallSurfaceStrength({rain=0,indoor=false}={},quality='medium
  return Math.sqrt(Math.max(0,Math.min(1,rain)));
 }
 
+import {createGroundLight} from "./ground-light.js";
 export function createRainFilm(T){
+ const ground=createGroundLight(T);
  const size=128;
  const mask=new T.DataTexture(buildRainMask(size),size,size,T.RedFormat,T.UnsignedByteType);
  mask.name='Last Light / original rain depressions';
@@ -117,11 +119,13 @@ export function createRainFilm(T){
  roughnessFactor = mix(roughnessFactor, min(roughnessFactor, 0.20), llWetFilm);`)
      .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
  if (llWetFilm > 0.0) normal = normalize(mix(normal, nonPerturbedNormal, llWetFilm * 0.78));`);
+    ground.patch(shader);
    };
    material.customProgramCacheKey=()=>key+'|rain-film-v1';
    material.needsUpdate=true;return material;
   },
   update(weather,quality){wetness.value=rainfallSurfaceStrength(weather,quality);},
-  dispose(){mask.dispose();}
+  bake:ground.bake,
+  dispose(){mask.dispose();ground.dispose();}
  };
 }

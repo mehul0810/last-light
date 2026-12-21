@@ -21,7 +21,7 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
     fence: 'modular_chainlink_fence/modules.glb',
     barrier: 'concrete_road_barrier/barrier.glb'
   };
-  await Promise.all(Object.entries(paths).map(async ([key, path]) => {
+  const facades = Promise.all(Object.entries(paths).map(async ([key, path]) => {
     onProgress(`Loading ${key === 'urban' ? 'apartment facades' : key === 'factory' ? 'brick workshops' : key === 'escape' ? 'fire escapes' : key === 'fence' ? 'yard fencing' : 'road barriers'}`);
     const gltf = await loader.loadAsync(new URL(base + path, import.meta.url).href);
     assets[key] = gltf.scene;
@@ -58,12 +58,14 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
     return new THREE.MeshStandardMaterial({ map, normalMap, roughnessMap: arm, metalnessMap: arm, aoMap: arm, color, roughness: 1, metalness: 0, normalScale: new THREE.Vector2(.6, .6) });
   }
   onProgress('Laying asphalt and footpaths');
-  const asphalt = await groundMaterial('asphalt_02', ['asphalt_02_Diffuse_1k.jpg', 'asphalt_02_nor_gl_1k.jpg', 'asphalt_02_arm_1k.jpg'], [28, 28], 0x9caaa9);
-  // Damp asphalt catches the existing environment light without an expensive
-  // screen-space reflection pass.
+  // Start both PBR sets while facade meshes decode. Observe failures together.
+  const [asphalt, concrete, station] = await Promise.all([
+    groundMaterial('asphalt_02', ['asphalt_02_Diffuse_1k.jpg', 'asphalt_02_nor_gl_1k.jpg', 'asphalt_02_arm_1k.jpg'], [28, 28], 0x9caaa9),
+    groundMaterial('concrete_floor_02', ['concrete_floor_02_Diffuse_1k.jpg', 'concrete_floor_02_nor_gl_1k.jpg', 'concrete_floor_02_arm_1k.jpg'], [1, 1], 0xa0aaa2),
+    stationMaterial, facades
+  ]);
   asphalt.roughness=.72;asphalt.metalness=.04;
-  const concrete = await groundMaterial('concrete_floor_02', ['concrete_floor_02_Diffuse_1k.jpg', 'concrete_floor_02_nor_gl_1k.jpg', 'concrete_floor_02_arm_1k.jpg'], [1, 1], 0xa0aaa2);
-  assets.stationMetal=await stationMaterial;
+  assets.stationMetal=station;
   const steel = new THREE.MeshStandardMaterial({ color: 0x424b49, roughness: .75, metalness: .68 });
   const fadedPaint = new THREE.MeshStandardMaterial({ color: 0xb3ad92, roughness: .92 });
   const roofMat = new THREE.MeshStandardMaterial({ color: 0x343b3c, roughness: .95 });
@@ -488,7 +490,7 @@ export async function buildDistrict({ THREE, scene, loader, onProgress = () => {
   const bounds={minX:-33.5,maxX:33.5,minZ:-50.5,maxZ:31.5};
   const landmarks={lab:{x:0,z:-43},garage:{x:11,z:-26},northGate:{x:0,z:31},clinic:{x:-11,z:-1},market:{x:11,z:1},radio:{x:20,z:24},extraction:{x:14,z:28},shotgun:{x:11,z:-26},rifle:{x:-11,z:24}};
   const spawnPoints=[{x:0,z:-40},{x:-31,z:-5},{x:31,z:-17},{x:1,z:28},{x:-30,z:12},{x:29,z:15},{x:31,z:9},{x:0,z:19},{x:-5,z:-10}];
-  return {root,get doors(){return expandedWorld?expandedWorld.map.doors:chapterWorld.index?chapterMaps[chapterWorld.index-1].doors:baseDoors;},allDoors:[...baseDoors,...chapterMaps.flatMap(m=>m.doors)],get shelters(){return expandedWorld?expandedWorld.map.shelters:chapterWorld.index?chapterMaps[chapterWorld.index-1].shelters:baseShelters;},get noiseZones(){return (expandedWorld?expandedWorld.index:chapterWorld.index)?[]:noiseZones;},get chapterWorld(){return expandedWorld||chapterWorld;},enableExpanded,routeGate,routeBlocker,setPressureRound,colliders,spawnPoints,playerStart:{x:0,z:-36,yaw:Math.PI},landmarks,bounds,lights,update,updateRainFilm(weather,quality){rainFilm.update(expandedWorld?.current.id==='dead-station'?{indoor:true}:weather,quality);},
+  return {root,get doors(){return expandedWorld?expandedWorld.map.doors:chapterWorld.index?chapterMaps[chapterWorld.index-1].doors:baseDoors;},allDoors:[...baseDoors,...chapterMaps.flatMap(m=>m.doors)],get shelters(){return expandedWorld?expandedWorld.map.shelters:chapterWorld.index?chapterMaps[chapterWorld.index-1].shelters:baseShelters;},get noiseZones(){return (expandedWorld?expandedWorld.index:chapterWorld.index)?[]:noiseZones;},get chapterWorld(){return expandedWorld||chapterWorld;},enableExpanded,routeGate,routeBlocker,setPressureRound,colliders,spawnPoints,playerStart:{x:0,z:-36,yaw:Math.PI},landmarks,bounds,lights,update,bakeLighting(){rainFilm.bake(root,colliders);},updateRainFilm(weather,quality){rainFilm.update(expandedWorld?.current.id==='dead-station'?{indoor:true}:weather,quality);},
     diagnostics:{chapters:chapterWorld.diagnostics,instanceCount,triangleCount,drawBatches,atmosphere:atmosphere.diagnostics,placements,authoredBlocks,architecture:architecture.diagnostics},
     dispose(){scene.remove(root);rainFilm.dispose();if(assets.stationMetal)for(const texture of new Set([assets.stationMetal.enamel,...Object.values(assets.stationMetal.tread)]))texture.dispose();}
   };

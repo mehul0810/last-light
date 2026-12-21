@@ -1,3 +1,4 @@
+import {FrameBudget,poseDelta} from './frame-budget.js';
 import {RevolverMechanism,animateRevolver} from './revolver.js';
 import {SignalMission,SignalWarden,createSignalTrial,createRelayPanel,updateRelayPanel,createWardenCue,LINK_SECONDS} from './signal-nine.js';
 import {createDynamicWeather} from './weather.js';
@@ -50,28 +51,20 @@ let hurtBearing=0,feedbackTime=0,feedbackText='';
 let throwingKnives=KNIFE_CAPACITY,lastThrow=-10,crouchRequested=false;const projectiles=[];
 // Bound the 3D pixel budget separately from the full-resolution HUD.
 let frozenFrame=null, sunShadow,shadowAt=-Infinity;
-let renderRatio=1, maxRatio=1, frameSum=0, frameCount=0;
+const budget=new FrameBudget();
 function resetResolution(){
  frozenFrame=null;
  const quality=settings.quality;
  const pixels=quality==='ultra'?3840*2160:quality==='high'?4000000:quality==='medium'?2100000:1200000;
  const ceiling=quality==='ultra'?3:quality==='high'?1.75:quality==='medium'?1.5:1;
- maxRatio=Math.min(ceiling,devicePixelRatio,Math.sqrt(pixels/(innerWidth*innerHeight)));
- renderRatio=maxRatio;
- frameCount=frameSum=0;
- renderer.setPixelRatio(renderRatio);
+ budget.reset(Math.min(ceiling,devicePixelRatio,Math.sqrt(pixels/(innerWidth*innerHeight))));
+ renderer.setPixelRatio(budget.ratio);
 }
 function adaptResolution(ms){
- if(ms<=0||ms>150||mode!=='playing')return;
- frameSum+=ms;
- if(++frameCount<36)return;
- const average=frameSum/frameCount;
- frameCount=frameSum=0;
- const next=average>21?Math.max(maxRatio*.65,renderRatio*Math.max(.78,Math.sqrt(17/average))):
-   average<17.2?Math.min(maxRatio,renderRatio+maxRatio*.04):renderRatio;
- if(Math.abs(next-renderRatio)<.001)return;
- renderRatio=next;
- renderer.setPixelRatio(next);
+ if(mode!=='playing')return;
+ const previous=budget.ratio;
+ budget.sample(ms);
+ if(previous!==budget.ratio)renderer.setPixelRatio(budget.ratio);
 }
 let renderer,scene,camera,district,nav,bossNav,houndNav,stalkerNav,skyTexture,gunLight,texturePolicy,textureDiagnostics;
 const MAX_DROPPED_LOOT=12,REQUIRED_ASSET_TIMEOUT=120000,HUD_INTERVAL=100;
@@ -94,7 +87,7 @@ let runPlan=createRunPlan(chooseRunSeed(location.search));
 let bag=new Backpack(12),chapter=new ChapterOne({seed:runPlan.seed,touch}),expanded=false,practice=false,signalMission=null;
 const v2Checkpoints=createV2Checkpoints({validateSurvivor:validateV2Survivor});let checkpointGeneration=0,grenadeCount=0,lastGrenade=-10;const grenades=[];
 let suppliesCollected=0,enemySequence=0,knifeReturnIndex=null,lastKnife=-10;
-let muzzleFlashTime=0;const frameSamples=[];let frameSampleAt=0;
+let muzzleFlashTime=0;let frameSampleAt=0;
 let toastTime=0,hurtTime=0,hitTime=0,walkTime=0,ambientTime=0,spawnTime=0;
 let lookId=null,stickId=null,mouseId=null,lookLast={x:0,y:0},dragLook=false,wasLocked=false,lookFallback=false,hudCursorMode=false;
 const keys={};const input={x:0,y:0,fire:false,aim:false,use:false,firePressed:false,usePressed:false};
@@ -764,7 +757,8 @@ function poseStationDrifter(e,dt){
  e.visual.rotation.x+=e.stationTilt;
  if(walk)e.visual.rotation.z+=.023*Math.sin(e.travelled*2.4+e.phase);
 }
-function updateEnemy(e,dt){e.forcingDoor=false;const radius=e.profile.radius||.3,height=e.type==='boss'?2.5:e.type==='animal'?.8:e.type==='stalker'?1.05:1.78;if(e.impulse.lengthSq()>.001){spatialWorld.move(e.root.position,e.impulse.x*dt,e.impulse.z*dt,radius,height);e.impulse.multiplyScalar(Math.exp(-dt*9));}if(e.animalRig)characterFactory.animate(e.animalRig,{speed:e.motionSpeed||0,state:e.state,time:simTime,dt});e.mixer.update(dt);animateZombiePresentation(e,dt);if(e.stationDrifter)poseStationDrifter(e,dt);
+function updateEnemy(e,dt){e.forcingDoor=false;const radius=e.profile.radius||.3,height=e.type==='boss'?2.5:e.type==='animal'?.8:e.type==='stalker'?1.05:1.78;if(e.impulse.lengthSq()>.001){spatialWorld.move(e.root.position,e.impulse.x*dt,e.impulse.z*dt,radius,height);e.impulse.multiplyScalar(Math.exp(-dt*9));}if(e.animalRig)characterFactory.animate(e.animalRig,{speed:e.motionSpeed||0,state:e.state,time:simTime,dt});const poseTime=poseDelta(e,e.root.position.distanceToSquared(player.position),dt);
+ if(poseTime){e.mixer.update(poseTime);animateZombiePresentation(e,poseTime);if(e.stationDrifter)poseStationDrifter(e,poseTime);}
  if(e.signalCue)e.signalCue.visible=!e.dead&&e.charge.phase==='windup';if(e.dead){e.deathTime-=dt;if(e.deathTime<=0&&(e.root.position.distanceTo(player.position)>9||enemies.filter(x=>x.dead).length>5))removeDeadEnemy(e);return;}
  const p=e.root.position,policy=e.policy,eye=p.clone().add(new THREE.Vector3(0,e.type==='animal'?.7:e.type==='stalker'?.65:1.5*e.bodyScale,0)),direction={x:Math.sin(e.root.rotation.y),z:Math.cos(e.root.rotation.y)};
  const sees=canSee(spatialWorld,eye,{x:player.position.x,y:camera.position.y,z:player.position.z},{forward:direction,crouched:motor.crouched,range:policy.range,fov:policy.fov});e.seesPlayer=sees;e.vocal-=dt;e.shareTimer-=dt;
@@ -877,7 +871,7 @@ function updateWaves(dt){if(mode!=='playing')return;const wasCountdown=chapter.p
 }
 function stageChapterEnvironment(index,relocate=false){shadowAt=-Infinity;frozenFrame=null;const world=district.chapterWorld,previous=world.index;try{world.set(index);}catch(error){console.error('Sector setup failed',error);notify('The next sector could not load. Your checkpoint was kept.',5);return false;}const profiles=expanded?V2_ENVIRONMENTS:CHAPTER_ENVIRONMENTS,profile=profiles[index];let arrival;
  if(relocate){arrival=[[0,0],[-1,0],[1,0],[0,-1],[0,1],[-2,0],[2,0]].map(([x,z])=>({x:profile.arrival.x+x,z:profile.arrival.z+z})).find(p=>spatialWorld.free(p.x,p.z,.35,1.78));if(!arrival){world.set(previous);notify('The next sector is obstructed. Try the chapter command again.');return false;}}
- for(const i of interactions)if(i.kind!=='door')i.object.visible=i.mapIndex===index;if(!mapSupplies.has(index)){if(expanded){try{for(const item of expandedChapterSupplies(index+1,{isFree:(x,z,r)=>freeAt(x,z,r),hasWeapon:id=>bag.hasWeapon(id)}))supplyDrop(item.x,item.z,item.kind,false,{unlockWave:item.unlockWave});}catch{notify('Some supplies are inaccessible in this sector.',4);}}else if(index>0){for(const [x,z] of [[-4,-5],[4,5]])if(freeAt(x,z,.15))supplyDrop(x,z,'ammo');}mapSupplies.add(index);}applyChapterLighting(scene,skyTexture,index,profiles);syncStationLamp();weatherSystem?.setChapter(profile,{bounds:district.bounds,colliders:district.colliders,shelters:district.shelters,runSeed:runPlan.seed,time:simTime});nav?.rebuild();bossNav?.rebuild();houndNav?.rebuild();stalkerNav?.rebuild();for(const e of enemies){e.path=[];e.pathTimer=0;}
+ for(const i of interactions)if(i.kind!=='door')i.object.visible=i.mapIndex===index;if(!mapSupplies.has(index)){if(expanded){try{for(const item of expandedChapterSupplies(index+1,{isFree:(x,z,r)=>freeAt(x,z,r),hasWeapon:id=>bag.hasWeapon(id)}))supplyDrop(item.x,item.z,item.kind,false,{unlockWave:item.unlockWave});}catch{notify('Some supplies are inaccessible in this sector.',4);}}else if(index>0){for(const [x,z] of [[-4,-5],[4,5]])if(freeAt(x,z,.15))supplyDrop(x,z,'ammo');}mapSupplies.add(index);}applyChapterLighting(scene,skyTexture,index,profiles);district.bakeLighting();syncStationLamp();weatherSystem?.setChapter(profile,{bounds:district.bounds,colliders:district.colliders,shelters:district.shelters,runSeed:runPlan.seed,time:simTime});nav?.rebuild();bossNav?.rebuild();houndNav?.rebuild();stalkerNav?.rebuild();for(const e of enemies){e.path=[];e.pathTimer=0;}
  if(index!==previous)assignment=null;
  if(expanded && index===0 && !mercer)createMercerWing();
  if(mercer)mercer.group.visible=index===0 && expanded;
@@ -913,11 +907,11 @@ function frame(now){if(disposed)return;frameId=requestAnimationFrame(frame);if(d
  for(let i=effects.length-1;i>=0;i--){const e=effects[i];e.time-=delta;if(e.time<=0){scene.remove(e.m);disposeObject(e.m);effects.splice(i,1);}else{e.m.position.addScaledVector(e.v,delta);e.v.y-=delta*4;e.m.material.opacity=e.time/.25;}}
  feedbackTime=Math.max(0,feedbackTime-delta);if(toastTime>0){toastTime-=delta;if(toastTime<=0)$('notice').classList.remove('visible');}hurtTime=Math.max(0,hurtTime-delta);$('hurt').style.opacity=Math.min(1,hurtTime*2);$('damageDirection').style.opacity=Math.min(1,hurtTime*2);$('damageDirection').style.transform='translate(-50%,-50%) rotate('+(-hurtBearing)+'rad)';hitTime=Math.max(0,hitTime-delta);$('crosshair').classList.toggle('hit',hitTime>0);
  if(mode==='playing'&&now-lastHUDAt>=HUD_INTERVAL){updateHUD(true,now);const target=objectiveTarget(),dx=target.x-player.position.x,dz=target.z-player.position.z,desired=Math.atan2(-dx,-dz),diff=Math.atan2(Math.sin(desired-yaw),Math.cos(desired-yaw));$('targetBearing').style.left=clamp(50-diff/Math.PI*100,0,100)+'%';const relayTarget=signalMission?.target(chapter.waveIndex),finalContacts=!!relayTarget||chapter.queue.length===0&&chapter.alive>0&&chapter.alive<=3;$('targetBearing').style.opacity=finalContacts?(Math.abs(diff)>Math.PI/2?.4:1):0;$('distance').textContent=finalContacts?(relayTarget?'RELAY '+relayTarget.id+' · ':'CONTACT ')+Math.round(Math.hypot(dx,dz))+' M':'';let bearing=((THREE.MathUtils.radToDeg(Math.PI-yaw)%360)+360)%360;const names=['N','NE','E','SE','S','SW','W','NW'];$('bearing').textContent=names[Math.round(bearing/45)%8]+'  '+Math.round(bearing)+'°';}
- district?.update?.(delta,simTime);muzzleFlashTime=Math.max(0,muzzleFlashTime-delta);const muzzleLight=camera.getObjectByName('muzzle light');if(muzzleLight)muzzleLight.intensity=18*Math.pow(muzzleFlashTime/.065,2);const frameMs=now-frameSampleAt;frameSampleAt=now;adaptResolution(frameMs);if(mode==='playing'&&frameMs>0&&frameMs<1000){frameSamples.push(frameMs);if(frameSamples.length>600)frameSamples.shift();}zombieWardrobe?.update(enemies);
+ district?.update?.(delta,simTime);muzzleFlashTime=Math.max(0,muzzleFlashTime-delta);const muzzleLight=camera.getObjectByName('muzzle light');if(muzzleLight)muzzleLight.intensity=18*Math.pow(muzzleFlashTime/.065,2);const frameMs=now-frameSampleAt;frameSampleAt=now;adaptResolution(frameMs);zombieWardrobe?.update(enemies);
  camera.updateMatrixWorld(true);
  for (const item of interactions) fitPickupMarker(item);
  // The directional light is fixed; the moving flashlight still refreshes each frame.
- if(sunShadow && (frozen || shadowAt<0 || now-shadowAt>=31)){
+ if(sunShadow && (frozen || shadowAt<0 || now-shadowAt>=budget.shadowPeriod)){
    sunShadow.needsUpdate=true;shadowAt=now;
  }
  renderer.render(scene,camera);
@@ -925,7 +919,7 @@ function frame(now){if(disposed)return;frameId=requestAnimationFrame(frame);if(d
 
 function muzzleBurst(position,size){const shape=new THREE.Shape();for(let i=0;i<16;i++){const angle=i/16*TAU,r=i%2?size*.22:size;if(i===0)shape.moveTo(Math.cos(angle)*r,Math.sin(angle)*r);else shape.lineTo(Math.cos(angle)*r,Math.sin(angle)*r);}shape.closePath();const mesh=new THREE.Mesh(new THREE.ShapeGeometry(shape),new THREE.MeshBasicMaterial({color:0xffdd93,transparent:true,opacity:1,depthWrite:false,side:THREE.DoubleSide}));mesh.position.copy(position);mesh.quaternion.copy(camera.quaternion);scene.add(mesh);effects.push({m:mesh,v:new THREE.Vector3(),time:.06});}
 // Read-only diagnostics for QA; no state mutation or hidden gameplay shortcuts.
-window.lastLightDiagnostics=()=>({mode,run:runPlan.code,waves:chapter.snapshot(),health,stamina,kills,position:player.position.toArray(),yaw,pitch,activeWeapon:weapons[activeIndex]?.id,knife:{permanent:bag.equipped.tertiary==='melee',throwing:throwingKnives,state:weaponState},bag:bag.snapshot(),crowdCount:0,boss:enemies.find(e=>e.type==='boss'&&!e.dead)?{phase:enemies.find(e=>e.type==='boss'&&!e.dead).charge.phase}:null,environment:{index:district?.chapterWorld?.index,label:district?.chapterWorld?.current.label},noise:noiseEvents.map(n=>({position:n.position.toArray(),radius:n.radius})),movement:{speed:pace.actualSpeed,sprinting:pace.sprinting},enemies:enemies.filter(e=>!e.dead).map(e=>({id:e.id,type:e.type,hp:e.hp,state:e.state,position:e.root.position.toArray()})),zombieWardrobe:zombieWardrobe?.diagnostics(),settings:{...settings},weather:weatherSystem?{...weatherSystem.state}:null,render:renderer?{renderRatio,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles}:null});
+window.lastLightDiagnostics=()=>({mode,run:runPlan.code,waves:chapter.snapshot(),health,stamina,kills,position:player.position.toArray(),yaw,pitch,activeWeapon:weapons[activeIndex]?.id,knife:{permanent:bag.equipped.tertiary==='melee',throwing:throwingKnives,state:weaponState},bag:bag.snapshot(),crowdCount:0,boss:enemies.find(e=>e.type==='boss'&&!e.dead)?{phase:enemies.find(e=>e.type==='boss'&&!e.dead).charge.phase}:null,environment:{index:district?.chapterWorld?.index,label:district?.chapterWorld?.current.label},noise:noiseEvents.map(n=>({position:n.position.toArray(),radius:n.radius})),movement:{speed:pace.actualSpeed,sprinting:pace.sprinting},enemies:enemies.filter(e=>!e.dead).map(e=>({id:e.id,type:e.type,hp:e.hp,state:e.state,position:e.root.position.toArray()})),zombieWardrobe:zombieWardrobe?.diagnostics(),settings:{...settings},weather:weatherSystem?{...weatherSystem.state}:null,render:renderer?{renderRatio:budget.ratio,...budget.report(),calls:renderer.info.render.calls,triangles:renderer.info.render.triangles}:null});
 $('throwAction').onclick=throwKnife;$('mapOpen').onclick=showMap;$('briefingOpen').onclick=showBriefing;$('arsenalOpen').onclick=showArsenal;$('deploy').onclick=chooseCampaign;for(const [id,index] of [['slotRifle',2],['slotPistol',0],['slotKnife',3],['slotShotgun',1]])$(id).onclick=()=>{if(mode==='playing')chooseGun(id==='slotRifle'?slotWeapon('primary',2):id==='slotPistol'?slotWeapon('secondary',0):index);};$('retry').onclick=()=>location.reload();$('pauseButton').onclick=pause;$('closeNotes').onclick=()=>resume();$('creditsOpen').onclick=showCredits;$('settingsOpen').onclick=showSettings;$('sound').onclick=()=>{settings.sound=!settings.sound;savePreferences(settings);syncSoundUI();if(settings.sound){audio.resume();audio.play('metal');}};
 window.addEventListener('keydown',e=>{if((mode==='playing'||mode==='notes')&&['Tab','Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.code==='Escape'){if(showOnline.closeIfOpen?.())return;if(mode==='notes')resume();else if(mode==='playing'||mode==='paused')pause();return;}if(e.code==='Tab'&&!e.repeat){showNotes();return;}if(mode!=='playing')return;keys[e.code]=true;if(e.repeat)return;if(settings.windowedControls&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.code)){const step=Math.PI/48;if(e.code==='ArrowLeft')yaw+=step;if(e.code==='ArrowRight')yaw-=step;if(e.code==='ArrowUp')pitch=clamp(pitch+step,-1.15,1.1);if(e.code==='ArrowDown')pitch=clamp(pitch-step,-1.15,1.1);camera.rotation.set(pitch,yaw,0,'YXZ');camera.updateMatrixWorld(true);}if(e.code==='KeyU'&&!touch){if(document.pointerLockElement===canvas&&document.exitPointerLock){hudCursorMode=true;document.exitPointerLock();notify('CURSOR MODE · COMBAT CONTINUES / U TO AIM',4);}else if(hudCursorMode){hudCursorMode=false;lock();}return;}if(e.code==='KeyE')input.usePressed=true;if(e.code==='KeyM'){showMap();return;}if(e.code==='KeyB'){rifleMode=rifleMode==='auto'?'single':'auto';notify('Automatic weapons: '+rifleMode.toUpperCase());}if(e.code==='Digit4')chooseGun(1);if(e.code==='KeyR')reload();if(e.code==='KeyV')quickKnife();if(e.code==='Space')jump();if(e.code==='KeyX')toggleCrouch();if(e.code==='KeyG')throwKnife();if(expanded&&e.code==='KeyH')throwGrenade();if(e.code==='KeyF')braceDoor();if(/^Digit[1-3]$/.test(e.code)){chooseGun([slotWeapon('primary',2),slotWeapon('secondary',0),3][Number(e.code.slice(-1))-1]);}if(expanded&&e.code==='Digit5')chooseGun(4);if(expanded&&e.code==='Digit6')chooseGun(5);});window.addEventListener('keyup',e=>keys[e.code]=false);
 window.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;if(document.pointerLockElement===canvas)look(e.movementX,e.movementY);else if(dragLook&&e.pointerId===mouseId)look(e.clientX-lookLast.x,e.clientY-lookLast.y);if(e.pointerId===mouseId||document.pointerLockElement===canvas)lookLast={x:e.clientX,y:e.clientY};});
